@@ -51,7 +51,7 @@ LAUNCHER_VERSION = "2.0.0"
 # --- identity: publish.py writes this block from app/appinfo.json --------------------------
 APP_NAME = "SpritesAPI"
 APP_SLUG = "spritesapi"
-DEFAULT_REPO = "you/SpritesAPI"
+DEFAULT_REPO = "KMRRingQA/SpritesAPI"
 DEFAULT_PORT = 5031
 ENTRY = "app.py"
 # --- end identity ------------------------------------------------------------------------------------------
