@@ -1,0 +1,7 @@
+{
+  "name": "SpritesAPI",
+  "slug": "spritesapi",
+  "repo": "you/SpritesAPI",
+  "port": 5031,
+  "entry": "app.py"
+}

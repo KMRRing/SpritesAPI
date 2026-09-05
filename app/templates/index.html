@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{name}}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="bar">
+  <h1>{{name}}</h1>
+  <button id="credits" type="button" class="chip" title="Top-up credits left at SpriteLab">&mdash;</button>
+</header>
+
+<main>
+
+  <section class="composer" aria-label="Draw a sprite">
+    <label class="visually-hidden" for="prompt">What to draw</label>
+    <textarea id="prompt" rows="3" spellcheck="false" autocomplete="off"
+              placeholder="a knight in blue plate armor, weathered tabard"></textarea>
+
+    <div class="modes" role="tablist" aria-label="Mode">
+      <button type="button" role="tab" class="mode on" data-mode="sprite" aria-selected="true">sprite</button>
+      <button type="button" role="tab" class="mode" data-mode="micro" aria-selected="false">micro</button>
+      <button type="button" role="tab" class="mode" data-mode="pack" aria-selected="false">pack</button>
+    </div>
+
+    <div class="settings" id="settings">
+      <p class="hint" id="modehint"></p>
+
+      <div class="row" data-for="sprite">
+        <label for="height">Height</label>
+        <input id="height" type="range" min="16" max="512" step="16" value="128">
+        <output for="height" id="heightout">128 px</output>
+      </div>
+      <div class="row" data-for="sprite">
+        <label for="direction">Facing</label>
+        <select id="direction">
+          <option value="right" selected>right</option>
+          <option value="left">left</option>
+          <option value="front">front</option>
+          <option value="back">back</option>
+          <option value="top">top</option>
+          <option value="angled">angled</option>
+          <option value="auto">auto</option>
+        </select>
+        <label class="tick"><input id="isometric" type="checkbox"> isometric</label>
+      </div>
+      <div class="row" data-for="sprite">
+        <label for="detail">Shading</label>
+        <input id="detail" type="range" min="1" max="3" step="1" value="1">
+        <output for="detail" id="detailout">1 &middot; flat</output>
+      </div>
+
+      <div class="row" data-for="micro">
+        <label for="size">Size</label>
+        <input id="size" type="range" min="16" max="64" step="4" value="32">
+        <output for="size" id="sizeout">32 &times; 32</output>
+      </div>
+      <div class="row" data-for="micro">
+        <label for="microdetail">Detail</label>
+        <select id="microdetail">
+          <option value="clean" selected>clean</option>
+          <option value="detailed">detailed</option>
+        </select>
+      </div>
+
+      <div class="row" data-for="pack">
+        <label for="grid">Grid</label>
+        <select id="grid">
+          <option>2x2</option><option selected>3x3</option><option>4x4</option>
+          <option>5x5</option><option>6x6</option><option>7x7</option><option>8x8</option>
+        </select>
+        <label for="variance" class="tight">spread</label>
+        <select id="variance">
+          <option value="family" selected>family</option>
+          <option value="variants">variants</option>
+          <option value="wild">wild</option>
+        </select>
+      </div>
+
+      <div class="row" data-for="sprite micro pack">
+        <label for="quality">Quality</label>
+        <select id="quality">
+          <option value="epic" selected>epic</option>
+          <option value="mythic">mythic</option>
+        </select>
+      </div>
+      <div class="row wide" data-for="sprite micro">
+        <label for="notes">Style</label>
+        <input id="notes" type="text" spellcheck="false" placeholder="muted earthy palette, thick outline">
+      </div>
+
+      <p class="reference" id="reference" hidden>
+        Matching <span id="referencename"></span>
+        <button type="button" id="clearreference" class="link">drop</button>
+      </p>
+    </div>
+
+    <div class="go">
+      <button id="draw" type="button" class="primary">Draw it <span class="cost" id="cost">1 CR</span></button>
+      <button id="fillout" type="button" class="ghost" title="Rewrite the prompt in more detail. Free.">Fill out</button>
+    </div>
+    <p class="says" id="says" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="gallery" aria-label="Sprites">
+    <div id="grid-out" class="tiles"></div>
+    <p class="empty" id="empty">Nothing drawn yet. Say what you want and press Draw it.</p>
+  </section>
+
+</main>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetprompt">
+  <div class="sheetinner">
+    <div class="big checker"><img id="sheetimg" alt=""></div>
+    <p class="sheetprompt" id="sheetprompt"></p>
+    <dl class="facts" id="sheetfacts"></dl>
+    <div class="sheetgo">
+      <a id="download" class="ghost" download>Download PNG</a>
+      <button type="button" id="usestyle" class="ghost">Match this style</button>
+      <button type="button" id="drop" class="ghost danger">Delete</button>
+      <button type="button" id="close" class="ghost">Close</button>
+    </div>
+  </div>
+</div>
+
+<footer class="bar">
+  <button id="keybtn" type="button" class="chip">Key</button>
+  <button id="sync" type="button" class="chip">Sync</button>
+  <button id="stop" type="button" class="chip">Stop</button>
+  <span class="version" id="where">{{version}}</span>
+</footer>
+
+<div class="sheet" id="keysheet" hidden role="dialog" aria-modal="true" aria-labelledby="keyhead">
+  <div class="sheetinner">
+    <h2 id="keyhead">SpriteLab key</h2>
+    <p class="hint">Made in the SpriteLab app under Account &rarr; API keys. It is checked before it is kept,
+      stays on this device, and is never pushed to the repository &mdash; so each device is keyed once.</p>
+    <input id="keyin" type="password" spellcheck="false" autocomplete="off" placeholder="sl_live_...">
+    <p class="says" id="keysays" role="status" aria-live="polite"></p>
+    <div class="sheetgo">
+      <button type="button" id="keysave" class="primary">Save key</button>
+      <button type="button" id="keyforget" class="ghost danger">Forget</button>
+      <button type="button" id="keyclose" class="ghost">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

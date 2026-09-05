@@ -1,0 +1,758 @@
+"""The system's own tests: the three ways in, run for real.
+
+A stub GitHub stands in for the real one — releases and the contents API, in memory — so the whole cycle can
+be exercised end to end: the launcher finds a version, replaces itself, installs the code, pulls the data,
+starts the app, and pushes what changed when the app stops.
+
+Sections 1-6 are the delivery system, unchanged from Basis. Section 7 is SpritesAPI's own: a stub SpriteLab
+stands in for the real one, so a prompt can be turned into a sprite on disk without spending a credit.
+
+    python -m pytest test_system.py -q
+"""
+from __future__ import annotations
+
+import base64
+import http.server
+import io
+import json
+import os
+import re
+import shutil
+import socket
+import struct
+import subprocess
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+import zipfile
+import zlib
+
+import pytest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PY = sys.executable
+INFO = json.loads(open(os.path.join(HERE, "app", "appinfo.json"), encoding="utf-8").read())
+SLUG, SIGN = INFO["slug"], INFO["name"]          # the tests follow a rename instead of breaking on it
+
+
+# --------------------------------------------------------------------------------- a GitHub in a dict
+class Hub:
+    """Releases and a contents API. Enough for the launcher and for datasync."""
+
+    def __init__(self):
+        self.releases, self.contents, self.port, self._srv = [], {}, 0, None
+        self.storage_port, self._storage = 0, None
+        self.token = "t0k3n"                   # a private repository: the wrong token sees nothing
+        self.leaked_token = False              # set if a request to storage carried an Authorization header
+
+    def add_release(self, tag: str, blob: bytes, source: bytes = b"", asset: bool = True):
+        self.releases.append({"tag_name": tag, "zip": blob, "source": source or blob, "asset": asset})
+
+    @property
+    def api(self) -> str:
+        return f"http://127.0.0.1:{self.port}"
+
+    def start(self):
+        hub = self
+
+        class H(http.server.BaseHTTPRequestHandler):
+            protocol_version = "HTTP/1.0"
+
+            def log_message(self, *a):
+                pass
+
+            def _send(self, code, body=b"", ctype="application/json"):
+                self.send_response(code)
+                self.send_header("Content-Type", ctype)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def do_GET(self):                                  # noqa: N802
+                if self.path.endswith("/releases/latest"):
+                    if not hub.releases:
+                        return self._send(404, b'{"message":"none"}')
+                    rel = hub.releases[-1]
+                    return self._send(200, json.dumps({
+                        "tag_name": rel["tag_name"],
+                        "zipball_url": f"{hub.api}/zip/{rel['tag_name']}",
+                        "assets": ([{"name": f"{SLUG}-{rel['tag_name']}.zip",
+                                     "url": f"{hub.api}/asset/{rel['tag_name']}"}] if rel["asset"] else [])
+                        }).encode())
+                if self.path.startswith("/asset/"):
+                    # what GitHub really does: a redirect to a storage host that signs its own URLs
+                    self.send_response(302)
+                    self.send_header("Location", f"http://127.0.0.1:{hub.storage_port}{self.path}")
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return None
+                m = re.match(r"^/(zip|asset)/(.+)$", self.path)
+                if m:
+                    rel = next(r for r in hub.releases if r["tag_name"] == m.group(2))
+                    body = rel["source"] if m.group(1) == "zip" else rel["zip"]
+                    return self._send(200, body, "application/octet-stream")
+                m = re.match(r"^/repos/[^/]+/[^/]+/contents/(.+)$", self.path)
+                if m:
+                    if m.group(1) not in hub.contents:
+                        return self._send(404, b'{"message":"Not Found"}')
+                    body = hub.contents[m.group(1)]
+                    return self._send(200, json.dumps({"content": base64.b64encode(body).decode(),
+                                                       "sha": f"sha-{len(body)}"}).encode())
+                if re.match(r"^/repos/[^/]+/[^/]+$", self.path):
+                    if self.headers.get("Authorization") != f"Bearer {hub.token}":
+                        return self._send(404, b'{"message":"Not Found"}')
+                    return self._send(200, b'{"full_name":"me/app"}')
+                self._send(404, b'{"message":"?"}')
+
+            def do_PUT(self):                                  # noqa: N802
+                m = re.match(r"^/repos/[^/]+/[^/]+/contents/(.+)$", self.path)
+                body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+                hub.contents[m.group(1)] = base64.b64decode(body["content"])
+                self._send(200, b'{"content":{}}')
+
+        class Storage(http.server.BaseHTTPRequestHandler):
+            protocol_version = "HTTP/1.0"
+
+            def log_message(self, *a):
+                pass
+
+            def do_GET(self):                                  # noqa: N802
+                if self.headers.get("Authorization"):
+                    hub.leaked_token = True                    # a signed URL rejects a second credential
+                    self.send_response(400)
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return
+                rel = next(r for r in hub.releases if r["tag_name"] == self.path.rsplit("/", 1)[-1])
+                self.send_response(200)
+                self.send_header("Content-Type", "application/octet-stream")
+                self.send_header("Content-Length", str(len(rel["zip"])))
+                self.end_headers()
+                self.wfile.write(rel["zip"])
+
+        self._storage = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Storage)
+        self.storage_port = self._storage.server_address[1]
+        threading.Thread(target=self._storage.serve_forever, daemon=True).start()
+        self._srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+        self.port = self._srv.server_address[1]
+        threading.Thread(target=self._srv.serve_forever, daemon=True).start()
+        return self.api
+
+    def stop(self):
+        for server in (self._srv, self._storage):
+            if server:
+                server.shutdown()
+
+
+# --------------------------------------------------------------------------------- fixtures and helpers
+def free_port() -> int:
+    s = socket.socket()
+    s.bind(("127.0.0.1", 0))
+    port = s.getsockname()[1]
+    s.close()
+    return port
+
+
+@pytest.fixture()
+def repo(tmp_path):
+    """A copy of this repository to cut releases from, on its own port."""
+    dest = tmp_path / "repo"
+    shutil.copytree(HERE, dest, ignore=shutil.ignore_patterns("__pycache__", ".git", "*.zip", ".pytest_cache"))
+    info = json.loads((dest / "app" / "appinfo.json").read_text())
+    info.update(repo="me/app", port=free_port())
+    (dest / "app" / "appinfo.json").write_text(json.dumps(info, indent=2), encoding="utf-8")
+    return dest
+
+
+@pytest.fixture()
+def hub():
+    h = Hub()
+    h.start()
+    yield h
+    h.stop()
+
+
+def build(repo_dir, tag: str, launcher_version: str = "", app_name: str = "") -> bytes:
+    """Cut a release exactly as publish.py would, optionally with a newer launcher inside it."""
+    (repo_dir / "app" / "VERSION").write_text(tag + "\n", encoding="utf-8")
+    if launcher_version or app_name:
+        text = (repo_dir / "launcher.py").read_text(encoding="utf-8")
+        if launcher_version:
+            text = re.sub(r'^LAUNCHER_VERSION = "[^"]+"', f'LAUNCHER_VERSION = "{launcher_version}"',
+                          text, count=1, flags=re.M)
+        if app_name:
+            text = re.sub(r'^APP_NAME = "[^"]+"', f'APP_NAME = "{app_name}"', text, count=1, flags=re.M)
+        (repo_dir / "launcher.py").write_text(text, encoding="utf-8", newline="\n")
+    out = repo_dir / f"{SLUG}-{tag}.zip"
+    subprocess.run([PY, "make_zip.py", str(out)], cwd=repo_dir, check=True, text=True, capture_output=True)
+    blob = out.read_bytes()
+    out.unlink()
+    return blob
+
+
+def zipball(repo_dir, tag: str) -> bytes:
+    """What GitHub serves for a release with no zip attached: the repository itself, in a wrapper folder,
+    with the app still under app/."""
+    (repo_dir / "app" / "VERSION").write_text(tag + "\n", encoding="utf-8")
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        for base, dirs, names in os.walk(repo_dir):
+            dirs[:] = [d for d in dirs if d not in {"__pycache__", ".pytest_cache", ".git"}]
+            for n in names:
+                if n.endswith((".pyc", ".zip")):
+                    continue
+                full = os.path.join(base, n)
+                z.write(full, f"me-app-{tag}abc/" + os.path.relpath(full, repo_dir).replace("\\", "/"))
+    return buf.getvalue()
+
+
+def device_with(repo_dir, folder):
+    """What a device actually holds before anything has run: one file."""
+    folder.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(repo_dir / "launcher.py", folder / "launcher.py")
+    return folder / "launcher.py"
+
+
+def launch(launcher, home, *args, hub=None, name="laptop", token="t0k3n", ios=False, timeout=180,
+           typed=None):
+    env = {**os.environ, "DEVICE_NAME": name}
+    if hub:
+        env["GH_API"] = hub.api
+    if ios:
+        env["LAUNCHER_FORCE_IOS"] = "1"
+    if token:
+        home.mkdir(parents=True, exist_ok=True)
+        (home / "token.txt").write_text(token + "\n", encoding="utf-8")
+    return subprocess.run([PY, str(launcher), "--home", str(home), "--no-browser", *args],
+                          text=True, capture_output=True, timeout=timeout, env=env, input=typed)
+
+
+def installed(home) -> dict:
+    return json.loads((home / "installed.json").read_text())
+
+
+# --------------------------------------------------------------------------------- 1. the app on its own
+def test_the_app_keeps_its_data_outside_the_code(repo, tmp_path):
+    port = json.loads((repo / "app" / "appinfo.json").read_text())["port"]
+    data = tmp_path / "data"
+    proc = subprocess.Popen([PY, "app.py"], cwd=repo / "app",
+                            env={**os.environ, "APP_DATA_DIR": str(data), "DEVICE_NAME": "solo"})
+    try:
+        for _ in range(80):
+            try:
+                with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/state", timeout=1) as r:
+                    state = json.load(r)
+                break
+            except Exception:                                  # noqa: BLE001
+                time.sleep(0.25)
+        else:
+            raise AssertionError("the app never answered")
+        assert state["data"] == str(data) and "solo" in state["devices"]
+        urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{port}/api/quit", method="POST",
+                                                      data=b"{}"), timeout=5)
+    finally:
+        proc.terminate()
+    assert (data / "devices.json").exists(), "the only file it writes lands in the data folder"
+    assert not (repo / "app" / "data").exists(), "and never beside the code"
+
+
+def test_closing_the_page_stops_the_app(repo, tmp_path):
+    """The heartbeat is what makes 'close the window' mean 'push the data'."""
+    port = free_port()
+    proc = subprocess.Popen([PY, "app.py"], cwd=repo / "app",
+                            env={**os.environ, "APP_DATA_DIR": str(tmp_path / "d"), "APP_PORT": str(port),
+                                 "APP_IDLE_SECONDS": "3"})
+    try:
+        for _ in range(80):
+            try:
+                urllib.request.urlopen(f"http://127.0.0.1:{port}/health", timeout=1)
+                break
+            except Exception:                                  # noqa: BLE001
+                time.sleep(0.25)
+        assert proc.poll() is None
+        assert proc.wait(timeout=30) == 0, "it stops on its own once nothing is asking"
+    finally:
+        if proc.poll() is None:
+            proc.terminate()
+
+
+# --------------------------------------------------------------------------------- 2. GitHub, on a laptop
+def test_github_transport_updates_the_launcher_the_code_and_the_data(repo, hub, tmp_path):
+    hub.add_release("v0.1", build(repo, "v0.1"))
+    launcher = device_with(repo, tmp_path / "laptop2")
+    home = tmp_path / "home2"
+
+    first = launch(launcher, home, "--smoke", hub=hub, name="laptop2")
+    assert "smoke: serving" in first.stdout, first.stdout + first.stderr
+    assert installed(home)["tag"] == "v0.1"
+    assert (home / "versions" / "v0.1" / "app.py").exists()
+    assert (home / "data" / "devices.json").exists(), "the app wrote into the launcher's data folder"
+    assert "repo-data/devices.json" in hub.contents, "and step 5 put it on GitHub"
+    assert b"laptop2" in hub.contents["repo-data/devices.json"]
+    assert not hub.leaked_token, "the token is not forwarded to the host GitHub redirects the download to"
+
+    # a second laptop, empty, gets the code from the release and the data from repo-data/
+    other_launcher = device_with(repo, tmp_path / "laptop3")
+    other_home = tmp_path / "home3"
+    second = launch(other_launcher, other_home, "--smoke", hub=hub, name="laptop3")
+    assert "smoke: serving" in second.stdout, second.stdout + second.stderr
+    seen = json.loads((other_home / "data" / "devices.json").read_text())
+    assert {"laptop2", "laptop3"} <= set(seen), "each device sees the others"
+
+    # a release carrying a newer launcher, and a renamed app
+    hub.add_release("v0.2", build(repo, "v0.2", launcher_version="9.9.9", app_name="Renamed"))
+    before = launcher.read_text(encoding="utf-8")
+    third = launch(launcher, home, "--smoke", hub=hub, name="laptop2")
+    assert "smoke: serving" in third.stdout, third.stdout + third.stderr
+    after = launcher.read_text(encoding="utf-8")
+    assert 'LAUNCHER_VERSION = "9.9.9"' in after and after != before, "the launcher replaced itself"
+    assert f'APP_NAME = "{SIGN}"' in after, "keeping this device's identity, so its data folder does not move"
+    assert list(launcher.parent.glob("launcher.py.*.bak")), "the previous launcher is kept"
+    assert installed(home)["tag"] == "v0.2" and installed(home)["previous"] == "v0.1"
+    assert (home / "data" / "devices.json").exists(), "an update never touches the data folder"
+
+    # forwards only, unless told otherwise
+    back = launch(launcher, home, "--rollback", "--check", hub=hub, name="laptop2")
+    assert "installed v0.1" in back.stdout, back.stdout
+
+
+def test_pin_holds_a_version_through_a_newer_release(repo, hub, tmp_path):
+    hub.add_release("v0.1", build(repo, "v0.1"))
+    launcher = device_with(repo, tmp_path / "dev")
+    home = tmp_path / "home"
+    launch(launcher, home, "--smoke", hub=hub)
+    hub.add_release("v0.2", build(repo, "v0.2"))
+    launch(launcher, home, "--pin", "v0.1", "--smoke", hub=hub)
+    assert (home / "versions" / "v0.1").is_dir(), "the pinned version survives the prune"
+    run = launch(launcher, home, "--smoke", hub=hub)
+    assert "running v0.1 (pinned)" in run.stdout, run.stdout
+    launch(launcher, home, "--pin", "off", "--smoke", hub=hub)
+    assert "running v0.2" in launch(launcher, home, "--smoke", hub=hub).stdout
+
+
+# --------------------------------------------------------------------------------- 3. a zip, on a laptop
+def test_zip_transport_takes_the_newest_zip_out_of_downloads(repo, tmp_path):
+    downloads = tmp_path / "Downloads"
+    downloads.mkdir()
+    (downloads / f"{SLUG}-v0.1.zip").write_bytes(build(repo, "v0.1"))
+    (downloads / f"{SLUG}-v0.3.zip").write_bytes(build(repo, "v0.3"))
+    launcher = device_with(repo, tmp_path / "laptop1")
+    home = tmp_path / "home1"
+
+    run = launch(launcher, home, "--source", "zip", "--downloads", str(downloads), "--smoke",
+                 name="laptop1", token="")
+    assert "smoke: serving" in run.stdout, run.stdout + run.stderr
+    assert installed(home)["tag"] == "v0.3", "the newest zip wins, not the first one found"
+    assert installed(home)["source"] == "zip"
+    assert "not pushing" in run.stdout, "no token, no repository: nothing leaves this laptop"
+    (home / "data" / "mine.txt").write_text("keep me", encoding="utf-8")
+
+    # an older zip appears: it does not go backwards
+    again = launch(launcher, home, "--source", "zip", "--downloads", str(downloads), "--smoke",
+                   name="laptop1", token="")
+    assert installed(home)["tag"] == "v0.3" and "found v0.3" in again.stdout
+
+    # a zip that is not this app's is not this app's, whatever it is called
+    with zipfile.ZipFile(downloads / f"{SLUG}-v9.8.zip", "w") as z:
+        z.writestr("VERSION", "v9.8\n")
+        z.writestr("app.py", "print('x')")
+        z.writestr("appinfo.json", json.dumps({"name": "Other", "slug": "other", "port": 1, "entry": "app.py"}))
+    foreign = launch(launcher, home, "--source", "zip", "--downloads", str(downloads), "--check",
+                     name="laptop1", token="")
+    assert f"not a {SIGN} release zip" in foreign.stdout, foreign.stdout
+    assert "available v0.3" in foreign.stdout, "it stays on its own version"
+
+    # one that is this app's, but broken, and reaching where it should not
+    with zipfile.ZipFile(downloads / f"{SLUG}-v9.9.zip", "w") as z:
+        z.writestr("VERSION", "v9.9\n")
+        z.writestr("app.py", "raise SystemExit(1)")
+        z.writestr("appinfo.json", json.dumps({**INFO, "port": 1}))
+        z.writestr("data/mine.txt", "WIPED")
+        z.writestr("../escaped.txt", "no")
+    broken = launch(launcher, home, "--source", "zip", "--downloads", str(downloads), "--smoke",
+                    name="laptop1", token="")
+    assert (home / "data" / "mine.txt").read_text() == "keep me", "a zip never writes into the data folder"
+    assert not (tmp_path / "escaped.txt").exists(), "and never outside its own folder"
+    assert not (home / "versions" / "v9.9" / "data").exists()
+    assert "did not start; falling back to v0.3" in broken.stdout, broken.stdout
+    assert "smoke: serving" in broken.stdout, "the laptop is still working when the release is not"
+    assert installed(home)["tag"] == "v0.3"
+
+    # and it does not walk back into it on the next double-click
+    after = launch(launcher, home, "--source", "zip", "--downloads", str(downloads), "--smoke",
+                   name="laptop1", token="")
+    assert "did not start last time" in after.stdout and "smoke: serving" in after.stdout, after.stdout
+
+
+def test_a_zip_unpacked_by_hand_bootstraps_itself(repo, tmp_path):
+    """The first time on a machine with no GitHub: unzip it anywhere, double-click Start-Offline."""
+    unpacked = tmp_path / "unpacked"
+    unpacked.mkdir()
+    with zipfile.ZipFile(io.BytesIO(build(repo, "v0.4"))) as z:
+        z.extractall(unpacked)
+    assert (unpacked / "Start-Offline.bat").exists() and (unpacked / "launcher.py").exists()
+    home = tmp_path / "home"
+    run = launch(unpacked / "launcher.py", home, "--source", "zip", "--downloads", str(tmp_path / "none"),
+                 "--smoke", name="laptop1", token="")
+    assert "smoke: serving" in run.stdout, run.stdout + run.stderr
+    assert installed(home)["tag"] == "v0.4" and installed(home)["source"] == "folder"
+
+
+def test_the_zip_a_release_uploads_is_the_zip_a_laptop_installs(repo, hub, tmp_path):
+    """One artifact, two transports: the same bytes serve the GitHub laptop and the offline one."""
+    blob = build(repo, "v0.5")
+    hub.add_release("v0.5", blob)
+    downloads = tmp_path / "Downloads"
+    downloads.mkdir()
+    (downloads / f"{SLUG}-v0.5.zip").write_bytes(blob)
+
+    online = launch(device_with(repo, tmp_path / "a"), tmp_path / "home-a", "--smoke", hub=hub, name="online")
+    offline = launch(device_with(repo, tmp_path / "b"), tmp_path / "home-b", "--source", "zip",
+                     "--downloads", str(downloads), "--smoke", name="offline", token="")
+    assert "smoke: serving" in online.stdout and "smoke: serving" in offline.stdout
+    a = {p: (tmp_path / "home-a" / "versions" / "v0.5" / p).read_bytes()
+         for p in ("app.py", "datasync.py", "launcher.py", "appinfo.json")}
+    b = {p: (tmp_path / "home-b" / "versions" / "v0.5" / p).read_bytes() for p in a}
+    assert a == b, "both laptops end up running byte-identical code"
+
+
+# --------------------------------------------------------------------------------- 4. the phone
+def test_ios_transport_runs_in_process_and_syncs(repo, hub, tmp_path):
+    """Pythonista has no subprocesses: the app runs inside the launcher, and the web view is the window."""
+    hub.add_release("v0.1", build(repo, "v0.1"))
+    launcher = device_with(repo, tmp_path / "phone")
+    home = tmp_path / "phone-home"
+
+    run = launch(launcher, home, "--smoke", hub=hub, name="iphone", ios=True)
+    assert "smoke: serving" in run.stdout, run.stdout + run.stderr
+    assert installed(home)["tag"] == "v0.1"
+    assert b"iphone" in hub.contents["repo-data/devices.json"], "the phone pushes what it did"
+    seen = json.loads((home / "data" / "devices.json").read_text())
+    assert seen["iphone"]["transport"] == "ios"
+
+    # the phone updates itself too, in-process, with no exec
+    hub.add_release("v0.2", build(repo, "v0.2", launcher_version="9.9.9"))
+    second = launch(launcher, home, "--smoke", hub=hub, name="iphone", ios=True)
+    assert "smoke: serving" in second.stdout, second.stdout + second.stderr
+    assert 'LAUNCHER_VERSION = "9.9.9"' in launcher.read_text(encoding="utf-8")
+    assert installed(home)["tag"] == "v0.2"
+
+
+def test_a_laptop_and_the_phone_share_one_data_folder(repo, hub, tmp_path):
+    hub.add_release("v0.1", build(repo, "v0.1"))
+    launch(device_with(repo, tmp_path / "l"), tmp_path / "hl", "--smoke", hub=hub, name="laptop2")
+    launch(device_with(repo, tmp_path / "p"), tmp_path / "hp", "--smoke", hub=hub, name="iphone", ios=True)
+    back = launch(device_with(repo, tmp_path / "l2"), tmp_path / "hl2", "--smoke", hub=hub, name="laptop2b")
+    assert "smoke: serving" in back.stdout, back.stdout
+    seen = json.loads((tmp_path / "hl2" / "data" / "devices.json").read_text())
+    assert {"laptop2", "iphone", "laptop2b"} <= set(seen)
+    assert seen["iphone"]["transport"] == "ios" and seen["laptop2"]["transport"] == "github"
+
+
+# --------------------------------------------------------------------------------- 5. nothing at all
+def test_a_device_with_nothing_says_so_instead_of_crashing(repo, tmp_path):
+    run = launch(device_with(repo, tmp_path / "bare"), tmp_path / "bare-home", "--offline", "--smoke",
+                 name="bare", token="")
+    assert run.returncode == 1 and "nothing installed" in run.stdout, run.stdout + run.stderr
+
+
+# --------------------------------------------------------------------------------- 6. the app on top of it
+def test_routes_added_to_the_app_are_actually_reachable(repo, tmp_path):
+    """The trap this catches: a route written below the __main__ guard never registers, and the app answers
+    404 with no error anywhere. Anything appended to app.py has to go above that line."""
+    app_py = repo / "app" / "app.py"
+    app_py.write_text(app_py.read_text(encoding="utf-8").replace(
+        "# ---------------------------------------------------------------------------------------------------------\n"
+        "# Routes go ABOVE",
+        '@frame.route("GET", "/api/example")\n'
+        'def example(request):\n'
+        '    return {"ok": True, "where": frame.DATA}\n\n\n'
+        '@frame.route("POST", "/api/example")\n'
+        'def add_example(request):\n'
+        '    if not (request.json.get("name") or "").strip():\n'
+        '        return 400, {"error": "a name is needed"}\n'
+        '    return {"added": request.json["name"]}\n\n\n'
+        "# ---------------------------------------------------------------------------------------------------------\n"
+        "# Routes go ABOVE", 1), encoding="utf-8")
+    port = json.loads((repo / "app" / "appinfo.json").read_text())["port"]
+    data = tmp_path / "data"
+    proc = subprocess.Popen([PY, "app.py"], cwd=repo / "app",
+                            env={**os.environ, "APP_DATA_DIR": str(data), "DEVICE_NAME": "dev"})
+    try:
+        for _ in range(80):
+            try:
+                urllib.request.urlopen(f"http://127.0.0.1:{port}/health", timeout=1)
+                break
+            except Exception:                                  # noqa: BLE001
+                time.sleep(0.25)
+        else:
+            raise AssertionError("the app never answered")
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/example", timeout=5) as r:
+            assert json.load(r)["where"] == str(data), "an app route sees the shared data folder"
+        post = urllib.request.Request(f"http://127.0.0.1:{port}/api/example", method="POST",
+                                      data=b'{"name":"goblin"}', headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(post, timeout=5) as r:
+            assert json.load(r)["added"] == "goblin"
+        try:
+            urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{port}/api/example",
+                                                          method="POST", data=b"{}"), timeout=5)
+            raise AssertionError("a handler returning (400, ...) should be a 400")
+        except urllib.error.HTTPError as e:
+            assert e.code == 400
+    finally:
+        proc.terminate()
+
+
+def test_no_route_is_stranded_below_the_main_guard(repo):
+    """The same trap, checked by reading: this is what fails the build for a derived app."""
+    text = (repo / "app" / "app.py").read_text(encoding="utf-8")
+    guard = text.find('if __name__ == "__main__":')
+    assert guard > 0, "app.py keeps its __main__ guard"
+    assert "@frame.route" not in text[guard:], "a route below the guard never registers"
+
+
+def test_a_release_with_nothing_attached_still_installs_and_runs(repo, hub, tmp_path):
+    """Attaching the zip needs uploads.github.com, which is a different host from the API and is not always
+    reachable. Without it GitHub serves the repository archive instead — app/ and all — and that has to work."""
+    hub.add_release("v0.1", b"", source=zipball(repo, "v0.1"), asset=False)
+    home = tmp_path / "home"
+    run = launch(device_with(repo, tmp_path / "laptop"), home, "--smoke", hub=hub, name="laptop2")
+    assert "smoke: serving" in run.stdout, run.stdout + run.stderr
+    installed_dir = home / "versions" / "v0.1"
+    assert (installed_dir / "app.py").exists(), "the app folder is flattened to the top, as in a release zip"
+    assert (installed_dir / "appinfo.json").exists() and (installed_dir / "launcher.py").exists()
+    assert not (installed_dir / "app").exists(), "and not left nested"
+    assert (home / "data" / "devices.json").exists()
+
+
+def test_the_first_run_asks_for_the_token_and_says_when_it_is_wrong(repo, hub, tmp_path):
+    """What Korbi sees the very first time he double-clicks Start.bat on a laptop with nothing on it."""
+    hub.add_release("v0.1", build(repo, "v0.1"))
+    home = tmp_path / "home"
+    launcher = device_with(repo, tmp_path / "laptop")
+    run = launch(launcher, home, "--smoke", hub=hub, name="laptop2", token="",
+                 typed="not-a-real-token\nt0k3n\n")
+    assert "needs your GitHub token to download" in run.stdout, run.stdout
+    assert "that token did not work" in run.stdout, "a bad paste is said out loud, not swallowed"
+    assert "token accepted" in run.stdout and "smoke: serving" in run.stdout, run.stdout
+    assert (home / "token.txt").read_text().strip() == "t0k3n"
+
+    # and never again on that device
+    again = launch(launcher, home, "--smoke", hub=hub, name="laptop2", token="")
+    assert "needs your GitHub token" not in again.stdout and "smoke: serving" in again.stdout
+
+
+def test_the_offline_launcher_never_asks_for_anything(repo, tmp_path):
+    downloads = tmp_path / "Downloads"
+    downloads.mkdir()
+    (downloads / f"{SLUG}-v0.1.zip").write_bytes(build(repo, "v0.1"))
+    run = launch(device_with(repo, tmp_path / "laptop1"), tmp_path / "home", "--source", "zip",
+                 "--downloads", str(downloads), "--smoke", name="laptop1", token="", typed="")
+    assert "GitHub token for" not in run.stdout, "it never prompts on the offline path"
+    assert "needs your GitHub token" not in run.stdout, run.stdout
+    assert "smoke: serving" in run.stdout, run.stdout
+
+
+# --------------------------------------------------------------------------------- 7. SpritesAPI itself
+def png_bytes(w: int = 4, h: int = 4) -> bytes:
+    """A real PNG without a library: the app checks the magic number to tell the two response shapes apart."""
+    raw = b"".join(b"\x00" + bytes((200, 40, 40, 255)) * w for _ in range(h))
+
+    def chunk(tag: bytes, data: bytes) -> bytes:
+        body = tag + data
+        return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+
+    return (b"\x89PNG\r\n\x1a\n"
+            + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(raw))
+            + chunk(b"IEND", b""))
+
+
+class Lab:
+    """A SpriteLab in a dict: both response shapes, a wrong key, and a refusal with a stable code."""
+
+    def __init__(self):
+        self.calls, self.port, self._srv = [], 0, None
+        self.key, self.credits = "sl_live_correct_key_value", 400
+
+    @property
+    def api(self) -> str:
+        return f"http://127.0.0.1:{self.port}/api/v1"
+
+    def start(self):
+        lab = self
+
+        class H(http.server.BaseHTTPRequestHandler):
+            protocol_version = "HTTP/1.0"
+
+            def log_message(self, *a):
+                pass
+
+            def _send(self, code, body, ctype="application/json", extra=None):
+                self.send_response(code)
+                self.send_header("Content-Type", ctype)
+                self.send_header("Content-Length", str(len(body)))
+                for k, v in (extra or {}).items():
+                    self.send_header(k, v)
+                self.end_headers()
+                self.wfile.write(body)
+
+            def _authed(self) -> bool:
+                return self.headers.get("Authorization") == f"Bearer {lab.key}"
+
+            def do_GET(self):                                  # noqa: N802
+                if not self._authed():
+                    return self._send(401, b'{"error":"the key is wrong","code":"auth_invalid"}')
+                if self.path.endswith("/credits"):
+                    return self._send(200, json.dumps({"credits": lab.credits, "tier": "ranger"}).encode())
+                return self._send(404, b'{"error":"no such path","code":"not_found"}')
+
+            def do_POST(self):                                 # noqa: N802
+                body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
+                lab.calls.append((self.path, body))
+                if not self._authed():
+                    return self._send(401, b'{"error":"the key is wrong","code":"auth_invalid"}')
+                if self.path.endswith("/generate"):
+                    if body.get("prompt") == "empty the bucket":
+                        return self._send(402, b'{"error":"Top-up balance is empty.",'
+                                               b'"code":"insufficient_purchased_credits"}')
+                    lab.credits -= 1
+                    return self._send(200, png_bytes(), "image/png",
+                                      {"X-SpriteLab-Sprite-Id": "sl-one",
+                                       "X-SpriteLab-Credits-Remaining": str(lab.credits)})
+                if self.path.endswith("/pack"):
+                    lab.credits -= 2
+                    return self._send(200, json.dumps({
+                        "id": "sl-pack", "cost": 2, "credits_remaining": lab.credits,
+                        "cells": [{"index": i, "image_b64": base64.b64encode(png_bytes()).decode()}
+                                  for i in range(4)]}).encode())
+                return self._send(404, b'{"error":"no such path","code":"not_found"}')
+
+        self._srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+        self.port = self._srv.server_address[1]
+        threading.Thread(target=self._srv.serve_forever, daemon=True).start()
+        return self.api
+
+    def stop(self):
+        if self._srv:
+            self._srv.shutdown()
+
+
+@pytest.fixture()
+def lab():
+    stub = Lab()
+    stub.start()
+    yield stub
+    stub.stop()
+
+
+class Running:
+    """The app, up, with somewhere to keep its data and a SpriteLab to talk to."""
+
+    def __init__(self, repo_dir, data_dir, api: str):
+        self.repo, self.data, self.api = repo_dir, str(data_dir), api
+        self.port = json.loads((repo_dir / "app" / "appinfo.json").read_text())["port"]
+        self.proc = None
+
+    def __enter__(self):
+        self.proc = subprocess.Popen(
+            [PY, "app.py"], cwd=self.repo / "app",
+            env={**os.environ, "APP_DATA_DIR": self.data, "DEVICE_NAME": "drawing-laptop",
+                 "SPRITELAB_API": self.api})
+        for _ in range(80):
+            try:
+                urllib.request.urlopen(f"http://127.0.0.1:{self.port}/health", timeout=1)
+                return self
+            except Exception:                                  # noqa: BLE001
+                time.sleep(0.25)
+        raise AssertionError("the app never answered")
+
+    def __exit__(self, *exc):
+        self.proc.terminate()
+
+    def ask(self, path: str, body=None, method: str = "GET"):
+        request = urllib.request.Request(
+            f"http://127.0.0.1:{self.port}{path}", method="POST" if body is not None else method,
+            data=json.dumps(body).encode() if body is not None else None,
+            headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(request, timeout=30) as r:
+                raw = r.read()
+                return r.status, (json.loads(raw) if r.headers.get_content_type() == "application/json"
+                                  else raw)
+        except urllib.error.HTTPError as e:
+            return e.code, json.loads(e.read() or b"{}")
+
+
+def test_a_prompt_becomes_one_file_per_sprite_in_the_data_folder(repo, lab, tmp_path):
+    """The whole app in one pass: a key, a prompt, a sprite on disk, and the pixels served back."""
+    data = tmp_path / "data"
+    with Running(repo, data, lab.api) as app:
+        assert app.ask("/api/key", {"key": lab.key})[1]["keyed"] is True
+
+        status, made = app.ask("/api/generate", {"prompt": "  a knight   in blue ", "height": 9999,
+                                                 "quality": "nonsense"})
+        assert status == 200, made
+        sent = lab.calls[-1][1]
+        assert sent["prompt"] == "a knight in blue", "the prompt is tidied before it is billed"
+        assert sent["height"] == 512 and sent["quality"] == "epic", "out-of-range settings are clamped"
+
+        assert app.ask("/api/generate", {"mode": "pack", "prompt": "fantasy potions", "grid": "2x2"})[0] == 200
+        files = sorted(p.name for p in (data / "sprites").glob("*.json"))
+        assert len(files) == 5, "one sprite, then four pack cells — one file each, never one index"
+
+        status, listing = app.ask("/api/sprites")
+        assert listing["count"] == 5 and listing["keyed"] is True
+        assert all("image_b64" not in s for s in listing["sprites"]), "the gallery is served without pixels"
+        assert listing["sprites"][0]["prompt"], "and with the prompt that made each one"
+
+        code, blob = app.ask(f"/api/sprite.png?id={listing['sprites'][0]['id']}")
+        assert code == 200 and blob[:8] == b"\x89PNG\r\n\x1a\n", "the stored sprite comes back as a PNG"
+        assert app.ask("/api/sprite.png?id=../../../etc/passwd")[0] == 404, "an id is not a path"
+
+
+def test_the_spritelab_key_stays_on_the_device_it_was_typed_into(repo, lab, tmp_path):
+    """The key is a secret in a folder that syncs. The leading dot is what keeps it out of the repository."""
+    data = tmp_path / "data"
+    with Running(repo, data, lab.api) as app:
+        assert app.ask("/api/key", {"key": "sl_live_wrong"})[0] == 401, "a bad paste is refused"
+        assert not (data / ".spritelab-key").exists(), "and never written"
+        assert app.ask("/api/key", {"key": lab.key})[1]["keyed"] is True
+        assert app.ask("/api/generate", {"prompt": "a goblin"})[0] == 200
+
+    assert (data / ".spritelab-key").read_text().strip() == lab.key, "it is on this device"
+    out = subprocess.run([PY, "datasync.py", "status"], cwd=repo / "app", text=True, capture_output=True,
+                         env={**os.environ, "APP_DATA_DIR": str(data), "DEVICE_NAME": "drawing-laptop"})
+    travelling = json.loads(out.stdout)["to_push"]
+    assert any(p.startswith("sprites/") for p in travelling), "the sprites travel"
+    assert not any("spritelab-key" in p for p in travelling), "the key does not"
+
+
+def test_spritelab_saying_no_is_passed_on_rather_than_swallowed(repo, lab, tmp_path):
+    """Credits are money. A refusal has to reach the page with the code SpriteLab used, not a blank sprite."""
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        status, body = app.ask("/api/generate", {"prompt": "a knight"})
+        assert (status, body["code"]) == (401, "no_key"), "nothing is drawn before a key is set"
+
+        app.ask("/api/key", {"key": lab.key})
+        status, body = app.ask("/api/generate", {"prompt": "empty the bucket"})
+        assert status == 402 and body["code"] == "insufficient_purchased_credits", body
+        assert app.ask("/api/generate", {"prompt": "   "})[1]["code"] == "bad_prompt"
+        assert not list((tmp_path / "data" / "sprites").glob("*.json")), "a refused call stores nothing"
+
+
+def test_deleting_a_sprite_leaves_a_tombstone_the_sync_can_carry(repo, lab, tmp_path):
+    """Removing the file would only mean the next pull fetched it back. The record is rewritten instead."""
+    data = tmp_path / "data"
+    with Running(repo, data, lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        app.ask("/api/generate", {"prompt": "a goblin"})
+        sprite = app.ask("/api/sprites")[1]["sprites"][0]
+        assert app.ask("/api/sprite/delete", {"id": sprite["id"]})[0] == 200
+
+        assert app.ask("/api/sprites")[1]["count"] == 0, "it is gone from the gallery"
+        kept = json.loads((data / "sprites" / f"{sprite['id']}.json").read_text())
+        assert kept["deleted"] is True and "image_b64" not in kept, "the record stays, the pixels do not"
+        assert app.ask(f"/api/sprite.png?id={sprite['id']}")[0] == 404

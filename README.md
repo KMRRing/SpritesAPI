@@ -1,0 +1,116 @@
+# SpritesAPI
+
+Type what you want drawn; get a pixel art sprite back. The drawing is done by
+[SpriteLab](https://spritelab.dev/docs/api) over its REST API — this is the thing that sends the prompt,
+keeps every sprite it gets back, and shows them all in one place across three devices.
+
+    Start.bat / Start.command             a laptop with GitHub    newest release, data in and out
+    Start-Offline.bat / .command          a laptop without        newest spritesapi-vN.zip in Downloads
+    launcher.py in Pythonista             the phone               same release, same data, one tap
+
+All three run `launcher.py`. It is the only file a device needs, and it replaces itself. `BASIS.md` describes
+that delivery system and the rules for changing anything in here.
+
+## What it does
+
+Three ways to turn text into sprites, each a call to SpriteLab and each priced in its credits:
+
+    sprite    one sprite, 16-512 px tall, any facing, optional isometric      1 CR epic / 6 CR mythic
+    micro     an exact NxN icon, 16-64 px, every pixel on the grid            3 CR epic / 10 CR mythic
+    pack      a whole grid of related sprites in one call                     2 CR epic / 9 CR mythic
+
+Plus two free ones: **Fill out** rewrites a rough prompt into a fuller one before you spend anything, and the
+credit balance in the corner is read from SpriteLab rather than guessed. **Match this style** on any sprite
+sends its SpriteLab id as `style_reference_id` with the next prompt, which is how a whole cast comes out in
+one palette.
+
+The API charges purchased top-up credits only, never a subscription's monthly allowance, and refunds failed
+generations — so the worst a mistake here costs is time.
+
+## The files
+
+    launcher.py        what every device runs. Self-updating. Finds a version, installs it, syncs, runs the app.
+    Start*.bat         the double-click files. Windows.
+    Start*.command     the same, macOS and Linux.
+    Publish.bat        cut a version: a window with a version, a note, and two buttons.
+    app/
+      app.py           the application: the SpriteLab client, the sprite store, the routes.
+      frame.py         the HTTP frame the launchers depend on. Not edited.
+      datasync.py      repo-data/ ⇄ GitHub: pull on start, push on close, newest-wins per file.
+      appinfo.json     name, slug, repo, port.
+      templates/, static/   one page, sized for a phone first.
+    make_zip.py        the release zip. One artifact; all three transports consume it.
+    publish.py         what Publish.bat runs.
+    test_system.py     the three ways in, end to end, plus SpritesAPI against a stub SpriteLab.
+
+## Where the sprites live
+
+One file per sprite, under the data folder the launcher hands the app:
+
+    <data>/sprites/<id>.json     the prompt, the settings, what it cost, and the PNG as base64
+    <data>/.spritelab-key        the SpriteLab key
+    <data>/devices.json          which devices have opened this folder
+
+One file per sprite because the sync is newest-wins per file and never a merge: an index file that every
+device rewrote is the one thing two devices could both lose. There is no index — the directory is the index.
+
+Deleting a sprite rewrites its record as a tombstone without the pixels rather than removing the file. A
+removed file is not removed on GitHub, so the next pull would simply fetch it back; a tombstone is the one
+form of forgetting this sync understands, and it propagates.
+
+The key is the exception to everything travelling. `datasync` refuses any file whose name starts with a dot,
+so `.spritelab-key` stays on the device it was typed into and never reaches the repository. Each device is
+keyed once, in the app, under **Key**.
+
+## What a launch does
+
+1. **Find the newest code** — a GitHub release, or the newest `spritesapi-vN.zip` in Downloads, or the folder
+   the launcher was unpacked into. `--source github` / `--source zip` picks one; on its own it tries them in
+   that order, so a laptop with the network down still starts.
+2. **Install it** into `<home>/versions/<tag>`. The previous version stays, for a fallback. That code carries
+   `launcher.py`; when the copy inside is newer, the launcher writes it over itself — keeping this device's
+   identity block — and starts again.
+3. **Pull the data** from `repo-data/` into `<home>/data`, if this device has a repository and a token.
+4. **Run the app** and open a browser. The page holds a heartbeat; when it stops, the app stops.
+5. **Push the data** back, file by file, with a manifest saying when each was written and by which device.
+
+Home is `%LOCALAPPDATA%\SpritesAPI` on Windows, `~/SpritesAPI` elsewhere, `SpritesAPI/` beside the script in
+Pythonista. The data folder is `<home>/data` — outside the code, so an update never touches it.
+
+## What you provide
+
+A SpriteLab key with top-up credits on it (**Account → API keys** in the SpriteLab app). Python 3 on the
+device. For the two devices that use GitHub, a repository and a fine-grained token with **Contents: read and
+write**. Nothing else: no server, no account, no pip.
+
+The offline laptop needs no GitHub — but it cannot reach SpriteLab either, so it draws nothing. It runs, and
+shows whatever sprites reached it.
+
+## The rules
+
+* **Code is disposable, data is sacred.** Code is replaced whole; `data/` is never in a zip and never written
+  by one.
+* **Versions only go forwards**, unless you `--pin` or `--rollback`. A version that will not start is marked
+  and skipped, and the device falls back to the one before it on its own.
+* **One owner at a time per file.** The data sync is newest-wins per file, not a merge. Two devices editing
+  the same file in the same minute is the case it cannot help with — which for this app means two devices
+  drawing at the same second, and even then they write different files.
+* **The standard library only.** `requirements.txt` is empty and stays empty: the offline laptop cannot reach
+  PyPI and Pythonista has no pip, so a dependency is a dependency two of the three devices will not have.
+
+## Weight
+
+Every sprite is base64 inside its record, and every data file round-trips through the GitHub contents API on
+each push. A 128 px sprite is a few kilobytes, which the sync carries comfortably; a few hundred of them is
+still small. This is why the app does not call SpriteLab's `/backgrounds`, `/tileset` or `/animate` — those
+return megabytes, and megabytes do not belong in this sync.
+
+## The phone
+
+Put `launcher.py` in Pythonista and run it once; it asks for the repository and the token, then installs the
+release into `SpritesAPI/` beside itself. It detects iOS and runs the app inside its own process — Pythonista
+has no subprocesses — and presents the page as a web view. Closing the view pushes the data.
+
+For a home-screen tap, a Shortcut with one **Open URL** action:
+
+    pythonista3://launcher.py?action=run

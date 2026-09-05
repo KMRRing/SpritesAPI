@@ -1,0 +1,212 @@
+/* SpritesAPI — the vernacular is the sprite editor: hard 1px edges, no rounding, no shadows, and the
+   transparency checkerboard doing real work behind every sprite rather than decorating anything. */
+
+:root {
+  --ink: #1b1d2a;
+  --panel: #232636;
+  --raised: #2c3043;
+  --edge: #383d55;
+  --text: #dfe2ef;
+  --muted: #8b90a8;
+  --gold: #f2b53c;
+  --bad: #e0655c;
+  --check-a: #2a2e40;
+  --check-b: #232636;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  --gap: 12px;
+}
+
+* { box-sizing: border-box; }
+
+/* .row, .sheet and the tiles all set a display, which outranks the UA's [hidden] rule. This restores it. */
+[hidden] { display: none !important; }
+
+figure { margin: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+/* An app shell rather than a scrolling page: the two bars are grid rows and only <main> scrolls. A sticky or
+   fixed bar drifts under WKWebView's collapsing toolbar on the phone; a row of a full-height grid does not. */
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font: 15px/1.5 var(--mono);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+h1 { font-size: 15px; font-weight: 600; margin: 0; letter-spacing: .02em; }
+h2 { font-size: 15px; font-weight: 600; margin: 0 0 8px; }
+p { margin: 0 0 8px; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- bars */
+.bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px var(--gap);
+  background: var(--panel);
+  border-bottom: 1px solid var(--edge);
+}
+footer.bar {
+  border-bottom: 0; border-top: 1px solid var(--edge);
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+}
+header.bar h1 { flex: 1; }
+footer.bar .version { flex: 1; text-align: right; color: var(--muted); font-size: 12px; }
+
+main {
+  padding: var(--gap); display: grid; gap: 20px; align-content: start;
+  width: 100%; max-width: 900px; margin-inline: auto;
+  overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+}
+
+/* ---------------------------------------------------------------- the composer, which is the hero */
+.composer { display: grid; gap: 10px; }
+
+textarea, input[type=text], input[type=password], select {
+  font: 15px/1.45 var(--mono);
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  padding: 8px 10px;
+  width: 100%;
+}
+textarea { resize: vertical; min-height: 76px; }
+select { padding: 6px 8px; }
+
+textarea:focus-visible, input:focus-visible, select:focus-visible,
+button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--gold); outline-offset: 1px;
+}
+
+.modes { display: flex; gap: 0; }
+.mode {
+  flex: 1; padding: 7px 4px;
+  font: 13px/1 var(--mono);
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-left-width: 0;
+  cursor: pointer;
+}
+.mode:first-child { border-left-width: 1px; }
+.mode.on { color: var(--ink); background: var(--gold); border-color: var(--gold); font-weight: 600; }
+
+.settings { display: grid; gap: 8px; }
+.hint { color: var(--muted); font-size: 12.5px; margin: 0; }
+
+.row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.row.wide { display: grid; grid-template-columns: 68px 1fr; }
+.row > label { width: 60px; flex: none; color: var(--muted); font-size: 13px; }
+.row.wide > label { width: auto; }
+.row > label.tight { width: auto; }
+.row output { color: var(--gold); font-size: 13px; min-width: 72px; }
+.row select { width: auto; flex: none; }
+.tick { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 13px; width: auto; }
+
+input[type=range] { flex: 1; min-width: 110px; accent-color: var(--gold); }
+input[type=checkbox] { accent-color: var(--gold); }
+
+.reference { font-size: 13px; color: var(--muted); margin: 0; }
+.reference span { color: var(--text); }
+
+.go { display: flex; gap: 8px; }
+
+button, .ghost { font: 14px/1 var(--mono); border-radius: 0; cursor: pointer; }
+
+.primary {
+  flex: 1; padding: 11px 12px;
+  color: var(--ink); background: var(--gold);
+  border: 1px solid var(--gold); font-weight: 600;
+}
+.primary .cost { color: rgba(27, 29, 42, .65); font-weight: 400; margin-left: 6px; }
+.ghost {
+  padding: 10px 12px;
+  color: var(--text); background: var(--raised);
+  border: 1px solid var(--edge);
+  text-decoration: none; display: inline-block;
+}
+.ghost.danger { color: var(--bad); }
+.chip {
+  padding: 5px 9px; font-size: 12.5px;
+  color: var(--text); background: var(--raised); border: 1px solid var(--edge);
+}
+.link { background: none; border: 0; color: var(--gold); padding: 0; text-decoration: underline; }
+button[disabled], .primary[disabled] { opacity: .5; cursor: default; }
+
+.says { min-height: 1.4em; font-size: 13px; color: var(--muted); margin: 0; }
+.says.bad { color: var(--bad); }
+.says.good { color: var(--gold); }
+
+/* ---------------------------------------------------------------- the gallery */
+.checker {
+  background-color: var(--check-b);
+  background-image:
+    linear-gradient(45deg, var(--check-a) 25%, transparent 25%, transparent 75%, var(--check-a) 75%),
+    linear-gradient(45deg, var(--check-a) 25%, transparent 25%, transparent 75%, var(--check-a) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+
+.tile {
+  position: relative; padding: 0; border: 1px solid var(--edge); background: none;
+  aspect-ratio: 1; display: block; width: 100%; overflow: hidden;
+}
+.tile img {
+  width: 100%; height: 100%; object-fit: contain; display: block; padding: 8px;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+}
+.tile figcaption {
+  position: absolute; inset: auto 0 0 0;
+  font-size: 11px; line-height: 1.3; padding: 3px 5px;
+  background: rgba(27, 29, 42, .86); color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left;
+}
+.tile.fresh { animation: land .45s ease-out; }
+@keyframes land { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+
+.empty { color: var(--muted); font-size: 13px; }
+
+/* ---------------------------------------------------------------- the sheet */
+.sheet {
+  position: fixed; inset: 0; z-index: 5;
+  background: rgba(15, 16, 24, .82);
+  display: flex; align-items: flex-end; justify-content: center;
+  overflow: auto;
+}
+.sheetinner {
+  width: 100%; max-width: 520px;
+  background: var(--panel); border: 1px solid var(--edge);
+  padding: var(--gap);
+  display: grid; gap: 10px;
+}
+.big { border: 1px solid var(--edge); display: grid; place-items: center; min-height: 200px; }
+.big img {
+  max-width: 100%; max-height: 46vh; display: block;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+}
+.sheetprompt { margin: 0; font-size: 14px; }
+.facts { display: grid; grid-template-columns: 84px 1fr; gap: 2px 8px; margin: 0; font-size: 12.5px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.sheetgo { display: flex; flex-wrap: wrap; gap: 8px; }
+.sheetgo > * { flex: 1 1 auto; text-align: center; }
+
+@media (min-width: 620px) {
+  .sheet { align-items: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile.fresh { animation: none; }
+}
