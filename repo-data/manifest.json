@@ -2,12 +2,12 @@
  "version": 1,
  "files": {
   "devices.json": {
-   "sha256": "23c899395c4b1ece2e1ec8a3a1e3511e84c431b1e1cd7e990bf0e52d5848a762",
-   "updated_at": "2026-09-05T23:04:52",
+   "sha256": "cb4d84690958fe230a9ad2701db32d0081cd4209a2c643102ed2fe5536a6af0b",
+   "updated_at": "2026-09-05T23:05:07",
    "device": "vm",
-   "bytes": 112
+   "bytes": 109
   }
  },
- "generated": "2026-09-05T23:04:52",
+ "generated": "2026-09-05T23:05:07",
  "device": "vm"
 }
