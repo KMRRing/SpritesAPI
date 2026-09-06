@@ -30,15 +30,18 @@ FAMILIES = {
     },
 }
 
-NEGATIVE = ("blurry, photo, photograph, realistic, 3d render, gradient, shadow on the ground, text, watermark, "
-            "signature, cropped, out of frame, multiple characters, duplicate, deformed, extra limbs")
+NEGATIVE = ("blurry, photo, photograph, realistic, 3d render, gradient, shadow on the ground, floor, scenery, "
+            "background details, texture, pattern, frame, border, text, watermark, signature, cropped, out of "
+            "frame, multiple characters, duplicate, deformed, extra limbs")
 
 
 def prompt_for(prompt: str, style_notes: str = "") -> str:
-    """What the model is asked. The flat green is what the cleanup keys out; 'full body' and 'centered'
-    keep the figure inside the pose the ControlNet gives."""
+    """What the model is asked. The flat magenta is what the cleanup keys out — the colour sprite sheets
+    use for transparency, so a pixel-art model paints it flat where it paints 'green screen' muted; the
+    cleanup keys on whatever colour the border actually shows in any case. 'Full body' and 'centered' keep
+    the figure inside the pose the ControlNet gives."""
     parts = ["pixel art sprite of " + prompt.strip().rstrip("."), "full body, centered, single character",
-             "flat solid bright green background, no shadow"]
+             "isolated on a solid flat magenta chroma key background, plain empty background, no shadow"]
     if style_notes.strip():
         parts.insert(1, style_notes.strip())
     return ", ".join(parts)
@@ -193,6 +196,7 @@ class Diffusion:
                  steps: int = 28, guidance: float = 6.5, control: float = 0.8, reference_strength: float = 0.6,
                  negative: str = NEGATIVE, width: int = 0, height: int = 0, **_) -> tuple:
         from PIL import Image
+        from cleanup import KEY
         pose_w = len(pose_rows[0]) // 4 if pose_rows else pose_size
         pose_h = len(pose_rows)
         pose = Image.frombytes("RGBA", (pose_w, pose_h), b"".join(bytes(r) for r in pose_rows)).convert("RGB")
@@ -208,7 +212,7 @@ class Diffusion:
         if self.features["ip_adapter"]:
             if reference_png:
                 reference = Image.open(io.BytesIO(reference_png)).convert("RGBA")
-                flat = Image.new("RGB", reference.size, (0, 255, 0))
+                flat = Image.new("RGB", reference.size, KEY)
                 flat.paste(reference, mask=reference.split()[3])
                 self.pipe.set_ip_adapter_scale(reference_strength)
                 kwargs["ip_adapter_image"] = flat.resize((224, 224), Image.NEAREST)

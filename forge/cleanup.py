@@ -9,22 +9,100 @@ Sizes are what a sprite needs, not what a photo needs: a 1024×1024 input takes 
 """
 from __future__ import annotations
 
-KEY = (0, 255, 0)                                              # the background the model is asked for
+KEY = (255, 0, 255)                                            # the background the model is asked for: magenta, the
+                                                               # sprite-sheet transparency colour pixel art knows
 
 
-def chroma_key(rows: list, w: int, h: int, key: tuple = KEY, tolerance: int = 110) -> None:
-    """Alpha to 0 wherever the pixel is near the key colour. In place. Tolerance is a distance in RGB —
-    generous, because the model never draws a perfectly flat field."""
+def border_colour(rows: list, w: int, h: int) -> tuple:
+    """The colour the model actually painted the background: the most common colour in the outer ring of
+    the picture, coarsely binned. The first real self-test asked for bright green and got a muted grey-green
+    that a fixed key missed by a mile; the border is background in almost every generation."""
+    ring = max(2, min(w, h) // 40)
+    bins = {}
+    for y in range(h):
+        row = rows[y]
+        if y < ring or y >= h - ring:
+            xs = range(w)
+        else:
+            xs = list(range(ring)) + list(range(w - ring, w))
+        for x in xs:
+            i = 4 * x
+            key = (row[i] >> 3, row[i + 1] >> 3, row[i + 2] >> 3)
+            bins[key] = bins.get(key, 0) + 1
+    r, g, b = max(bins, key=bins.get)
+    return (r << 3) + 4, (g << 3) + 4, (b << 3) + 4
+
+
+def dist2(a: tuple, r: int, g: int, b: int) -> int:
+    return (a[0] - r) ** 2 + (a[1] - g) ** 2 + (a[2] - b) ** 2
+
+
+def chroma_key(rows: list, w: int, h: int, key: tuple | None = None, tolerance: int = 0) -> tuple:
+    """Alpha to 0 for the background. In place; returns the key colour used.
+
+    The key is what the border says it is unless one is given. Two passes: a flood from the border over
+    everything near the key (so a figure that happens to contain the key colour is not hollowed out from
+    the inside), then a global pass at a tighter tolerance for pockets enclosed by the figure (between an
+    arm and the body). Then a one-pixel fringe pass takes the tinted rim off the figure's edge."""
+    if key is None:
+        key = border_colour(rows, w, h)
     kr, kg, kb = key
-    t2 = tolerance * tolerance
-    for row in rows:
+    if not tolerance:
+        # how far the border wanders from its own colour decides the tolerance: a flat screen keys tight,
+        # a dithered one keys loose — clamped so armour greys never count as background
+        ring = max(2, min(w, h) // 40)
+        spread = []
+        for y in list(range(ring)) + list(range(h - ring, h)):
+            row = rows[y]
+            for x in range(0, w, 4):
+                spread.append(dist2(key, row[4 * x], row[4 * x + 1], row[4 * x + 2]))
+        spread.sort()
+        tolerance = max(40, min(120, int(spread[len(spread) * 9 // 10] ** 0.5) + 25))
+    loose, tight = tolerance * tolerance, (tolerance * 2 // 3) ** 2
+    near = bytearray(w * h)                                    # 1 where the pixel is background-coloured (loose)
+    for y in range(h):
+        row = rows[y]
+        base = y * w
         for x in range(w):
             i = 4 * x
-            r, g, b = row[i], row[i + 1], row[i + 2]
-            if (r - kr) ** 2 + (g - kg) ** 2 + (b - kb) ** 2 <= t2:
+            if dist2(key, row[i], row[i + 1], row[i + 2]) <= loose:
+                near[base + x] = 1
+    gone = bytearray(w * h)
+    stack = [p for p in range(w)] + [(h - 1) * w + p for p in range(w)] + \
+            [y * w for y in range(h)] + [y * w + w - 1 for y in range(h)]
+    while stack:
+        p = stack.pop()
+        if gone[p] or not near[p]:
+            continue
+        gone[p] = 1
+        x, y = p % w, p // w
+        if x > 0: stack.append(p - 1)
+        if x < w - 1: stack.append(p + 1)
+        if y > 0: stack.append(p - w)
+        if y < h - 1: stack.append(p + w)
+    for y in range(h):
+        row = rows[y]
+        base = y * w
+        for x in range(w):
+            i = 4 * x
+            if gone[base + x] or dist2(key, row[i], row[i + 1], row[i + 2]) <= tight:
                 row[i + 3] = 0
-            elif g > r + 40 and g > b + 40 and g > 120:        # green spill on an edge: pull the green down
-                row[i + 1] = max(r, b)
+    # the fringe: an opaque pixel touching transparency and near the key is the key's halo on the figure's
+    # edge. Decided against the alpha as it stands, then cleared, so one cleared pixel cannot take the row.
+    halo = (tolerance * 5 // 4) ** 2
+    fringe = []
+    for y in range(h):
+        row = rows[y]
+        for x in range(w):
+            i = 4 * x
+            if not row[i + 3] or dist2(key, row[i], row[i + 1], row[i + 2]) > halo:
+                continue
+            if (x > 0 and not row[i - 1]) or (x < w - 1 and not row[i + 7]) or \
+                    (y > 0 and not rows[y - 1][i + 3]) or (y < h - 1 and not rows[y + 1][i + 3]):
+                fringe.append((y, i))
+    for y, i in fringe:
+        rows[y][i + 3] = 0
+    return key
 
 
 def bounds(rows: list, w: int, h: int) -> tuple | None:
@@ -162,12 +240,15 @@ def outline(rows: list, w: int, h: int, thickness: int = 1, colour: tuple = (20,
 
 
 def sprite_from(rows: list, w: int, h: int, height: int = 128, max_colours: int = 24,
-                outline_thickness: int = 1, key: tuple = KEY) -> tuple:
-    """The whole pipeline. Returns (rows, w, h, palette), or (None, 0, 0, reason) when nothing was drawn."""
-    chroma_key(rows, w, h, key)
+                outline_thickness: int = 1, key: tuple | None = None) -> tuple:
+    """The whole pipeline. Returns (rows, w, h, palette), or (None, 0, 0, reason) when nothing was drawn.
+    The key is read off the picture's border unless given."""
+    used = chroma_key(rows, w, h, key)
     box = bounds(rows, w, h)
     if box is None:
-        return None, 0, 0, "nothing but background"
+        return None, 0, 0, f"nothing but background (keyed on {used})"
+    if (box[2] - box[0] + 1) * (box[3] - box[1] + 1) > 0.9 * w * h:
+        return None, 0, 0, f"the background did not key out (keyed on {used}); the figure fills the frame"
     rows, w, h = crop(rows, w, h, box)
     inner = max(4, height - 2 * outline_thickness)
     rows, w, h = downscale(rows, w, h, inner)

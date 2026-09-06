@@ -35,8 +35,9 @@ took, and writes it to `forge-address.txt` beside the server. SpritesAPI on the 
 saved address is dead and tries the same spread, so nothing needs typing; on another machine, copy the
 address from the window into Keys → Forge.
 
-If Forge runs on a different machine from SpritesAPI, start it with `--host 0.0.0.0` and give SpritesAPI
-that machine's address. There is no authentication; keep it on a network you trust.
+If Forge runs on a different machine from SpritesAPI, double-click **Start-Forge-LAN.bat** instead: it
+listens for the other machines on your network and prints this machine's addresses; put one of them, with
+the port Forge names, under Keys → Forge on the other laptop. There is no password; a network you trust.
 
 `--model sd15` picks the lighter family. `--lora <repo or folder>` swaps the style LoRA; `--lora ""`
 runs without one. `--model fake` is the stand-in the tests use.
@@ -73,7 +74,13 @@ margin to make that rare.
 
 ## How a sprite is made
 
-The description becomes a prompt asking for pixel art on a flat bright green. The pose template for the
+The description becomes a prompt asking for pixel art isolated on flat magenta — the colour sprite sheets
+use for transparency. The model rarely paints exactly what it is asked, so the cleanup keys on whatever
+colour the picture's border actually shows: a flood from the edges over everything near that colour, a
+tighter pass for pockets the figure encloses, then the tinted rim taken off the figure's edge. (The first
+real self-test asked for bright green, got a muted grey-green, and a fixed key missed it entirely.)
+`cleanup.py` and `poses.py` are re-read whenever they change on disk, so tuning takes effect on the next
+request with nothing restarted. The pose template for the
 state is drawn as a skeleton and given to the ControlNet, so the figure takes that pose. When a reference
 sprite is sent — the unit's first state, or any sprite you pick — it goes to the IP-Adapter, and the model
 draws *that* character. The picture comes back at 1024 (sdxl) or 512 (sd15); the cleanup keys out the

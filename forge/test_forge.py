@@ -186,7 +186,34 @@ def test_a_reference_image_carries_the_character_across_poses(forge):
 
 def test_the_prompt_asks_for_a_keyable_background():
     text = pipeline.prompt_for("a knight", "thick outline")
-    assert text.startswith("pixel art sprite of a knight") and "green background" in text and "thick outline" in text
+    assert text.startswith("pixel art sprite of a knight") and "magenta" in text and "thick outline" in text
+
+
+def test_the_key_is_whatever_colour_the_model_actually_painted():
+    """The first real self-test: bright green was asked for, a muted grey-green came back, and a fixed key
+    missed it. The border says what the background is; the figure survives, pockets and halo do not."""
+    def picture(bg, size=96):
+        rows = [bytearray((*bg, 255) * size) for _ in range(size)]
+        for y in range(20, 90):
+            for x in range(36, 60):
+                rows[y][4 * x:4 * x + 4] = (150, 150, 150, 255)          # grey armour
+        for y in range(40, 50):
+            for x in range(44, 52):
+                rows[y][4 * x:4 * x + 4] = (*bg, 255)                    # a pocket of background inside the figure
+        for y in range(60, 70):
+            for x in range(40, 46):
+                rows[y][4 * x:4 * x + 4] = (150, 200, 160, 255)          # a greenish highlight on the figure
+        return rows
+    for bg in ((115, 141, 125), (0, 255, 0), (255, 0, 255), (40, 40, 40)):
+        rows = picture(bg)
+        used = cleanup.chroma_key(rows, 96, 96)
+        assert max(abs(a - b) for a, b in zip(used, bg)) <= 8, f"keyed on {used} for {bg}"
+        assert rows[45][4 * 48 + 3] == 0, "the enclosed pocket is cleared"
+        assert rows[65][4 * 42 + 3], "a greenish highlight on the figure stays"
+        assert rows[30][4 * 48 + 3], "the armour stays"
+        assert rows[5][4 * 5 + 3] == 0, "the background is gone"
+    out, w, h, why = cleanup.sprite_from(picture((115, 141, 125)), 96, 96, height=16)
+    assert out is not None and h == 16, why
 
 
 
