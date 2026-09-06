@@ -57,11 +57,14 @@ class Fake:
         return {"device": "none", "family": "fake", "models": ["fake"], "vram_gb": 0}
 
     def generate(self, prompt: str, pose_rows: list, pose_size: int, reference_png: bytes | None,
-                 seed: int, **_) -> tuple:
-        """Returns (rows, w, h) of an RGBA picture on the green key."""
+                 seed: int, width: int = 0, height: int = 0, **_) -> tuple:
+        """Returns (rows, w, h) of an RGBA picture on the green key, the size of the control image."""
         from cleanup import KEY
-        size = self.size
-        rows = [bytearray((*KEY, 255) * size) for _ in range(size)]
+        pose_w = len(pose_rows[0]) // 4 if pose_rows else pose_size
+        pose_h = len(pose_rows)
+        scale = self.size / max(pose_w, pose_h)
+        size_w, size_h = max(8, int(pose_w * scale)), max(8, int(pose_h * scale))
+        rows = [bytearray((*KEY, 255) * size_w) for _ in range(size_h)]
         h = sum(prompt.encode("utf-8")) + seed
         tint = (60 + (h * 7) % 160, 40 + (h * 13) % 160, 50 + (h * 17) % 160)
         if reference_png:                                     # "the same character": borrow the reference's colour
@@ -76,24 +79,23 @@ class Fake:
             bright = {c: n for c, n in counts.items() if sum(c) >= 90} or counts   # not the outline
             if bright:
                 tint = max(bright, key=bright.get)
-        scale = size / pose_size
-        thick = int(size * 0.06)
-        for y in range(pose_size):
+        thick = max(2, int(min(size_w, size_h) * 0.04))
+        for y in range(pose_h):
             src = pose_rows[y]
-            for x in range(pose_size):
+            for x in range(pose_w):
                 if src[4 * x] or src[4 * x + 1] or src[4 * x + 2]:      # any skeleton colour
                     cx, cy = int(x * scale), int(y * scale)
                     for dy in range(-thick, thick + 1):
                         yy = cy + dy
-                        if 0 <= yy < size:
+                        if 0 <= yy < size_h:
                             row = rows[yy]
                             for dx in range(-thick, thick + 1):
                                 xx = cx + dx
-                                if 0 <= xx < size:
+                                if 0 <= xx < size_w:
                                     shade = (dx * dx + dy * dy) * 60 // (thick * thick + 1)
                                     row[4 * xx:4 * xx + 4] = (max(0, tint[0] - shade), max(0, tint[1] - shade),
                                                               max(0, tint[2] - shade), 255)
-        return rows, size, size
+        return rows, size_w, size_h
 
 
 class Diffusion:
@@ -178,11 +180,15 @@ class Diffusion:
 
     def generate(self, prompt: str, pose_rows: list, pose_size: int, reference_png: bytes | None, seed: int,
                  steps: int = 28, guidance: float = 6.5, control: float = 0.8, reference_strength: float = 0.6,
-                 negative: str = NEGATIVE, **_) -> tuple:
+                 negative: str = NEGATIVE, width: int = 0, height: int = 0, **_) -> tuple:
         from PIL import Image
-        pose = Image.frombytes("RGBA", (pose_size, pose_size), b"".join(bytes(r) for r in pose_rows)).convert("RGB")
-        if pose.size != (self.size, self.size):
-            pose = pose.resize((self.size, self.size), Image.NEAREST)
+        pose_w = len(pose_rows[0]) // 4 if pose_rows else pose_size
+        pose_h = len(pose_rows)
+        pose = Image.frombytes("RGBA", (pose_w, pose_h), b"".join(bytes(r) for r in pose_rows)).convert("RGB")
+        width, height = width or pose_w, height or pose_h
+        width, height = max(512, width // 64 * 64), max(512, height // 64 * 64)   # the model wants multiples of 64
+        if pose.size != (width, height):
+            pose = pose.resize((width, height), Image.NEAREST)
         generator = self.torch.Generator(device="cpu").manual_seed(seed)
         kwargs = {"prompt": prompt, "negative_prompt": negative, "num_inference_steps": steps,
                   "guidance_scale": guidance, "generator": generator}
@@ -198,21 +204,21 @@ class Diffusion:
             else:
                 self.pipe.set_ip_adapter_scale(0.0)
                 kwargs["ip_adapter_image"] = Image.new("RGB", (224, 224), (0, 0, 0))
-        size = self.size
         out_of_memory = self.torch.cuda.OutOfMemoryError if self.device == "cuda" else MemoryError
         for attempt in range(3):                               # out of memory: a smaller canvas, once or twice
             try:
-                out = self.pipe(width=size, height=size, **kwargs).images[0].convert("RGBA")
+                out = self.pipe(width=width, height=height, **kwargs).images[0].convert("RGBA")
                 break
             except out_of_memory:
                 if self.device == "cuda":
                     self.torch.cuda.empty_cache()
-                if attempt == 2 or size <= 512:
+                if attempt == 2 or max(width, height) <= 512:
                     raise
-                previous, size = size, (768 if size > 768 else 512)
-                self.log(f"  out of memory at {previous}; trying {size}")
+                previous = (width, height)
+                width, height = max(512, width * 3 // 4 // 64 * 64), max(512, height * 3 // 4 // 64 * 64)
+                self.log(f"  out of memory at {previous}; trying {(width, height)}")
                 if "image" in kwargs:
-                    kwargs["image"] = pose.resize((size, size), Image.NEAREST)
+                    kwargs["image"] = pose.resize((width, height), Image.NEAREST)
         raw = out.tobytes()
         w, h = out.size
         return [bytearray(raw[y * w * 4:(y + 1) * w * 4]) for y in range(h)], w, h

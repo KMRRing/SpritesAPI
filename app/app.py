@@ -1174,11 +1174,76 @@ def plan_cost(plan: dict) -> int:
     return per_anchor + max(0, len(plan["states"]) - 1)
 
 
+def forge_sheet(source: dict, prompt: str, states: list, reference: dict | None, extra: dict) -> list:
+    """Up to four states of one character drawn together and saved as one record each, sharing a sheet id.
+    Drawn in one image, the figures share their details; that is what keeps a back view from
+    contradicting the front, and an attack consistent with its idle."""
+    reference_png = pixels(reference) if reference else None
+    body = forge_body(source, prompt, states[0]["pose"], reference_png)
+    body.pop("pose", None)
+    body["poses"] = [s["pose"] for s in states]
+    answer, _ = forge_call("/sheet", body)
+    if not isinstance(answer, dict) or not answer.get("cells"):
+        raise Refused(502, "bad_response", "Forge returned no sheet.")
+    kept = {k: v for k, v in body.items() if k not in ("reference_image_b64", "poses")}
+    made = []
+    for state, cell in zip(states, answer["cells"]):
+        if "image_b64" not in cell:
+            raise Refused(502, "pipeline", f"{state['name']}: {cell.get('error') or 'nothing came back'}")
+        made.append(save(record_for("forge", {**kept, "pose": state["pose"]}, cell["image_b64"], {
+            "backend": "forge", "forge_id": cell.get("id", ""), "spritelab_id": "", "cost": 0,
+            "seed": int(answer.get("seed") or 0), "pose": state["pose"], "sheet_id": answer.get("id", ""),
+            "reference_id": (reference or {}).get("id", ""),
+            **({"touched_edge": True} if cell.get("touched_edge") else {}),
+            **extra, "state": state["name"], "state_line": state["line"], "state_direction": state["direction"]})))
+    return made
+
+
 def run_unit_forge(job_id: str, plan: dict) -> None:
-    """The same run against Forge: the first state from the words (or a chosen sprite as the character),
-    every later state carrying that sprite's pixels as the reference, each in its own pose."""
+    """The same run against Forge, in sheets: up to four states drawn together as one character, the
+    first sheet's first state carried into any later sheet as the reference."""
     reference = load(plan["reference_record_id"]) if plan["reference_record_id"] else None
-    for index, state in enumerate(plan["states"]):
+    states = plan["states"]
+    if len(states) >= 2 and not plan.get("one_by_one"):
+        base_extra = {"unit": plan["unit"], "unit_prompt": plan["prompt"]}
+        for start in range(0, len(states), 4):
+            group = states[start:start + 4]
+            if len(group) == 1:                                # a lone last state: draw it alone against the reference
+                group = [group[0]]
+            indices = list(range(start, start + len(group)))
+            with JOBS_LOCK:
+                for i in indices:
+                    JOBS[job_id]["steps"][i]["status"] = "drawing"
+            try:
+                if len(group) == 1:
+                    state = group[0]
+                    made = [forge_draw(plan["shared"], f"{plan['prompt']} {state['line']}".strip(), state["pose"],
+                                       reference, {**base_extra, "state": state["name"], "state_line": state["line"],
+                                                   "state_direction": state["direction"]})]
+                else:
+                    made = forge_sheet(plan["shared"], plan["prompt"], group, reference,
+                                       {**base_extra, **({"anchor": True} if start == 0 and reference is None
+                                                          and not anchor() else {})})
+                    if start == 0 and made:                        # only the first cell of the first sheet is the anchor
+                        for record in made[1:]:
+                            if record.get("anchor"):
+                                save({k: v for k, v in record.items() if k != "anchor"})
+            except Refused as e:
+                with JOBS_LOCK:
+                    for i in indices:
+                        JOBS[job_id]["steps"][i].update(status="failed", error=e.message, code=e.code)
+                    JOBS[job_id].update(done=True, error=e.message, code=e.code)
+                return
+            if reference is None:
+                reference = made[0]
+            with JOBS_LOCK:
+                for i, record in zip(indices, made):
+                    JOBS[job_id]["steps"][i].update(status="drawn", id=record["id"], anchor=i == 0 and reference is made[0])
+                JOBS[job_id]["credits_remaining"] = "free"
+        with JOBS_LOCK:
+            JOBS[job_id].update(done=True)
+        return
+    for index, state in enumerate(states):
         prompt = f"{plan['prompt']} {state['line']}".strip()
         with JOBS_LOCK:
             JOBS[job_id]["steps"][index]["status"] = "drawing"
@@ -1291,13 +1356,11 @@ def unit_zip(request):
         return 404, {"error": "no such unit", "code": "not_found"}
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as z:
-        for order, sprite in enumerate(reversed(frames)):       # frames arrive newest first
+        for sprite, name in export_names(frames):              # newest per state keeps the clean name
             record = load(sprite["id"])
             body = pixels(record) if record else b""
-            if not body:
-                continue
-            name = sprite.get("state") or f"frame_{order + 1}"
-            z.writestr(f"{wanted}/{name}.png", body)
+            if body:
+                z.writestr(name, body)
     return frame.raw(buffer.getvalue(), "application/zip")
 
 
@@ -1367,6 +1430,31 @@ def forge_again(request):
     except Refused as e:
         return refusal(e)
     return {"sprite": summary(made)}
+
+
+@frame.route("POST", "/api/forge/sheet-again")
+def forge_sheet_again(request):
+    """Every state that was drawn together with this one, drawn together again with a new seed (or the
+    one given): the consistency between them is kept because they are made in one image again."""
+    record = load(str(request.json.get("id") or ""))
+    if record is None or not record.get("sheet_id"):
+        return 404, {"error": "that sprite was not drawn as part of a sheet", "code": "not_found"}
+    siblings = sorted([s for s in catalogue() if s.get("sheet_id") == record["sheet_id"]], key=lambda s: s["id"])
+    states = [{"name": s.get("state") or s.get("pose"), "pose": s.get("pose") or "front_idle",
+               "line": s.get("state_line") or "", "direction": s.get("state_direction") or "front"} for s in siblings]
+    source = {**(record.get("settings") or {})}
+    source.pop("seed", None)
+    source.pop("pose", None)
+    if request.json.get("seed") not in (None, ""):
+        source["seed"] = request.json["seed"]
+    reference = load(record.get("reference_id") or "") if record.get("reference_id") else None
+    try:
+        made = forge_sheet(source, record.get("unit_prompt") or record.get("prompt", ""), states, reference,
+                           {"unit": record.get("unit", ""), "unit_prompt": record.get("unit_prompt", ""),
+                            "again_of": record["sheet_id"]})
+    except Refused as e:
+        return refusal(e)
+    return {"sprites": [summary(r) for r in made]}
 
 
 @frame.route("GET", "/api/forge/health")

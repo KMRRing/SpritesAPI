@@ -305,7 +305,7 @@ function runExtract() {
 // ---------------------------------------------------------------- painting
 const FORGE_HINTS = {
   sprite: "One sprite from your own model. Pick the pose; give it a character from the library to keep, or none.",
-  unit: "One description, a line per state, each state in its pose. The first state becomes the character every later state keeps. Free, and rerolls are free.",
+  unit: "One description, a line per state, each state in its pose — up to four drawn together in one image, so they are one character. Free, and rerolls are free.",
   preset: "Everything already set for Forge. Pick one, type the words, draw.",
 };
 const HINTS = {
@@ -591,7 +591,7 @@ const FACTS = [
   ["Outline", (s) => (s.settings || {}).outline_thickness],
   ["Matched", (s) => (s.settings || {}).style_reference_id],
   ["SpriteLab", (s) => s.spritelab_id],
-  ["Forge", (s) => (s.backend === "forge" ? `${s.pose || ""} · seed ${s.seed}` : "")],
+  ["Forge", (s) => (s.backend === "forge" ? `${s.pose || ""} · seed ${s.seed}${s.sheet_id ? " · drawn on a sheet" : ""}${s.touched_edge ? " · touched its cell's edge" : ""}` : "")],
   ["Synced", (s) => (s.travels ? "" : "this device only")],
 ];
 
@@ -615,6 +615,7 @@ function openSheet(id) {
   $("#cropone").hidden = !!sprite.cropped;
   $("#doretune").disabled = !(sprite.spritelab_id && sprite.width);
   $("#reroll").hidden = sprite.backend !== "forge";
+  $("#rerollsheet").hidden = !(sprite.backend === "forge" && sprite.sheet_id);
   $("#doretune").closest(".retune").hidden = sprite.backend === "forge";
   $("#doretune").title = sprite.edited ? "This sprite has hand edits; retuning would throw them away" : "";
   $("#recolours").value = (sprite.settings || {}).max_colours || 24;
@@ -1008,6 +1009,21 @@ $("#reroll").onclick = async () => {
     say(e.message, "bad");
   }
   $("#reroll").disabled = false;
+};
+
+$("#rerollsheet").onclick = async () => {
+  const sprite = state.open;
+  $("#rerollsheet").disabled = true;
+  say("Forge is drawing the whole sheet again.");
+  try {
+    const done = await post("/api/forge/sheet-again", { id: sprite.id });
+    closeSheet();
+    await reload(done.sprites.map((s) => s.id));
+    say(`Drawn again together: ${done.sprites.map((s) => s.state).join(", ")}, seed ${done.sprites[0].seed}. Delete whichever set you like less.`, "good");
+  } catch (e) {
+    say(e.message, "bad");
+  }
+  $("#rerollsheet").disabled = false;
 };
 
 $("#cropone").onclick = async () => {

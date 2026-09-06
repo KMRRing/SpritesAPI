@@ -248,3 +248,23 @@ def test_a_refused_port_is_stepped_past(tmp_path):
     finally:
         proc.terminate()
         blocker.close()
+
+
+def test_a_sheet_draws_the_poses_together_and_splits_them(forge):
+    """His three constraints — a back that does not contradict the front, attacks consistent with their
+    idles — are what drawing the four together buys: one image, one character, four cells."""
+    status, _, made = call(f"{forge}/sheet", {"prompt": "a red knight", "height": 32, "seed": 3,
+                                              "poses": ["front_idle", "front_attack", "back_idle", "back_attack"]})
+    assert status == 200, made
+    assert made["id"].startswith("s") and made["seed"] == 3 and made["canvas"] == [256, 256]
+    assert [c["pose"] for c in made["cells"]] == ["front_idle", "front_attack", "back_idle", "back_attack"]
+    for cell in made["cells"]:
+        assert "id" in cell, cell
+        png = base64.b64decode(cell["image_b64"])
+        w, h, rows = png_decode(png)
+        assert h == 32 and 8 <= w <= 40 and png[:8] == b"\x89PNG\r\n\x1a\n"
+    assert len({c["id"] for c in made["cells"]}) == 4
+    two = call(f"{forge}/sheet", {"prompt": "a red knight", "height": 24, "poses": ["front_idle", "back_idle"]})[2]
+    assert two["canvas"] == [256, 128] and len(two["cells"]) == 2, "two side by side on a wide canvas"
+    assert call(f"{forge}/sheet", {"prompt": "x", "poses": ["front_idle"]})[0] == 400
+    assert call(f"{forge}/sheet", {"prompt": "x", "poses": ["front_idle", "cartwheel"]})[0] == 400

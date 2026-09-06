@@ -5,6 +5,7 @@
     GET  /api/v1/poses                  the pose templates, as keypoints
     GET  /api/v1/poses/<name>.png       one template drawn, to look at
     POST /api/v1/generate               a sprite: PNG bytes back, ids and the seed in headers
+    POST /api/v1/sheet                  two to four poses of one character drawn together; JSON of cells
     GET  /api/v1/sprites/<id>/download  a sprite made earlier
 
 /generate takes JSON: prompt (required), pose (a template name, or keypoints), height (16–512, default 128),
@@ -189,6 +190,66 @@ def generate(body: dict) -> tuple:
                  "X-SpriteLab-Credits-Remaining": "free"}
 
 
+def sheet(body: dict) -> dict:
+    """Two to four poses of one character drawn together in one image, split into cells, each cleaned as a
+    sprite. Drawn together, the figures share their details: the model invents the character once."""
+    prompt = " ".join(str(body.get("prompt") or "").split())
+    if not prompt:
+        raise ValueError("a prompt is needed")
+    names = [str(n) for n in (body.get("poses") or [])][:4]
+    if len(names) < 2:
+        raise ValueError("a sheet needs two to four poses")
+    for n in names:
+        if n not in poses.POSES and poses.pose_for(n) is None:
+            raise ValueError(f"no pose called {n!r}; one of {', '.join(poses.POSES)}")
+    if MODEL.model is None:
+        raise Busy(f"Forge is still loading ({MODEL.stage})")
+    model = MODEL.model
+    canvas = 1024 if getattr(model, "size", 1024) >= 1024 else 512
+    pose_rows, pw, ph, cells = poses.render_sheet(names, canvas, real(body.get("pose_scale"), 0.4, 1.0, 0.82))
+    reference = None
+    if body.get("reference_image_b64"):
+        text = str(body["reference_image_b64"])
+        reference = base64.b64decode(text.split(",", 1)[1] if text.startswith("data:") else text)
+        if reference[:8] != b"\x89PNG\r\n\x1a\n":
+            raise ValueError("reference_image_b64 is not a PNG")
+    seed = whole(body.get("seed"), 0, 2 ** 31 - 1, random.randrange(2 ** 31))
+    sheet_prompt = pipeline.prompt_for(prompt, str(body.get("style_notes") or "")) + \
+        f", the same character {len(names)} times, character sheet, figures apart, not touching"
+    with LOCK:
+        rows, w, h = model.generate(sheet_prompt, pose_rows, canvas, reference, seed, width=pw, height=ph,
+                                    steps=whole(body.get("steps"), 4, 80, 28),
+                                    guidance=real(body.get("guidance"), 1.0, 15.0, 6.5),
+                                    control=real(body.get("control"), 0.0, 1.5, 0.8),
+                                    reference_strength=real(body.get("reference_strength"), 0.0, 1.0, 0.6))
+    sheet_id = new_id().replace("f", "s", 1)
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, f"{sheet_id}.png"), "wb") as f:
+        f.write(png_encode(w, h, rows))
+    sx, sy = w / pw, h / ph                                    # the model may have drawn at another size
+    out = []
+    for name, (cx, cy, cw, ch) in zip(names, cells):
+        x0, y0 = int(cx * sx), int(cy * sy)
+        x1, y1 = int((cx + cw) * sx), int((cy + ch) * sy)
+        cell = [bytearray(row[4 * x0:4 * x1]) for row in rows[y0:y1]]
+        touched = any(row[3] and row[-1] for row in cell)      # opaque on both edges: it crossed the line
+        made, mw, mh, palette = cleanup.sprite_from(cell, x1 - x0, y1 - y0,
+                                                    height=whole(body.get("height"), 16, 512, 128),
+                                                    max_colours=whole(body.get("max_colours"), 2, 64, 24),
+                                                    outline_thickness=whole(body.get("outline_thickness"), 0, 3, 1))
+        if made is None:
+            out.append({"pose": name, "error": f"nothing drawn in that cell ({palette})"})
+            continue
+        png = png_encode(mw, mh, made)
+        sprite_id = new_id()
+        with open(os.path.join(OUT, f"{sprite_id}.png"), "wb") as f:
+            f.write(png)
+        out.append({"pose": name, "id": sprite_id, "width": mw, "height": mh, "colours": len(palette),
+                    "image_b64": base64.b64encode(png).decode("ascii"),
+                    **({"touched_edge": True} if touched else {})})
+    return {"id": sheet_id, "seed": seed, "cells": out, "canvas": [w, h]}
+
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
@@ -251,6 +312,17 @@ class Handler(BaseHTTPRequestHandler):
                 log("".join(traceback.format_exception(e)).rstrip())
                 return self.json(500, {"error": f"the model failed: {type(e).__name__}: {e}", "code": "pipeline"})
             return self.send(200, png, "image/png", headers)
+        if path == "/api/v1/sheet":
+            try:
+                return self.json(200, sheet(body))
+            except Busy as e:
+                return self.json(503, {"error": str(e), "code": "loading"})
+            except ValueError as e:
+                return self.json(400, {"error": str(e), "code": "bad_request"})
+            except Exception as e:                             # noqa: BLE001
+                log(f"sheet failed: {type(e).__name__}: {e}")
+                log("".join(traceback.format_exception(e)).rstrip())
+                return self.json(500, {"error": f"the model failed: {type(e).__name__}: {e}", "code": "pipeline"})
         if path == "/api/v1/enhance-prompt":                   # kept for the app's Fill out; nothing clever
             return self.json(200, {"enhanced": str(body.get("prompt") or "")})
         return self.json(404, {"error": "no such path", "code": "not_found"})

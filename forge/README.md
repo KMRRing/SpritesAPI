@@ -52,6 +52,17 @@ one small sprite unprompted, so the log carries proof the whole path works, or t
 anyone looks. Everything is written to `forge.log` beside the server as well as to the window. A generation
 that runs out of memory is retried at a smaller canvas before it is given up.
 
+## Drawn together
+
+`/sheet` takes two to four poses and draws them in one image — two side by side, three or four in a grid —
+each in its own cell with its own skeleton, then splits and cleans them. The model invents the character
+once, so what the figures share, they share: the back does not contradict the front, the attack matches
+the idle. This is how SpritesAPI draws a Forge unit: the first four states on one sheet, any further states
+on a second sheet with the first sheet's first state as the reference. Rerolling a sheet redraws all of
+its states together, so they stay consistent with each other. A figure that reached its cell's edge is
+flagged (`touched_edge`), since it may have been clipped; the skeletons sit inside their cells with a
+margin to make that rare.
+
 ## How a sprite is made
 
 The description becomes a prompt asking for pixel art on a flat bright green. The pose template for the

@@ -1566,13 +1566,31 @@ def test_forge_draws_a_unit_as_one_character_in_four_poses(repo, lab, forge, tmp
         assert not job["error"] and [s["status"] for s in job["steps"]] == ["drawn"] * 3, job
         grunt = sorted([s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Grunt"], key=lambda s: s["id"])
         assert [s["pose"] for s in grunt] == ["front_idle", "front_attack", "back_idle"]
-        assert grunt[0]["reference_id"] == "" and grunt[0]["anchor"] is True
-        assert grunt[1]["reference_id"] == grunt[0]["id"] == grunt[2]["reference_id"], "the first state is the character"
+        assert grunt[0]["anchor"] is True and all(not s.get("anchor") for s in grunt[1:])
+        assert len({s["sheet_id"] for s in grunt}) == 1 and grunt[0]["sheet_id"].startswith("s"), \
+            "three states drawn together on one sheet — one character by construction"
+        assert len({s["seed"] for s in grunt}) == 1, "one seed for the whole sheet"
         assert all(s["settings"].get("reference_image_b64") is None for s in grunt), "the pixels are not kept twice"
 
+        redone = app.ask("/api/forge/sheet-again", {"id": grunt[1]["id"]})[1]["sprites"]
+        assert [s["state"] for s in redone] == ["front_idle", "front_attack", "back_idle"]
+        assert len({s["sheet_id"] for s in redone}) == 1 and redone[0]["sheet_id"] != grunt[0]["sheet_id"]
+        assert redone[0]["again_of"] == grunt[0]["sheet_id"] and redone[0]["seed"] != grunt[0]["seed"]
+
+        # more than four states: a second sheet, drawn against the first sheet's first state
+        six = {**plan, "unit": "Brute", "states": plan["states"] + [
+            {"name": "back_attack", "direction": "back", "line": "swinging away"},
+            {"name": "front_death", "direction": "front", "line": "fallen"},
+            {"name": "back_death", "direction": "back", "line": "fallen, from behind"}]}
+        job = finished(app, app.ask("/api/unit", six)[1])
+        assert [s["status"] for s in job["steps"]] == ["drawn"] * 6, job
+        brute = sorted([s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Brute"], key=lambda s: s["id"])
+        sheets = [s["sheet_id"] for s in brute]
+        assert len(set(sheets[:4])) == 1 and len(set(sheets[4:])) == 1 and sheets[0] != sheets[4], "four, then two"
+        assert brute[4]["reference_id"] == brute[0]["id"] == brute[5]["reference_id"], "the second sheet keeps the first's character"
+
         again = app.ask("/api/forge/again", {"id": grunt[1]["id"]})[1]["sprite"]
-        assert again["again_of"] == grunt[1]["id"] and again["reference_id"] == grunt[0]["id"]
-        assert again["pose"] == "front_attack" and again["seed"] != grunt[1]["seed"]
+        assert again["again_of"] == grunt[1]["id"] and again["pose"] == "front_attack" and again["seed"] != grunt[1]["seed"]
         fixed = app.ask("/api/forge/again", {"id": grunt[1]["id"], "seed": 4242})[1]["sprite"]
         assert fixed["seed"] == 4242
 
@@ -1586,7 +1604,7 @@ def test_forge_draws_a_unit_as_one_character_in_four_poses(repo, lab, forge, tmp
             ["front_idle", "front_attack", "back_idle", "back_attack"]
 
         done = app.ask("/api/forge/trainingset", {"units": ["Grunt"], "open": False})[1]
-        assert done["sprites"] == 5 and done["zip"].endswith(".zip")
+        assert done["sprites"] == 8 and done["zip"].endswith(".zip")
         with zipfile.ZipFile(done["zip"]) as z:
             names = sorted(z.namelist())
             assert "Grunt/front_idle.png" in names and "Grunt/front_idle.txt" in names

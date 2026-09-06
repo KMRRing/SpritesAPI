@@ -160,3 +160,38 @@ def from_json(doc: dict) -> dict:
         else:
             out[name] = None
     return out
+
+
+# --------------------------------------------------------------------------------- several on one canvas
+def layout(count: int, size: int) -> tuple:
+    """(width, height, cells) for `count` figures drawn together: two side by side on a wide canvas, three
+    or four in a 2×2 grid. Each cell is (x, y, w, h). Dimensions stay multiples of 64 for the model."""
+    if count <= 1:
+        return size, size, [(0, 0, size, size)]
+    if count == 2:
+        w, h = size, size // 2
+        return w, h, [(0, 0, w // 2, h), (w // 2, 0, w // 2, h)]
+    half = size // 2
+    cells = [(0, 0, half, half), (half, 0, half, half), (0, half, half, half), (half, half, half, half)]
+    return size, size, cells[:count]
+
+
+def render_sheet(names: list, size: int = 1024, scale: float = 0.82) -> tuple:
+    """The skeletons of `names`, each in its own cell of one canvas, in OpenPose colours on black. Returns
+    (rows, width, height, cells). `scale` keeps each figure inside its cell with a margin, so a swung
+    weapon has somewhere to go without crossing into the neighbour."""
+    width, height, cells = layout(len(names), size)
+    rows = [bytearray(b"\x00\x00\x00\xff" * width) for _ in range(height)]
+    for name, (cx, cy, cw, ch) in zip(names, cells):
+        pose = POSES[name] if name in POSES else pose_for(name)
+        if pose is None:
+            raise ValueError(f"no pose called {name!r}")
+        cell = render(pose, cw, scale) if cw == ch else None
+        if cell is None:                                       # a non-square cell: draw square, then crop rows
+            cell = render(pose, cw, scale)[:ch] if cw > ch else render(pose, ch, scale)
+        for y in range(ch):
+            src = cell[y] if y < len(cell) else None
+            if src is None:
+                continue
+            rows[cy + y][4 * cx:4 * (cx + cw)] = src[:4 * cw]
+    return rows, width, height, cells

@@ -60,8 +60,10 @@ spending the rest.
 The **Forge** ribbon is SpritesAPI's own model: Stable Diffusion with a ControlNet for the pose and an
 IP-Adapter for the character, running as its own service on a machine with a GPU — the `forge/` folder,
 with its own README. It exists for the thing SpriteLab cannot do: one character in several stances. A Forge
-unit draws the first state from the words and hands that sprite to the model as the character every later
-state keeps, each state in its own pose (the six the game reads, as skeletons the model is made to follow).
+unit draws its states *together*: up to four on one canvas, each in its own pose (the six the game reads, as
+skeletons the model is made to follow), so the model invents the character once and the views agree — the
+back does not contradict the front, the attack matches the idle. Further states go on a second sheet with
+the first sheet's first state as the reference. **Reroll the sheet** redraws them together again.
 Drawing is free and seeded, so **Reroll** on any Forge sprite tries the same words, pose and character
 again with a new seed. **Training set** under View writes your sprites with their captions as the zip
 Forge's trainer eats, so the model can learn your game's style from your approved sprites.
