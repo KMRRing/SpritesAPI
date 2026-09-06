@@ -115,7 +115,12 @@ View says where the records live and how many are showing, and has four ways bac
 
 ## The footer
 
-**Key** — the SpriteLab key and this device's two switches. **Sync** — push, then pull, now, and say what
+**Keys** — the three keys, each with Save, Test and forget, and **Test all three**: the SpriteLab key
+(tested with `/credits`), the GitHub token for this app's repository (the launcher's; replaceable from here),
+and the GitHub token for the play repository (its own, or the same one if it covers both). The GitHub tests
+check *writing* as well as reading — with a git blob, a dangling object that leaves nothing in the repository
+— because a token made with Contents: Read-only passes the launcher's read check and then fails every push
+with a 403. Below them, this device's two switches. **Sync** — push, then pull, now, and say what
 happened. **Update** — asks GitHub whether a newer release exists than the one running; press it again and
 the page leaves a flag for the launcher and stops: the launcher pushes the data, runs itself again, finds
 the newest release, installs it, and the page reloads onto it. **Stop** — closes the app cleanly: the

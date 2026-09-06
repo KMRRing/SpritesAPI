@@ -850,7 +850,7 @@ def call(path: str, body: dict | None = None, method: str = "POST") -> tuple:
     """One round trip. Returns (parsed body, headers) — /generate answers PNG bytes, the rest answer JSON."""
     token = key()
     if not token:
-        raise Refused(401, "no_key", "No SpriteLab key on this device. Add one under Key.")
+        raise Refused(401, "no_key", "No SpriteLab key on this device. Add one under Keys.")
     connect_as_configured()
     data = json.dumps(body).encode("utf-8") if body is not None else None
     request = urllib.request.Request(
@@ -1322,6 +1322,121 @@ def save_key(request):
 
 def ver_key(tag: str) -> tuple:
     return tuple(int(x) for x in re.findall(r"\d+", tag or "")) or (0,)
+
+
+# --------------------------------------------------------------------------------- the three keys
+def home_token_file() -> str:
+    return os.path.join(home_dir(), "token.txt")
+
+
+def github_token_source() -> str:
+    if os.environ.get("GH_TOKEN"):
+        return "session"
+    return "file" if os.path.isfile(home_token_file()) else "none"
+
+
+def gh_error(e: Exception) -> str:
+    """GitHub's own sentence out of an HTTPError, which for a 403 is the diagnosis."""
+    if isinstance(e, urllib.error.HTTPError):
+        try:
+            said = json.loads(e.read() or b"{}").get("message", "")
+        except ValueError:
+            said = ""
+        return f"{e.code}: {said or e.reason}"
+    return str(e)
+
+
+def probe_github(repo_name: str, tok: str) -> dict:
+    """Can this token see the repository, and can it write to it? Writing is checked with a git blob —
+    a dangling object GitHub keeps no reference to and collects — so nothing appears in the repository."""
+    out = {"repo": repo_name, "sees": False, "writes": False, "error": ""}
+    if not tok:
+        out["error"] = "no token"
+        return out
+    if not repo_name:
+        out["error"] = "no repository"
+        return out
+    try:
+        seen = frame.datasync.gh("GET", f"/repos/{repo_name}", tok)
+        out["sees"] = isinstance(seen, dict) and bool(seen.get("full_name"))
+        if not out["sees"]:
+            out["error"] = f"404: the token cannot see {repo_name} (or it does not exist)"
+            return out
+    except Exception as e:                                     # noqa: BLE001
+        out["error"] = gh_error(e)
+        return out
+    try:
+        made = frame.datasync.gh("POST", f"/repos/{repo_name}/git/blobs",
+                                 tok, {"content": "SpritesAPI write check", "encoding": "utf-8"})
+        out["writes"] = isinstance(made, dict) and bool(made.get("sha"))
+    except Exception as e:                                     # noqa: BLE001
+        out["error"] = gh_error(e)
+    return out
+
+
+def keys_view() -> dict:
+    g = game()
+    return {
+        "spritelab": {"set": bool(key()), "masked": masked(key())},
+        "github": {"set": bool(frame.datasync.token()), "masked": masked(frame.datasync.token()),
+                   "source": github_token_source(), "repo": frame.datasync.repo()},
+        "game": {"set": bool(game_token()), "masked": masked(game_token()), "own": os.path.exists(GAME_TOKEN_FILE),
+                 "repo": g["repo"], "branch": g["branch"], "path": g["path"]},
+    }
+
+
+@frame.route("GET", "/api/keys")
+def keys_route(request):
+    return keys_view()
+
+
+@frame.route("POST", "/api/keys/test")
+def keys_test(request):
+    """One key, tried for real: SpriteLab's balance, or a GitHub repository seen and written to."""
+    which = one_of(request.json.get("which"), ("spritelab", "github", "game"), "spritelab")
+    if which == "spritelab":
+        try:
+            answer, _ = call("/credits", method="GET")
+        except Refused as e:
+            return {"which": which, "ok": False, "error": e.message, "code": e.code}
+        answer = answer if isinstance(answer, dict) else {}
+        return {"which": which, "ok": True, "credits": answer.get("credits"), "tier": answer.get("tier", "")}
+    if which == "github":
+        result = probe_github(frame.datasync.repo(), frame.datasync.token())
+    else:
+        result = probe_github(game()["repo"], game_token())
+        if result["sees"]:
+            try:
+                result["ids_known"] = len(game_ids())
+                result["manifest"] = len(game_manifest())
+            except Exception as e:                             # noqa: BLE001
+                result["error"] = result["error"] or gh_error(e)
+    result["ok"] = result["sees"] and result["writes"]
+    if result["sees"] and not result["writes"]:
+        result["error"] = (f"the token can read {result['repo']} but not write to it \u2014 it needs Contents: "
+                           f"Read and write" + (f" ({result['error']})" if result["error"] else ""))
+    return {"which": which, **result}
+
+
+@frame.route("POST", "/api/keys/github")
+def keys_github(request):
+    """The launcher's token, replaced from the page: written where the launcher reads it, and used by this
+    session from now on. Checked for reading and writing first; a read-only token is the usual 403."""
+    given = str(request.json.get("token") or "").strip()
+    if not given:
+        if os.path.exists(home_token_file()):
+            os.remove(home_token_file())
+        os.environ.pop("GH_TOKEN", None)
+        return {"set": False, "masked": ""}
+    if given.startswith("sl_live_"):
+        return 400, {"error": "that is the SpriteLab key; this wants a GitHub token", "code": "not_a_github_token"}
+    result = probe_github(frame.datasync.repo(), given)
+    if not (result["sees"] and result["writes"]):
+        return 400, {"error": result["error"] or "the token cannot write to the repository", "code": "token_refused",
+                     **result}
+    write_atomic(home_token_file(), (given + "\n").encode("utf-8"))
+    os.environ["GH_TOKEN"] = given
+    return {"set": True, "masked": masked(given), "source": "session", **result}
 
 
 @frame.route("GET", "/api/game")

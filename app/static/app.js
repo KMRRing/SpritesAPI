@@ -390,7 +390,7 @@ async function reload(freshIds) {
   state.folder = body.folder || "";
   state.maxPrompt = body.max_prompt || 500;
   state.costs = Object.fromEntries(Object.entries(body.modes || {}).map(([m, d]) => [m, d.cost]));
-  $("#keybtn").textContent = body.keyed ? `Key ${body.key}` : "Add key";
+  $("#keybtn").textContent = body.keyed ? "Keys" : "Keys · no SpriteLab key";
   $("#syncsprites").checked = !!(body.settings || {}).sync_sprites;
   $("#trustnet").checked = (body.settings || {}).certificates === "trust-network";
   paintGallery(freshIds);
@@ -566,31 +566,97 @@ async function exportAll(kind) {
   button.disabled = false;
 }
 
-// ---------------------------------------------------------------- the key and this device
-function openKey() {
-  $("#keyin").value = "";
-  $("#keysays").textContent = "";
-  $("#keysheet").hidden = false;
-  $("#keyin").focus();
-  paintGame();
+// ---------------------------------------------------------------- the three keys
+const KEY_LABEL = { spritelab: "SpriteLab", github: "GitHub (SpritesAPI)", game: "GitHub (the game)" };
+
+function keySay(which, text, kind) {
+  const el = $(`#kr-${which}`);
+  el.textContent = text || "";
+  el.className = "says" + (kind ? ` ${kind}` : "");
 }
 
-async function saveKey(value) {
-  $("#keysays").className = "says";
-  $("#keysays").textContent = value ? "Checking it." : "Forgetting it.";
+async function paintKeys() {
+  let k;
+  try { k = await ask("/api/keys"); } catch (e) { $("#keysays").textContent = e.message; return; }
+  $("#ks-spritelab").textContent = k.spritelab.set ? `kept on this device: ${k.spritelab.masked}` : "none yet";
+  $("#kn-github").textContent = k.github.repo || "?";
+  $("#ks-github").textContent = k.github.set
+    ? `${k.github.masked} — ${k.github.source === "session" ? "the launcher's, in use now" : "from token.txt"}`
+    : "none — the launcher was started without one; sync is off until there is one";
+  $("#kn-game").textContent = `${k.game.repo} · ${k.game.branch}`;
+  $("#ks-game").textContent = k.game.set
+    ? (k.game.own ? `its own token, kept here: ${k.game.masked}` : `falls back to the SpritesAPI token (${k.game.masked}) — fine if that token covers both repositories`)
+    : "none";
+  $("#gamerepo").value = k.game.repo; $("#gamebranch").value = k.game.branch; $("#gamepath").value = k.game.path;
+}
+
+function openKey() {
+  ["spritelab", "github", "game"].forEach((w) => { $(`#in-${w}`).value = ""; keySay(w, ""); });
+  $("#keysays").textContent = "";
+  $("#keysheet").hidden = false;
+  paintKeys();
+}
+
+async function testKey(which) {
+  keySay(which, "Testing…");
   try {
-    const body = await post("/api/key", { key: value });
-    $("#keysays").textContent = body.keyed
-      ? `Kept. ${body.credits ?? "?"} CR on the ${body.tier || "account"}.` : "Forgotten.";
-    $("#keysays").className = "says good";
-    await reload();
-    await credits();
-    if (body.keyed) setTimeout(() => { $("#keysheet").hidden = true; }, 900);
+    const r = await post("/api/keys/test", { which });
+    if (which === "spritelab") {
+      keySay(which, r.ok ? `✓ ${r.credits ?? "?"} CR on the ${r.tier || "account"}.` : `✗ ${r.error}`, r.ok ? "good" : "bad");
+    } else {
+      const bits = [`sees ${r.repo}: ${r.sees ? "✓" : "✗"}`, `writes: ${r.writes ? "✓" : "✗"}`];
+      if (r.ids_known !== undefined) bits.push(`${r.ids_known} unit ids, ${r.manifest} in the manifest`);
+      keySay(which, `${bits.join(" · ")}${r.error ? ` — ${r.error}` : ""}`, r.ok ? "good" : "bad");
+    }
+    return r.ok;
   } catch (e) {
-    $("#keysays").textContent = e.message;
-    $("#keysays").className = "says bad";
+    keySay(which, `✗ ${e.message}`, "bad");
+    return false;
   }
 }
+
+async function saveKey(which, value) {
+  keySay(which, value ? "Checking it." : "Forgetting it.");
+  try {
+    let r;
+    if (which === "spritelab") r = await post("/api/key", { key: value });
+    else if (which === "github") r = await post("/api/keys/github", { token: value });
+    else r = await post("/api/game/token", { token: value });
+    keySay(which, value ? "Kept." : "Forgotten.", "good");
+    $(`#in-${which}`).value = "";
+    await paintKeys();
+    await reload();
+    if (value) await testKey(which);
+    if (which === "spritelab") credits();
+    return r;
+  } catch (e) {
+    keySay(which, `✗ ${e.message}`, "bad");
+    return null;
+  }
+}
+
+document.querySelectorAll(".keysave").forEach((b) => { b.onclick = () => saveKey(b.dataset.key, $(`#in-${b.dataset.key}`).value.trim()); });
+document.querySelectorAll(".keytest").forEach((b) => { b.onclick = () => testKey(b.dataset.key); });
+document.querySelectorAll(".keyforget").forEach((b) => { b.onclick = () => saveKey(b.dataset.key, ""); });
+["spritelab", "github", "game"].forEach((w) => {
+  $(`#in-${w}`).onkeydown = (e) => { if (e.key === "Enter") saveKey(w, $(`#in-${w}`).value.trim()); };
+});
+$("#keytestall").onclick = async () => {
+  $("#keytestall").disabled = true;
+  const results = [];
+  for (const w of ["spritelab", "github", "game"]) results.push([w, await testKey(w)]);
+  const bad = results.filter(([, ok]) => !ok).map(([w]) => KEY_LABEL[w]);
+  $("#keysays").className = "says " + (bad.length ? "bad" : "good");
+  $("#keysays").textContent = bad.length ? `Not working: ${bad.join(", ")}.` : "All three work.";
+  $("#keytestall").disabled = false;
+};
+$("#gamesave").onclick = async () => {
+  try {
+    await post("/api/settings", { game_repo: $("#gamerepo").value, game_branch: $("#gamebranch").value, game_path: $("#gamepath").value });
+    keySay("game", "Destination saved.", "good");
+    await paintKeys();
+  } catch (e) { keySay("game", e.message, "bad"); }
+};
 
 async function credits() {
   try {
@@ -858,35 +924,6 @@ $("#gamepush").onclick = async () => {
 };
 $("#gamecancel").onclick = () => { $("#gamecheck").hidden = true; };
 
-async function paintGame() {
-  try {
-    const g = await ask("/api/game");
-    $("#gamewhere").textContent = `${g.repo} · ${g.branch} · ${g.path}/<UnitId>/<sheet>.png`;
-    $("#gamerepo").value = g.repo; $("#gamebranch").value = g.branch; $("#gamepath").value = g.path;
-    $("#gametoken").placeholder = g.own_token ? `kept: ${g.token}` : (g.token ? `using the launcher's token (${g.token})` : "github_pat_… for the play repository");
-  } catch { /* the sheet still opens */ }
-}
-
-$("#gamesave").onclick = async () => {
-  $("#gametokensays").className = "says";
-  $("#gametokensays").textContent = "Saving.";
-  try {
-    await post("/api/settings", { game_repo: $("#gamerepo").value, game_branch: $("#gamebranch").value, game_path: $("#gamepath").value });
-    if ($("#gametoken").value.trim()) {
-      const t = await post("/api/game/token", { token: $("#gametoken").value });
-      $("#gametokensays").textContent = `Token kept; it can write to ${t.repo}.`;
-      $("#gametoken").value = "";
-    } else {
-      $("#gametokensays").textContent = "Saved.";
-    }
-    $("#gametokensays").className = "says good";
-    await paintGame();
-  } catch (e) {
-    $("#gametokensays").textContent = e.message;
-    $("#gametokensays").className = "says bad";
-  }
-};
-
 // ---------------------------------------------------------------- finding what went missing
 function viewSay(text, kind) { say(text, kind); }
 
@@ -1018,10 +1055,7 @@ $("#stop").onclick = async () => {
 };
 
 $("#keybtn").onclick = openKey;
-$("#keysave").onclick = () => saveKey($("#keyin").value);
-$("#keyforget").onclick = () => saveKey("");
 $("#keyclose").onclick = () => { $("#keysheet").hidden = true; };
-$("#keyin").onkeydown = (e) => { if (e.key === "Enter") saveKey($("#keyin").value); };
 $("#syncsprites").onchange = async () => {
   try {
     const body = await post("/api/settings", { sync_sprites: $("#syncsprites").checked });

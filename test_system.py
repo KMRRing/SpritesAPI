@@ -105,14 +105,26 @@ class Hub:
                     return self._send(200, json.dumps({"content": base64.b64encode(body).decode(),
                                                        "sha": f"sha-{len(body)}"}).encode())
                 if re.match(r"^/repos/[^/]+/[^/]+$", self.path):
-                    if self.headers.get("Authorization") != f"Bearer {hub.token}":
+                    if self.headers.get("Authorization") not in (f"Bearer {hub.token}", "Bearer read-only"):
                         return self._send(404, b'{"message":"Not Found"}')
                     return self._send(200, b'{"full_name":"me/app"}')
+                self._send(404, b'{"message":"?"}')
+
+            def do_POST(self):                                 # noqa: N802
+                self.rfile.read(int(self.headers.get("Content-Length", 0)))
+                if self.path.endswith("/git/blobs"):
+                    if self.headers.get("Authorization") == f"Bearer {hub.token}":
+                        return self._send(201, b'{"sha":"blob-sha"}')
+                    if self.headers.get("Authorization") == "Bearer read-only":
+                        return self._send(403, b'{"message":"Resource not accessible by personal access token"}')
+                    return self._send(404, b'{"message":"Not Found"}')
                 self._send(404, b'{"message":"?"}')
 
             def do_PUT(self):                                  # noqa: N802
                 m = re.match(r"^/repos/([^/]+/[^/]+)/contents/(.+)$", self.path)
                 body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+                if self.headers.get("Authorization") == "Bearer read-only":
+                    return self._send(403, b'{"message":"Resource not accessible by personal access token"}')
                 hub.puts.append((m.group(1), urllib.parse.unquote(m.group(2)), body.get("branch"), body.get("message")))
                 hub.contents[urllib.parse.unquote(m.group(2))] = base64.b64decode(body["content"])
                 self._send(200, b'{"content":{}}')
@@ -1377,5 +1389,53 @@ def test_a_unit_is_pushed_to_the_play_repo_as_the_game_reads_it(repo, lab, tmp_p
             assert app.ask("/api/game/token", {"token": "sl_live_x"})[1]["code"] == "not_a_github_token"
             assert app.ask("/api/game/token", {"token": "wrong"})[1]["code"] == "game_token_refused"
             assert app.ask("/api/game/token", {"token": hub.token})[1]["own_token"] is True
+    finally:
+        hub.stop()
+
+
+# --------------------------------------------------------------------------------- 17. the three keys, tested for real
+def test_each_key_is_tested_for_what_it_will_actually_be_asked_to_do(repo, lab, tmp_path):
+    """A GitHub token that can read a repository but not write to it passes the launcher's check and then
+    fails every push with a 403. The Keys panel tests writing too, with a dangling blob that leaves nothing
+    in the repository, and says which of the two a token can do."""
+    hub = Hub()
+    hub.start()
+    try:
+        hub.contents["sprites/UNIT_IDS.txt"] = b"Krieg\\n"
+        hub.contents["sprites/manifest.json"] = b"[]"
+        home = tmp_path / "home"
+        linked = {"GH_API": hub.api, "GH_TOKEN": "read-only", "GH_REPO": "me/app", "APP_TRANSPORT": "github",
+                  f"{SLUG.upper()}_HOME": str(home)}
+        with Running(repo, home / "data", lab.api, linked) as app:
+            app.ask("/api/settings", {"game_repo": "me/tlo-play"})
+            seen = app.ask("/api/keys")[1]
+            assert seen["spritelab"]["set"] is False and seen["github"]["source"] == "session"
+            assert seen["game"]["own"] is False and seen["game"]["repo"] == "me/tlo-play"
+
+            r = app.ask("/api/keys/test", {"which": "spritelab"})[1]
+            assert r["ok"] is False and r["code"] == "no_key"
+            app.ask("/api/key", {"key": lab.key})
+            r = app.ask("/api/keys/test", {"which": "spritelab"})[1]
+            assert r["ok"] is True and r["credits"] == 400 and r["tier"] == "ranger"
+
+            r = app.ask("/api/keys/test", {"which": "github"})[1]
+            assert (r["sees"], r["writes"], r["ok"]) == (True, False, False), r
+            assert "cannot write" in r["error"] or "not write" in r["error"], r["error"]
+
+            status, body = app.ask("/api/keys/github", {"token": "read-only"})
+            assert status == 400 and body["writes"] is False, "a read-only token is not accepted as a fix"
+            assert app.ask("/api/keys/github", {"token": "sl_live_x"})[1]["code"] == "not_a_github_token"
+            body = app.ask("/api/keys/github", {"token": hub.token})[1]
+            assert (body["set"], body["sees"], body["writes"]) == (True, True, True), body
+            assert (home / "token.txt").read_text().strip() == hub.token, "where the launcher reads it next start"
+            r = app.ask("/api/keys/test", {"which": "github"})[1]
+            assert r["ok"] is True, "and this session uses it at once"
+            assert app.ask("/api/sync/push", {})[0] == 200, "so the sync that was 403 now goes"
+
+            r = app.ask("/api/keys/test", {"which": "game"})[1]
+            assert r["ok"] is True and r["ids_known"] == 1 and r["manifest"] == 0, r
+
+            app.ask("/api/keys/github", {"token": ""})
+            assert app.ask("/api/keys")[1]["github"]["set"] is False and not (home / "token.txt").exists()
     finally:
         hub.stop()
