@@ -221,6 +221,17 @@ to compromise on.
 
 ---
 
+## A laptop behind a corporate proxy (launcher 2.1.0, added in SpritesAPI)
+
+A proxy that re-signs HTTPS makes every `urllib` call die with `CERTIFICATE_VERIFY_FAILED` — the browser is
+fine, Python is not. The delivery layer reads one per-device setting, `data/.settings.json` with
+`"certificates": "trust-network"`, and one optional file, `data/.ca-bundle.pem`; both begin with a dot, so
+neither travels. The launcher offers the switch in a yes/no dialog the first time a GitHub call dies on it;
+`datasync.py` reads the same setting because the launcher runs it as its own process; an app should read it
+too for its own outbound calls (`datasync.ssl_context()`). This was the one change made to `launcher.py` and
+`datasync.py` after they were declared closed, because the only other route was a certificate export and a
+Windows environment variable. Tested in the last section of `test_system.py`.
+
 ## What is proven, and what is not
 
 Tested for real, end to end, against a stub GitHub — the launcher finding a version, replacing itself and

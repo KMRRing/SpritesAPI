@@ -128,9 +128,9 @@ names this when it happens and offers two ways out, both per device, neither of 
   The same file, pointed at by a user environment variable `SSL_CERT_FILE`, makes every Python on the
   machine trust it — including the launcher.
 
-The launcher's own GitHub calls (finding the release, syncing on start and close) are outside the app's
-reach: on such a laptop, run **Start-Offline.bat** with the release zip in Downloads, and press **Sync** on
-the page, which goes out through the app's setting.
+The launcher reads the same setting, and offers the switch itself the first time a GitHub call dies on the
+certificate — a yes/no dialog, then it carries on: token kept, release downloaded, data synced. `datasync`
+reads it too, so the sync on start and close goes out the same way. One switch, three readers, one device.
 
 ## The rules
 
