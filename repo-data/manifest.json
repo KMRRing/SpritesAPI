@@ -2,12 +2,60 @@
  "version": 1,
  "files": {
   "devices.json": {
-   "sha256": "2b9859f3c18be8a7b453e2de16c51434afcbc89f2c03e069231800e0fad053aa",
-   "updated_at": "2026-09-06T13:03:58",
-   "device": "SurfaceK",
-   "bytes": 115
+   "sha256": "0b788cebdd2bdc37332b83a258d7abc97955e30ef3e1057bc3f91c2d77a42e50",
+   "updated_at": "2026-09-06T16:25:53",
+   "device": "Kirby_PC",
+   "bytes": 229
+  },
+  "sprites/s20260906-032316586-mddhfhw6.json": {
+   "sha256": "85c31c7b8ac2d71074c04c50f276cde831a049be03e7f298e6a3acb97c17d187",
+   "updated_at": "2026-09-06T16:25:55",
+   "device": "Kirby_PC",
+   "bytes": 6934
+  },
+  "sprites/s20260906-032332755-6yniade5.json": {
+   "sha256": "b095b4df742977e4f8e67bbf84db86f7c59e5c848cef948635217d546d4d3dc4",
+   "updated_at": "2026-09-06T16:25:56",
+   "device": "Kirby_PC",
+   "bytes": 8103
+  },
+  "sprites/s20260906-032345407-aecwxtjv.json": {
+   "sha256": "1ee384e900df4fe18db7126309d3b6b91f1af92c881683b2b7f81a8809eb6a60",
+   "updated_at": "2026-09-06T16:25:58",
+   "device": "Kirby_PC",
+   "bytes": 7401
+  },
+  "sprites/s20260906-032403300-ij5hflys.json": {
+   "sha256": "571f23ef468a9d274d605836aef157b3467e81063a8d7f746f2a9400836c39fe",
+   "updated_at": "2026-09-06T16:25:59",
+   "device": "Kirby_PC",
+   "bytes": 7439
+  },
+  "sprites/s20260906-142032302-ot2bf6zo.json": {
+   "sha256": "4ab1d1ba364b4e11af2d29ac576b30387229fb75718370301e281938a88719c5",
+   "updated_at": "2026-09-06T16:26:01",
+   "device": "Kirby_PC",
+   "bytes": 8561
+  },
+  "sprites/s20260906-142051608-edntqvyj.json": {
+   "sha256": "304fee6707956a3a16ae9b9b5621bb84fe3d557262c367311513366ca864ff71",
+   "updated_at": "2026-09-06T16:26:02",
+   "device": "Kirby_PC",
+   "bytes": 10024
+  },
+  "sprites/s20260906-142108945-bhk7slhq.json": {
+   "sha256": "2be7741a7311b8f63519cd098883991156f502291d38be73b1eab12dbf631271",
+   "updated_at": "2026-09-06T16:26:04",
+   "device": "Kirby_PC",
+   "bytes": 8947
+  },
+  "sprites/s20260906-142127539-n6htfdy6.json": {
+   "sha256": "0a9e2bcbc325522ce3f2980e7d134691e5d19c82ef05ea42f94987c271914adc",
+   "updated_at": "2026-09-06T16:26:06",
+   "device": "Kirby_PC",
+   "bytes": 7650
   }
  },
- "generated": "2026-09-06T13:03:58",
- "device": "SurfaceK"
+ "generated": "2026-09-06T16:26:06",
+ "device": "Kirby_PC"
 }
