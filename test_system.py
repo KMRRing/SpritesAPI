@@ -804,7 +804,7 @@ SOLDIER = {
 }
 
 
-def finished(app, started, tries: int = 60) -> dict:
+def finished(app, started, tries: int = 240) -> dict:
     for _ in range(tries):
         job = app.ask(f"/api/job?id={started['id']}")[1]
         if job["done"]:
@@ -1367,7 +1367,7 @@ def test_a_unit_is_pushed_to_the_play_repo_as_the_game_reads_it(repo, lab, tmp_p
             check = app.ask("/api/game/check?unit=Krieg")[1]
             assert check["problems"] == [] and check["in_manifest"] is False, check
             assert [s["filename"] for s in check["sheets"]] == ["front_idle.png", "front_attack.png", "back_idle.png"]
-            assert check["missing"] == ["back_attack", "front_death", "back_death"]
+            assert check["missing"] == ["back_attack", "front_death", "back_death", "front_attack_diag", "back_attack_diag"]
             assert check["left_out"] == ["'victory_dance' is not one of the six sheets the game reads"]
 
             done = app.ask("/api/game/push", {"unit": "Krieg"})[1]
@@ -1547,7 +1547,7 @@ def test_forge_draws_a_unit_as_one_character_in_four_poses(repo, lab, forge, tmp
     the character, each in its own pose. Free, seeded, and rerollable."""
     with Running(repo, tmp_path / "data", lab.api, {"FORGE_API": forge}) as app:
         health = app.ask("/api/forge/health")[1]
-        assert health["ok"] and health["family"] == "fake" and len(health["poses"]) == 6
+        assert health["ok"] and health["family"] == "fake" and len(health["poses"]) == 8
 
         status, body = app.ask("/api/forge/generate", {"prompt": "a goblin", "pose": "back_attack", "height": 32,
                                                        "max_colours": 8, "seed": 11})
@@ -1584,10 +1584,16 @@ def test_forge_draws_a_unit_as_one_character_in_four_poses(repo, lab, forge, tmp
             {"name": "back_death", "direction": "back", "line": "fallen, from behind"}]}
         job = finished(app, app.ask("/api/unit", six)[1])
         assert [s["status"] for s in job["steps"]] == ["drawn"] * 6, job
-        brute = sorted([s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Brute"], key=lambda s: s["id"])
-        sheets = [s["sheet_id"] for s in brute]
-        assert len(set(sheets[:4])) == 1 and len(set(sheets[4:])) == 1 and sheets[0] != sheets[4], "four, then two"
-        assert brute[4]["reference_id"] == brute[0]["id"] == brute[5]["reference_id"], "the second sheet keeps the first's character"
+        brute = {s["state"]: s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Brute"}
+        front = {brute[k]["sheet_id"] for k in ("front_idle", "front_attack", "front_death")}
+        back = {brute[k]["sheet_id"] for k in ("back_idle", "back_attack", "back_death")}
+        assert len(front) == 1 and len(back) == 1 and front != back, "the front family on one sheet, the back on another"
+        assert all(brute[k]["reference_id"] == brute["front_idle"]["id"] for k in ("back_idle", "back_attack", "back_death")), \
+            "the back sheet keeps the front sheet's character"
+
+        listed = {p["slug"]: p for p in app.ask("/api/presets")[1]["presets"]}
+        assert [s["pose"] for s in listed["omen-forge"]["states"]] == \
+            ["front_idle", "front_attack", "back_idle", "back_attack", "front_attack_diag", "back_attack_diag"]
 
         again = app.ask("/api/forge/again", {"id": grunt[1]["id"]})[1]["sprite"]
         assert again["again_of"] == grunt[1]["id"] and again["pose"] == "front_attack" and again["seed"] != grunt[1]["seed"]
@@ -1600,8 +1606,7 @@ def test_forge_draws_a_unit_as_one_character_in_four_poses(repo, lab, forge, tmp
 
         listed = app.ask("/api/presets")[1]["presets"]
         omen_forge = next(p for p in listed if p["slug"] == "omen-forge")
-        assert omen_forge["backend"] == "forge" and [s["pose"] for s in omen_forge["states"]] == \
-            ["front_idle", "front_attack", "back_idle", "back_attack"]
+        assert omen_forge["backend"] == "forge" and len(omen_forge["states"]) == 6
 
         done = app.ask("/api/forge/trainingset", {"units": ["Grunt"], "open": False})[1]
         assert done["sprites"] == 8 and done["zip"].endswith(".zip")

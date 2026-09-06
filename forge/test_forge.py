@@ -23,8 +23,14 @@ from pngio import png_decode, png_encode  # noqa: E402
 
 
 # --------------------------------------------------------------------------------- poses
-def test_the_six_poses_are_the_six_sheets_and_back_views_have_no_face():
-    assert list(poses.POSES) == ["front_idle", "front_attack", "front_death", "back_idle", "back_attack", "back_death"]
+def test_the_poses_are_the_game_sheets_and_back_views_have_no_face():
+    assert list(poses.POSES) == ["front_idle", "front_attack", "front_attack_diag", "front_death",
+                                 "back_idle", "back_attack", "back_attack_diag", "back_death"]
+    diag = poses.POSES["front_attack_diag"]
+    assert diag["r_ear"] is None and diag["nose"][0] > 0.5, "three-quarter view: the far ear hidden, the nose toward the turn"
+    assert poses.POSES["back_attack_diag"]["l_wrist"] is not None and poses.POSES["back_attack_diag"]["nose"] is None
+    assert poses.POSES["back_attack_diag"]["r_wrist"][0] > 0.8, "turned away, still lunging toward the viewer's right"
+    assert poses.pose_for("front_attack_side") is poses.POSES["front_attack_diag"]
     back = poses.POSES["back_idle"]
     assert all(back[k] is None for k in poses.FACE), "no face from behind"
     front = poses.POSES["front_idle"]
@@ -266,5 +272,9 @@ def test_a_sheet_draws_the_poses_together_and_splits_them(forge):
     assert len({c["id"] for c in made["cells"]}) == 4
     two = call(f"{forge}/sheet", {"prompt": "a red knight", "height": 24, "poses": ["front_idle", "back_idle"]})[2]
     assert two["canvas"] == [256, 128] and len(two["cells"]) == 2, "two side by side on a wide canvas"
+    three = call(f"{forge}/sheet", {"prompt": "a red knight", "height": 24,
+                                    "poses": ["front_idle", "front_attack", "front_attack_diag"]})[2]
+    w, h = three["canvas"]
+    assert abs(w - 3 * h) <= 3 and [c["pose"] for c in three["cells"]][2] == "front_attack_diag", "three in a row"
     assert call(f"{forge}/sheet", {"prompt": "x", "poses": ["front_idle"]})[0] == 400
     assert call(f"{forge}/sheet", {"prompt": "x", "poses": ["front_idle", "cartwheel"]})[0] == 400

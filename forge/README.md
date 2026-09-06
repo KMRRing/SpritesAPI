@@ -5,7 +5,7 @@ character, behind the same request shape SpriteLab has, with a cleanup pipeline 
 picture into a game sprite. Its reason to exist is the thing SpriteLab cannot do — one character, several
 stances — and, once a LoRA is trained on your approved sprites, a model that draws your game natively.
 
-    poses.py       six pose templates (the six sheets the game reads), drawn as OpenPose skeletons
+    poses.py       eight pose templates — the game's six plus a three-quarter attack front and back — as OpenPose skeletons
     cleanup.py     chroma key, crop, box-filter downscale, median-cut palette, outline — standard library
     pipeline.py    the model: Diffusion (diffusers) and Fake (for everything that is not a GPU)
     server.py      the HTTP service, port 5040
@@ -57,8 +57,14 @@ that runs out of memory is retried at a smaller canvas before it is given up.
 `/sheet` takes two to four poses and draws them in one image — two side by side, three or four in a grid —
 each in its own cell with its own skeleton, then splits and cleans them. The model invents the character
 once, so what the figures share, they share: the back does not contradict the front, the attack matches
-the idle. This is how SpritesAPI draws a Forge unit: the first four states on one sheet, any further states
-on a second sheet with the first sheet's first state as the reference. Rerolling a sheet redraws all of
+the idle. This is how SpritesAPI draws a Forge unit: up to four states on one sheet; a larger unit is split by
+facing — the front-facing states on one sheet, the back-facing ones on another drawn against the front
+sheet's first state — so an attack is always on the same sheet as its idle, and the back agrees with the
+front through the reference. Three on a sheet go in a row on a wide canvas, four in a grid.
+
+The two three-quarter attacks (`front_attack_diag`, `back_attack_diag`) are turned toward the viewer's
+right; the game mirrors them for the left. Its loader reads six fixed sheet names today, so those two need
+adding on the game's side before they show on the board. Rerolling a sheet redraws all of
 its states together, so they stay consistent with each other. A figure that reached its cell's edge is
 flagged (`touched_edge`), since it may have been clipped; the skeletons sit inside their cells with a
 margin to make that rare.

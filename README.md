@@ -62,8 +62,10 @@ IP-Adapter for the character, running as its own service on a machine with a GPU
 with its own README. It exists for the thing SpriteLab cannot do: one character in several stances. A Forge
 unit draws its states *together*: up to four on one canvas, each in its own pose (the six the game reads, as
 skeletons the model is made to follow), so the model invents the character once and the views agree — the
-back does not contradict the front, the attack matches the idle. Further states go on a second sheet with
-the first sheet's first state as the reference. **Reroll the sheet** redraws them together again.
+back does not contradict the front, the attack matches the idle. A larger unit is split by facing: the front-facing states on one sheet, the back-facing on another drawn
+against the front sheet's first state. **Omen (Forge)** has six states — idle, attack and a three-quarter
+attack, front and back; the game mirrors the three-quarter ones for the left, once its loader knows the
+two names. **Reroll the sheet** redraws a sheet's states together again.
 Drawing is free and seeded, so **Reroll** on any Forge sprite tries the same words, pose and character
 again with a new seed. **Training set** under View writes your sprites with their captions as the zip
 Forge's trainer eats, so the model can learn your game's style from your approved sprites.

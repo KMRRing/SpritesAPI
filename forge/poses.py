@@ -63,6 +63,22 @@ FRONT_DEATH = _front(
 )
 
 
+# Three-quarter view, turned toward the viewer's right, lunging that way: shoulders and hips foreshortened,
+# the nose shifted to the facing side, the far ear out of sight. The game mirrors it for the left.
+FRONT_ATTACK_DIAG = _front(
+    nose=(0.54, 0.16), neck=(0.51, 0.26), r_eye=(0.515, 0.15), l_eye=(0.555, 0.15), r_ear=None, l_ear=(0.575, 0.16),
+    r_shoulder=(0.42, 0.28), r_elbow=(0.36, 0.40), r_wrist=(0.40, 0.50),         # the far arm, tucked
+    l_shoulder=(0.60, 0.27), l_elbow=(0.72, 0.33), l_wrist=(0.86, 0.36),         # the near arm, out and forward
+    r_hip=(0.46, 0.55), r_knee=(0.40, 0.72), r_ankle=(0.38, 0.90),
+    l_hip=(0.57, 0.55), l_knee=(0.66, 0.71), l_ankle=(0.74, 0.88),               # the lunging leg
+)
+
+
+def mirror_x(pose: dict) -> dict:
+    """The same pose facing the other way: x reflected, left and right kept as they are."""
+    return {k: ((round(1 - v[0], 3), v[1]) if v else None) for k, v in pose.items()}
+
+
 def back_of(pose: dict) -> dict:
     """The same body seen from behind: no face, sides swapped."""
     out = {}
@@ -79,9 +95,11 @@ def back_of(pose: dict) -> dict:
 POSES = {
     "front_idle": FRONT_IDLE,
     "front_attack": FRONT_ATTACK,
+    "front_attack_diag": FRONT_ATTACK_DIAG,
     "front_death": FRONT_DEATH,
     "back_idle": back_of(FRONT_IDLE),
     "back_attack": back_of(FRONT_ATTACK),
+    "back_attack_diag": mirror_x(back_of(FRONT_ATTACK_DIAG)),  # turned away, still toward the viewer's right
     "back_death": back_of(FRONT_DEATH),
 }
 
@@ -96,7 +114,10 @@ def pose_for(state: str) -> dict | None:
                                   ("idle", ("idle", "stand", "ready"))) if any(w in low for w in words)]
     if not facings and not actions:
         return None                                            # nothing in the name says what it is
-    return POSES.get(f"{facings[0] if facings else 'front'}_{actions[0] if actions else 'idle'}")
+    action = actions[0] if actions else "idle"
+    if action == "attack" and any(w in low for w in ("diag", "side", "quarter", "angle")):
+        action = "attack_diag"
+    return POSES.get(f"{facings[0] if facings else 'front'}_{action}")
 
 
 # --------------------------------------------------------------------------------- drawing
@@ -164,13 +185,16 @@ def from_json(doc: dict) -> dict:
 
 # --------------------------------------------------------------------------------- several on one canvas
 def layout(count: int, size: int) -> tuple:
-    """(width, height, cells) for `count` figures drawn together: two side by side on a wide canvas, three
-    or four in a 2×2 grid. Each cell is (x, y, w, h). Dimensions stay multiples of 64 for the model."""
+    """(width, height, cells) for `count` figures drawn together: two or three side by side on a wide
+    canvas, four in a 2×2 grid. Each cell is (x, y, w, h). Dimensions stay multiples of 64 for the model."""
     if count <= 1:
         return size, size, [(0, 0, size, size)]
     if count == 2:
         w, h = size, size // 2
         return w, h, [(0, 0, w // 2, h), (w // 2, 0, w // 2, h)]
+    if count == 3:                                             # a row, one floor line, the cells as big as 2x2's
+        cell = size // 2
+        return cell * 3, cell, [(0, 0, cell, cell), (cell, 0, cell, cell), (2 * cell, 0, cell, cell)]
     half = size // 2
     cells = [(0, 0, half, half), (half, 0, half, half), (0, half, half, half), (half, half, half, half)]
     return size, size, cells[:count]

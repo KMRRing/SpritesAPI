@@ -59,12 +59,13 @@ function say(text, kind) {
 }
 
 // ---------------------------------------------------------------- ribbons
-const POSE_NAMES = ["front_idle", "front_attack", "back_idle", "back_attack", "front_death", "back_death"];
+const POSE_NAMES = ["front_idle", "front_attack", "front_attack_diag", "back_idle", "back_attack", "back_attack_diag", "front_death", "back_death"];
 const poseFor = (name) => {
   const low = (name || "").toLowerCase();
   if (POSE_NAMES.includes(low)) return low;
   const facing = low.includes("back") ? "back" : "front";
-  const action = /attack|strike|swing|hit/.test(low) ? "attack" : /death|dead|die|down/.test(low) ? "death" : "idle";
+  let action = /attack|strike|swing|hit/.test(low) ? "attack" : /death|dead|die|down/.test(low) ? "death" : "idle";
+  if (action === "attack" && /diag|side|quarter|angle/.test(low)) action = "attack_diag";
   return `${facing}_${action}`;
 };
 
@@ -403,7 +404,7 @@ function paintComposer() {
   COST.textContent = each ? `${each} CR${drawn === "pack" ? " / grid" : ""}` : "";
 }
 
-const SHEET_ORDER = ["front_idle", "front_attack", "back_idle", "back_attack", "front_death", "back_death"];
+const SHEET_ORDER = ["front_idle", "front_attack", "front_attack_diag", "back_idle", "back_attack", "back_attack_diag", "front_death", "back_death"];
 const stateRank = (st) => { const i = SHEET_ORDER.indexOf(st || ""); return i < 0 ? 99 : i; };
 
 function matches(s, q) {

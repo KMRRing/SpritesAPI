@@ -314,7 +314,11 @@ def preset_path(slug: str) -> str:
 
 
 OMEN_FORGE = {**OMEN, "slug": "omen-forge", "name": "Omen (Forge)", "backend": "forge", "match_anchor": False,
-              "states": [{**s, "pose": s["name"]} for s in OMEN["states"]]}
+              "states": [{**s, "pose": s["name"]} for s in OMEN["states"]] + [
+                  {"name": "front_attack_diag", "direction": "angled", "pose": "front_attack_diag",
+                   "line": "Three-quarter view turned toward the viewer's right, lunging that way mid-thrust, sword arm extended."},
+                  {"name": "back_attack_diag", "direction": "angled", "pose": "back_attack_diag",
+                   "line": "Seen from behind and turned away to the viewer's right, three-quarter back view, lunging that way mid-thrust."}]}
 
 
 def presets() -> list:
@@ -595,7 +599,8 @@ def crop_record(record: dict) -> tuple:
 
 # --------------------------------------------------------------------------------- the play repository
 GAME = {"repo": "KMRRingQA/tlo-play", "branch": "gh-pages", "path": "sprites"}   # overridable per device
-GAME_SHEETS = ("front_idle", "front_attack", "back_idle", "back_attack", "front_death", "back_death")
+GAME_SHEETS = ("front_idle", "front_attack", "back_idle", "back_attack", "front_death", "back_death",
+               "front_attack_diag", "back_attack_diag")      # the last two need the game's loader to learn them
 GAME_FRAMES = (1, 2, 3, 4, 6, 8)
 GAME_TOKEN_FILE = os.path.join(frame.DATA, ".game-token")     # per device, never travels; GH_TOKEN if absent
 
@@ -896,7 +901,8 @@ def call(path: str, body: dict | None = None, method: str = "POST") -> tuple:
 
 
 # --------------------------------------------------------------------------------- Forge, the local service
-FORGE_POSES = ("front_idle", "front_attack", "back_idle", "back_attack", "front_death", "back_death")
+FORGE_POSES = ("front_idle", "front_attack", "front_attack_diag", "back_idle", "back_attack", "back_attack_diag",
+               "front_death", "back_death")
 
 
 FORGE_PORTS = [5040, 5041, 5047, 5140, 5540, 6040, 6540, 7040, 7540, 8040, 8540, 9040, 9540, 10040]
@@ -1162,6 +1168,8 @@ def frame_pose_for(state: str) -> str:
     facing = "back" if "back" in low else "front"
     action = "attack" if any(w in low for w in ("attack", "strike", "swing", "hit")) else \
         "death" if any(w in low for w in ("death", "dead", "die", "down")) else "idle"
+    if action == "attack" and any(w in low for w in ("diag", "side", "quarter", "angle")):
+        action = "attack_diag"
     return f"{facing}_{action}"
 
 
@@ -1199,6 +1207,23 @@ def forge_sheet(source: dict, prompt: str, states: list, reference: dict | None,
     return made
 
 
+def sheet_groups(states: list) -> list:
+    """Which states are drawn together. Up to four: all of them, one sheet. More: the front-facing ones on
+    one sheet and the back-facing ones on another (each chunked at four), the back sheet drawn against the
+    front sheet's first state — so an attack is on the same sheet as its idle, and the back agrees with
+    the front through the reference."""
+    if len(states) <= 4:
+        return [list(range(len(states)))]
+    front = [i for i, s in enumerate(states) if "back" not in (s.get("pose") or s["name"]).lower()]
+    back = [i for i, s in enumerate(states) if i not in front]
+    groups = []
+    for family in (front, back):
+        for start in range(0, len(family), 4):
+            if family[start:start + 4]:
+                groups.append(family[start:start + 4])
+    return groups
+
+
 def run_unit_forge(job_id: str, plan: dict) -> None:
     """The same run against Forge, in sheets: up to four states drawn together as one character, the
     first sheet's first state carried into any later sheet as the reference."""
@@ -1206,11 +1231,9 @@ def run_unit_forge(job_id: str, plan: dict) -> None:
     states = plan["states"]
     if len(states) >= 2 and not plan.get("one_by_one"):
         base_extra = {"unit": plan["unit"], "unit_prompt": plan["prompt"]}
-        for start in range(0, len(states), 4):
-            group = states[start:start + 4]
-            if len(group) == 1:                                # a lone last state: draw it alone against the reference
-                group = [group[0]]
-            indices = list(range(start, start + len(group)))
+        for indices in sheet_groups(states):
+            group = [states[i] for i in indices]
+            start = indices[0]
             with JOBS_LOCK:
                 for i in indices:
                     JOBS[job_id]["steps"][i]["status"] = "drawing"
