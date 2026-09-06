@@ -16,7 +16,12 @@ stances — and, once a LoRA is trained on your approved sprites, a model that d
 
 1. Python 3.10–3.12 from python.org (tick "Add python.exe to PATH"). An NVIDIA driver for a GPU with 8 GB
    or more (SDXL; 6 GB for the sd15 family). A Mac with Apple Silicon works, slowly.
-2. Double-click **Install-Forge.bat** (or .command). Several GB, once.
+2. Double-click **Install-Forge.bat** (or .command). Several GB, once. It looks for Python 3.12, 3.11 or
+   3.10 by itself — PyTorch has no wheels for newer ones, so a machine whose only Python is 3.13 or 3.14
+   needs 3.12 installed beside it (python.org, keep the "py launcher" ticked). On a laptop behind a proxy
+   that re-signs HTTPS it notices, and tells pip not to verify the package hosts — the same switch
+   SpritesAPI's launcher needed. `doctor.py check` says what it found without installing anything;
+   `doctor.py install-cpu` is for a machine with no NVIDIA GPU (slow, but the plumbing can be tried).
 3. Double-click **Start-Forge.bat**. The first start downloads the models, about 10 GB, once. When it says
    `Forge is at http://127.0.0.1:5040/api/v1`, it is up.
 4. In SpritesAPI, **Keys → Forge**: the address, then Test. Then the **Forge** ribbon.

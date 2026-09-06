@@ -176,3 +176,14 @@ def test_a_reference_image_carries_the_character_across_poses(forge):
 def test_the_prompt_asks_for_a_keyable_background():
     text = pipeline.prompt_for("a knight", "thick outline")
     assert text.startswith("pixel art sprite of a knight") and "green background" in text and "thick outline" in text
+
+
+
+# --------------------------------------------------------------------------------- the installer's reasoning
+def test_the_installer_knows_which_pythons_torch_supports_and_what_a_proxy_looks_like():
+    import doctor
+    assert doctor.python_ok((3, 12)) == "" and doctor.python_ok((3, 10)) == ""
+    assert "3.14" in doctor.python_ok((3, 14)) and "3.12" in doctor.python_ok((3, 14))
+    assert "3.9" in doctor.python_ok((3, 9))
+    reachable, trust, _ = doctor.probe("https://127.0.0.1:9/whl/torch/", timeout=2)
+    assert (reachable, trust) == (False, False), "a dead address is not a proxy"
