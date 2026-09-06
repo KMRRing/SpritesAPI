@@ -1,0 +1,130 @@
+{
+ "anchor": true,
+ "app_version": "v0.29",
+ "batch": "j20260907-013236298-2d6gbyre",
+ "cost": 6,
+ "created_at": "2026-09-07T01:32:55",
+ "cropped": true,
+ "cropped_at": "2026-09-07T01:36:06",
+ "device": "Kirby_PC",
+ "facing": "S",
+ "height": 128,
+ "id": "s20260907-013255098-xavtxtqx",
+ "image_b64": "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",
+ "mode": "rotation",
+ "prompt": "A rank-and-file imperial foot soldier of a grim medieval legion. Weathered iron helmet with a nasal guard, mail hauberk over a faded crimson tabard, round wooden shield strapped to the left arm, short arming sword in the right hand. Stocky, grounded stance, feet planted. Muted steel-grey and oxblood; no heroic ornament, a disciplined common trooper who has marched a long way. Lunging forward mid-thrust, sword arm extended, shield swung wide.",
+ "rotation_id": "bef882cb9c954fd2b6e7e0211f4fa1a2",
+ "settings": {
+  "detail": 2,
+  "directions": 8,
+  "facing": "S",
+  "height": 128,
+  "max_colours": 24,
+  "outline_thickness": 1,
+  "prompt": "A rank-and-file imperial foot soldier of a grim medieval legion. Weathered iron helmet with a nasal guard, mail hauberk over a faded crimson tabard, round wooden shield strapped to the left arm, short arming sword in the right hand. Stocky, grounded stance, feet planted. Muted steel-grey and oxblood; no heroic ornament, a disciplined common trooper who has marched a long way. Lunging forward mid-thrust, sword arm extended, shield swung wide.",
+  "quality": "epic",
+  "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+ },
+ "spritelab_id": "bef882cb9c954fd2b6e7e0211f4fa1a2",
+ "state": "front_attack",
+ "state_direction": "front",
+ "state_line": "Lunging forward mid-thrust, sword arm extended, shield swung wide.",
+ "unit": "Soldier",
+ "unit_prompt": "A rank-and-file imperial foot soldier of a grim medieval legion. Weathered iron helmet with a nasal guard, mail hauberk over a faded crimson tabard, round wooden shield strapped to the left arm, short arming sword in the right hand. Stocky, grounded stance, feet planted. Muted steel-grey and oxblood; no heroic ornament, a disciplined common trooper who has marched a long way.",
+ "variants_plan": {
+  "prompt": "A rank-and-file imperial foot soldier of a grim medieval legion. Weathered iron helmet with a nasal guard, mail hauberk over a faded crimson tabard, round wooden shield strapped to the left arm, short arming sword in the right hand. Stocky, grounded stance, feet planted. Muted steel-grey and oxblood; no heroic ornament, a disciplined common trooper who has marched a long way.",
+  "quality": "epic",
+  "shared": {
+   "detail": 2,
+   "height": 128,
+   "isometric": null,
+   "max_colours": 24,
+   "outline_thickness": 1,
+   "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+  },
+  "states": [
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "Lunging forward mid-thrust, sword arm extended, shield swung wide.",
+    "name": "front_attack",
+    "pose": "front_attack",
+    "source": "rotate:S"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "front_attack_diag",
+    "pose": "front_attack_diag",
+    "source": "rotate:SW"
+   },
+   {
+    "direction": "left",
+    "instruction": "",
+    "line": "",
+    "name": "attack_W",
+    "pose": "front_attack",
+    "source": "rotate:W"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "back_attack_diag",
+    "pose": "back_attack_diag",
+    "source": "rotate:NW"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "",
+    "name": "back_attack",
+    "pose": "back_attack",
+    "source": "rotate:N"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NE",
+    "pose": "front_attack",
+    "source": "rotate:NE"
+   },
+   {
+    "direction": "right",
+    "instruction": "",
+    "line": "",
+    "name": "attack_E",
+    "pose": "front_attack",
+    "source": "rotate:E"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SE",
+    "pose": "front_attack",
+    "source": "rotate:SE"
+   },
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "Standing at the ready, facing the viewer, shield up, sword lowered, feet planted.",
+    "name": "front_idle",
+    "pose": "front_idle",
+    "source": "front_attack"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "Seen from directly behind, standing at the ready, shield and sword lowered, tabard and helmet visible from the rear.",
+    "name": "back_idle",
+    "pose": "back_idle",
+    "source": "back_attack"
+   }
+  ]
+ },
+ "version": 1,
+ "width": 128
+}
