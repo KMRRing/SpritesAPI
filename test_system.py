@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import base64
 import http.server
+import http.client
 import io
 import json
 import os
@@ -271,8 +272,11 @@ def test_the_app_keeps_its_data_outside_the_code(repo, tmp_path):
         else:
             raise AssertionError("the app never answered")
         assert state["data"] == str(data) and "solo" in state["devices"]
-        urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{port}/api/quit", method="POST",
-                                                      data=b"{}"), timeout=5)
+        try:
+            urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{port}/api/quit", method="POST",
+                                                          data=b"{}"), timeout=5)
+        except (urllib.error.URLError, ConnectionError, http.client.RemoteDisconnected):
+            pass                                               # the app may close the socket before it answers
     finally:
         proc.terminate()
     assert (data / "devices.json").exists(), "the only file it writes lands in the data folder"
