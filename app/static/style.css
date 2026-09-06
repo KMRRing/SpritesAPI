@@ -226,6 +226,8 @@ button[disabled], .primary[disabled] { opacity: .5; cursor: default; }
 .seedin { width: 120px; }
 .ribbon[data-ribbon="forge"].on { color: #8fd3ff; border-bottom-color: #8fd3ff; }
 
+.plan { margin: 0; padding: 8px; font-size: 12.5px; line-height: 1.5; color: var(--text); border: 1px solid var(--gold); background: var(--raised); }
+.plan b { color: var(--gold); }
 .progress { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; }
 .step {
   display: flex; justify-content: space-between; gap: 8px;

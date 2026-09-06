@@ -75,12 +75,19 @@ OMEN = {
                  "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, "
                                 "readable at small size"},
     "anchor_quality": "mythic", "match_anchor": True,
+    "anchor_quality": "epic",
     "states": [
+        # one /rotate: the attack, drawn once, in all eight facings — every facing is a state of its own
         {"name": "front_attack", "direction": "front", "source": "rotate:S",
          "line": "Lunging forward mid-thrust, sword arm extended, shield swung wide."},
-        {"name": "back_attack", "direction": "back", "source": "rotate:N", "line": ""},
         {"name": "front_attack_diag", "direction": "angled", "source": "rotate:SW", "line": ""},
+        {"name": "attack_W", "direction": "left", "source": "rotate:W", "line": ""},
         {"name": "back_attack_diag", "direction": "angled", "source": "rotate:NW", "line": ""},
+        {"name": "back_attack", "direction": "back", "source": "rotate:N", "line": ""},
+        {"name": "attack_NE", "direction": "angled", "source": "rotate:NE", "line": ""},
+        {"name": "attack_E", "direction": "right", "source": "rotate:E", "line": ""},
+        {"name": "attack_SE", "direction": "angled", "source": "rotate:SE", "line": ""},
+        # two /merge: the idles, transformed from the front and the back attack
         {"name": "front_idle", "direction": "front", "source": "front_attack",
          "line": "Standing at the ready, facing the viewer, shield up, sword lowered."},
         {"name": "back_idle", "direction": "back", "source": "back_attack",
@@ -316,8 +323,9 @@ def preset_path(slug: str) -> str:
 
 
 OMEN_FORGE = {**OMEN, "slug": "omen-forge", "name": "Omen (Forge)", "backend": "forge", "match_anchor": False,
-              "flow": "poses", "states": [{**s, "pose": s["name"], "source": "",
-                                           "line": s["line"] or f"{s['name'].replace('_', ' ')}."} for s in OMEN["states"]]}
+              "anchor_quality": "mythic", "flow": "poses",
+              "states": [{**s, "pose": s["name"], "source": "", "line": s["line"] or f"{s['name'].replace('_', ' ')}."}
+                         for s in OMEN["states"] if not s["name"].startswith("attack_")]}
 
 
 def presets() -> list:

@@ -344,8 +344,11 @@ function runExtract() {
     const rank = (st) => (isRotation(st) || st === anchorRow ? 0 : 1) * 1000 + (order.indexOf(st.name) < 0 ? 999 : order.indexOf(st.name));
     setStateRows([...kept, ...pasted].sort((a, b) => rank(a) - rank(b)));
   }
-  $("#extractsays").textContent = `${got.prompt ? "Description" : "No description"}, ${got.states.length} state${got.states.length === 1 ? "" : "s"}`
-    + `${got.unit ? `, unit “${got.unit}”` : ""}. Check the facings, name the unit, draw.`;
+  const now = stateRows();
+  const rot = now.filter((r) => (r.source || "").startsWith("rotate:")).length;
+  const mer = now.filter((r) => r.source && !r.source.startsWith("rotate:")).length;
+  $("#extractsays").textContent = `${got.prompt ? "Description" : "No description"} and ${got.states.length} line${got.states.length === 1 ? "" : "s"} read`
+    + `${got.unit ? ` for “${got.unit}”` : ""}${rot ? ` → ${rot} attack facings from one rotation, ${mer} idle${mer === 1 ? "" : "s"} merged from them` : ""}. Draw when ready.`;
   paintComposer();
 }
 
@@ -446,14 +449,25 @@ function paintComposer() {
     if (rotated.length) {
       const eight = rotated.some((r) => r.source.length === 9);          // "rotate:SW" — a diagonal
       const rotateCost = (eight ? { epic: 6, mythic: 16 } : { epic: 4, mythic: 12 })[q];
+      const mergeEach = q === "epic" ? 2 : 6;
       const versions = +$("#versions").value || 1;
       const worded = all.filter((r) => !r.source).length;
+      const merged = all.filter((r) => r.source && !r.source.startsWith("rotate:"));
       DRAW_LABEL.textContent = versions > 1 ? `Draw ${versions} rotations` : "Draw the rotation";
       COST.textContent = `${rotateCost * versions + worded} CR`;
-      $("#anchorhint").textContent = `one /rotate, ${eight ? 8 : 4} facings of the attack — then Create variants: ${derived} × ${q === "epic" ? 2 : 6} CR`;
+      $("#anchorhint").textContent = `quality of the whole unit`;
+      $("#stateshint").textContent = `States — the front_attack line goes into the rotation with the description; the idle lines are the merge instructions`;
+      $("#planline").hidden = false;
+      $("#planline").innerHTML = `<b>Step 1 · Draw the rotation</b> — one /rotate, ${rotated.length} attack facings drawn at once: `
+        + `${rotated.map((r) => `${esc(r.name)} (${esc(r.source.slice(7))})`).join(", ")} — <b>${rotateCost} CR</b>${versions > 1 ? ` × ${versions}` : ""}.<br>`
+        + `<b>Step 2 · Create variants</b> on the version you keep — ${merged.length} /merge: `
+        + `${merged.map((r) => `${esc(r.name)} from ${esc(r.source)}`).join(", ")} — <b>${mergeEach * merged.length} CR</b>.<br>`
+        + `<b>${rotated.length + merged.length} sprites, ${rotateCost * versions + worded + mergeEach * merged.length} CR at ${q}.</b>`;
       $("#facingnote").textContent = "";
       return;
     }
+    $("#planline").hidden = true;
+    $("#stateshint").textContent = "States — each line is appended to the description above";
     if (derived) {
       const versions = +$("#versions").value || 1;
       const drawnNow = rows - derived;
@@ -464,6 +478,7 @@ function paintComposer() {
       return;
     }
     $("#anchorhint").textContent = "the first state, which the rest are matched to";
+    $("#planline").hidden = true;
     DRAW_LABEL.textContent = "Draw the unit";
     COST.textContent = rows ? `${anchorCost + Math.max(0, rows - 1)} CR` : "";
     $("#facingnote").textContent = matched || rows > 1
