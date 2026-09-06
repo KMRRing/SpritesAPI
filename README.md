@@ -94,7 +94,8 @@ the service's address goes, with a Test that asks it what it has loaded.
 ## The page
 
 Three ribbons. **SpriteLab** has five tabs — sprite, micro, pack, unit, and **preset**: a preset is everything a
-tab holds except the words, saved under a name from any of the other four with **Save to presets**, and it
+tab holds except the words, saved under a name from any of the other four with **Save to presets** (a saved
+preset never replaces a built-in: one saved as "Omen" lists as "Omen (saved)" beside it), and it
 travels, so it is on every device. **Omen** is built in: the unit shape the game asked for, four states,
 128 px, shading 2, 24 colours, 1 px outline, the style line, matched to the army anchor once there is one —
 type the unit's name and its description, press Draw. **View** is the gallery: units as downloadable zips,
@@ -112,7 +113,10 @@ state as `* front_idle — "…"` — and **Extract** fills the description and 
 on the shape, not on any particular state names, so a new name gets its facing from the name itself and a
 name the form already has keeps its facing.
 
-**View** is one row per unit, states in the game's order, with a search box and a unit list down the left;
+**View** is one row per unit and, inside it, one row per *version* — every run of a unit is a version,
+labelled 1, 2, 3 in the order they were made, the variants belonging to the version they came from, each
+with its own zip and → game when there is more than one — states in the game's order, with a search box and
+a unit list down the left;
 sprites without a unit sit under *Other*. Tap a sprite for the sheet; **Edit** opens the pixel editor.
 
 ## The editor
