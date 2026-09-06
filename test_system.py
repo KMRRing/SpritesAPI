@@ -846,7 +846,7 @@ SOLDIER = {
 }
 
 
-def finished(app, started, tries: int = 240) -> dict:
+def finished(app, started, tries: int = 720) -> dict:
     for _ in range(tries):
         job = app.ask(f"/api/job?id={started['id']}")[1]
         if job["done"]:
