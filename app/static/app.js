@@ -319,7 +319,8 @@ function extract(text) {
     const m = l.match(stateLine);
     const single = m && /_/.test(m[1]) && !/\s/.test(m[1]);         // front_idle, not a sentence's first word
     if (m && m[1].length <= 40 && (headed ? below : (single || /^[-*•]/.test(l)))) {
-      const rawName = m[1].trim().replace(/\s+/g, "_").toLowerCase();
+      const rawName = m[1].trim().replace(/\s+/g, "_").toLowerCase()
+        .replace(/^attack_(s|n|e|w|sw|se|nw|ne)$/, (_, d) => `attack_${d.toUpperCase()}`);   // compass suffixes keep their case
       states.push({ name: OLD_NAMES[rawName] || rawName, line: m[2].trim() });
       continue;
     }

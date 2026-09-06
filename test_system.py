@@ -1263,6 +1263,7 @@ def test_the_page_boots_and_lists_what_is_on_disk(repo, lab, tmp_path):
                                            "attack_E<-rotate:E", "attack_SE<-rotate:SE",
                                            "front_idle<-attack_S", "back_idle<-attack_N"], report["rotation_rows"]
         assert report["rotation_draw"].startswith("Draw the rotation"), report["rotation_draw"]
+        assert len(report["rotation_rows"]) == 10, "a pasted attack_S lands on the attack_S row, not beside it"
         assert not report["under"]["draw_disabled"] and "/ 500" in report["under"]["count"], report["under"]
 
 

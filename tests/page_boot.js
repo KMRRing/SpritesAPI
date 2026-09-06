@@ -109,7 +109,7 @@ process.on("unhandledRejection", (e) => { console.log(JSON.stringify({ errors: [
     click(".ribbon[data-ribbon='spritelab']"); await settle();
     click(".mode[data-mode='preset']"); await settle();
     $("#presetpick").value = "omen"; $("#presetpick").dispatchEvent(new window.Event("change")); await settle();
-    $("#pastebox").value = "Unit: Grunt\nBase description:\nA goblin grunt.\nPer state:\nfront_attack — \"swinging low\"\nfront_idle — \"standing\"\nback_idle — \"standing, from behind\"\n";
+    $("#pastebox").value = "Unit: Grunt\nBase description:\nA goblin grunt.\nPer state:\nattack_S — \"swinging low\"\nfront_idle — \"standing\"\nback_idle — \"standing, from behind\"\n";
     click("#extract"); await settle();
     walk.rotation_rows = [...window.document.querySelectorAll(".staterow")].map((r) => `${r.querySelector(".sname").value}<-${r.querySelector(".ssource").value}`);
     walk.rotation_draw = text("#draw");
