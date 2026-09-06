@@ -35,16 +35,65 @@ NEGATIVE = ("blurry, photo, photograph, realistic, 3d render, gradient, shadow o
             "frame, multiple characters, duplicate, deformed, extra limbs")
 
 
+LIMIT = 75                                                     # CLIP reads 77 tokens; two are its own markers
+
+
+def count_tokens(text: str, tokenizer=None) -> int:
+    if tokenizer is not None:
+        try:
+            return len(tokenizer(text, add_special_tokens=False).input_ids)
+        except Exception:                                      # noqa: BLE001
+            pass
+    return max(1, len(text) // 4 + text.count(",") // 2)     # near enough without a tokenizer
+
+
+def fit(pieces: list, limit: int, tokenizer=None) -> tuple:
+    """Take pieces in order while they fit under `limit` tokens. Returns (kept, rest)."""
+    kept, used = [], 0
+    for i, piece in enumerate(pieces):
+        n = count_tokens(piece + ",", tokenizer)
+        if used + n > limit:
+            return kept, pieces[i:]
+        kept.append(piece)
+        used += n
+    return kept, []
+
+
+def sentences(text: str) -> list:
+    """A description split where it can be cut: at sentence ends, then at semicolons."""
+    out = []
+    for chunk in text.replace(";", ".").split("."):
+        chunk = chunk.strip()
+        if chunk:
+            out.append(chunk)
+    return out
+
+
+def prompts_for(prompt: str, style_notes: str = "", count: int = 1, tokenizer=None) -> tuple:
+    """(prompt, prompt_2): what the two text encoders are told.
+
+    CLIP reads 77 tokens and drops the rest — so the structure comes first (what kind of picture, how many
+    figures, the flat magenta the cleanup keys out), then as much of the description as fits, cut at a
+    sentence. SDXL's second encoder gets its own 77: the rest of the description and the style line, with
+    the structure repeated in brief. One encoder or two, every word is read by something."""
+    if count > 1:
+        head = (f"pixel art character sheet, the same single character drawn {count} times in {count} poses, "
+                f"figures apart on a flat magenta background")
+    else:
+        head = "pixel art sprite of one character, full body, centered, on a flat magenta background"
+    parts = sentences(prompt)
+    kept, rest = fit(parts, LIMIT - count_tokens(head, tokenizer) - 2, tokenizer)
+    first = ", ".join([head] + kept)
+    tail = "flat magenta background, no shadow, pixel art"
+    second_parts = rest + ([style_notes.strip()] if style_notes.strip() else [])
+    kept2, _ = fit(second_parts, LIMIT - count_tokens(tail, tokenizer) - 2, tokenizer)
+    second = ", ".join(kept2 + [tail])
+    return first, second
+
+
 def prompt_for(prompt: str, style_notes: str = "") -> str:
-    """What the model is asked. The flat magenta is what the cleanup keys out — the colour sprite sheets
-    use for transparency, so a pixel-art model paints it flat where it paints 'green screen' muted; the
-    cleanup keys on whatever colour the border actually shows in any case. 'Full body' and 'centered' keep
-    the figure inside the pose the ControlNet gives."""
-    parts = ["pixel art sprite of " + prompt.strip().rstrip("."), "full body, centered, single character",
-             "isolated on a solid flat magenta chroma key background, plain empty background, no shadow"]
-    if style_notes.strip():
-        parts.insert(1, style_notes.strip())
-    return ", ".join(parts)
+    """The first encoder's text alone — kept for callers that want one string."""
+    return prompts_for(prompt, style_notes)[0]
 
 
 class Fake:
@@ -167,6 +216,7 @@ class Diffusion:
         vram = torch.cuda.get_device_properties(0).total_memory / 2 ** 30 if self.device == "cuda" else 0
         self.vram = vram
         self.torch = torch
+        self.tokenizer = getattr(self.pipe, "tokenizer", None)
         if offload is None:
             offload = self.device == "cuda" and vram < 14
         if offload:
@@ -194,7 +244,7 @@ class Diffusion:
 
     def generate(self, prompt: str, pose_rows: list, pose_size: int, reference_png: bytes | None, seed: int,
                  steps: int = 28, guidance: float = 6.5, control: float = 0.8, reference_strength: float = 0.6,
-                 negative: str = NEGATIVE, width: int = 0, height: int = 0, **_) -> tuple:
+                 negative: str = NEGATIVE, width: int = 0, height: int = 0, prompt_2: str = "", **_) -> tuple:
         from PIL import Image
         from cleanup import KEY
         pose_w = len(pose_rows[0]) // 4 if pose_rows else pose_size
@@ -207,6 +257,8 @@ class Diffusion:
         generator = self.torch.Generator(device="cpu").manual_seed(seed)
         kwargs = {"prompt": prompt, "negative_prompt": negative, "num_inference_steps": steps,
                   "guidance_scale": guidance, "generator": generator}
+        if prompt_2 and self.family == "sdxl":
+            kwargs["prompt_2"] = prompt_2                      # the second encoder's own 77 tokens
         if self.features["controlnet"]:
             kwargs.update(image=pose, controlnet_conditioning_scale=control)
         if self.features["ip_adapter"]:

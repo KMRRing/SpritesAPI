@@ -344,3 +344,25 @@ def test_a_fix_copied_over_a_failing_file_is_picked_up_on_the_next_attempt(tmp_p
         assert "a bug in the code" in (tmp_path / "forge.log").read_text(encoding="utf-8")
     finally:
         proc.terminate()
+
+
+def test_long_descriptions_are_split_so_every_word_reaches_an_encoder():
+    """CLIP reads 77 tokens and drops the rest — Krieg's run had its background and sheet instructions cut
+    off entirely. Now the structure leads, the description is cut at a sentence, and the second encoder
+    gets the remainder with the style line."""
+    class Tok:                                                 # a tokenizer that counts words, for a deterministic test
+        def __call__(self, text, add_special_tokens=False):
+            class R: pass
+            r = R(); r.input_ids = text.replace(",", " ,").split()
+            return r
+    desc = ". ".join(f"sentence {i} with seven words in it here" for i in range(12)) + "."
+    first, second = pipeline.prompts_for(desc, "thick outline, flat shading", 3, Tok())
+    assert first.startswith("pixel art character sheet, the same single character drawn 3 times")
+    assert "magenta" in first and "magenta" in second
+    assert len(Tok()(first).input_ids) <= 77 and len(Tok()(second).input_ids) <= 77
+    assert "sentence 0" in first and "sentence 11" not in first, "cut at a sentence, not mid-way"
+    n_first = max(int(w) for w in first.replace(",", " ").split() if w.isdigit())
+    assert f"sentence {n_first + 1}" in second, "the second encoder carries on where the first stopped"
+    assert "thick outline" in second, "and gets the style line"
+    one, _ = pipeline.prompts_for("a knight", "", 1, Tok())
+    assert one.startswith("pixel art sprite of one character")

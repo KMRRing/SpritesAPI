@@ -183,9 +183,10 @@ def generate(body: dict) -> tuple:
         if reference[:8] != b"\x89PNG\r\n\x1a\n":
             raise ValueError("reference_image_b64 is not a PNG")
     seed = whole(body.get("seed"), 0, 2 ** 31 - 1, random.randrange(2 ** 31))
+    first, second = pipeline.prompts_for(prompt, str(body.get("style_notes") or ""), 1,
+                                         getattr(model, "tokenizer", None))
     with LOCK:
-        rows, w, h = model.generate(pipeline.prompt_for(prompt, str(body.get("style_notes") or "")),
-                                    pose_rows, pose_size, reference, seed,
+        rows, w, h = model.generate(first, pose_rows, pose_size, reference, seed, prompt_2=second,
                                     steps=whole(body.get("steps"), 4, 80, 24),
                                     guidance=real(body.get("guidance"), 1.0, 15.0, 6.5),
                                     control=real(body.get("control"), 0.0, 1.5, 0.8),
@@ -229,10 +230,10 @@ def sheet(body: dict) -> dict:
         if reference[:8] != b"\x89PNG\r\n\x1a\n":
             raise ValueError("reference_image_b64 is not a PNG")
     seed = whole(body.get("seed"), 0, 2 ** 31 - 1, random.randrange(2 ** 31))
-    sheet_prompt = pipeline.prompt_for(prompt, str(body.get("style_notes") or "")) + \
-        f", the same character {len(names)} times, character sheet, figures apart, not touching"
+    first, second = pipeline.prompts_for(prompt, str(body.get("style_notes") or ""), len(names),
+                                         getattr(model, "tokenizer", None))
     with LOCK:
-        rows, w, h = model.generate(sheet_prompt, pose_rows, canvas, reference, seed, width=pw, height=ph,
+        rows, w, h = model.generate(first, pose_rows, canvas, reference, seed, width=pw, height=ph, prompt_2=second,
                                     steps=whole(body.get("steps"), 4, 80, 24),
                                     guidance=real(body.get("guidance"), 1.0, 15.0, 6.5),
                                     control=real(body.get("control"), 0.0, 1.5, 0.8),
