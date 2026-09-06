@@ -2,8 +2,8 @@
  "version": 1,
  "files": {
   "devices.json": {
-   "sha256": "fb9c5b79adb54ee261ee742221e63593e9070997e173c2518937016478d883e8",
-   "updated_at": "2026-09-07T00:40:19",
+   "sha256": "7cfca88bb49e543766174d2c1cd01ab17536ddc40d2109bd59ef7d39a7b31e0e",
+   "updated_at": "2026-09-07T00:57:34",
    "device": "Kirby_PC",
    "bytes": 229
   },
@@ -84,8 +84,26 @@
    "updated_at": "2026-09-06T17:27:24",
    "device": "Kirby_PC",
    "bytes": 10566
+  },
+  "sprites/s20260907-004439638-7mgujzmy.json": {
+   "sha256": "a3dc96bdc440ba8785fb5703ca84de4b68d367a8920e5fe9101d885ea8746fdd",
+   "updated_at": "2026-09-07T00:57:35",
+   "device": "Kirby_PC",
+   "bytes": 14409
+  },
+  "sprites/s20260907-004455597-lruz3veg.json": {
+   "sha256": "e8e6fd280f74bd20f648ab8af8da5972f7b1e321cf91a024f4d7f807023c6e5c",
+   "updated_at": "2026-09-07T00:57:37",
+   "device": "Kirby_PC",
+   "bytes": 16826
+  },
+  "sprites/s20260907-004510219-krlncsie.json": {
+   "sha256": "5dc03dde9e48b2f2c0fccad7d880eff6b466d5812ff74ee0a05af7ad48503976",
+   "updated_at": "2026-09-07T00:57:38",
+   "device": "Kirby_PC",
+   "bytes": 12782
   }
  },
- "generated": "2026-09-07T00:40:19",
+ "generated": "2026-09-07T00:57:38",
  "device": "Kirby_PC"
 }
