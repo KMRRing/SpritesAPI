@@ -72,6 +72,18 @@ its states together, so they stay consistent with each other. A figure that reac
 flagged (`touched_edge`), since it may have been clipped; the skeletons sit inside their cells with a
 margin to make that rare.
 
+## A 10 GB card on Windows
+
+The base SDXL VAE overflows in half precision, so diffusers upcasts it to full precision on every decode
+and leaves it there; with the ControlNet and the IP-Adapter's image encoder also aboard, a 10 GB card is
+full after one picture. On Windows that does not raise an error: the NVIDIA driver pages the model into
+system RAM and carries on at a thirtieth of the speed — 4 s a step becomes 120. Forge now uses the fp16-fix
+VAE (one more small download, once), turns attention slicing on for cards under 14 GB, releases memory
+after every run, and watches the step clock: a step that takes many times what the card can do is treated
+like running out of memory, and the canvas is shrunk and the run retried. Turning the driver's *CUDA —
+Sysmem Fallback Policy* to *Prefer No Sysmem Fallback* in the NVIDIA control panel makes the failure an
+honest error instead; optional.
+
 ## How a sprite is made
 
 The description becomes a prompt asking for pixel art isolated on flat magenta — the colour sprite sheets

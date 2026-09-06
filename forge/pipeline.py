@@ -15,6 +15,8 @@ import os
 FAMILIES = {
     "sdxl": {
         "base": "stabilityai/stable-diffusion-xl-base-1.0",
+        "vae": "madebyollin/sdxl-vae-fp16-fix",                  # the base VAE overflows in fp16, so diffusers upcasts it
+                                                               # to fp32 on every decode; this one does not need to
         "controlnet": "thibaud/controlnet-openpose-sdxl-1.0",
         "ip_adapter": ("h94/IP-Adapter", "sdxl_models", "ip-adapter_sdxl.bin"),
         "lora": "nerijs/pixel-art-xl",                          # a public pixel-art LoRA; trigger word "pixel art"
@@ -150,6 +152,11 @@ class Fake:
         return rows, size_w, size_h
 
 
+class TooSlow(Exception):
+    """A step that takes many times longer than the card can do is the Windows driver paging VRAM into
+    system RAM. There is no error to catch, so the step timer is the detector."""
+
+
 class Diffusion:
     """Stable Diffusion + ControlNet (OpenPose) + IP-Adapter, via diffusers. Loaded once, kept warm.
 
@@ -185,19 +192,32 @@ class Diffusion:
         except Exception as e:                                 # noqa: BLE001
             controlnet = None
             log(f"  the ControlNet did not load ({e}); poses will be ignored until it does")
+        extras = {}
+        if cfg.get("vae") and dtype == torch.float16:
+            try:
+                from diffusers import AutoencoderKL
+                extras["vae"] = AutoencoderKL.from_pretrained(cfg["vae"], torch_dtype=dtype)
+                log(f"  VAE {cfg['vae']}: decodes in fp16, no upcast")
+            except Exception as e:                             # noqa: BLE001
+                log(f"  the fp16 VAE did not load ({e}); the base one will upcast on each decode")
         log(f"loading {cfg['base']} …")
         if controlnet is not None:
             if family == "sdxl":
                 from diffusers import StableDiffusionXLControlNetPipeline as Pipe
             else:
                 from diffusers import StableDiffusionControlNetPipeline as Pipe
-            self.pipe = fetch(Pipe, cfg["base"], controlnet=controlnet, use_safetensors=True)
+            self.pipe = fetch(Pipe, cfg["base"], controlnet=controlnet, use_safetensors=True, **extras)
         else:
             if family == "sdxl":
                 from diffusers import StableDiffusionXLPipeline as Pipe
             else:
                 from diffusers import StableDiffusionPipeline as Pipe
-            self.pipe = fetch(Pipe, cfg["base"], use_safetensors=True)
+            self.pipe = fetch(Pipe, cfg["base"], use_safetensors=True, **extras)
+        if "vae" in extras:
+            try:
+                self.pipe.vae.config.force_upcast = False
+            except Exception:                                  # noqa: BLE001
+                pass
         repo, sub, weight = cfg["ip_adapter"]
         log(f"loading the IP-Adapter {repo}/{sub}/{weight} …")
         try:
@@ -228,13 +248,24 @@ class Diffusion:
         else:
             self.pipe.to(self.device)
         # Niceties, each optional: diffusers has moved these between versions, and none is worth a failed load.
+        # On a small card, attention slicing trades a little speed for a lot of headroom — far better than
+        # the Windows driver paging the model into system RAM, which is thirty times slower and raises nothing.
+        small = self.device == "cuda" and vram < 14
         for name, call in (("vae slicing", lambda: self.pipe.vae.enable_slicing()),
-                           ("vae tiling", lambda: self.pipe.vae.enable_tiling())):
+                           ("vae tiling", lambda: self.pipe.vae.enable_tiling()),
+                           ("attention slicing", lambda: self.pipe.enable_attention_slicing("auto") if small else None)):
             try:
                 call()
             except Exception as e:                             # noqa: BLE001
                 log(f"  {name}: not available ({type(e).__name__}); carrying on without")
         log("  loaded")
+
+    def release(self) -> None:
+        """Give the card back what the last run left behind, so the next one does not start in the red."""
+        import gc
+        gc.collect()
+        if self.device == "cuda":
+            self.torch.cuda.empty_cache()
 
     def status(self) -> dict:
         name = self.torch.cuda.get_device_name(0) if self.device == "cuda" else self.device
@@ -272,20 +303,32 @@ class Diffusion:
                 self.pipe.set_ip_adapter_scale(0.0)
                 kwargs["ip_adapter_image"] = Image.new("RGB", (224, 224), (0, 0, 0))
         out_of_memory = self.torch.cuda.OutOfMemoryError if self.device == "cuda" else MemoryError
-        for attempt in range(3):                               # out of memory: a smaller canvas, once or twice
+        import time as _time
+        for attempt in range(3):                               # out of memory, or silently paging: a smaller canvas
+            marks = []
+
+            def watch(pipe, step, timestep, extra):
+                marks.append(_time.time())
+                if len(marks) >= 3 and self.device == "cuda":
+                    per_step = (marks[-1] - marks[0]) / (len(marks) - 1)
+                    if per_step > 30 and max(width, height) > 512:
+                        raise TooSlow(f"{per_step:.0f}s a step at {width}x{height}")
+                return extra
+
             try:
-                out = self.pipe(width=width, height=height, **kwargs).images[0].convert("RGBA")
+                self.release()
+                out = self.pipe(width=width, height=height, callback_on_step_end=watch, **kwargs).images[0].convert("RGBA")
                 break
-            except out_of_memory:
-                if self.device == "cuda":
-                    self.torch.cuda.empty_cache()
+            except (out_of_memory, TooSlow) as e:
+                self.release()
                 if attempt == 2 or max(width, height) <= 512:
                     raise
                 previous = (width, height)
                 width, height = max(512, width * 3 // 4 // 64 * 64), max(512, height * 3 // 4 // 64 * 64)
-                self.log(f"  out of memory at {previous}; trying {(width, height)}")
+                self.log(f"  {'out of memory' if not isinstance(e, TooSlow) else 'paging (' + str(e) + ')'} at {previous}; trying {(width, height)}")
                 if "image" in kwargs:
                     kwargs["image"] = pose.resize((width, height), Image.NEAREST)
+        self.release()
         raw = out.tobytes()
         w, h = out.size
         return [bytearray(raw[y * w * 4:(y + 1) * w * 4]) for y in range(h)], w, h
