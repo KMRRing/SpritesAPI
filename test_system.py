@@ -576,6 +576,10 @@ class Lab:
     def __init__(self):
         self.calls, self.port, self._srv = [], 0, None
         self.key, self.credits = "sl_live_correct_key_value", 400
+        self.refuse_on = "empty the bucket"          # any prompt containing this is answered 402
+
+    def sent(self, endpoint: str) -> list:
+        return [body for path, body in self.calls if path.endswith(endpoint)]
 
     @property
     def api(self) -> str:
@@ -614,8 +618,11 @@ class Lab:
                 lab.calls.append((self.path, body))
                 if not self._authed():
                     return self._send(401, b'{"error":"the key is wrong","code":"auth_invalid"}')
+                if self.path.endswith("/resize"):
+                    return self._send(200, png_bytes(), "image/png",
+                                      {"X-SpriteLab-Credits-Remaining": str(lab.credits)})
                 if self.path.endswith("/generate"):
-                    if body.get("prompt") == "empty the bucket":
+                    if lab.refuse_on in (body.get("prompt") or ""):
                         return self._send(402, b'{"error":"Top-up balance is empty.",'
                                                b'"code":"insufficient_purchased_credits"}')
                     lab.credits -= 1
@@ -756,3 +763,122 @@ def test_deleting_a_sprite_leaves_a_tombstone_the_sync_can_carry(repo, lab, tmp_
         kept = json.loads((data / "sprites" / f"{sprite['id']}.json").read_text())
         assert kept["deleted"] is True and "image_b64" not in kept, "the record stays, the pixels do not"
         assert app.ask(f"/api/sprite.png?id={sprite['id']}")[0] == 404
+
+
+# --------------------------------------------------------------------------------- 8. a unit at a time
+SOLDIER = {
+    "unit": "Soldier",
+    "prompt": "A rank-and-file imperial foot soldier of a grim medieval legion.",
+    "height": 128, "detail": 2, "outline_thickness": 1, "max_colours": 24,
+    "style_notes": "muted earthy palette, thick dark outline",
+    "anchor_quality": "mythic",
+    "states": [
+        {"name": "front_idle", "direction": "front", "line": "Standing at the ready, shield up."},
+        {"name": "front_attack", "direction": "front", "line": "Lunging forward mid-thrust."},
+        {"name": "back_idle", "direction": "back", "line": "Seen from directly behind, sword lowered."},
+    ],
+}
+
+
+def finished(app, started, tries: int = 60) -> dict:
+    for _ in range(tries):
+        job = app.ask(f"/api/job?id={started['id']}")[1]
+        if job["done"]:
+            return job
+        time.sleep(0.25)
+    raise AssertionError("the run never finished")
+
+
+def test_a_unit_is_drawn_anchor_first_and_the_rest_matched_to_it(repo, lab, tmp_path):
+    """The whole point of a unit: one sprite is drawn properly and the others are told to look like it, so
+    ninety of these end up looking like one game rather than ninety separate commissions."""
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        status, started = app.ask("/api/unit", SOLDIER)
+        assert status == 200 and started["cost"] == 6 + 2, "one mythic anchor, two epic after it"
+        job = finished(app, started)
+        assert not job["error"] and [s["status"] for s in job["steps"]] == ["drawn"] * 3, job
+
+        first, *rest = lab.sent("/generate")
+        assert first["quality"] == "mythic" and "style_reference_id" not in first
+        assert first["direction"] == "front" and first["height"] == 128
+        assert (first["detail"], first["max_colours"], first["outline_thickness"]) == (2, 24, 1)
+        assert all(b["style_reference_id"] == "sl-one" and b["quality"] == "epic" for b in rest), rest
+        assert all("direction" not in b for b in rest), "SpriteLab ignores direction beside a reference"
+        assert all("width" not in b for b in lab.sent("/generate")), "width would force the square canvas"
+        assert lab.sent("/generate")[2]["prompt"].endswith("Seen from directly behind, sword lowered.")
+
+        drawn = app.ask("/api/sprites")[1]
+        assert [s["state"] for s in drawn["sprites"]][::-1] == ["front_idle", "front_attack", "back_idle"]
+        assert drawn["units"] == [{"unit": "Soldier", "count": 3,
+                                   "states": ["front_idle", "front_attack", "back_idle"],
+                                   "at": drawn["units"][0]["at"]}]
+        assert drawn["anchor"]["state"] == "front_idle", "the first sprite becomes the style anchor"
+        assert drawn["sprites"][0]["width"] == 4, "the PNG's own dimensions are read out of it and kept"
+
+
+def test_a_unit_comes_out_as_a_folder_of_pngs_in_a_zip(repo, lab, tmp_path):
+    """What the game asked for: Soldier/front_idle.png and friends, ready to drop into sprite_assets/."""
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        finished(app, app.ask("/api/unit", SOLDIER)[1])
+        code, blob = app.ask("/api/unit.zip?unit=Soldier")
+        assert code == 200
+        with zipfile.ZipFile(io.BytesIO(blob)) as z:
+            assert sorted(z.namelist()) == ["Soldier/back_idle.png", "Soldier/front_attack.png",
+                                            "Soldier/front_idle.png"]
+            assert z.read("Soldier/front_idle.png")[:8] == b"\x89PNG\r\n\x1a\n"
+        assert app.ask("/api/unit.zip?unit=Nobody")[0] == 404
+
+
+def test_a_state_that_fails_stops_the_run_instead_of_spending_the_rest(repo, lab, tmp_path):
+    """Credits are money. A refusal halfway through must not be followed by two more calls."""
+    lab.refuse_on = "Lunging forward"
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        job = finished(app, app.ask("/api/unit", SOLDIER)[1])
+        assert job["code"] == "insufficient_purchased_credits", job
+        assert [s["status"] for s in job["steps"]] == ["drawn", "failed", "waiting"]
+        assert len(lab.sent("/generate")) == 2, "it stopped at the refusal"
+        assert app.ask("/api/sprites")[1]["count"] == 1, "and kept the one that worked"
+
+
+def test_retuning_a_sprite_costs_nothing_and_replaces_its_pixels(repo, lab, tmp_path):
+    """/resize re-runs SpriteLab's own pipeline: no model call, no credit. The dimensions go back unchanged
+    so the colour count and outline can be argued with after the fact, for free."""
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        app.ask("/api/generate", {"prompt": "a goblin", "height": 128})
+        sprite = app.ask("/api/sprites")[1]["sprites"][0]
+
+        status, done = app.ask("/api/retune", {"id": sprite["id"], "max_colours": 12,
+                                               "outline_thickness": 2})
+        assert status == 200 and done["max_colours"] == 12, done
+        asked = lab.sent("/resize")[0]
+        assert asked["sprite_id"] == "sl-one" and (asked["width"], asked["height"]) == (4, 4)
+
+        after = app.ask("/api/sprites")[1]["sprites"][0]
+        assert after["settings"]["max_colours"] == 12 and after["settings"]["outline_thickness"] == 2
+        assert after["retuned_at"], "and the record says it was redone"
+
+
+def test_a_device_can_keep_its_sprites_off_github(repo, lab, tmp_path):
+    """Ninety units is 360 files and 360 commits on every push. A leading dot is what datasync already
+    refuses to carry, so the same record kept under a dotted name simply stays here."""
+    data = tmp_path / "data"
+    with Running(repo, data, lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        app.ask("/api/generate", {"prompt": "one that travels"})
+        assert app.ask("/api/settings", {"sync_sprites": False})[1]["sync_sprites"] is False
+        app.ask("/api/generate", {"prompt": "one that stays here"})
+
+        listed = app.ask("/api/sprites")[1]["sprites"]
+        assert {s["prompt"]: s["travels"] for s in listed} == {"one that travels": True,
+                                                               "one that stays here": False}
+        assert app.ask("/api/unit.zip?unit=Soldier")[0] == 404
+
+    out = subprocess.run([PY, "datasync.py", "status"], cwd=repo / "app", text=True, capture_output=True,
+                         env={**os.environ, "APP_DATA_DIR": str(data), "DEVICE_NAME": "drawing-laptop"})
+    travelling = json.loads(out.stdout)["to_push"]
+    assert sum(p.startswith("sprites/") for p in travelling) == 1, travelling
+    assert not any("/." in p for p in travelling), "the dotted record is not carried"

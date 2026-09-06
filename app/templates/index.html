@@ -18,20 +18,47 @@
 <main>
 
   <section class="composer" aria-label="Draw a sprite">
-    <label class="visually-hidden" for="prompt">What to draw</label>
-    <textarea id="prompt" rows="3" spellcheck="false" autocomplete="off"
-              placeholder="a knight in blue plate armor, weathered tabard"></textarea>
-
     <div class="modes" role="tablist" aria-label="Mode">
       <button type="button" role="tab" class="mode on" data-mode="sprite" aria-selected="true">sprite</button>
       <button type="button" role="tab" class="mode" data-mode="micro" aria-selected="false">micro</button>
       <button type="button" role="tab" class="mode" data-mode="pack" aria-selected="false">pack</button>
+      <button type="button" role="tab" class="mode" data-mode="unit" aria-selected="false">unit</button>
+    </div>
+
+    <p class="hint" id="modehint"></p>
+
+    <div class="row wide" data-for="unit">
+      <label for="unitname">Unit</label>
+      <input id="unitname" type="text" spellcheck="false" placeholder="Soldier" value="Soldier">
+    </div>
+
+    <label class="visually-hidden" for="prompt">What to draw</label>
+    <textarea id="prompt" rows="4" spellcheck="false" autocomplete="off"
+              placeholder="a knight in blue plate armor, weathered tabard"></textarea>
+
+    <div class="states" data-for="unit">
+      <div class="statehead">
+        <span>States &mdash; each line is appended to the description above</span>
+        <button type="button" id="addstate" class="link">add</button>
+      </div>
+      <div id="staterows"></div>
+      <p class="hint" id="facingnote"></p>
+      <div class="row">
+        <label for="anchorpick">Match</label>
+        <select id="anchorpick"></select>
+      </div>
+      <div class="row" data-for="unit">
+        <label for="anchorquality">Anchor</label>
+        <select id="anchorquality">
+          <option value="mythic" selected>mythic &middot; 6 CR</option>
+          <option value="epic">epic &middot; 1 CR</option>
+        </select>
+        <span class="hint">the first state, which the rest are matched to</span>
+      </div>
     </div>
 
     <div class="settings" id="settings">
-      <p class="hint" id="modehint"></p>
-
-      <div class="row" data-for="sprite">
+      <div class="row" data-for="sprite unit">
         <label for="height">Height</label>
         <input id="height" type="range" min="16" max="512" step="16" value="128">
         <output for="height" id="heightout">128 px</output>
@@ -49,10 +76,20 @@
         </select>
         <label class="tick"><input id="isometric" type="checkbox"> isometric</label>
       </div>
-      <div class="row" data-for="sprite">
+      <div class="row" data-for="sprite unit">
         <label for="detail">Shading</label>
         <input id="detail" type="range" min="1" max="3" step="1" value="1">
         <output for="detail" id="detailout">1 &middot; flat</output>
+      </div>
+      <div class="row" data-for="sprite unit">
+        <label for="colours">Colours</label>
+        <input id="colours" type="range" min="0" max="64" step="2" value="0">
+        <output for="colours" id="coloursout">as it comes</output>
+      </div>
+      <div class="row" data-for="sprite unit">
+        <label for="outline">Outline</label>
+        <input id="outline" type="range" min="-1" max="4" step="1" value="-1">
+        <output for="outline" id="outlineout">as it comes</output>
       </div>
 
       <div class="row" data-for="micro">
@@ -89,7 +126,7 @@
           <option value="mythic">mythic</option>
         </select>
       </div>
-      <div class="row wide" data-for="sprite micro">
+      <div class="row wide" data-for="sprite micro unit">
         <label for="notes">Style</label>
         <input id="notes" type="text" spellcheck="false" placeholder="muted earthy palette, thick outline">
       </div>
@@ -105,9 +142,11 @@
       <button id="fillout" type="button" class="ghost" title="Rewrite the prompt in more detail. Free.">Fill out</button>
     </div>
     <p class="says" id="says" role="status" aria-live="polite"></p>
+    <ol class="progress" id="progress" hidden></ol>
   </section>
 
   <section class="gallery" aria-label="Sprites">
+    <div class="unitbar" id="unitbar" hidden></div>
     <div id="grid-out" class="tiles"></div>
     <p class="empty" id="empty">Nothing drawn yet. Say what you want and press Draw it.</p>
   </section>
@@ -119,10 +158,25 @@
     <div class="big checker"><img id="sheetimg" alt=""></div>
     <p class="sheetprompt" id="sheetprompt"></p>
     <dl class="facts" id="sheetfacts"></dl>
+    <div class="retune">
+      <span class="hint">Retuning is free &mdash; SpriteLab re-runs its own pipeline, no credit.</span>
+      <div class="row">
+        <label for="recolours">Colours</label>
+        <input id="recolours" type="range" min="2" max="64" step="2" value="24">
+        <output for="recolours" id="recoloursout">24</output>
+      </div>
+      <div class="row">
+        <label for="reoutline">Outline</label>
+        <input id="reoutline" type="range" min="0" max="4" step="1" value="1">
+        <output for="reoutline" id="reoutlineout">1 px</output>
+        <button type="button" id="doretune" class="ghost">Retune</button>
+      </div>
+    </div>
     <div class="sheetgo">
       <a id="download" class="ghost" download>Download PNG</a>
       <button type="button" id="usestyle" class="ghost">Match this style</button>
-      <button type="button" id="drop" class="ghost danger">Delete</button>
+      <button type="button" id="makeanchor" class="ghost">Make anchor</button>
+      <button type="button" id="dropsprite" class="ghost danger">Delete</button>
       <button type="button" id="close" class="ghost">Close</button>
     </div>
   </div>
@@ -142,6 +196,9 @@
       stays on this device, and is never pushed to the repository &mdash; so each device is keyed once.</p>
     <input id="keyin" type="password" spellcheck="false" autocomplete="off" placeholder="sl_live_...">
     <p class="says" id="keysays" role="status" aria-live="polite"></p>
+    <label class="tick"><input id="syncsprites" type="checkbox" checked> Push sprites to GitHub</label>
+    <p class="hint">Ninety units is 360 files, and every file is its own commit on every push. Turn this off
+      on a device that is only making them; the sprites stay here and the zip still works.</p>
     <div class="sheetgo">
       <button type="button" id="keysave" class="primary">Save key</button>
       <button type="button" id="keyforget" class="ghost danger">Forget</button>

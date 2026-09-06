@@ -89,6 +89,7 @@ button:focus-visible, a:focus-visible {
 }
 
 .modes { display: flex; gap: 0; }
+.mode { min-width: 0; }
 .mode {
   flex: 1; padding: 7px 4px;
   font: 13px/1 var(--mono);
@@ -177,6 +178,43 @@ button[disabled], .primary[disabled] { opacity: .5; cursor: default; }
 @keyframes land { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
 
 .empty { color: var(--muted); font-size: 13px; }
+
+/* ---------------------------------------------------------------- the unit builder */
+.states { display: grid; gap: 8px; }
+.statehead {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+  font-size: 12.5px; color: var(--muted);
+}
+.staterow {
+  display: grid; gap: 6px; grid-template-columns: 1fr auto auto;
+  padding: 8px; border: 1px solid var(--edge); background: var(--raised);
+}
+.staterow .sline { grid-column: 1 / -1; }
+.staterow input, .staterow select { background: var(--panel); font-size: 13px; padding: 6px 8px; }
+.staterow .removestate { justify-self: end; font-size: 12px; }
+
+.progress { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; }
+.step {
+  display: flex; justify-content: space-between; gap: 8px;
+  padding: 5px 8px; border-left: 3px solid var(--edge); background: var(--panel);
+}
+.step .meta { color: var(--muted); font-size: 12px; }
+.step.drawing { border-left-color: var(--gold); }
+.step.drawn { border-left-color: #6fbf73; }
+.step.failed { border-left-color: var(--bad); }
+.step.failed .meta { color: var(--bad); }
+
+.unitbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.unitbar .chip { text-decoration: none; }
+
+.tile .star {
+  position: absolute; top: 2px; right: 4px; font-size: 13px; color: var(--gold);
+  text-shadow: 0 0 3px var(--ink);
+}
+
+.retune { display: grid; gap: 6px; padding: 8px; border: 1px solid var(--edge); background: var(--raised); }
+.retune .row > label { width: 56px; }
+.retune output { min-width: 52px; }
 
 /* ---------------------------------------------------------------- the sheet */
 .sheet {

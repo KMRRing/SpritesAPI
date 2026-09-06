@@ -13,19 +13,32 @@ that delivery system and the rules for changing anything in here.
 
 ## What it does
 
-Three ways to turn text into sprites, each a call to SpriteLab and each priced in its credits:
+Four ways to turn text into sprites, each priced in SpriteLab credits:
 
     sprite    one sprite, 16-512 px tall, any facing, optional isometric      1 CR epic / 6 CR mythic
     micro     an exact NxN icon, 16-64 px, every pixel on the grid            3 CR epic / 10 CR mythic
     pack      a whole grid of related sprites in one call                     2 CR epic / 9 CR mythic
+    unit      a named character in several states, drawn as one run           anchor + 1 CR per state after
 
-Plus two free ones: **Fill out** rewrites a rough prompt into a fuller one before you spend anything, and the
-credit balance in the corner is read from SpriteLab rather than guessed. **Match this style** on any sprite
-sends its SpriteLab id as `style_reference_id` with the next prompt, which is how a whole cast comes out in
-one palette.
+A **unit** is the shape a game asset actually has: one description of the character, then a line per state
+appended to it (`front_idle`, `front_attack`, `back_idle`, …). The first state is drawn on its own — at
+`mythic` by default, because it sets the standard — and every state after it carries that sprite's
+`style_reference_id`, so the set shares one palette, outline weight and proportions. Mark any sprite as the
+**anchor** and later units match it instead of starting fresh, which is what keeps ninety units looking like
+one game. A unit downloads as `<Unit>.zip` containing `<Unit>/<state>.png`.
+
+One thing SpriteLab does that is easy to trip over: `direction` is **ignored** whenever
+`style_reference_id` is set. Every matched state therefore gets its facing from the wording of its line, not
+from the facing field, which is why a back view has to say "seen from directly behind" in the prompt.
+
+Three free things: **Fill out** rewrites a rough prompt before you spend anything; the credit balance in the
+corner is read from SpriteLab rather than guessed; and **Retune** re-runs SpriteLab's own pipeline on a
+sprite it already holds (`/resize`), so the colour count and outline thickness can be argued with afterwards
+without another model call. Generate first, then tune — it costs nothing to change your mind.
 
 The API charges purchased top-up credits only, never a subscription's monthly allowance, and refunds failed
-generations — so the worst a mistake here costs is time.
+generations — so the worst a mistake here costs is time. A unit run stops at the first refusal rather than
+spending the rest.
 
 ## The files
 
@@ -47,8 +60,10 @@ generations — so the worst a mistake here costs is time.
 
 One file per sprite, under the data folder the launcher hands the app:
 
-    <data>/sprites/<id>.json     the prompt, the settings, what it cost, and the PNG as base64
+    <data>/sprites/<id>.json     the prompt, the settings, the dimensions, the cost, the PNG as base64
+    <data>/sprites/.<id>.json    the same record, kept off GitHub
     <data>/.spritelab-key        the SpriteLab key
+    <data>/.settings.json        this device's choices
     <data>/devices.json          which devices have opened this folder
 
 One file per sprite because the sync is newest-wins per file and never a merge: an index file that every
@@ -61,6 +76,10 @@ form of forgetting this sync understands, and it propagates.
 The key is the exception to everything travelling. `datasync` refuses any file whose name starts with a dot,
 so `.spritelab-key` stays on the device it was typed into and never reaches the repository. Each device is
 keyed once, in the app, under **Key**.
+
+That same dot is the escape hatch for volume. Ninety units is 360 files, and every file is its own commit on
+every push. Turning off **Push sprites to GitHub** under Key writes new records under a dotted name instead,
+so they stay on the device that made them — the gallery and the zip export work exactly the same.
 
 ## What a launch does
 
