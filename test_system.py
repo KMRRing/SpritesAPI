@@ -667,16 +667,16 @@ def lab():
 class Running:
     """The app, up, with somewhere to keep its data and a SpriteLab to talk to."""
 
-    def __init__(self, repo_dir, data_dir, api: str):
+    def __init__(self, repo_dir, data_dir, api: str, extra_env: dict | None = None):
         self.repo, self.data, self.api = repo_dir, str(data_dir), api
         self.port = json.loads((repo_dir / "app" / "appinfo.json").read_text())["port"]
-        self.proc = None
+        self.proc, self.extra_env = None, extra_env or {}
 
     def __enter__(self):
         self.proc = subprocess.Popen(
             [PY, "app.py"], cwd=self.repo / "app",
             env={**os.environ, "APP_DATA_DIR": self.data, "DEVICE_NAME": "drawing-laptop",
-                 "SPRITELAB_API": self.api})
+                 "SPRITELAB_API": self.api, **self.extra_env})
         for _ in range(80):
             try:
                 urllib.request.urlopen(f"http://127.0.0.1:{self.port}/health", timeout=1)
@@ -1251,3 +1251,47 @@ def test_a_unit_can_be_turned_back_into_a_preset(repo, lab, tmp_path):
         assert not [p for p in app.ask("/api/presets")[1]["presets"] if p["name"] == "Omen"][0].get("builtin")
         app.ask("/api/presets/delete", {"slug": "omen"})
         assert [p for p in app.ask("/api/presets")[1]["presets"] if p["name"] == "Omen"][0]["builtin"] is True
+
+
+
+# --------------------------------------------------------------------------------- 14. updating from the page
+def test_the_page_can_see_a_newer_release_and_ask_the_launcher_to_start_again(repo, lab, tmp_path):
+    """The launcher installs releases at start, so the page can only look, then leave the flag and stop."""
+    hub = Hub()
+    hub.start()
+    try:
+        hub.add_release("v0.1", build(repo, "v0.1"))
+        hub.add_release("v9.9", build(repo, "v9.9"))
+        (repo / "app" / "VERSION").write_text("v0.1\n", encoding="utf-8")
+        home = tmp_path / "home"
+        linked = {"GH_API": hub.api, "GH_TOKEN": hub.token, "GH_REPO": "me/app", "APP_TRANSPORT": "github",
+                  f"{SLUG.upper()}_HOME": str(home)}
+        with Running(repo, home / "data", lab.api, linked) as app:
+            seen = app.ask("/api/update-check")[1]
+            assert (seen["installed"], seen["latest"], seen["newer"]) == ("v0.1", "v9.9", True), seen
+            status, body = app.ask("/api/restart", {})
+            assert status == 200 and body["restarting"] is True
+            app.proc.wait(timeout=20)
+        assert (home / "restart.flag").exists(), "the flag is what the launcher acts on"
+
+        with Running(repo, tmp_path / "data2", lab.api, {"APP_TRANSPORT": "direct"}) as app:
+            assert app.ask("/api/update-check")[1]["code"] == "not_linked"
+            assert app.ask("/api/restart", {})[1]["code"] == "no_launcher", "nothing would come back up"
+    finally:
+        hub.stop()
+
+
+def test_the_launcher_starts_again_when_the_page_left_the_flag(repo, tmp_path):
+    hub = Hub()
+    hub.start()
+    try:
+        hub.add_release("v0.1", build(repo, "v0.1"))
+        home = tmp_path / "home"
+        home.mkdir()
+        (home / "restart.flag").write_text("the page asked\n")
+        run = launch(device_with(repo, tmp_path / "laptop"), home, "--smoke", hub=hub)
+        assert run.stdout.count("[1/5]") == 2, "one run, then the restart, then nothing more: " + run.stdout
+        assert "starting again" in run.stdout and run.stdout.count("smoke: serving") == 2, run.stdout
+        assert not (home / "restart.flag").exists(), "consumed, so a bad run cannot loop"
+    finally:
+        hub.stop()

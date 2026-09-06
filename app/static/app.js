@@ -834,6 +834,56 @@ $("#cropall").onclick = cropAll;
 $("#exportfolder").onclick = () => exportAll("folder");
 $("#zipall").onclick = () => exportAll("zip");
 
+// ---------------------------------------------------------------- updating from the page
+// The launcher installs releases at start; the page can only ask it to start again. So: check, then leave
+// the flag and stop, then wait for whatever comes up on this port and reload onto it.
+let updateReady = null;
+
+async function checkUpdate() {
+  $("#update").disabled = true;
+  try {
+    const u = await ask("/api/update-check");
+    if (u.newer) {
+      updateReady = u.latest;
+      $("#update").textContent = `Restart to ${u.latest}`;
+      say(`${u.latest} is on GitHub; this is ${u.installed}. Press again to restart onto it — the launcher pushes the data first.`, "good");
+    } else {
+      updateReady = null;
+      say(`${u.installed} is the newest.`, "good");
+    }
+  } catch (e) {
+    updateReady = null;
+    say(e.message, "bad");
+  }
+  $("#update").disabled = false;
+}
+
+async function restartForUpdate() {
+  $("#update").disabled = true;
+  DRAW.disabled = true;
+  try {
+    await post("/api/restart", {});
+  } catch (e) {
+    say(e.message, "bad");
+    $("#update").disabled = false;
+    return;
+  }
+  say(`Restarting onto ${updateReady}. Pushing the data, fetching the release, starting again — the page reloads by itself.`);
+  $("#where").textContent = "restarting…";
+  let wentDown = false;
+  const tick = setInterval(async () => {
+    try {
+      const r = await fetch("/health", { cache: "no-store" });
+      if (!r.ok) throw new Error("not yet");
+      if (wentDown) { clearInterval(tick); location.reload(); }
+    } catch {
+      wentDown = true;                                         // the old server is gone; keep asking
+    }
+  }, 1000);
+  setTimeout(() => { clearInterval(tick); say("Still restarting after three minutes — check the launcher window.", "bad"); }, 180000);
+}
+
+$("#update").onclick = () => (updateReady ? restartForUpdate() : checkUpdate());
 $("#sync").onclick = syncNow;
 $("#stop").onclick = async () => {
   $("#stop").disabled = true;

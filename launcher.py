@@ -47,7 +47,7 @@ import urllib.request
 import webbrowser
 import zipfile
 
-LAUNCHER_VERSION = "2.1.0"
+LAUNCHER_VERSION = "2.2.0"
 
 # --- identity: publish.py writes this block from app/appinfo.json --------------------------
 APP_NAME = "SpritesAPI"
@@ -119,6 +119,11 @@ class Paths:
     @property
     def installed_file(self) -> str:
         return os.path.join(self.home, "installed.json")
+
+    @property
+    def restart_flag(self) -> str:
+        """Left by the app when the page asks to update: the launcher pushes, then runs itself again."""
+        return os.path.join(self.home, "restart.flag")
 
     def installed(self) -> dict:
         return read_json(self.installed_file, {})
@@ -752,6 +757,10 @@ def main(argv=None) -> int:
         sync(py, code_dir, "push", env)
     if a.smoke:
         print(f"smoke: {'serving' if rc == 0 else 'did not answer'}")
+    if os.path.exists(paths.restart_flag):
+        os.remove(paths.restart_flag)                         # consumed first, so a bad run cannot loop
+        log("the page asked for the newest release: starting again")
+        restart([x for x in argv if x != "--no-browser"] + ["--no-browser"])   # the page reloads itself
     return rc
 
 

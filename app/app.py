@@ -1147,6 +1147,42 @@ def save_key(request):
             "tier": answer.get("tier", "")}
 
 
+def ver_key(tag: str) -> tuple:
+    return tuple(int(x) for x in re.findall(r"\d+", tag or "")) or (0,)
+
+
+@frame.route("GET", "/api/update-check")
+def update_check(request):
+    """Is there a newer release than the one running? Asked of GitHub with this device's token, through this
+    device's certificate setting. The launcher is what installs it; this only looks."""
+    tok, rp = frame.datasync.token(), frame.datasync.repo()
+    if not (tok and rp):
+        return 400, {"error": "not linked to GitHub in this session \u2014 no token reached the app",
+                     "code": "not_linked"}
+    try:
+        latest = frame.datasync.gh("GET", f"/repos/{rp}/releases/latest", tok)
+    except Exception as e:                                     # noqa: BLE001  the message is the answer
+        return 503, {"error": f"GitHub did not answer: {e}", "code": "unreachable"}
+    tag = (latest or {}).get("tag_name", "") if isinstance(latest, dict) else ""
+    if not tag:
+        return 404, {"error": "no release found", "code": "not_found"}
+    return {"installed": frame.version(), "latest": tag, "newer": ver_key(tag) > ver_key(frame.version()),
+            "notes": ((latest.get("body") or "")[:600]), "transport": frame.transport()}
+
+
+@frame.route("POST", "/api/restart")
+def restart_for_update(request):
+    """Leave the flag the launcher looks for, then stop exactly as Stop does. The launcher pushes the data,
+    runs itself again, finds the newest release, installs it, and the page reloads onto it."""
+    if frame.transport() == "direct":
+        return 400, {"error": "this app was started without the launcher, so there is nothing to restart it",
+                     "code": "no_launcher"}
+    flag = os.path.join(home_dir(), "restart.flag")
+    write_atomic(flag, b"the page asked\n")
+    frame._quit(request)
+    return {"ok": True, "restarting": True, "flag": flag}
+
+
 @frame.route("GET", "/api/find")
 def find_sprites(request):
     """Where else on this machine sprite records have ended up, so 'they are gone' becomes a folder."""

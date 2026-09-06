@@ -89,6 +89,15 @@ View says where the records live and how many are showing, and has four ways bac
 * **Fetch by SpriteLab id** — the one retrieval the API offers, `GET /sprites/{id}/download`, free. There
   is no endpoint that lists your sprites; your history is in the SpriteLab web app.
 
+## The footer
+
+**Key** — the SpriteLab key and this device's two switches. **Sync** — push, then pull, now, and say what
+happened. **Update** — asks GitHub whether a newer release exists than the one running; press it again and
+the page leaves a flag for the launcher and stops: the launcher pushes the data, runs itself again, finds
+the newest release, installs it, and the page reloads onto it. **Stop** — closes the app cleanly: the
+launcher pushes the data and exits. Closing the window does the same two minutes later, when the heartbeat
+stops; Stop is the same thing now.
+
 ## The files
 
     launcher.py        what every device runs. Self-updating. Finds a version, installs it, syncs, runs the app.

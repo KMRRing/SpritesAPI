@@ -232,6 +232,13 @@ too for its own outbound calls (`datasync.ssl_context()`). This was the one chan
 `datasync.py` after they were declared closed, because the only other route was a certificate export and a
 Windows environment variable. Tested in the last section of `test_system.py`.
 
+## Restarting from the page (launcher 2.2.0)
+
+An app can write `<home>/restart.flag` and stop. After the push, the launcher removes the flag and runs
+itself again with `--no-browser`, which is how a page can offer "Update": look at `releases/latest` with the
+device's token, then leave the flag, then poll `/health` on the same port and reload once something answers
+again. The flag is consumed before the restart, so a run that fails cannot loop.
+
 ## What is proven, and what is not
 
 Tested for real, end to end, against a stub GitHub — the launcher finding a version, replacing itself and
