@@ -29,11 +29,14 @@ import json
 import os
 import re
 import struct
+import subprocess
+import sys
 import threading
 import time
 import urllib.error
 import urllib.request
 import zipfile
+import zlib
 
 import frame
 
@@ -228,6 +231,214 @@ def pixels(record: dict) -> bytes:
         return base64.b64decode(record.get("image_b64") or "")
     except (ValueError, TypeError):
         return b""
+
+
+# --------------------------------------------------------------------------------- reading and writing pixels
+# The standard library has zlib and nothing else for images, and the offline laptop and the phone have no
+# pip. So this is a PNG decoder: every non-interlaced colour type and bit depth, out to 8-bit RGBA rows.
+PNG_SIG = b"\x89PNG\r\n\x1a\n"
+CHANNELS = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}
+
+
+def _unfilter(kind: int, line: bytearray, prev: bytearray, bpp: int) -> None:
+    """Undo one scanline's filter in place. `prev` is the previous unfiltered line (zeros on the first)."""
+    if kind == 0:
+        return
+    if kind == 1:                                              # Sub
+        for i in range(bpp, len(line)):
+            line[i] = (line[i] + line[i - bpp]) & 255
+    elif kind == 2:                                            # Up
+        for i in range(len(line)):
+            line[i] = (line[i] + prev[i]) & 255
+    elif kind == 3:                                            # Average
+        for i in range(len(line)):
+            left = line[i - bpp] if i >= bpp else 0
+            line[i] = (line[i] + ((left + prev[i]) >> 1)) & 255
+    elif kind == 4:                                            # Paeth
+        for i in range(len(line)):
+            a = line[i - bpp] if i >= bpp else 0
+            b = prev[i]
+            c = prev[i - bpp] if i >= bpp else 0
+            p = a + b - c
+            pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+            line[i] = (line[i] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
+    else:
+        raise ValueError(f"PNG filter type {kind}")
+
+
+def _samples(line: bytes, depth: int, count: int) -> list:
+    """The first `count` samples of a scanline as integers, whatever the bit depth (16-bit keeps the high byte)."""
+    if depth == 8:
+        return list(line[:count])
+    if depth == 16:
+        return list(line[0:2 * count:2])
+    out, per, mask = [], 8 // depth, (1 << depth) - 1
+    for byte in line:
+        for k in range(per):
+            out.append((byte >> (8 - depth * (k + 1))) & mask)
+            if len(out) == count:
+                return out
+    return out
+
+
+def _to_rgba(line: bytes, width: int, ctype: int, depth: int, plte: bytes, trns: bytes) -> bytearray:
+    out = bytearray(4 * width)
+    if ctype == 6:
+        return bytearray(line[:4 * width]) if depth == 8 else bytearray(line[0:8 * width:2][:4 * width])
+    if ctype == 4:
+        pairs = line[:2 * width] if depth == 8 else line[0:4 * width:2][:2 * width]
+        for x in range(width):
+            out[4 * x:4 * x + 4] = (pairs[2 * x], pairs[2 * x], pairs[2 * x], pairs[2 * x + 1])
+        return out
+    if ctype == 2:
+        rgb = line[:3 * width] if depth == 8 else line[0:6 * width:2][:3 * width]
+        key = (trns[1], trns[3], trns[5]) if len(trns) >= 6 and depth == 8 else \
+              (trns[0], trns[2], trns[4]) if len(trns) >= 6 else None
+        for x in range(width):
+            r, g, b = rgb[3 * x:3 * x + 3]
+            out[4 * x:4 * x + 4] = (r, g, b, 0 if (r, g, b) == key else 255)
+        return out
+    if ctype == 3:
+        for x, index in enumerate(_samples(line, depth, width)):
+            out[4 * x:4 * x + 3] = plte[3 * index:3 * index + 3] if 3 * index + 3 <= len(plte) else b"\0\0\0"
+            out[4 * x + 3] = trns[index] if index < len(trns) else 255
+        return out
+    if ctype == 0:
+        scale = 255 // ((1 << depth) - 1) if depth < 8 else 1
+        key = (trns[1] if depth <= 8 else trns[0]) if len(trns) >= 2 else None
+        for x, grey in enumerate(_samples(line, depth, width)):
+            level = grey * scale
+            out[4 * x:4 * x + 4] = (level, level, level, 0 if grey == key else 255)
+        return out
+    raise ValueError(f"PNG colour type {ctype}")
+
+
+def png_decode(data: bytes) -> tuple:
+    """(width, height, rows) with every row a bytearray of RGBA."""
+    if data[:8] != PNG_SIG:
+        raise ValueError("not a PNG")
+    pos, header, idat, plte, trns = 8, None, [], b"", b""
+    while pos + 8 <= len(data):
+        length = struct.unpack(">I", data[pos:pos + 4])[0]
+        tag, body = data[pos + 4:pos + 8], data[pos + 8:pos + 8 + length]
+        pos += 12 + length
+        if tag == b"IHDR":
+            header = struct.unpack(">IIBBBBB", body)
+        elif tag == b"PLTE":
+            plte = body
+        elif tag == b"tRNS":
+            trns = body
+        elif tag == b"IDAT":
+            idat.append(body)
+        elif tag == b"IEND":
+            break
+    if header is None:
+        raise ValueError("PNG without a header")
+    width, height, depth, ctype, _compression, _filter, interlace = header
+    if interlace:
+        raise ValueError("interlaced PNG")                   # SpriteLab does not make these; refuse honestly
+    bits = CHANNELS[ctype] * depth
+    stride, bpp = (width * bits + 7) // 8, max(1, bits // 8)
+    raw = zlib.decompress(b"".join(idat))
+    rows, prev, at = [], bytearray(stride), 0
+    for _ in range(height):
+        line = bytearray(raw[at + 1:at + 1 + stride])
+        _unfilter(raw[at], line, prev, bpp)
+        rows.append(_to_rgba(line, width, ctype, depth, plte, trns))
+        prev, at = line, at + 1 + stride
+    return width, height, rows
+
+
+def png_encode(width: int, height: int, rows: list) -> bytes:
+    """8-bit RGBA, unfiltered scanlines. Pixel art compresses well enough without the filter guesswork."""
+    def chunk(tag: bytes, body: bytes) -> bytes:
+        return struct.pack(">I", len(body)) + tag + body + struct.pack(">I", zlib.crc32(tag + body) & 0xFFFFFFFF)
+
+    raw = b"".join(b"\x00" + bytes(row) for row in rows)
+    return (PNG_SIG + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
+
+
+def squared(data: bytes) -> tuple:
+    """The frame the game wants: a square whose side is the sprite's height, the art centred left-to-right
+    with its lowest opaque pixel on the bottom edge. Wider only when the art is wider than it is tall, so
+    nothing is ever clipped. Returns (png bytes, side), or (None, why) when there is nothing to place."""
+    width, height, rows = png_decode(data)
+    top = bottom = left = right = None
+    for y, row in enumerate(rows):
+        alpha = row[3::4]
+        if not any(alpha):
+            continue
+        xs = [x for x, a in enumerate(alpha) if a]
+        top = y if top is None else top
+        bottom = y
+        left = xs[0] if left is None else min(left, xs[0])
+        right = xs[-1] if right is None else max(right, xs[-1])
+    if top is None:
+        return None, "nothing opaque in it"
+    art_w, art_h = right - left + 1, bottom - top + 1
+    side = max(height, art_w)
+    x0, y0 = (side - art_w) // 2, side - art_h
+    canvas = [bytearray(4 * side) for _ in range(side)]
+    for y in range(art_h):
+        canvas[y0 + y][4 * x0:4 * (x0 + art_w)] = rows[top + y][4 * left:4 * (right + 1)]
+    return png_encode(side, side, canvas), side
+
+
+def crop_record(record: dict) -> tuple:
+    """Square the stored pixels in place, and remember that it was done so a retune keeps it."""
+    data = pixels(record)
+    if not data:
+        return None, "no pixels"
+    made, side = squared(data)
+    if made is None:
+        return None, side
+    return save({**record, "image_b64": png_of(made), "width": side, "height": side, "cropped": True,
+                 "cropped_at": frame.datasync.now()}), side
+
+
+# --------------------------------------------------------------------------------- files on disk, for the game
+def home_dir() -> str:
+    """The launcher's home: `<home>/data` is DATA, `<home>/token.txt` is the token. Every launcher names it."""
+    return os.environ.get(f"{frame.INFO['slug'].upper()}_HOME") or os.path.dirname(frame.DATA)
+
+
+EXPORTS = os.path.join(home_dir(), "exports")
+
+
+def slug(text: str) -> str:
+    return (re.sub(r"[^a-z0-9]+", "-", str(text or "").lower()).strip("-") or "sprite")[:40]
+
+
+def export_names(stored: list) -> list:
+    """(sprite, path inside the export) — units as `<Unit>/<state>.png`, the rest under sprites/. The newest
+    of a repeated state keeps the clean name; older ones get a number, so a re-roll never silently drops one."""
+    used: dict = {}
+    out = []
+    for sprite in stored:                                      # newest first
+        if sprite.get("unit"):
+            base = f"{sprite['unit']}/{sprite.get('state') or sprite['id']}"
+        else:
+            base = f"sprites/{slug(sprite.get('prompt'))}-{sprite['id'][-8:]}"
+        used[base] = used.get(base, 0) + 1
+        out.append((sprite, f"{base}{'' if used[base] == 1 else f'-{used[base]}'}.png"))
+    return out
+
+
+def reveal(path: str) -> str:
+    """Open a folder in this device's file manager. Empty when it worked, otherwise why not."""
+    if frame.transport() == "ios" or sys.platform == "ios":
+        return "the phone has no folder to open; use the download links"
+    try:
+        if sys.platform.startswith("win"):
+            os.startfile(path)                                 # noqa: S606  the whole point
+        elif sys.platform == "darwin":
+            subprocess.Popen(["open", path])
+        else:
+            subprocess.Popen(["xdg-open", path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return ""
+    except Exception as e:                                     # noqa: BLE001
+        return f"could not open the folder: {e}"
 
 
 # --------------------------------------------------------------------------------- SpriteLab
@@ -459,6 +670,7 @@ def list_sprites(request):
     stored = catalogue()
     return {"sprites": stored, "count": len(stored), "units": units(stored), "anchor": anchor(),
             "keyed": bool(key()), "key": masked(key()), "api": API, "settings": settings(),
+            "exports": EXPORTS, "transport": frame.transport(),
             "modes": {m: {"endpoint": e, "cost": c} for m, (e, c) in MODES.items()}}
 
 
@@ -583,9 +795,58 @@ def retune(request):
     image = png_of(answer if isinstance(answer, (bytes, bytearray)) else (answer or {}).get("image_b64"))
     if not image:
         return 502, {"error": "SpriteLab returned no image.", "code": "bad_response"}
-    save({**record, "image_b64": image, "settings": {**(record.get("settings") or {}), **asked},
-          "retuned_at": frame.datasync.now()})
+    redone = save({**record, "image_b64": image, "settings": {**(record.get("settings") or {}), **asked},
+                   "retuned_at": frame.datasync.now()})
+    if record.get("cropped"):
+        crop_record(redone)                                    # SpriteLab sends the full canvas back
     return {"ok": True, "id": record["id"], **asked}
+
+
+@frame.route("POST", "/api/crop")
+def crop(request):
+    """Square every sprite, or one: feet on the bottom edge, centred, side = the sprite's height."""
+    wanted = str(request.json.get("id") or "")
+    targets = [load(wanted)] if wanted else [load(s["id"]) for s in catalogue() if not s.get("cropped")]
+    done, skipped = [], []
+    for record in targets:
+        if record is None:
+            continue
+        made, why = crop_record(record)
+        (done if made else skipped).append({"id": record["id"], "side": why} if made
+                                           else {"id": record["id"], "why": why})
+    if wanted and not targets[0]:
+        return 404, {"error": "no such sprite", "code": "not_found"}
+    return {"cropped": done, "skipped": skipped}
+
+
+@frame.route("POST", "/api/export")
+def export(request):
+    """Every sprite as a PNG file on this device — a folder, or one zip — and the folder opened afterwards.
+    Written beside the data folder, not in it: PNG files under DATA would sync as binaries, one commit each,
+    and these are only ever a copy of what the records already hold."""
+    kind = one_of(request.json.get("kind"), ("folder", "zip"), "folder")
+    stored = catalogue()
+    if not stored:
+        return 404, {"error": "nothing to export yet", "code": "empty"}
+    os.makedirs(EXPORTS, exist_ok=True)
+    named = [(load(s["id"]), name) for s, name in export_names(stored)]
+    named = [(r, name) for r, name in named if r and r.get("image_b64")]
+    result = {"kind": kind, "folder": EXPORTS, "files": len(named)}
+    if kind == "zip":
+        target = os.path.join(EXPORTS, f"spritesapi-sprites-{time.strftime('%Y%m%d-%H%M%S')}.zip")
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as z:
+            for record, name in named:
+                z.writestr(name, pixels(record))
+        write_atomic(target, buffer.getvalue())
+        result["zip"] = target
+    else:
+        for record, name in named:
+            write_atomic(os.path.join(EXPORTS, *name.split("/")), pixels(record))
+    if request.json.get("open", True):
+        why = reveal(EXPORTS)
+        result.update(opened=not why, why=why)
+    return result
 
 
 @frame.route("POST", "/api/enhance")

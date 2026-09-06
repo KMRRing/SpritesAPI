@@ -31,6 +31,15 @@ One thing SpriteLab does that is easy to trip over: `direction` is **ignored** w
 `style_reference_id` is set. Every matched state therefore gets its facing from the wording of its line, not
 from the facing field, which is why a back view has to say "seen from directly behind" in the prompt.
 
+**Files for the game.** `Crop all` squares every sprite: side = the sprite's height (128 for a 128-tall
+generate), art centred, lowest opaque pixel on the bottom edge — the frame a board loader wants, with no
+margin under the feet. A crop survives a retune. `Export to folder` writes every sprite as a PNG —
+`<Unit>/<state>.png`, the rest under `sprites/` — and opens the folder; `Zip all` writes one zip of the
+same tree and opens the folder it landed in. Both go to `<home>/exports`, beside the data folder and
+deliberately not inside it: PNG files under `data/` would sync as binaries, one commit each, and these are
+only ever a copy of what the records hold. The PNG reading and writing is the standard library's `zlib`
+plus a small decoder in `app.py`, because there is no image library on the offline laptop or the phone.
+
 Three free things: **Fill out** rewrites a rough prompt before you spend anything; the credit balance in the
 corner is read from SpriteLab rather than guessed; and **Retune** re-runs SpriteLab's own pipeline on a
 sprite it already holds (`/resize`), so the colour count and outline thickness can be argued with afterwards
@@ -65,6 +74,7 @@ One file per sprite, under the data folder the launcher hands the app:
     <data>/.spritelab-key        the SpriteLab key
     <data>/.settings.json        this device's choices
     <data>/devices.json          which devices have opened this folder
+    <home>/exports/              PNG files and zips written for the game — not synced
 
 One file per sprite because the sync is newest-wins per file and never a merge: an index file that every
 device rewrote is the one thing two devices could both lose. There is no index — the directory is the index.

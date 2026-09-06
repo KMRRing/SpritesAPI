@@ -169,6 +169,8 @@ function paintComposer() {
 function paintGallery(freshIds = []) {
   const fresh = new Set(freshIds);
   $("#empty").hidden = state.sprites.length > 0;
+  $("#tools").hidden = state.sprites.length === 0;
+  document.querySelectorAll("[data-desktop]").forEach((b) => { b.hidden = state.transport === "ios"; });
   $("#unitbar").hidden = state.units.length === 0;
   $("#unitbar").innerHTML = state.units.map((u) => `
     <a class="chip" href="/api/unit.zip?unit=${encodeURIComponent(u.unit)}" download="${esc(u.unit)}.zip">
@@ -186,6 +188,7 @@ async function reload(freshIds) {
   state.sprites = body.sprites || [];
   state.units = body.units || [];
   state.anchor = body.anchor || null;
+  state.transport = body.transport || "";
   state.costs = Object.fromEntries(Object.entries(body.modes || {}).map(([m, d]) => [m, d.cost]));
   $("#keybtn").textContent = body.keyed ? `Key ${body.key}` : "Add key";
   $("#syncsprites").checked = !!(body.settings || {}).sync_sprites;
@@ -285,6 +288,7 @@ const FACTS = [
   ["Matched", (s) => (s.settings || {}).style_reference_id],
   ["SpriteLab", (s) => s.spritelab_id],
   ["Synced", (s) => (s.travels ? "" : "this device only")],
+  ["Cropped", (s) => (s.cropped ? "feet on the floor" : "")],
 ];
 
 function openSheet(id) {
@@ -303,6 +307,7 @@ function openSheet(id) {
   link.download = `${sprite.state || slug(sprite.prompt)}.png`;
   $("#usestyle").hidden = !sprite.spritelab_id;
   $("#makeanchor").hidden = !sprite.spritelab_id;
+  $("#cropone").hidden = !!sprite.cropped;
   $("#makeanchor").textContent = sprite.anchor ? "Clear anchor" : "Make anchor";
   $("#doretune").disabled = !(sprite.spritelab_id && sprite.width);
   $("#recolours").value = (sprite.settings || {}).max_colours || 24;
@@ -468,6 +473,58 @@ $("#doretune").onclick = async () => {
     say(e.message, "bad");
     $("#doretune").disabled = false;
   }
+};
+
+// ---------------------------------------------------------------- files for the game
+async function cropAll() {
+  $("#cropall").disabled = true;
+  say("Cropping.");
+  try {
+    const done = await post("/api/crop", {});
+    await reload(done.cropped.map((c) => c.id));
+    const sides = [...new Set(done.cropped.map((c) => c.side))].join(", ");
+    say(done.cropped.length
+      ? `Cropped ${done.cropped.length} to ${sides} square, feet on the floor.`
+        + (done.skipped.length ? ` Skipped ${done.skipped.length}.` : "")
+      : "Everything is already cropped.", "good");
+  } catch (e) {
+    say(e.message, "bad");
+  }
+  $("#cropall").disabled = false;
+}
+
+async function exportAll(kind) {
+  const button = $(kind === "zip" ? "#zipall" : "#exportfolder");
+  button.disabled = true;
+  say(kind === "zip" ? "Zipping." : "Writing the files.");
+  try {
+    const done = await post("/api/export", { kind });
+    const where = kind === "zip" ? done.zip : done.folder;
+    say(`${done.files} file${done.files === 1 ? "" : "s"} → ${where}`
+        + (done.opened ? " — opened." : done.why ? ` — ${done.why}.` : ""), done.why ? "" : "good");
+  } catch (e) {
+    say(e.message, "bad");
+  }
+  button.disabled = false;
+}
+
+$("#cropall").onclick = cropAll;
+$("#exportfolder").onclick = () => exportAll("folder");
+$("#zipall").onclick = () => exportAll("zip");
+
+$("#cropone").onclick = async () => {
+  const sprite = state.open;
+  $("#cropone").disabled = true;
+  try {
+    const done = await post("/api/crop", { id: sprite.id });
+    await reload([sprite.id]);
+    openSheet(sprite.id);
+    say(done.cropped.length ? `Cropped to ${done.cropped[0].side} square.` : done.skipped[0].why,
+        done.cropped.length ? "good" : "bad");
+  } catch (e) {
+    say(e.message, "bad");
+  }
+  $("#cropone").disabled = false;
 };
 
 $("#dropsprite").onclick = async () => {

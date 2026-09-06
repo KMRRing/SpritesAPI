@@ -204,6 +204,7 @@ button[disabled], .primary[disabled] { opacity: .5; cursor: default; }
 .step.failed { border-left-color: var(--bad); }
 .step.failed .meta { color: var(--bad); }
 
+.tools { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .unitbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .unitbar .chip { text-decoration: none; }
 

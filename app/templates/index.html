@@ -146,6 +146,11 @@
   </section>
 
   <section class="gallery" aria-label="Sprites">
+    <div class="tools" id="tools" hidden>
+      <button type="button" id="cropall" class="chip" title="Square every sprite: feet on the bottom edge, centred">Crop all</button>
+      <button type="button" id="exportfolder" class="chip" data-desktop title="Write every sprite as a PNG and open the folder">Export to folder</button>
+      <button type="button" id="zipall" class="chip" data-desktop title="Zip every sprite and open the folder it landed in">Zip all</button>
+    </div>
     <div class="unitbar" id="unitbar" hidden></div>
     <div id="grid-out" class="tiles"></div>
     <p class="empty" id="empty">Nothing drawn yet. Say what you want and press Draw it.</p>
@@ -174,6 +179,7 @@
     </div>
     <div class="sheetgo">
       <a id="download" class="ghost" download>Download PNG</a>
+      <button type="button" id="cropone" class="ghost">Crop</button>
       <button type="button" id="usestyle" class="ghost">Match this style</button>
       <button type="button" id="makeanchor" class="ghost">Make anchor</button>
       <button type="button" id="dropsprite" class="ghost danger">Delete</button>

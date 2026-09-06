@@ -577,6 +577,7 @@ class Lab:
         self.calls, self.port, self._srv = [], 0, None
         self.key, self.credits = "sl_live_correct_key_value", 400
         self.refuse_on = "empty the bucket"          # any prompt containing this is answered 402
+        self.png = png_bytes()                        # what every drawing comes back as
 
     def sent(self, endpoint: str) -> list:
         return [body for path, body in self.calls if path.endswith(endpoint)]
@@ -619,14 +620,14 @@ class Lab:
                 if not self._authed():
                     return self._send(401, b'{"error":"the key is wrong","code":"auth_invalid"}')
                 if self.path.endswith("/resize"):
-                    return self._send(200, png_bytes(), "image/png",
+                    return self._send(200, lab.png, "image/png",
                                       {"X-SpriteLab-Credits-Remaining": str(lab.credits)})
                 if self.path.endswith("/generate"):
                     if lab.refuse_on in (body.get("prompt") or ""):
                         return self._send(402, b'{"error":"Top-up balance is empty.",'
                                                b'"code":"insufficient_purchased_credits"}')
                     lab.credits -= 1
-                    return self._send(200, png_bytes(), "image/png",
+                    return self._send(200, lab.png, "image/png",
                                       {"X-SpriteLab-Sprite-Id": "sl-one",
                                        "X-SpriteLab-Credits-Remaining": str(lab.credits)})
                 if self.path.endswith("/pack"):
@@ -882,3 +883,81 @@ def test_a_device_can_keep_its_sprites_off_github(repo, lab, tmp_path):
     travelling = json.loads(out.stdout)["to_push"]
     assert sum(p.startswith("sprites/") for p in travelling) == 1, travelling
     assert not any("/." in p for p in travelling), "the dotted record is not carried"
+
+
+# --------------------------------------------------------------------------------- 9. files for the game
+def png_with_margin(width: int = 6, height: int = 10) -> bytes:
+    """A 2-wide, 4-tall red block with three empty rows under it and unequal room to the sides."""
+    def chunk(tag: bytes, body: bytes) -> bytes:
+        return struct.pack(">I", len(body)) + tag + body + struct.pack(">I", zlib.crc32(tag + body) & 0xFFFFFFFF)
+    rows = b""
+    for y in range(height):
+        row = bytearray(4 * width)
+        for x in range(width):
+            if 1 <= x <= 2 and 3 <= y <= 6:
+                row[4 * x:4 * x + 4] = (200, 30, 30, 255)
+        rows += b"\x00" + bytes(row)
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b""))
+
+
+def alpha_rows(png: bytes) -> list:
+    """Which pixels are opaque, row by row, read back through the app's own decoder."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as scratch:           # importing app makes its data folder exist
+        out = subprocess.run([PY, "-c", "import sys, json, app; w, h, rows = app.png_decode(sys.stdin.buffer.read());"
+                              " print(json.dumps([[bool(a) for a in r[3::4]] for r in rows]))"],
+                             cwd=os.path.join(HERE, "app"), input=png, capture_output=True, check=True,
+                             env={**os.environ, "APP_DATA_DIR": scratch})
+    return json.loads(out.stdout)
+
+
+def test_cropping_puts_the_feet_on_the_floor_of_a_square(repo, lab, tmp_path):
+    """The frame the game wants: square, side = the sprite's height, art centred, lowest pixel on the
+    bottom edge. Three empty rows under the feet go away; the art moves down, nothing is clipped."""
+    lab.png = png_with_margin()
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        app.ask("/api/generate", {"prompt": "a goblin", "height": 10})
+        before = app.ask("/api/sprites")[1]["sprites"][0]
+        assert (before["width"], before["height"]) == (6, 10) and not before.get("cropped")
+
+        status, done = app.ask("/api/crop", {})
+        assert status == 200 and [c["side"] for c in done["cropped"]] == [10], done
+        after = app.ask("/api/sprites")[1]["sprites"][0]
+        assert (after["width"], after["height"]) == (10, 10) and after["cropped"] is True
+
+        grid = alpha_rows(app.ask(f"/api/sprite.png?id={after['id']}")[1])
+        assert len(grid) == 10 and all(len(r) == 10 for r in grid)
+        assert grid[9] == [False] * 4 + [True] * 2 + [False] * 4, "feet on the bottom row, centred"
+        assert grid[6] == grid[9] and not any(grid[5]), "four rows of art, nothing above it"
+        assert app.ask("/api/crop", {})[1]["cropped"] == [], "a second pass finds nothing left to do"
+
+        # a retune fetches SpriteLab's full canvas again; the crop is put back
+        app.ask("/api/retune", {"id": after["id"], "max_colours": 8})
+        again = app.ask("/api/sprites")[1]["sprites"][0]
+        assert (again["width"], again["height"]) == (10, 10) and again["cropped"] is True
+
+
+def test_export_writes_the_game_folder_and_a_zip_beside_the_data(repo, lab, tmp_path):
+    """Soldier/front_idle.png on disk where the file manager can open it — beside data/, never inside it,
+    because PNG files in the data folder would sync as binaries. The zip holds the same tree."""
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        finished(app, app.ask("/api/unit", SOLDIER)[1])
+        app.ask("/api/generate", {"prompt": "a loose goblin"})
+        finished(app, app.ask("/api/unit", {**SOLDIER, "states": SOLDIER["states"][:1]})[1])  # re-roll
+
+        status, out = app.ask("/api/export", {"kind": "folder", "open": False})
+        assert status == 200 and out["folder"] == str(tmp_path / "exports"), out
+        written = sorted(str(p.relative_to(tmp_path / "exports")) for p in (tmp_path / "exports").rglob("*.png"))
+        assert written[:2] == ["Soldier/back_idle.png", "Soldier/front_attack.png"], written
+        assert "Soldier/front_idle.png" in written and "Soldier/front_idle-2.png" in written, \
+            "a re-rolled state keeps the clean name for the newest and numbers the older one"
+        assert any(w.startswith("sprites/a-loose-goblin-") for w in written), written
+        assert not list((tmp_path / "data").rglob("*.png")), "nothing binary lands in the synced folder"
+
+        status, out = app.ask("/api/export", {"kind": "zip", "open": False})
+        assert status == 200 and out["zip"].startswith(str(tmp_path / "exports"))
+        with zipfile.ZipFile(out["zip"]) as z:
+            assert sorted(z.namelist()) == sorted(written)
