@@ -26,6 +26,7 @@ import sys
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 import zlib
@@ -48,6 +49,7 @@ class Hub:
         self.token = "t0k3n"                   # a private repository: the wrong token sees nothing
         self.leaked_token = False              # set if a request to storage carried an Authorization header
         self.cert = cert                       # (key, cert) files: serve HTTPS that no store trusts
+        self.puts = []                         # (repo, path, branch, message) of every PUT, in order
 
     def add_release(self, tag: str, blob: bytes, source: bytes = b"", asset: bool = True):
         self.releases.append({"tag_name": tag, "zip": blob, "source": source or blob, "asset": asset})
@@ -95,11 +97,11 @@ class Hub:
                     rel = next(r for r in hub.releases if r["tag_name"] == m.group(2))
                     body = rel["source"] if m.group(1) == "zip" else rel["zip"]
                     return self._send(200, body, "application/octet-stream")
-                m = re.match(r"^/repos/[^/]+/[^/]+/contents/(.+)$", self.path)
+                m = re.match(r"^/repos/[^/]+/[^/]+/contents/([^?]+)", self.path)
                 if m:
-                    if m.group(1) not in hub.contents:
+                    if urllib.parse.unquote(m.group(1)) not in hub.contents:
                         return self._send(404, b'{"message":"Not Found"}')
-                    body = hub.contents[m.group(1)]
+                    body = hub.contents[urllib.parse.unquote(m.group(1))]
                     return self._send(200, json.dumps({"content": base64.b64encode(body).decode(),
                                                        "sha": f"sha-{len(body)}"}).encode())
                 if re.match(r"^/repos/[^/]+/[^/]+$", self.path):
@@ -109,9 +111,10 @@ class Hub:
                 self._send(404, b'{"message":"?"}')
 
             def do_PUT(self):                                  # noqa: N802
-                m = re.match(r"^/repos/[^/]+/[^/]+/contents/(.+)$", self.path)
+                m = re.match(r"^/repos/([^/]+/[^/]+)/contents/(.+)$", self.path)
                 body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
-                hub.contents[m.group(1)] = base64.b64decode(body["content"])
+                hub.puts.append((m.group(1), urllib.parse.unquote(m.group(2)), body.get("branch"), body.get("message")))
+                hub.contents[urllib.parse.unquote(m.group(2))] = base64.b64decode(body["content"])
                 self._send(200, b'{"content":{}}')
 
         class Storage(http.server.BaseHTTPRequestHandler):
@@ -1317,3 +1320,62 @@ def test_a_prompt_over_the_cap_is_refused_before_anything_is_spent(repo, lab, tm
         assert "back_attack would be" in body["error"] and "front_idle" not in body["error"], body["error"]
         assert "Cut the description by" in body["error"]
         assert len(lab.sent("/generate")) == 1, "only the 500-character sprite above was ever sent"
+
+
+
+# --------------------------------------------------------------------------------- 16. pushing to the play repository
+def test_a_unit_is_pushed_to_the_play_repo_as_the_game_reads_it(repo, lab, tmp_path):
+    """Six sheet names, an id that must exist in UNIT_IDS.txt, one cell size for the whole unit, and the
+    manifest touched only when the id is new — all against a stub GitHub standing in for tlo-play."""
+    hub = Hub()
+    hub.start()
+    try:
+        hub.contents["sprites/UNIT_IDS.txt"] = b"Axe Warrior\nKrieg\nSoldier\nThe Spinneret\n"
+        hub.contents["sprites/manifest.json"] = b'["Soldier"]'
+        linked = {"GH_API": hub.api, "GH_TOKEN": hub.token, "GH_REPO": "me/app", "APP_TRANSPORT": "github"}
+        with Running(repo, tmp_path / "data", lab.api, linked) as app:
+            app.ask("/api/key", {"key": lab.key})
+            app.ask("/api/settings", {"game_repo": "me/tlo-play", "game_branch": "gh-pages", "game_path": "sprites"})
+
+            # a unit whose id the game does not know is refused with the nearest ids
+            finished(app, app.ask("/api/unit", {**SOLDIER, "unit": "krieg"})[1])
+            status, body = app.ask("/api/game/push", {"unit": "krieg"})
+            assert status == 400 and "did you mean ['Krieg']" in body["error"], body
+            assert not hub.puts, "nothing written when the check fails"
+
+            # the right id, with a state the game does not read and a sprite wider than tall in the mix
+            finished(app, app.ask("/api/unit", {**SOLDIER, "unit": "Krieg", "states": SOLDIER["states"] + [
+                {"name": "victory_dance", "direction": "front", "line": "Dancing."}]})[1])
+            check = app.ask("/api/game/check?unit=Krieg")[1]
+            assert check["problems"] == [] and check["in_manifest"] is False, check
+            assert [s["filename"] for s in check["sheets"]] == ["front_idle.png", "front_attack.png", "back_idle.png"]
+            assert check["missing"] == ["back_attack", "front_death", "back_death"]
+            assert check["left_out"] == ["'victory_dance' is not one of the six sheets the game reads"]
+
+            done = app.ask("/api/game/push", {"unit": "Krieg"})[1]
+            assert done["pushed"] == ["Krieg/front_idle.png", "Krieg/front_attack.png", "Krieg/back_idle.png"]
+            assert done["manifest_added"] is True and done["cell"] == 4
+            assert done["folder_url"].endswith("/me/tlo-play/tree/gh-pages/sprites/Krieg")
+            assert {r for r, _, _, _ in hub.puts} == {"me/tlo-play"}, "the play repo, not the app's own"
+            assert all(b == "gh-pages" for _, _, b, _ in hub.puts)
+            assert json.loads(hub.contents["sprites/manifest.json"]) == ["Soldier", "Krieg"]
+            png = hub.contents["sprites/Krieg/front_idle.png"]
+            assert png[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", png[16:24]) == (4, 4)
+
+            # a second push of the same unit rewrites the sheets and leaves the manifest alone
+            hub.puts.clear()
+            done = app.ask("/api/game/push", {"unit": "Krieg"})[1]
+            assert done["manifest_added"] is False and len(hub.puts) == 3
+
+            # an id with a space is encoded on the wire and lands under the plain name
+            finished(app, app.ask("/api/unit", {**SOLDIER, "unit": "Axe Warrior", "states": SOLDIER["states"][:1]})[1])
+            done = app.ask("/api/game/push", {"unit": "Axe Warrior"})[1]
+            assert done["pushed"] == ["Axe Warrior/front_idle.png"]
+            assert "sprites/Axe Warrior/front_idle.png" in hub.contents
+
+            # the game token: refused unless it can see the play repo; the SpriteLab key is named as such
+            assert app.ask("/api/game/token", {"token": "sl_live_x"})[1]["code"] == "not_a_github_token"
+            assert app.ask("/api/game/token", {"token": "wrong"})[1]["code"] == "game_token_refused"
+            assert app.ask("/api/game/token", {"token": hub.token})[1]["own_token"] is True
+    finally:
+        hub.stop()

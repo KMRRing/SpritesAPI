@@ -236,6 +236,12 @@ button[disabled], .primary[disabled] { opacity: .5; cursor: default; }
 .tools { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .unitbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .unitbar .chip { text-decoration: none; }
+.unitchip { display: inline-flex; }
+.unitchip .chip:first-child { border-right: 0; }
+.gamecheck { display: grid; gap: 6px; padding: 8px; margin-bottom: 10px; border: 1px solid var(--edge); background: var(--raised); }
+.gamecheck p { margin: 0; font-size: 13px; }
+.facts-list { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--muted); }
+.gamecheck .primary { flex: 0 1 auto; padding: 8px 12px; }
 
 .tile .star {
   position: absolute; top: 2px; right: 4px; font-size: 13px; color: var(--gold);

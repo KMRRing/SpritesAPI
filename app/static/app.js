@@ -352,8 +352,12 @@ function paintGallery(freshIds = []) {
   $("#viewcount").textContent = state.sprites.length ? `· ${state.sprites.length}` : "";
   $("#unitbar").hidden = state.units.length === 0;
   $("#unitbar").innerHTML = state.units.map((u) => `
-    <a class="chip" href="/api/unit.zip?unit=${encodeURIComponent(u.unit)}" download="${esc(u.unit)}.zip">
-      ${esc(u.unit)} · ${u.count} ↓</a>`).join("");
+    <span class="unitchip">
+      <a class="chip" href="/api/unit.zip?unit=${encodeURIComponent(u.unit)}" download="${esc(u.unit)}.zip">
+        ${esc(u.unit)} · ${u.count} ↓</a>
+      <button type="button" class="chip togame" data-unit="${esc(u.unit)}" title="Check this unit against the game and push its sheets">→ game</button>
+    </span>`).join("");
+  document.querySelectorAll(".togame").forEach((b) => { b.onclick = () => gameCheck(b.dataset.unit); });
   $("#grid-out").innerHTML = state.sprites.map((s) => `
     <figure class="tile checker${fresh.has(s.id) ? " fresh" : ""}" data-id="${esc(s.id)}" tabindex="0" role="button">
       <img src="/api/sprite.png?id=${encodeURIComponent(s.id)}" alt="${esc(s.prompt)}" loading="lazy">
@@ -568,6 +572,7 @@ function openKey() {
   $("#keysays").textContent = "";
   $("#keysheet").hidden = false;
   $("#keyin").focus();
+  paintGame();
 }
 
 async function saveKey(value) {
@@ -800,6 +805,86 @@ $("#dropsprite").onclick = async () => {
     say(e.message, "bad");
   }
   $("#dropsprite").disabled = false;
+};
+
+// ---------------------------------------------------------------- the game
+let gameUnit = "";
+
+async function gameCheck(unit) {
+  gameUnit = unit;
+  $("#gamecheck").hidden = false;
+  $("#gamesays").textContent = `Checking ${unit} against the game…`;
+  $("#gamefacts").innerHTML = "";
+  $("#gamepush").disabled = true;
+  try {
+    const c = await ask(`/api/game/check?unit=${encodeURIComponent(unit)}`);
+    const facts = [];
+    facts.push(`destination: ${c.repo} · ${c.branch} · ${c.path}/${unit}/`);
+    if (c.ids_known) facts.push(`${c.ids_known} blueprint ids known`);
+    if (c.sheets && c.sheets.length) facts.push(`sheets: ${c.sheets.map((sh) => sh.filename).join(", ")} — cell ${c.cell}×${c.cell}`);
+    if (c.missing && c.missing.length) facts.push(`not drawn yet: ${c.missing.join(", ")} (the game shows what it has)`);
+    if (c.left_out && c.left_out.length) facts.push(`left out: ${c.left_out.join("; ")}`);
+    if (c.in_manifest !== undefined) facts.push(c.in_manifest ? "already in manifest.json" : "new to manifest.json — it will be added");
+    $("#gamefacts").innerHTML = facts.map((f) => `<li>${esc(f)}</li>`).join("");
+    if (c.problems.length) {
+      $("#gamesays").textContent = c.problems.join(". ");
+      $("#gamesays").className = "says bad";
+    } else {
+      $("#gamesays").textContent = `${unit} is ready.`;
+      $("#gamesays").className = "says good";
+      $("#gamepush").disabled = false;
+    }
+  } catch (e) {
+    $("#gamesays").textContent = e.message;
+    $("#gamesays").className = "says bad";
+  }
+}
+
+$("#gamepush").onclick = async () => {
+  $("#gamepush").disabled = true;
+  $("#gamesays").textContent = `Pushing ${gameUnit}…`;
+  $("#gamesays").className = "says";
+  try {
+    const done = await post("/api/game/push", { unit: gameUnit });
+    $("#gamesays").innerHTML = `Pushed ${done.pushed.length} sheet${done.pushed.length === 1 ? "" : "s"} at ${done.cell}×${done.cell}`
+      + `${done.manifest_added ? ", and added the id to manifest.json" : ""}. Reload the game. `
+      + `<a href="${esc(done.folder_url)}" target="_blank" rel="noopener">See the folder</a>`;
+    $("#gamesays").className = "says good";
+  } catch (e) {
+    $("#gamesays").textContent = e.message;
+    $("#gamesays").className = "says bad";
+    $("#gamepush").disabled = false;
+  }
+};
+$("#gamecancel").onclick = () => { $("#gamecheck").hidden = true; };
+
+async function paintGame() {
+  try {
+    const g = await ask("/api/game");
+    $("#gamewhere").textContent = `${g.repo} · ${g.branch} · ${g.path}/<UnitId>/<sheet>.png`;
+    $("#gamerepo").value = g.repo; $("#gamebranch").value = g.branch; $("#gamepath").value = g.path;
+    $("#gametoken").placeholder = g.own_token ? `kept: ${g.token}` : (g.token ? `using the launcher's token (${g.token})` : "github_pat_… for the play repository");
+  } catch { /* the sheet still opens */ }
+}
+
+$("#gamesave").onclick = async () => {
+  $("#gametokensays").className = "says";
+  $("#gametokensays").textContent = "Saving.";
+  try {
+    await post("/api/settings", { game_repo: $("#gamerepo").value, game_branch: $("#gamebranch").value, game_path: $("#gamepath").value });
+    if ($("#gametoken").value.trim()) {
+      const t = await post("/api/game/token", { token: $("#gametoken").value });
+      $("#gametokensays").textContent = `Token kept; it can write to ${t.repo}.`;
+      $("#gametoken").value = "";
+    } else {
+      $("#gametokensays").textContent = "Saved.";
+    }
+    $("#gametokensays").className = "says good";
+    await paintGame();
+  } catch (e) {
+    $("#gametokensays").textContent = e.message;
+    $("#gametokensays").className = "says bad";
+  }
 };
 
 // ---------------------------------------------------------------- finding what went missing

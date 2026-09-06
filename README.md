@@ -81,6 +81,24 @@ when `node` and `jsdom` are installed and skips it otherwise. It exists because 
 startup threw before it asked for the sprites, and every laptop showed "Nothing drawn yet" over a folder
 full of them.
 
+## Pushing to the game
+
+The play repository is `KMRRingQA/tlo-play`, branch `gh-pages`, and it reads `sprites/<UnitId>/<sheet>.png`
+for exactly six sheet names — `front_idle`, `front_attack`, `back_idle`, `back_attack`, `front_death`,
+`back_death` — plus `sprites/manifest.json`, a flat list of unit ids. A SpritesAPI unit is that folder and
+its states are those sheets. **→ game** next to a unit under View checks everything first and says what it
+found: the id must be in the game's `sprites/UNIT_IDS.txt` exactly (case and spaces; a near miss is named),
+which states map onto sheets and which are left out, the cell size, and whether the id is already in the
+manifest. **Push to the game** then writes one PNG per sheet — newest sprite per sheet, squared with the
+feet on the bottom edge, and every sheet of the unit padded to one common cell so a unit never changes size
+between idle and attack — and appends the id to the manifest only when it is new there. Ids with spaces are
+URL-encoded on the wire and land under their plain name. Animation strips (`front_idle@4.png`) are not made
+here yet.
+
+The launcher's token is scoped to this app's own repository. Pushing art needs one that can see the play
+repository too: re-scope that token to both, or paste a second one under Key → The game. It is kept on this
+device and checked against the play repository before it is kept. The destination can be changed there too.
+
 ## When sprites go missing
 
 View says where the records live and how many are showing, and has four ways back:

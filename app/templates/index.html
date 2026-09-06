@@ -194,6 +194,14 @@ back_attack — “…”"></textarea>
       <button type="button" id="zipall" class="chip" data-desktop title="Zip every sprite and open the folder it landed in">Zip all</button>
     </div>
     <div class="unitbar" id="unitbar" hidden></div>
+    <div class="gamecheck" id="gamecheck" hidden>
+      <p id="gamesays"></p>
+      <ul class="facts-list" id="gamefacts"></ul>
+      <div class="go slim">
+        <button type="button" id="gamepush" class="primary">Push to the game</button>
+        <button type="button" id="gamecancel" class="link">cancel</button>
+      </div>
+    </div>
     <div id="grid-out" class="tiles"></div>
     <p class="empty" id="empty">Nothing drawn yet. Say what you want under Create and press Draw it.</p>
     <p class="hint syncline" id="syncline"></p>
@@ -269,6 +277,16 @@ back_attack — “…”"></textarea>
       &mdash; use it on a network whose proxy you would trust with the key anyway, because it then sees it.
       The clean alternative is the proxy&rsquo;s root certificate saved as <code>.ca-bundle.pem</code> in the
       data folder.</p>
+    <h2>The game</h2>
+    <p class="hint">Art is pushed to <code id="gamewhere"></code>. The launcher&rsquo;s token is scoped to
+      this app&rsquo;s own repository; pushing there needs a token that can see the play repository too &mdash;
+      either re-scope that one to both, or paste one here. Kept on this device, checked before it is kept.</p>
+    <input id="gametoken" type="password" spellcheck="false" autocomplete="off" placeholder="github_pat_… for the play repository">
+    <div class="row wide"><label for="gamerepo">Repo</label><input id="gamerepo" type="text" spellcheck="false" placeholder="KMRRingQA/tlo-play"></div>
+    <div class="row wide"><label for="gamebranch">Branch</label><input id="gamebranch" type="text" spellcheck="false" placeholder="gh-pages"></div>
+    <div class="row wide"><label for="gamepath">Path</label><input id="gamepath" type="text" spellcheck="false" placeholder="sprites"></div>
+    <p class="says" id="gametokensays" role="status" aria-live="polite"></p>
+    <div class="sheetgo"><button type="button" id="gamesave" class="ghost">Save game settings</button></div>
     <label class="tick"><input id="syncsprites" type="checkbox" checked> Push sprites to GitHub</label>
     <p class="hint">Off: sprites drawn on this device stay here. On: they travel &mdash; and turning it on
       carries the ones already here as well. Ninety units is 360 files, each its own commit on every push.</p>

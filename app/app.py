@@ -35,6 +35,7 @@ import sys
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 import zlib
@@ -134,7 +135,9 @@ def settings() -> dict:
     except (OSError, ValueError):
         kept = {}
     return {"sync_sprites": bool(kept.get("sync_sprites", True)),
-            "certificates": "trust-network" if kept.get("certificates") == "trust-network" else "verify"}
+            "certificates": "trust-network" if kept.get("certificates") == "trust-network" else "verify",
+            "game_repo": str(kept.get("game_repo") or ""), "game_branch": str(kept.get("game_branch") or ""),
+            "game_path": str(kept.get("game_path") or "")}
 
 
 def save_settings(changes: dict) -> dict:
@@ -539,10 +542,11 @@ def png_encode(width: int, height: int, rows: list) -> bytes:
             + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
 
 
-def squared(data: bytes) -> tuple:
+def squared(data: bytes, at_least: int = 0) -> tuple:
     """The frame the game wants: a square whose side is the sprite's height, the art centred left-to-right
     with its lowest opaque pixel on the bottom edge. Wider only when the art is wider than it is tall, so
-    nothing is ever clipped. Returns (png bytes, side), or (None, why) when there is nothing to place."""
+    nothing is ever clipped; `at_least` pads to a bigger cell, which is how a unit's sheets are made the
+    same size. Returns (png bytes, side), or (None, why) when there is nothing to place."""
     width, height, rows = png_decode(data)
     top = bottom = left = right = None
     for y, row in enumerate(rows):
@@ -557,7 +561,7 @@ def squared(data: bytes) -> tuple:
     if top is None:
         return None, "nothing opaque in it"
     art_w, art_h = right - left + 1, bottom - top + 1
-    side = max(height, art_w)
+    side = max(height, art_w, at_least)
     x0, y0 = (side - art_w) // 2, side - art_h
     canvas = [bytearray(4 * side) for _ in range(side)]
     for y in range(art_h):
@@ -575,6 +579,157 @@ def crop_record(record: dict) -> tuple:
         return None, side
     return save({**record, "image_b64": png_of(made), "width": side, "height": side, "cropped": True,
                  "cropped_at": frame.datasync.now()}), side
+
+
+# --------------------------------------------------------------------------------- the play repository
+GAME = {"repo": "KMRRingQA/tlo-play", "branch": "gh-pages", "path": "sprites"}   # overridable per device
+GAME_SHEETS = ("front_idle", "front_attack", "back_idle", "back_attack", "front_death", "back_death")
+GAME_FRAMES = (1, 2, 3, 4, 6, 8)
+GAME_TOKEN_FILE = os.path.join(frame.DATA, ".game-token")     # per device, never travels; GH_TOKEN if absent
+
+
+def game() -> dict:
+    kept = settings()
+    return {"repo": kept.get("game_repo") or GAME["repo"], "branch": kept.get("game_branch") or GAME["branch"],
+            "path": (kept.get("game_path") or GAME["path"]).strip("/")}
+
+
+def game_token() -> str:
+    try:
+        with open(GAME_TOKEN_FILE, encoding="utf-8") as f:
+            return f.read().strip() or frame.datasync.token()
+    except OSError:
+        return frame.datasync.token()
+
+
+def set_game_token(value: str) -> None:
+    value = value.strip()
+    if not value:
+        if os.path.exists(GAME_TOKEN_FILE):
+            os.remove(GAME_TOKEN_FILE)
+        return
+    write_atomic(GAME_TOKEN_FILE, (value + "\n").encode("utf-8"))
+
+
+def sheet_of(state: str) -> tuple:
+    """(sheet, frames) for a state name the game reads — `front_idle`, or `front_idle@4` — else (None, why)."""
+    name, _, count = (state or "").partition("@")
+    if name not in GAME_SHEETS:
+        return None, f"{state!r} is not one of the six sheets the game reads"
+    frames = int(count) if count.isdigit() else 1
+    if frames not in GAME_FRAMES:
+        return None, f"{state!r}: a strip can have 2, 3, 4, 6 or 8 frames"
+    return name, frames
+
+
+def game_gh(method: str, rel: str, body: dict | None = None):
+    """A contents-API call on the play repository, on its branch, with ids URL-encoded — `Axe Warrior` has
+    a space in it, and unencoded it is a path GitHub cannot find."""
+    g = game()
+    quoted = urllib.parse.quote(f"{g['path']}/{rel}".strip("/"), safe="/")
+    path = f"/repos/{g['repo']}/contents/{quoted}"
+    if method == "GET":
+        path += f"?ref={urllib.parse.quote(g['branch'])}"
+    return frame.datasync.gh(method, path, game_token(), body)
+
+
+def game_read(rel: str) -> bytes | None:
+    doc = game_gh("GET", rel)
+    if not isinstance(doc, dict) or "content" not in doc:
+        return None
+    return base64.b64decode(doc["content"])
+
+
+def game_write(rel: str, data: bytes, message: str) -> None:
+    doc = game_gh("GET", rel)
+    body = {"message": message, "content": base64.b64encode(data).decode("ascii"), "branch": game()["branch"]}
+    if isinstance(doc, dict) and doc.get("sha"):
+        body["sha"] = doc["sha"]
+    game_gh("PUT", rel, body)
+
+
+def game_ids() -> list:
+    raw = game_read("UNIT_IDS.txt")
+    return [line.strip() for line in (raw or b"").decode("utf-8", "replace").splitlines() if line.strip()]
+
+
+def game_manifest() -> list:
+    raw = game_read("manifest.json")
+    try:
+        found = json.loads(raw or b"[]")
+    except ValueError:
+        found = []
+    return [str(x) for x in found] if isinstance(found, list) else []
+
+
+def game_sheets(unit: str) -> list:
+    """The unit's sprites that map onto sheets the game reads, newest per sheet, with the pixels squared to
+    one cell size for the whole unit. Returns [{sheet, frames, filename, record, png, side}], and the
+    names it had to leave out."""
+    chosen, left_out = {}, []
+    for sprite in catalogue():                                 # newest first, so the first of a name wins
+        if sprite.get("unit") != unit or not sprite.get("state"):
+            continue
+        sheet, frames = sheet_of(sprite["state"])
+        if sheet is None:
+            left_out.append(frames)
+            continue
+        chosen.setdefault(sprite["state"], sprite)
+    cells = []
+    for state, sprite in chosen.items():
+        record = load(sprite["id"])
+        data = pixels(record) if record else b""
+        if not data:
+            continue
+        sheet, frames = sheet_of(state)
+        if frames > 1:
+            left_out.append(f"{state!r}: strips are not made here yet")
+            continue
+        made, side = squared(data)
+        if made is None:
+            left_out.append(f"{state!r}: {side}")
+            continue
+        cells.append({"sheet": sheet, "frames": frames, "filename": f"{sheet}.png", "record": record,
+                      "png": made, "side": side})
+    cells.sort(key=lambda c: GAME_SHEETS.index(c["sheet"]))   # the game's own order, for the eye
+    common = max((c["side"] for c in cells), default=0)
+    for cell in cells:
+        if cell["side"] != common:                             # pad the smaller ones up: one cell size per unit
+            cell["png"], cell["side"] = squared(pixels(cell["record"]), at_least=common)
+    return cells, left_out
+
+
+def game_check(unit: str) -> dict:
+    """Everything that can go wrong, found before a single file is written."""
+    g = game()
+    out = {"unit": unit, "repo": g["repo"], "branch": g["branch"], "path": g["path"], "problems": []}
+    if not game_token():
+        out["problems"].append("no token for the play repository \u2014 add one under Key, or link this device")
+        return out
+    try:
+        ids = game_ids()
+    except Exception as e:                                     # noqa: BLE001
+        out["problems"].append(f"could not read {g['repo']}: {e}")
+        return out
+    out["ids_known"] = len(ids)
+    if not ids:
+        out["problems"].append(f"{g['path']}/UNIT_IDS.txt is missing or empty on {g['branch']}")
+    elif unit not in ids:
+        near = [i for i in ids if i.lower().replace(" ", "") == unit.lower().replace(" ", "")]
+        near = near or [i for i in ids if unit.lower() in i.lower() or i.lower() in unit.lower()][:5]
+        out["problems"].append(f"{unit!r} is not a blueprint id" + (f" \u2014 did you mean {near}?" if near else ""))
+    cells, left_out = game_sheets(unit)
+    out["sheets"] = [{"filename": c["filename"], "side": c["side"], "id": c["record"]["id"]} for c in cells]
+    out["missing"] = [s for s in GAME_SHEETS if s not in {c["sheet"] for c in cells}]
+    out["left_out"] = left_out
+    out["cell"] = max((c["side"] for c in cells), default=0)
+    if not cells:
+        out["problems"].append("no sprite of this unit has a state the game reads")
+    try:
+        out["in_manifest"] = unit in game_manifest()
+    except Exception as e:                                     # noqa: BLE001
+        out["problems"].append(f"could not read manifest.json: {e}")
+    return out
 
 
 # --------------------------------------------------------------------------------- files on disk, for the game
@@ -1169,6 +1324,75 @@ def ver_key(tag: str) -> tuple:
     return tuple(int(x) for x in re.findall(r"\d+", tag or "")) or (0,)
 
 
+@frame.route("GET", "/api/game")
+def game_status(request):
+    g = game()
+    return {**g, "sheets": list(GAME_SHEETS), "frames": list(GAME_FRAMES), "token": masked(game_token()),
+            "own_token": os.path.exists(GAME_TOKEN_FILE)}
+
+
+@frame.route("POST", "/api/game/token")
+def game_token_route(request):
+    """Checked against the play repository before it is kept: the launcher's token is scoped to this app's
+    own repository, so pushing art needs one that can see the play repository too."""
+    given = str(request.json.get("token") or "").strip()
+    if not given:
+        set_game_token("")
+        return {"own_token": False, "token": masked(game_token())}
+    if given.startswith("sl_live_"):
+        return 400, {"error": "that is the SpriteLab key; this wants a GitHub token", "code": "not_a_github_token"}
+    previous = game_token() if os.path.exists(GAME_TOKEN_FILE) else ""
+    set_game_token(given)
+    try:
+        seen = frame.datasync.gh("GET", f"/repos/{game()['repo']}", given)
+        if not isinstance(seen, dict) or not seen.get("full_name"):
+            raise ValueError(f"the token cannot see {game()['repo']}")
+        if not (seen.get("permissions") or {}).get("push", True):
+            raise ValueError(f"the token can read {game()['repo']} but not write to it")
+    except Exception as e:                                     # noqa: BLE001
+        set_game_token(previous)
+        return 400, {"error": f"{e}", "code": "game_token_refused"}
+    return {"own_token": True, "token": masked(given), "repo": game()["repo"]}
+
+
+@frame.route("GET", "/api/game/check")
+def game_check_route(request):
+    unit = clean_name(request.query.get("unit", ""))
+    if not unit:
+        return 400, {"error": "which unit?", "code": "bad_unit"}
+    return game_check(unit)
+
+
+@frame.route("POST", "/api/game/push")
+def game_push(request):
+    """Validated first, then one file per sheet, then the manifest only if the id is new to it."""
+    unit = clean_name(request.json.get("unit"))
+    check = game_check(unit) if unit else {"problems": ["which unit?"]}
+    if check["problems"]:
+        return 400, {"error": "; ".join(check["problems"]), "code": "not_pushable", "check": check}
+    cells, _ = game_sheets(unit)
+    pushed = []
+    try:
+        for cell in cells:
+            rel = f"{unit}/{cell['filename']}"
+            game_write(rel, cell["png"], f"{unit}: {cell['filename']} ({cell['side']}px) from SpritesAPI")
+            pushed.append(rel)
+        listed = game_manifest()
+        if unit not in listed:
+            listed.append(unit)
+            game_write("manifest.json", (json.dumps(listed, indent=1) + "\n").encode("utf-8"),
+                       f"manifest: add {unit}")
+            added = True
+        else:
+            added = False
+    except Exception as e:                                     # noqa: BLE001
+        return 502, {"error": f"GitHub refused while pushing: {e}", "code": "push_failed", "pushed": pushed}
+    g = game()
+    return {"unit": unit, "pushed": pushed, "cell": check["cell"], "manifest_added": added,
+            "folder_url": f"https://github.com/{g['repo']}/tree/{g['branch']}/{g['path']}/"
+                          + urllib.parse.quote(unit)}
+
+
 @frame.route("GET", "/api/update-check")
 def update_check(request):
     """Is there a newer release than the one running? Asked of GitHub with this device's token, through this
@@ -1327,6 +1551,9 @@ def change_settings(request):
         changes["sync_sprites"] = bool(request.json["sync_sprites"])
     if "certificates" in request.json:
         changes["certificates"] = one_of(request.json["certificates"], ("verify", "trust-network"), "verify")
+    for key_ in ("game_repo", "game_branch", "game_path"):
+        if key_ in request.json:
+            changes[key_] = tidy(request.json[key_], 120)
     return save_settings(changes)
 
 
