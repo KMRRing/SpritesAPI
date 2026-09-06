@@ -1,10 +1,12 @@
 {
- "anchor_quality": "epic",
+ "anchor_quality": "mythic",
+ "backend": "spritelab",
  "device": "Kirby_PC",
+ "flow": "rotate",
  "match_anchor": true,
  "mode": "unit",
  "name": "Omen",
- "saved_at": "2026-09-06T16:41:26",
+ "saved_at": "2026-09-07T01:56:00",
  "settings": {
   "detail": 2,
   "height": 128,
@@ -16,23 +18,84 @@
  "states": [
   {
    "direction": "front",
-   "line": "Standing at the ready facing the viewer, longbow held low in one hand, arrow nocked but undrawn, weight settled.",
-   "name": "front_idle"
+   "instruction": "",
+   "line": "",
+   "name": "attack_S",
+   "pose": "front_attack",
+   "source": "rotate:S"
+  },
+  {
+   "direction": "angled",
+   "instruction": "",
+   "line": "",
+   "name": "attack_SW",
+   "pose": "front_attack_diag",
+   "source": "rotate:SW"
+  },
+  {
+   "direction": "left",
+   "instruction": "",
+   "line": "",
+   "name": "attack_W",
+   "pose": "front_attack_diag",
+   "source": "rotate:W"
+  },
+  {
+   "direction": "angled",
+   "instruction": "",
+   "line": "",
+   "name": "attack_NW",
+   "pose": "back_attack_diag",
+   "source": "rotate:NW"
+  },
+  {
+   "direction": "back",
+   "instruction": "",
+   "line": "",
+   "name": "attack_N",
+   "pose": "back_attack",
+   "source": "rotate:N"
+  },
+  {
+   "direction": "angled",
+   "instruction": "",
+   "line": "",
+   "name": "attack_NE",
+   "pose": "back_attack_diag",
+   "source": "rotate:NE"
+  },
+  {
+   "direction": "right",
+   "instruction": "",
+   "line": "",
+   "name": "attack_E",
+   "pose": "front_attack_diag",
+   "source": "rotate:E"
+  },
+  {
+   "direction": "angled",
+   "instruction": "",
+   "line": "",
+   "name": "attack_SE",
+   "pose": "front_attack_diag",
+   "source": "rotate:SE"
   },
   {
    "direction": "front",
-   "line": "Facing the viewer, bow drawn full to the cheek, string at anchor, arrow aimed toward the viewer.",
-   "name": "front_attack"
+   "instruction": "",
+   "line": "Standing square to the viewer, greatsword point on the ground, both hands on the pommel, shoulders hunched.",
+   "name": "front_idle",
+   "pose": "front_idle",
+   "source": "attack_S"
   },
   {
    "direction": "back",
-   "line": "Seen from directly behind, back view, longbow held low at the side, quiver and arrow fletchings visible over the shoulder.",
-   "name": "back_idle"
-  },
-  {
-   "direction": "back",
-   "line": "Seen from directly behind, back view, bow drawn full and raised, aiming away from the viewer, shoulder blades tight.",
-   "name": "back_attack"
+   "instruction": "",
+   "line": "Seen from directly behind, greatsword resting point-down, tattered tabard and scarred backplate visible.",
+   "name": "back_idle",
+   "pose": "back_idle",
+   "source": "attack_N"
   }
- ]
+ ],
+ "versions": 1
 }
