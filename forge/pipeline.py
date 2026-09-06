@@ -85,7 +85,7 @@ def prompts_for(prompt: str, style_notes: str = "", count: int = 1, tokenizer=No
     kept, rest = fit(parts, LIMIT - count_tokens(head, tokenizer) - 2, tokenizer)
     first = ", ".join([head] + kept)
     tail = "flat magenta background, no shadow, pixel art"
-    second_parts = rest + ([style_notes.strip()] if style_notes.strip() else [])
+    second_parts = ([style_notes.strip()] if style_notes.strip() else []) + rest   # the style line is short and always wanted
     kept2, _ = fit(second_parts, LIMIT - count_tokens(tail, tokenizer) - 2, tokenizer)
     second = ", ".join(kept2 + [tail])
     return first, second
@@ -144,7 +144,7 @@ class Fake:
                             for dx in range(-thick, thick + 1):
                                 xx = cx + dx
                                 if 0 <= xx < size_w:
-                                    shade = (dx * dx + dy * dy) * 60 // (thick * thick + 1)
+                                    shade = (dx * dx + dy * dy) * 24 // (thick * thick + 1)   # gentle: the tint stays dominant
                                     row[4 * xx:4 * xx + 4] = (max(0, tint[0] - shade), max(0, tint[1] - shade),
                                                               max(0, tint[2] - shade), 255)
         return rows, size_w, size_h

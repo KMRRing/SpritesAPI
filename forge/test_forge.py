@@ -185,8 +185,9 @@ def test_a_reference_image_carries_the_character_across_poses(forge):
 
 
 def test_the_prompt_asks_for_a_keyable_background():
-    text = pipeline.prompt_for("a knight", "thick outline")
-    assert text.startswith("pixel art sprite of a knight") and "magenta" in text and "thick outline" in text
+    first, second = pipeline.prompts_for("a knight", "thick outline")
+    assert first.startswith("pixel art sprite of one character") and "magenta" in first and first.endswith("a knight")
+    assert "thick outline" in second and "magenta" in second
 
 
 def test_the_key_is_whatever_colour_the_model_actually_painted():
