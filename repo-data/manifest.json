@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "files": {
+  "devices.json": {
+   "sha256": "2a27feaad0f6a6ed80268c819dafa5b1ebeb9b1b0e4b4a689d4341f649d1913f",
+   "updated_at": "2026-09-06T12:45:43",
+   "device": "SurfaceK",
+   "bytes": 112
+  }
+ },
+ "generated": "2026-09-06T12:45:43",
+ "device": "SurfaceK"
+}
