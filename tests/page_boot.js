@@ -58,7 +58,7 @@ process.on("unhandledRejection", (e) => { console.log(JSON.stringify({ errors: [
     $("#presetpick").value = "omen"; $("#presetpick").dispatchEvent(new window.Event("change")); await settle();
     walk.omen_rows = window.document.querySelectorAll(".staterow").length;
     walk.omen_colours = $("#colours").value;
-    $("#pastebox").value = "Base description:\nA huge ogre with a club.\nPer state:\n* front_idle — \"Standing.\"\n* back_attack — \"Swinging away.\"\n";
+    $("#pastebox").value = "Base description:\nA huge ogre with a club — big, and mean.\nPer state:\nfront_idle — \"Standing.\"\nback_attack — \"Swinging away.\"\n";
     click("#extract"); await settle();
     walk.extracted = { says: text("#extractsays"), prompt: $("#prompt").value,
       rows: [...window.document.querySelectorAll(".staterow")].map((r) => `${r.querySelector(".sname").value}:${r.querySelector(".sdir").value}`) };

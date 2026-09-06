@@ -1177,7 +1177,7 @@ def test_the_page_boots_and_lists_what_is_on_disk(repo, lab, tmp_path):
         assert report["sheet_open"] and report["sheet_closed"], report
         assert report["presets"][1].startswith("Goblins"), report["presets"]
         assert report["omen_rows"] == 4 and report["omen_colours"] == "24", report
-        assert report["extracted"]["prompt"] == "A huge ogre with a club." and \
+        assert report["extracted"]["prompt"] == "A huge ogre with a club — big, and mean." and \
             report["extracted"]["rows"] == ["front_idle:front", "back_attack:back"], report["extracted"]
         assert report["ref_draw"] == "Draw the unit 2 CR", report
         assert report["from_sprite"]["mode"] == "preset" and report["from_sprite"]["picked"] == "unsaved", report

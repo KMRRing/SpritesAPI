@@ -41,9 +41,15 @@
     <p class="hint" id="presetsays" data-for="preset"></p>
 
     <div class="paste" data-for="unit">
-      <label for="pastebox" class="hint">Paste what the game asked for &mdash; a description, then a line per state
-        &mdash; and press Extract. The words land below; the settings stay as they are.</label>
-      <textarea id="pastebox" rows="3" spellcheck="false" placeholder="Base description: … Per state: * front_idle — “…”"></textarea>
+      <label for="pastebox" class="hint">Paste what the game asked for and press Extract. Shape: the description,
+        a line saying <code>Per state:</code>, then one state per line as <code>front_idle — "text"</code> (dash or
+        colon, bullets and quotes optional). The facing comes from the name. <code>Unit: Champion</code> on its own
+        line names the unit. The words land below; the settings stay as they are.</label>
+      <textarea id="pastebox" rows="3" spellcheck="false" placeholder="Base description:
+…
+Per state:
+front_idle — “…”
+back_attack — “…”"></textarea>
       <div class="go slim">
         <button type="button" id="extract" class="ghost">Extract</button>
         <span class="hint" id="extractsays"></span>

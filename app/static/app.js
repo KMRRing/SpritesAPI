@@ -221,17 +221,25 @@ const savePresetFromTab = (name) => post("/api/presets", presetBody(name));
 const facingFrom = (name) => (["front", "back", "left", "right", "top", "angled"].find((w) => name.toLowerCase().includes(w)) || "front");
 
 function extract(text) {
-  const heading = /^(base description|description|per state|per-state|states)\s*:?\s*$/i;
-  const bullet = /^\s*[-*•]\s*([A-Za-z][A-Za-z0-9 _-]{0,40}?)\s*(?:[—–:]|-\s)\s*["“”']?(.+?)["“”']*\s*$/;
+  // Two shapes are read. With a "Per state:" heading, everything above it is the description and every line
+  // below it that looks like `name — text` is a state, bullet or not, quotes or not, dash or en-dash or colon.
+  // Without the heading, a state line is a bulleted one, or one whose name is a single token with an
+  // underscore in it like front_idle; everything else is the description. "Unit: X" anywhere names the unit.
+  const heading = /^(base description|description)\s*:?\s*$/i;
+  const stateHeading = /^(per[- ]?state|states)\s*:?\s*$/i;
+  const stateLine = /^\s*(?:[-*•]\s*)?([A-Za-z][A-Za-z0-9_]*(?: [A-Za-z0-9_]+){0,2})\s*(?:[—–:]|-\s|-)\s*["“”']?(.+?)["“”']*\s*$/;
+  const lines = text.replace(/\r/g, "").split("\n").map((l) => l.trim()).filter(Boolean);
   const states = [], rest = [];
-  let unit = "";
-  for (const raw of text.replace(/\r/g, "").split("\n")) {
-    const l = raw.trim();
-    if (!l || heading.test(l)) continue;
+  let unit = "", below = false;
+  const headed = lines.some((l) => stateHeading.test(l));
+  for (const l of lines) {
     const named = l.match(/^(?:unit|name|unit name)\s*:\s*(.+)$/i);
     if (named) { unit = named[1].trim(); continue; }
-    const m = l.match(bullet);
-    if (m) {
+    if (stateHeading.test(l)) { below = true; continue; }
+    if (heading.test(l)) continue;
+    const m = l.match(stateLine);
+    const single = m && /_/.test(m[1]) && !/\s/.test(m[1]);         // front_idle, not a sentence's first word
+    if (m && m[1].length <= 40 && (headed ? below : (single || /^[-*•]/.test(l)))) {
       states.push({ name: m[1].trim().replace(/\s+/g, "_").toLowerCase(), line: m[2].trim() });
       continue;
     }
