@@ -26,6 +26,9 @@ stances — and, once a LoRA is trained on your approved sprites, a model that d
    `Forge is at http://127.0.0.1:5040/api/v1`, it is up.
 4. In SpritesAPI, **Keys → Forge**: the address, then Test. Then the **Forge** ribbon.
 
+A Hugging Face token saved as `hf_token.txt` beside `server.py` lifts the hub's unauthenticated download
+limit — downloads have been seen to halve in speed without one. Optional.
+
 If Forge runs on a different machine from SpritesAPI, start it with `--host 0.0.0.0` and give SpritesAPI
 that machine's address. There is no authentication; keep it on a network you trust.
 
