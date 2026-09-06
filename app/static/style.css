@@ -62,6 +62,13 @@ p { margin: 0 0 8px; }
 
 .presetname { margin-top: -2px; }
 .syncline { margin-top: 12px; }
+.recover { display: grid; gap: 8px; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--edge); }
+.recover .tools { margin-bottom: 0; }
+.filechip { cursor: pointer; }
+.stray { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 8px;
+         border: 1px solid var(--edge); background: var(--raised); font-size: 13px; }
+.stray code { overflow-wrap: anywhere; }
+#view .says { margin-top: 8px; }
 
 /* ---------------------------------------------------------------- bars */
 .bar {

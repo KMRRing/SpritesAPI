@@ -54,6 +54,8 @@ function say(text, kind) {
   const el = $("#says");
   el.textContent = text || "";
   el.className = "says" + (kind ? ` ${kind}` : "");
+  const home = state.ribbon === "view" ? $("#view") : $("#create");
+  if (el.parentElement !== home) home.append(el);            // the one status line follows the open ribbon
 }
 
 // ---------------------------------------------------------------- ribbons
@@ -285,6 +287,8 @@ function paintGallery(freshIds = []) {
 }
 
 function paintSyncLine() {
+  $("#folderline").textContent = state.folder
+    ? `Records live in ${state.folder} — ${state.sprites.length} showing.` : "";
   const v = state.sync;
   if (!v) return;
   const parts = [];
@@ -302,6 +306,7 @@ async function reload(freshIds) {
   state.presets = body.presets || [];
   state.transport = body.transport || "";
   state.sync = body.sync || null;
+  state.folder = body.folder || "";
   state.costs = Object.fromEntries(Object.entries(body.modes || {}).map(([m, d]) => [m, d.cost]));
   $("#keybtn").textContent = body.keyed ? `Key ${body.key}` : "Add key";
   $("#syncsprites").checked = !!(body.settings || {}).sync_sprites;
@@ -691,6 +696,74 @@ $("#dropsprite").onclick = async () => {
     say(e.message, "bad");
   }
   $("#dropsprite").disabled = false;
+};
+
+// ---------------------------------------------------------------- finding what went missing
+function viewSay(text, kind) { say(text, kind); }
+
+$("#openfolder").onclick = async () => {
+  try {
+    const done = await post("/api/open-folder", {});
+    viewSay(done.opened ? `Opened ${done.folder}.` : `${done.folder} — ${done.why}`, done.opened ? "good" : "bad");
+  } catch (e) { viewSay(e.message, "bad"); }
+};
+
+async function findSprites() {
+  $("#findsprites").disabled = true;
+  $("#strays").innerHTML = "";
+  try {
+    const found = await ask("/api/find");
+    const lines = [`Looked. ${found.here} record${found.here === 1 ? "" : "s"} in ${found.folder}.`];
+    if (!found.elsewhere.length) lines.push("No sprites folder anywhere else on this machine.");
+    viewSay(lines.join(" "), found.elsewhere.length ? "" : "good");
+    $("#strays").innerHTML = found.elsewhere.map((f) => `
+      <div class="stray"><span>${f.records} record${f.records === 1 ? "" : "s"} in <code>${esc(f.folder)}</code></span>
+        <button type="button" class="ghost adopt" data-folder="${esc(f.folder)}">Adopt</button></div>`).join("");
+    document.querySelectorAll(".adopt").forEach((b) => {
+      b.onclick = async () => {
+        b.disabled = true;
+        try {
+          const done = await post("/api/adopt", { folder: b.dataset.folder });
+          await reload();
+          viewSay(`Adopted ${done.adopted}${done.already_here ? `, ${done.already_here} already here` : ""}. Press Sync to push them.`, "good");
+        } catch (e) { viewSay(e.message, "bad"); b.disabled = false; }
+      };
+    });
+  } catch (e) { viewSay(e.message, "bad"); }
+  $("#findsprites").disabled = false;
+}
+$("#findsprites").onclick = findSprites;
+
+$("#importfiles").onchange = async () => {
+  const files = [...$("#importfiles").files];
+  if (!files.length) return;
+  viewSay(`Reading ${files.length} file${files.length === 1 ? "" : "s"}.`);
+  const read = (file) => new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve({ name: file.name, b64: String(r.result).split(",", 2)[1] || "" });
+    r.onerror = () => reject(new Error(`could not read ${file.name}`));
+    r.readAsDataURL(file);
+  });
+  try {
+    const done = await post("/api/import", { files: await Promise.all(files.map(read)) });
+    await reload(done.sprites.map((s) => s.id));
+    viewSay(`Imported ${done.sprites.length}.${done.refused.length ? ` Not PNG: ${done.refused.join(", ")}.` : ""}`, "good");
+  } catch (e) { viewSay(e.message, "bad"); }
+  $("#importfiles").value = "";
+};
+
+$("#fetchids").onclick = () => { $("#fetchrow").hidden = !$("#fetchrow").hidden; if (!$("#fetchrow").hidden) $("#fetchin").focus(); };
+$("#fetchgo").onclick = async () => {
+  const ids = $("#fetchin").value.split(/[\s,]+/).filter(Boolean);
+  if (!ids.length) return viewSay("Paste at least one id.", "bad");
+  $("#fetchgo").disabled = true;
+  try {
+    const done = await post("/api/fetch", { ids });
+    await reload(done.sprites.map((s) => s.id));
+    viewSay(`Fetched ${done.sprites.length}.${done.failed.length ? ` Not: ${done.failed.map((f) => `${f.id} (${f.why})`).join("; ")}` : ""}`,
+            done.failed.length ? "bad" : "good");
+  } catch (e) { viewSay(e.message, "bad"); }
+  $("#fetchgo").disabled = false;
 };
 
 $("#cropall").onclick = cropAll;

@@ -65,6 +65,20 @@ when `node` and `jsdom` are installed and skips it otherwise. It exists because 
 startup threw before it asked for the sprites, and every laptop showed "Nothing drawn yet" over a folder
 full of them.
 
+## When sprites go missing
+
+View says where the records live and how many are showing, and has four ways back:
+
+* **Open folder** — the sprites folder in this device's file manager.
+* **Find sprites** — looks everywhere on this machine a `sprites/` folder could have been written by
+  mistake (the app run without the launcher writes `data/` beside its own code; a run under another
+  Windows account writes to that account's LOCALAPPDATA), lists what it finds, and **Adopt** copies the
+  records into the real folder.
+* **Import PNGs** — files from anywhere, the SpriteLab web app's downloads included, become records. No
+  SpriteLab id, so no retune or matching, but crop, export and the unit zip work on them.
+* **Fetch by SpriteLab id** — the one retrieval the API offers, `GET /sprites/{id}/download`, free. There
+  is no endpoint that lists your sprites; your history is in the SpriteLab web app.
+
 ## The files
 
     launcher.py        what every device runs. Self-updating. Finds a version, installs it, syncs, runs the app.

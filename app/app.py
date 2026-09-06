@@ -546,6 +546,67 @@ def export_names(stored: list) -> list:
     return out
 
 
+def looks_like_a_record(path: str) -> bool:
+    try:
+        with open(path, encoding="utf-8") as f:
+            head = f.read(4000)
+        return '"image_b64"' in head or '"prompt"' in head
+    except OSError:
+        return False
+
+
+def stray_folders() -> list:
+    """Every place a sprites/ folder could have been written by mistake: the app started without the
+    launcher writes `data/` beside its own code; a launcher run under another Windows account writes to
+    that account's LOCALAPPDATA. Returns [{folder, records}], the real folder excluded."""
+    home = home_dir()
+    candidates = [os.path.join(home, "versions")]
+    for name in ("Downloads", "Desktop", "Documents"):
+        candidates.append(os.path.join(os.path.expanduser("~"), name))
+    users = os.path.dirname(os.path.expanduser("~"))
+    try:
+        for user in os.listdir(users):
+            candidates.append(os.path.join(users, user, "AppData", "Local", frame.INFO["name"], "data"))
+    except OSError:
+        pass
+    found, real = [], os.path.normcase(os.path.abspath(SPRITES))
+    for root in candidates:
+        if not os.path.isdir(root):
+            continue
+        depth = root.rstrip(os.sep).count(os.sep)
+        for base, dirs, names in os.walk(root):
+            if base.count(os.sep) - depth >= 4:
+                dirs[:] = []
+            dirs[:] = [d for d in dirs if d not in ("node_modules", ".git", "__pycache__", "static", "templates")]
+            if os.path.basename(base) == "sprites" and os.path.normcase(os.path.abspath(base)) != real:
+                records = [n for n in names if n.endswith(".json") and looks_like_a_record(os.path.join(base, n))]
+                if records:
+                    found.append({"folder": base, "records": len(records)})
+                dirs[:] = []
+    return found
+
+
+def adopt(folder: str) -> dict:
+    """Copy every record from a stray folder into the real one. Copies, never moves; a record whose id is
+    already here is left alone, whichever of the two names it carries."""
+    folder = os.path.abspath(folder)
+    if os.path.basename(folder) != "sprites" or not os.path.isdir(folder):
+        return {"error": "not a sprites folder", "code": "bad_folder"}
+    os.makedirs(SPRITES, exist_ok=True)
+    taken, skipped = 0, 0
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith(".json") or not looks_like_a_record(os.path.join(folder, name)):
+            continue
+        sprite_id = name[:-5].lstrip(".")
+        if load(sprite_id) is not None:
+            skipped += 1
+            continue
+        with open(os.path.join(folder, name), "rb") as f:
+            write_atomic(sprite_path(sprite_id), f.read())
+        taken += 1
+    return {"folder": folder, "adopted": taken, "already_here": skipped}
+
+
 def reveal(path: str) -> str:
     """Open a folder in this device's file manager. Empty when it worked, otherwise why not."""
     if frame.transport() == "ios" or sys.platform == "ios":
@@ -797,7 +858,7 @@ def list_sprites(request):
     connect_as_configured()                                    # the page loads before any call: a fresh bundle counts
     stored = catalogue()
     return {"sprites": stored, "count": len(stored), "units": units(stored), "anchor": anchor(),
-            "presets": presets(), "sync": sync_view(),
+            "presets": presets(), "sync": sync_view(), "folder": SPRITES,
             "keyed": bool(key()), "key": masked(key()), "api": API, "settings": settings(),
             "exports": EXPORTS, "transport": frame.transport(),
             "modes": {m: {"endpoint": e, "cost": c} for m, (e, c) in MODES.items()}}
@@ -1023,6 +1084,72 @@ def save_key(request):
     answer = answer if isinstance(answer, dict) else {}
     return {"keyed": True, "key": masked(given), "credits": answer.get("credits"),
             "tier": answer.get("tier", "")}
+
+
+@frame.route("GET", "/api/find")
+def find_sprites(request):
+    """Where else on this machine sprite records have ended up, so 'they are gone' becomes a folder."""
+    return {"folder": SPRITES, "here": len(catalogue(include_deleted=True)), "elsewhere": stray_folders()}
+
+
+@frame.route("POST", "/api/adopt")
+def adopt_sprites(request):
+    done = adopt(str(request.json.get("folder") or ""))
+    return (400, done) if "error" in done else done
+
+
+@frame.route("POST", "/api/open-folder")
+def open_folder(request):
+    os.makedirs(SPRITES, exist_ok=True)
+    why = reveal(SPRITES)
+    return {"folder": SPRITES, "opened": not why, "why": why}
+
+
+@frame.route("POST", "/api/import")
+def import_pngs(request):
+    """PNG files from anywhere — the SpriteLab web app's downloads, an old export — as records. No SpriteLab
+    id, so no retune or style matching, but crop, export and the unit zip all work on them."""
+    made, refused = [], []
+    for item in (request.json.get("files") or [])[:200]:
+        name = clean_name(os.path.splitext(str((item or {}).get("name") or ""))[0]) or "imported"
+        image = png_of((item or {}).get("b64"))
+        try:
+            raw = base64.b64decode(image or "")
+        except (ValueError, TypeError):
+            raw = b""
+        if raw[:8] != b"\x89PNG\r\n\x1a\n":
+            refused.append(name)
+            continue
+        unit = clean_name(request.json.get("unit"))
+        extra = {"spritelab_id": "", "cost": 0, "imported_from": name}
+        if unit:
+            extra.update(unit=unit, state=name.replace(" ", "_"))
+        made.append(save(record_for("import", {"prompt": name}, image, extra)))
+    return {"sprites": [summary(r) for r in made], "refused": refused}
+
+
+@frame.route("POST", "/api/fetch")
+def fetch_by_id(request):
+    """Sprites SpriteLab still holds, by id: the one retrieval the API offers. Free, owner-only."""
+    made, failed = [], []
+    for sprite_id in [str(x).strip() for x in (request.json.get("ids") or [])][:50]:
+        if not re.fullmatch(r"[A-Za-z0-9_-]{4,80}", sprite_id):
+            failed.append({"id": sprite_id, "why": "not a SpriteLab id"})
+            continue
+        try:
+            answer, headers = call(f"/sprites/{sprite_id}/download", method="GET")
+        except Refused as e:
+            failed.append({"id": sprite_id, "why": e.message})
+            if e.code in ("no_key", "unreachable", "certificate", "auth_invalid"):
+                break
+            continue
+        image = png_of(answer if isinstance(answer, (bytes, bytearray)) else (answer or {}).get("image_b64"))
+        if not image:
+            failed.append({"id": sprite_id, "why": "no image came back"})
+            continue
+        made.append(save(record_for("sprite", {"prompt": f"fetched {sprite_id}"}, image,
+                                    {"spritelab_id": sprite_id, "cost": 0, "fetched": True})))
+    return {"sprites": [summary(r) for r in made], "failed": failed}
 
 
 @frame.route("GET", "/api/presets")

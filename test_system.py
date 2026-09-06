@@ -618,6 +618,8 @@ class Lab:
                     return self._send(401, b'{"error":"the key is wrong","code":"auth_invalid"}')
                 if self.path.endswith("/credits"):
                     return self._send(200, json.dumps({"credits": lab.credits, "tier": "ranger"}).encode())
+                if self.path.endswith("/sprites/sl-one/download"):
+                    return self._send(200, png_bytes(), "image/png")
                 return self._send(404, b'{"error":"no such path","code":"not_found"}')
 
             def do_POST(self):                                 # noqa: N802
@@ -1174,3 +1176,45 @@ def test_the_page_boots_and_lists_what_is_on_disk(repo, lab, tmp_path):
         assert report["preset_says"].startswith("unit: 4 states"), report["preset_says"]
         assert report["sheet_open"] and report["sheet_closed"], report
         assert report["presets"][1].startswith("Goblins"), report["presets"]
+
+
+# --------------------------------------------------------------------------------- 12. finding what went missing
+def test_records_written_beside_the_code_are_found_and_adopted(repo, lab, tmp_path, monkeypatch):
+    """The app started without the launcher writes data/ beside its own code. 'Find sprites' has to name
+    that folder, and Adopt has to copy the records into the real one without touching the originals."""
+    home = tmp_path / "home"
+    stray = home / "versions" / "v0.5" / "data" / "sprites"
+    stray.mkdir(parents=True)
+    (stray / "s20260906-120000000-strayaaa.json").write_text(json.dumps(
+        {"id": "s20260906-120000000-strayaaa", "prompt": "a lost soldier", "mode": "sprite",
+         "image_b64": base64.b64encode(png_bytes()).decode(), "created_at": "2026-09-06T12:00:00",
+         "settings": {}, "width": 4, "height": 4}))
+    (stray / "not-a-record.json").write_text('{"nothing": true}')
+    data = home / "data"
+    with Running(repo, data, lab.api) as app:
+        found = app.ask("/api/find")[1]
+        assert found["here"] == 0 and found["folder"] == str(data / "sprites")
+        assert [(os.path.normpath(f["folder"]), f["records"]) for f in found["elsewhere"]] == [(str(stray), 1)]
+
+        done = app.ask("/api/adopt", {"folder": str(stray)})[1]
+        assert (done["adopted"], done["already_here"]) == (1, 0), done
+        assert app.ask("/api/sprites")[1]["sprites"][0]["prompt"] == "a lost soldier"
+        assert (stray / "s20260906-120000000-strayaaa.json").exists(), "copied, not moved"
+        assert app.ask("/api/adopt", {"folder": str(stray)})[1]["already_here"] == 1, "a second adopt is a no-op"
+        assert app.ask("/api/adopt", {"folder": str(tmp_path)})[0] == 400
+
+
+def test_pngs_and_spritelab_ids_come_in_as_records(repo, lab, tmp_path):
+    """The two other ways back: PNG files from anywhere, and ids SpriteLab still holds."""
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        done = app.ask("/api/import", {"unit": "Soldier", "files": [
+            {"name": "front_idle.png", "b64": base64.b64encode(png_bytes()).decode()},
+            {"name": "notes.txt", "b64": base64.b64encode(b"hello").decode()}]})[1]
+        assert [s["state"] for s in done["sprites"]] == ["front_idle"] and done["refused"] == ["notes"]
+        assert app.ask("/api/unit.zip?unit=Soldier")[0] == 200, "an imported unit exports like a drawn one"
+
+        assert app.ask("/api/fetch", {"ids": ["sl-one"]})[1]["failed"][0]["why"].startswith("No SpriteLab key")
+        app.ask("/api/key", {"key": lab.key})
+        done = app.ask("/api/fetch", {"ids": ["sl-one", "../x"]})[1]
+        assert [s["spritelab_id"] for s in done["sprites"]] == ["sl-one"], done
+        assert done["failed"] == [{"id": "../x", "why": "not a SpriteLab id"}]

@@ -176,6 +176,22 @@
     <div id="grid-out" class="tiles"></div>
     <p class="empty" id="empty">Nothing drawn yet. Say what you want under Create and press Draw it.</p>
     <p class="hint syncline" id="syncline"></p>
+    <div class="recover">
+      <div class="tools">
+        <button type="button" id="openfolder" class="chip" data-desktop title="Open the sprites folder on this device">Open folder</button>
+        <button type="button" id="findsprites" class="chip" title="Look everywhere on this machine a sprites folder could have been written">Find sprites</button>
+        <label class="chip filechip" title="PNG files from anywhere — the SpriteLab web app, an old export">Import PNGs
+          <input id="importfiles" type="file" accept="image/png" multiple hidden></label>
+        <button type="button" id="fetchids" class="chip" title="Sprites SpriteLab still holds, by their ids">Fetch by SpriteLab id</button>
+      </div>
+      <p class="hint" id="folderline"></p>
+      <div id="strays"></div>
+      <div class="row wide" id="fetchrow" hidden>
+        <label for="fetchin">Ids</label>
+        <input id="fetchin" type="text" spellcheck="false" placeholder="3f9a…c1, 7c2e…  (comma or space separated)">
+        <button type="button" id="fetchgo" class="ghost">Fetch</button>
+      </div>
+    </div>
   </section>
 
 </main>
