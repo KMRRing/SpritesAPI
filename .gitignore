@@ -7,3 +7,7 @@ __pycache__/
 token.txt
 .pytest_cache/
 node_modules
+forge/forge-address.txt
+forge/forge.log
+forge/forge-out/
+forge/.venv/

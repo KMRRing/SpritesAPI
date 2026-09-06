@@ -29,6 +29,12 @@ stances — and, once a LoRA is trained on your approved sprites, a model that d
 A Hugging Face token saved as `hf_token.txt` beside `server.py` lifts the hub's unauthenticated download
 limit — downloads have been seen to halve in speed without one. Optional.
 
+Windows keeps ranges of ports for Hyper-V and WSL and refuses to let anything listen inside them (WinError
+10013); 5040 has been seen inside one. Forge tries a spread of ports until one binds, prints the address it
+took, and writes it to `forge-address.txt` beside the server. SpritesAPI on the same machine notices the
+saved address is dead and tries the same spread, so nothing needs typing; on another machine, copy the
+address from the window into Keys → Forge.
+
 If Forge runs on a different machine from SpritesAPI, start it with `--host 0.0.0.0` and give SpritesAPI
 that machine's address. There is no authentication; keep it on a network you trust.
 

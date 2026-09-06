@@ -899,29 +899,66 @@ def call(path: str, body: dict | None = None, method: str = "POST") -> tuple:
 FORGE_POSES = ("front_idle", "front_attack", "back_idle", "back_attack", "front_death", "back_death")
 
 
+FORGE_PORTS = [5040, 5041, 5047, 5140, 5540, 6040, 6540, 7040, 7540, 8040, 8540, 9040, 9540, 10040]
+
+
 def forge_url() -> str:
     return os.environ.get("FORGE_API") or settings()["forge_url"]
 
 
+def is_forge(url: str, timeout: float = 1.5) -> bool:
+    try:
+        with urllib.request.urlopen(url + "/health", timeout=timeout) as r:
+            return "forge" in json.loads(r.read() or b"{}")
+    except Exception:                                          # noqa: BLE001
+        return False
+
+
+def find_forge() -> str:
+    """Forge on this machine may have had to take another port (Windows refuses some). When the saved
+    address is local and dead, try the ports Forge itself tries, and keep the one that answers."""
+    current = forge_url()
+    host = urllib.parse.urlsplit(current).hostname or ""
+    if host not in ("127.0.0.1", "localhost", "::1"):
+        return ""
+    for port in FORGE_PORTS:
+        candidate = f"http://127.0.0.1:{port}/api/v1"
+        if candidate != current and is_forge(candidate):
+            if not os.environ.get("FORGE_API"):
+                save_settings({"forge_url": candidate})
+            return candidate
+    return ""
+
+
 def forge_call(path: str, body: dict | None = None, method: str = "POST", timeout: int = 600) -> tuple:
-    """Same shape as call(): (parsed body or PNG bytes, headers). No key; Forge is yours."""
+    """Same shape as call(): (parsed body, headers). No key; Forge is yours. A local Forge that moved to
+    another port is found on the first failure and used from then on."""
     connect_as_configured()
     data = json.dumps(body).encode("utf-8") if body is not None else None
-    request = urllib.request.Request(forge_url() + path, data=data, method=method,
-                                     headers={"Content-Type": "application/json", "Accept": "application/json"})
-    try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            raw, headers = response.read(), dict(response.headers)
-    except urllib.error.HTTPError as e:
-        raw = e.read()
+    base = forge_url()
+    for attempt in (1, 2):
+        request = urllib.request.Request(base + path, data=data, method=method,
+                                         headers={"Content-Type": "application/json", "Accept": "application/json"})
         try:
-            problem = json.loads(raw or b"{}")
-        except ValueError:
-            problem = {}
-        raise Refused(e.code, problem.get("code") or "forge_error", problem.get("error") or f"Forge answered {e.code}.") from None
-    except (urllib.error.URLError, OSError) as e:
-        raise Refused(503, "forge_unreachable",
-                      f"Forge is not answering at {forge_url()} \u2014 is Start-Forge running? ({e})") from None
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                raw, headers = response.read(), dict(response.headers)
+            break
+        except urllib.error.HTTPError as e:
+            raw = e.read()
+            try:
+                problem = json.loads(raw or b"{}")
+            except ValueError:
+                problem = {}
+            raise Refused(e.code, problem.get("code") or "forge_error",
+                          problem.get("error") or f"Forge answered {e.code}.") from None
+        except (urllib.error.URLError, OSError) as e:
+            found = find_forge() if attempt == 1 else ""
+            if found:
+                base = found
+                continue
+            raise Refused(503, "forge_unreachable",
+                          f"Forge is not answering at {base} \u2014 is Start-Forge running? If it is, its window "
+                          f"names the address it took; put that under Keys \u2192 Forge. ({e})") from None
     if raw[:8] == b"\x89PNG\r\n\x1a\n":
         return raw, headers
     try:
@@ -1338,7 +1375,8 @@ def forge_health(request):
         answer, _ = forge_call("/health", method="GET", timeout=15)
     except Refused as e:
         return refusal(e)
-    return {"ok": True, "url": forge_url(), **(answer if isinstance(answer, dict) else {})}
+    answer = answer if isinstance(answer, dict) else {}
+    return {**answer, "ok": bool(answer.get("ok")), "url": forge_url()}
 
 
 @frame.route("POST", "/api/forge/trainingset")

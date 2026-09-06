@@ -101,8 +101,9 @@ def free_port() -> int:
 def forge(tmp_path):
     port = free_port()
     proc = subprocess.Popen([sys.executable, os.path.join(HERE, "server.py"), "--port", str(port), "--model", "fake"],
-                            env={**os.environ, "FORGE_OUT": str(tmp_path / "out")}, stdout=subprocess.PIPE,
-                            stderr=subprocess.STDOUT, text=True)
+                            env={**os.environ, "FORGE_OUT": str(tmp_path / "out"), "FORGE_LOG": str(tmp_path / "forge.log"),
+                                 "FORGE_ADDRESS": str(tmp_path / "forge-address.txt")},
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     base = f"http://127.0.0.1:{port}/api/v1"
     for _ in range(120):
         try:
@@ -220,3 +221,30 @@ def test_a_model_that_will_not_load_leaves_the_server_up_and_honest(tmp_path):
         assert "load failed" in (tmp_path / "forge.log").read_text(encoding="utf-8")
     finally:
         proc.terminate()
+
+
+
+def test_a_refused_port_is_stepped_past(tmp_path):
+    """A socket already holds the wanted port; Forge takes the next of its own and says which."""
+    blocker = socket.socket()
+    blocker.bind(("127.0.0.1", 0))
+    blocker.listen(1)
+    wanted = blocker.getsockname()[1]
+    address = tmp_path / "forge-address.txt"
+    proc = subprocess.Popen([sys.executable, os.path.join(HERE, "server.py"), "--port", str(wanted), "--model", "fake"],
+                            env={**os.environ, "FORGE_OUT": str(tmp_path / "out"), "FORGE_LOG": str(tmp_path / "forge.log"),
+                                 "FORGE_ADDRESS": str(address)},
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    try:
+        url = ""
+        for _ in range(80):
+            if address.is_file():
+                url = address.read_text(encoding="utf-8").strip()
+                break
+            time.sleep(0.25)
+        assert url.startswith("http://127.0.0.1:") and not url.endswith(f":{wanted}/api/v1"), url
+        assert call(f"{url}/credits")[0] == 200
+        assert f"port {wanted} refused" in (tmp_path / "forge.log").read_text(encoding="utf-8")
+    finally:
+        proc.terminate()
+        blocker.close()

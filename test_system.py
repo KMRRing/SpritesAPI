@@ -1523,7 +1523,8 @@ def forge(tmp_path):
     """The real Forge server with the fake model — the same code the GPU box runs, minus the model."""
     port = free_port()
     proc = subprocess.Popen([PY, os.path.join(HERE, "forge", "server.py"), "--port", str(port), "--model", "fake"],
-                            env={**os.environ, "FORGE_OUT": str(tmp_path / "forge-out")},
+                            env={**os.environ, "FORGE_OUT": str(tmp_path / "forge-out"),
+                                 "FORGE_ADDRESS": str(tmp_path / "forge-address.txt"), "FORGE_LOG": str(tmp_path / "forge.log")},
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     base = f"http://127.0.0.1:{port}/api/v1"
     for _ in range(120):
@@ -1597,3 +1598,31 @@ def test_forge_being_down_is_said_plainly(repo, lab, tmp_path):
         status, body = app.ask("/api/forge/generate", {"prompt": "a goblin"})
         assert status == 503 and body["code"] == "forge_unreachable" and "Start-Forge" in body["error"], body
         assert app.ask("/api/forge/health")[0] == 503
+
+
+def test_a_forge_that_moved_ports_on_this_machine_is_found(repo, lab, tmp_path):
+    """Windows refused 5040 on his machine (a reserved range); Forge took another of its ports, and the app
+    is told about the old one. It finds the new one on the first failure and keeps it."""
+    port = 9540                                                # one of the ports Forge itself tries
+    proc = subprocess.Popen([PY, os.path.join(HERE, "forge", "server.py"), "--port", str(port), "--model", "fake"],
+                            env={**os.environ, "FORGE_OUT": str(tmp_path / "forge-out"),
+                                 "FORGE_ADDRESS": str(tmp_path / "forge-address.txt"), "FORGE_LOG": str(tmp_path / "forge.log")},
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    try:
+        for _ in range(120):
+            try:
+                with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/v1/health", timeout=1) as r:
+                    if json.load(r).get("status") == "ready":
+                        break
+            except Exception:                                  # noqa: BLE001
+                pass
+            time.sleep(0.25)
+        dead = f"http://127.0.0.1:{free_port()}/api/v1"
+        with Running(repo, tmp_path / "data", lab.api) as app:
+            app.ask("/api/settings", {"forge_url": dead})
+            health = app.ask("/api/forge/health")[1]
+            assert health["ok"] and health["url"].endswith(f":{port}/api/v1"), health
+            assert app.ask("/api/sprites")[1]["settings"]["forge_url"].endswith(f":{port}/api/v1"), "and kept"
+            assert app.ask("/api/forge/generate", {"prompt": "a goblin", "height": 24})[0] == 200
+    finally:
+        proc.terminate()

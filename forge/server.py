@@ -43,6 +43,10 @@ LOG_FILE = os.environ.get("FORGE_LOG") or os.path.join(HERE, "forge.log")
 MODEL = None
 LOCK = threading.Lock()                                        # one generation at a time on one GPU
 RETRY = [60, 120, 300, 600, 900]                                # seconds between load attempts, then every 15 min
+#: Windows keeps ranges of ports for Hyper-V and WSL and refuses a bind inside them (WinError 10013), and
+#: 5040 has been seen inside one. These are spread across the space so one of them is outside any range.
+PORTS = [5040, 5041, 5047, 5140, 5540, 6040, 6540, 7040, 7540, 8040, 8540, 9040, 9540, 10040]
+ADDRESS_FILE = os.environ.get("FORGE_ADDRESS") or os.path.join(HERE, "forge-address.txt")
 
 
 def log(text: str) -> None:
@@ -269,8 +273,20 @@ def main(argv=None) -> int:
         kwargs["lora"] = a.lora
     os.makedirs(OUT, exist_ok=True)
     log(f"Forge {VERSION} starting; log at {LOG_FILE}")
-    server = ThreadingHTTPServer((a.host, a.port), Handler)
-    log(f"Forge is at http://{a.host}:{a.port}/api/v1 — point SpritesAPI's Keys → Forge at it. "
+    server, port = None, a.port
+    for port in [a.port] + [p for p in PORTS if p != a.port]:
+        try:
+            server = ThreadingHTTPServer((a.host, port), Handler)
+            break
+        except OSError as e:
+            log(f"  port {port} refused ({e}); trying another")
+    if server is None:
+        log("no port would bind; run Start-Forge with --port <number> and tell SpritesAPI that address")
+        return 1
+    url = f"http://{a.host}:{port}/api/v1"
+    with open(ADDRESS_FILE, "w", encoding="utf-8") as f:
+        f.write(url + "\n")
+    log(f"Forge is at {url} — SpritesAPI finds it by itself on this machine; elsewhere, put that under Keys → Forge. "
         f"The model loads in the background; /health says how far it is.")
     MODEL = Loader(kind, kwargs)
     try:
