@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "files": {
+  "devices.json": {
+   "sha256": "2deb5c71b033d878efbeb442121627fe3c08b0ac5d593ec955e106a6f4e86e3d",
+   "updated_at": "2026-09-06T00:04:27",
+   "device": "vm",
+   "bytes": 112
+  }
+ },
+ "generated": "2026-09-06T00:04:27",
+ "device": "vm"
+}
