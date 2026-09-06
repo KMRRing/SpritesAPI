@@ -316,6 +316,11 @@ button[disabled], .primary[disabled] { opacity: .5; cursor: default; }
 .unitrow h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 14px; }
 .unitrow .rowgo { margin-left: auto; display: inline-flex; gap: 6px; }
 .unitrow .tiles { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+.version { margin: 4px 0 10px; padding: 6px 8px; border-left: 3px solid var(--edge); }
+.versionhead { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12.5px; }
+.versionhead .rowgo { margin-left: auto; display: inline-flex; gap: 6px; }
+.vlabel { display: inline-block; min-width: 22px; padding: 2px 6px; text-align: center; font-weight: 600;
+          color: var(--ink); background: var(--gold); }
 .tile .pen { position: absolute; top: 2px; left: 4px; font-size: 12px; color: var(--gold); }
 @media (max-width: 620px) {
   .viewgrid { grid-template-columns: 1fr; }

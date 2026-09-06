@@ -509,19 +509,42 @@ function paintGallery(freshIds = []) {
   }
   const ordered = [...groups.entries()].sort((a, b) => (a[0] === "" ? 1 : b[0] === "" ? -1 : 0)
     || (state.units.findIndex((u) => u.unit === a[0]) - state.units.findIndex((u) => u.unit === b[0])));
+  const versionKey = (s) => `${s.batch || ""}:${s.version || ""}`;
   $("#rows").innerHTML = ordered.map(([unit, list]) => {
-    const sorted = [...list].sort((a, b) => (stateRank(a.state) - stateRank(b.state)) || (a.id < b.id ? 1 : -1));
-    const head = unit ? `<h3 id="row-${esc(slug(unit))}">${esc(unit)} <span class="hint">· ${sorted.length}</span>
+    const byState = (a, b) => (stateRank(a.state) - stateRank(b.state)) || (a.id < b.id ? 1 : -1);
+    if (!unit) {
+      const sorted = [...list].sort(byState);
+      return `<section class="unitrow"><h3 id="row-loose">Other <span class="hint">· ${sorted.length}</span></h3>
+        <div class="tiles">${sorted.map((s) => tileHtml(s, fresh)).join("")}</div></section>`;
+    }
+    const groups = new Map();
+    for (const s of list) { const k = versionKey(s); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(s); }
+    const versions = [...groups.entries()].sort((a, b) => {            // oldest run first; runs without a batch last
+      const oa = a[1].reduce((m, s) => (s.id < m ? s.id : m), "~"), ob = b[1].reduce((m, s) => (s.id < m ? s.id : m), "~");
+      return (a[0] === ":" ? 1 : 0) - (b[0] === ":" ? 1 : 0) || (oa < ob ? -1 : 1);
+    });
+    const head = `<h3 id="row-${esc(slug(unit))}">${esc(unit)} <span class="hint">· ${list.length}${versions.length > 1 ? ` in ${versions.length} versions` : ""}</span>
         <span class="rowgo">
-          <a class="chip" href="/api/unit.zip?unit=${encodeURIComponent(unit)}" download="${esc(unit)}.zip">zip ↓</a>
-          <button type="button" class="chip togame" data-unit="${esc(unit)}" title="Check against the game and push its sheets">→ game</button>
-        </span></h3>` : `<h3 id="row-loose">Other <span class="hint">· ${sorted.length}</span></h3>`;
-    return `<section class="unitrow">${head}<div class="tiles">${sorted.map((s) => tileHtml(s, fresh)).join("")}</div></section>`;
+          <a class="chip" href="/api/unit.zip?unit=${encodeURIComponent(unit)}" download="${esc(unit)}.zip" title="Newest of each state">zip ↓</a>
+          <button type="button" class="chip togame" data-unit="${esc(unit)}" title="Newest of each state, checked against the game and pushed">→ game</button>
+        </span></h3>`;
+    const body = versions.map(([key, members], i) => {
+      const sorted = [...members].sort(byState);
+      const [batch, version] = key.split(":");
+      const label = key === ":" ? "earlier" : String(i + 1);
+      const q = `unit=${encodeURIComponent(unit)}${batch ? `&batch=${encodeURIComponent(batch)}` : ""}${version ? `&version=${version}` : ""}`;
+      return `<div class="version"><div class="versionhead"><span class="vlabel">${esc(label)}</span>
+          <span class="hint">${sorted.map((s) => s.state).filter(Boolean).join(" · ")}</span>
+          <span class="rowgo">${versions.length > 1 ? `<a class="chip" href="/api/unit.zip?${q}" download="${esc(unit)}-${esc(label)}.zip">zip ↓</a>
+            <button type="button" class="chip togame" data-unit="${esc(unit)}" data-batch="${esc(batch)}" data-version="${esc(version)}" title="This version, checked against the game and pushed">→ game</button>` : ""}</span></div>
+        <div class="tiles">${sorted.map((s) => tileHtml(s, fresh)).join("")}</div></div>`;
+    }).join("");
+    return `<section class="unitrow">${head}${body}</section>`;
   }).join("") || (state.sprites.length ? `<p class="hint">Nothing matches “${esc(q)}”.</p>` : "");
 
   $("#unitlinks").innerHTML = ordered.map(([unit, list]) =>
     `<a class="unitlink" href="#${unit ? `row-${esc(slug(unit))}` : "row-loose"}">${esc(unit || "Other")} <span class="hint">${list.length}</span></a>`).join("");
-  document.querySelectorAll(".togame").forEach((b) => { b.onclick = () => gameCheck(b.dataset.unit); });
+  document.querySelectorAll(".togame").forEach((b) => { b.onclick = () => gameCheck(b.dataset.unit, b.dataset.batch || "", b.dataset.version || ""); });
   paintSyncLine();
 }
 
@@ -1220,16 +1243,16 @@ $("#dropsprite").onclick = async () => {
 };
 
 // ---------------------------------------------------------------- the game
-let gameUnit = "";
+let gameUnit = "", gameBatch = "", gameVersion = "";
 
-async function gameCheck(unit) {
-  gameUnit = unit;
+async function gameCheck(unit, batch = "", version = "") {
+  gameUnit = unit; gameBatch = batch; gameVersion = version;
   $("#gamecheck").hidden = false;
-  $("#gamesays").textContent = `Checking ${unit} against the game…`;
+  $("#gamesays").textContent = `Checking ${unit}${batch ? " (this version)" : ""} against the game…`;
   $("#gamefacts").innerHTML = "";
   $("#gamepush").disabled = true;
   try {
-    const c = await ask(`/api/game/check?unit=${encodeURIComponent(unit)}`);
+    const c = await ask(`/api/game/check?unit=${encodeURIComponent(unit)}${batch ? `&batch=${encodeURIComponent(batch)}` : ""}${version ? `&version=${version}` : ""}`);
     const facts = [];
     facts.push(`destination: ${c.repo} · ${c.branch} · ${c.path}/${unit}/`);
     if (c.ids_known) facts.push(`${c.ids_known} blueprint ids known`);
@@ -1257,7 +1280,7 @@ $("#gamepush").onclick = async () => {
   $("#gamesays").textContent = `Pushing ${gameUnit}…`;
   $("#gamesays").className = "says";
   try {
-    const done = await post("/api/game/push", { unit: gameUnit });
+    const done = await post("/api/game/push", { unit: gameUnit, batch: gameBatch || undefined, version: gameVersion ? +gameVersion : undefined });
     $("#gamesays").innerHTML = `Pushed ${done.pushed.length} sheet${done.pushed.length === 1 ? "" : "s"} at ${done.cell}×${done.cell}`
       + `${done.manifest_added ? ", and added the id to manifest.json" : ""}. Reload the game. `
       + `<a href="${esc(done.folder_url)}" target="_blank" rel="noopener">See the folder</a>`;

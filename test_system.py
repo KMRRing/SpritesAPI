@@ -1322,11 +1322,12 @@ def test_a_unit_can_be_turned_back_into_a_preset(repo, lab, tmp_path):
         assert saved["reference_id"] == "sl-one" and saved["match_anchor"] is False
         assert [s["name"] for s in saved["states"]] == ["front_idle", "front_attack", "back_idle"]
 
-        # a saved Omen replaces the built-in; deleting it brings the built-in back
+        # a saved Omen sits beside the built-in as "Omen (saved)"; deleting it leaves the built-in alone
         app.ask("/api/presets", {**got, "name": "Omen"})
-        assert not [p for p in app.ask("/api/presets")[1]["presets"] if p["name"] == "Omen"][0].get("builtin")
-        app.ask("/api/presets/delete", {"slug": "omen"})
-        assert [p for p in app.ask("/api/presets")[1]["presets"] if p["name"] == "Omen"][0]["builtin"] is True
+        names = [p["name"] for p in app.ask("/api/presets")[1]["presets"]]
+        assert "Omen (saved)" in names and [p for p in app.ask("/api/presets")[1]["presets"] if p["name"] == "Omen"][0]["builtin"]
+        app.ask("/api/presets/delete", {"slug": "omen-saved"})
+        assert "Omen (saved)" not in [p["name"] for p in app.ask("/api/presets")[1]["presets"]]
 
 
 
@@ -1865,3 +1866,36 @@ def test_the_first_request_is_one_rotation_and_the_idles_are_merged_from_it(repo
         omen = next(p for p in app.ask("/api/presets")[1]["presets"] if p["slug"] == "omen")
         assert omen["flow"] == "rotate" and [s["source"] for s in omen["states"]] == \
             ["rotate:S", "rotate:N", "rotate:SW", "rotate:NW", "front_attack", "back_attack"]
+
+
+# --------------------------------------------------------------------------------- 23. versions of a unit
+def test_each_run_of_a_unit_is_its_own_version_and_saved_presets_sit_beside_built_ins(repo, lab, tmp_path):
+    """Two runs of Soldier are two versions: every record carries its run's batch, the variants inherit
+    the anchor's, and the game push and the zip can take one version. A preset saved as 'Omen' no longer
+    hides the built-in Omen — it lists beside it as 'Omen (saved)'."""
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        first = finished(app, app.ask("/api/unit", ROTATE_FLOW)[1])
+        second = finished(app, app.ask("/api/unit", ROTATE_FLOW)[1])
+        soldier = [s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Soldier"]
+        batches = {s["batch"] for s in soldier}
+        assert len(batches) == 2 and all(s.get("batch") for s in soldier), "one batch per run"
+        newest = max(batches, key=lambda b: min(s["id"] for s in soldier if s["batch"] == b))
+        anchor_new = next(s for s in soldier if s["batch"] == newest and s["state"] == "front_attack")
+        finished(app, app.ask("/api/variants", {"id": anchor_new["id"]})[1])
+        idles = [s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Soldier" and s.get("transform")]
+        assert idles and all(s["batch"] == newest for s in idles), "variants belong to the version they came from"
+
+        with zipfile.ZipFile(io.BytesIO(app.ask(f"/api/unit.zip?unit=Soldier&batch={newest}")[1])) as z:
+            names = sorted(z.namelist())
+            assert "Soldier/front_idle.png" in names and "Soldier/attack_E.png" in names
+        older = (batches - {newest}).pop()
+        with zipfile.ZipFile(io.BytesIO(app.ask(f"/api/unit.zip?unit=Soldier&batch={older}")[1])) as z:
+            assert "Soldier/front_idle.png" not in z.namelist(), "the older version has no idles"
+
+        app.ask("/api/presets", {"name": "Omen", "mode": "unit", "states": [{"name": "front_idle", "line": "x"}]})
+        names = [p["name"] for p in app.ask("/api/presets")[1]["presets"]]
+        assert names[:2] == ["Omen", "Omen (Forge)"] and "Omen (saved)" in names, names
+        assert next(p for p in app.ask("/api/presets")[1]["presets"] if p["name"] == "Omen")["flow"] == "rotate", "the built-in stays"
+        app.ask("/api/presets/delete", {"slug": "omen-saved"})
+        assert "Omen (saved)" not in [p["name"] for p in app.ask("/api/presets")[1]["presets"]]

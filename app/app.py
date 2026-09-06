@@ -322,7 +322,8 @@ OMEN_FORGE = {**OMEN, "slug": "omen-forge", "name": "Omen (Forge)", "backend": "
 
 def presets() -> list:
     """Built-ins first, then the saved ones, a saved one replacing a built-in of the same name."""
-    found = {OMEN["slug"]: dict(OMEN), OMEN_FORGE["slug"]: dict(OMEN_FORGE)}
+    builtins = {OMEN["slug"]: dict(OMEN), OMEN_FORGE["slug"]: dict(OMEN_FORGE)}
+    found = dict(builtins)
     for name in sorted(os.listdir(PRESETS)) if os.path.isdir(PRESETS) else []:
         if not name.endswith(".json") or name.startswith("."):
             continue
@@ -332,11 +333,11 @@ def presets() -> list:
         except (OSError, ValueError):
             continue
         key_ = kept.get("slug") or name[:-5]
+        if key_ in builtins:                                   # a saved copy of a built-in sits beside it, never over it
+            key_ = f"{key_}-saved"
+            kept = {**kept, "slug": key_, "name": f"{kept.get('name') or key_} (saved)", "saved_copy_of": kept.get("slug")}
         if kept.get("deleted"):
-            if key_ in (OMEN["slug"], OMEN_FORGE["slug"]):
-                found[key_] = dict(OMEN if key_ == OMEN["slug"] else OMEN_FORGE)   # deleting a saved built-in restores it
-            else:
-                found.pop(key_, None)
+            found.pop(key_, None)
             continue
         found[key_] = kept
     return sorted(found.values(), key=lambda p: (not p.get("builtin"), p.get("name", "").lower()))
@@ -678,13 +679,19 @@ def game_manifest() -> list:
     return [str(x) for x in found] if isinstance(found, list) else []
 
 
-def game_sheets(unit: str) -> list:
+def in_version(sprite: dict, batch: str, version) -> bool:
+    if not batch:
+        return True
+    return sprite.get("batch") == batch and (version is None or sprite.get("version") in (version, None))
+
+
+def game_sheets(unit: str, batch: str = "", version=None) -> list:
     """The unit's sprites that map onto sheets the game reads, newest per sheet, with the pixels squared to
-    one cell size for the whole unit. Returns [{sheet, frames, filename, record, png, side}], and the
-    names it had to leave out."""
+    one cell size for the whole unit — or only one version of the unit, when asked. Returns
+    [{sheet, frames, filename, record, png, side}], and the names it had to leave out."""
     chosen, left_out = {}, []
     for sprite in catalogue():                                 # newest first, so the first of a name wins
-        if sprite.get("unit") != unit or not sprite.get("state"):
+        if sprite.get("unit") != unit or not sprite.get("state") or not in_version(sprite, batch, version):
             continue
         sheet, frames = sheet_of(sprite["state"])
         if sheet is None:
@@ -725,10 +732,11 @@ def game_sheets(unit: str) -> list:
     return cells, left_out
 
 
-def game_check(unit: str) -> dict:
+def game_check(unit: str, batch: str = "", version=None) -> dict:
     """Everything that can go wrong, found before a single file is written."""
     g = game()
-    out = {"unit": unit, "repo": g["repo"], "branch": g["branch"], "path": g["path"], "problems": []}
+    out = {"unit": unit, "repo": g["repo"], "branch": g["branch"], "path": g["path"], "problems": [],
+           "batch": batch, "version": version}
     if not game_token():
         out["problems"].append("no token for the play repository \u2014 add one under Key, or link this device")
         return out
@@ -744,7 +752,7 @@ def game_check(unit: str) -> dict:
         near = [i for i in ids if i.lower().replace(" ", "") == unit.lower().replace(" ", "")]
         near = near or [i for i in ids if unit.lower() in i.lower() or i.lower() in unit.lower()][:5]
         out["problems"].append(f"{unit!r} is not a blueprint id" + (f" \u2014 did you mean {near}?" if near else ""))
-    cells, left_out = game_sheets(unit)
+    cells, left_out = game_sheets(unit, batch, version)
     out["sheets"] = [{"filename": c["filename"], "side": c["side"], "id": c["record"]["id"]} for c in cells]
     out["missing"] = [s for s in GAME_SHEETS if s not in {c["sheet"] for c in cells}]
     out["left_out"] = left_out
@@ -1313,6 +1321,13 @@ def sheet_groups(states: list) -> list:
     return groups
 
 
+def stamp_batch(record: dict, job_id: str) -> dict:
+    """The run a record came from. View groups a unit's records by it, one row per version."""
+    if not record.get("batch"):
+        record = save({**record, "batch": job_id})
+    return record
+
+
 def run_unit_forge(job_id: str, plan: dict) -> None:
     """The same run against Forge, in sheets: up to four states drawn together as one character, the
     first sheet's first state carried into any later sheet as the reference."""
@@ -1337,11 +1352,11 @@ def run_unit_forge(job_id: str, plan: dict) -> None:
                 if len(group) == 1:
                     state = group[0]
                     made = [forge_draw(plan["shared"], f"{plan['prompt']} {state['line']}".strip(), state["pose"],
-                                       reference, {**base_extra, "state": state["name"], "state_line": state["line"],
+                                       reference, {**base_extra, "batch": job_id, "state": state["name"], "state_line": state["line"],
                                                    "state_direction": state["direction"]}, told)]
                 else:
                     made = forge_sheet(plan["shared"], plan["prompt"], group, reference,
-                                       {**base_extra, **({"anchor": True} if start == 0 and reference is None
+                                       {**base_extra, "batch": job_id, **({"anchor": True} if start == 0 and reference is None
                                                           and not anchor() else {})}, told)
                     if start == 0 and made:                        # only the first cell of the first sheet is the anchor
                         for record in made[1:]:
@@ -1368,7 +1383,7 @@ def run_unit_forge(job_id: str, plan: dict) -> None:
             JOBS[job_id]["steps"][index]["status"] = "drawing"
         try:
             record = forge_draw(plan["shared"], prompt, state["pose"], reference,
-                                {"unit": plan["unit"], "state": state["name"], "unit_prompt": plan["prompt"],
+                                {"unit": plan["unit"], "state": state["name"], "unit_prompt": plan["prompt"], "batch": job_id,
                                  "state_line": state["line"], "state_direction": state["direction"],
                                  **({"anchor": True} if index == 0 and reference is None and not anchor() else {})})
         except Refused as e:
@@ -1415,7 +1430,7 @@ def run_unit(job_id: str, plan: dict) -> None:
                      if isinstance(answer, (bytes, bytearray)) else (answer or {}).get("id", ""))
         record = save(record_for("sprite", body, image,
                                  {"spritelab_id": sprite_id, "cost": MODES["sprite"][1][body["quality"]],
-                                  "unit": plan["unit"], "state": state["name"],
+                                  "unit": plan["unit"], "state": state["name"], "batch": job_id,
                                   "unit_prompt": plan["prompt"], "state_line": state["line"],
                                   "state_direction": state["direction"],
                                   **({"anchor": True} if first and not anchor() else {})}))
@@ -1459,7 +1474,7 @@ def run_unit_anchor(job_id: str, plan: dict) -> None:
                      else (answer or {}).get("id", ""))
         record = save(record_for("sprite", body, image, {
             "spritelab_id": sprite_id, "cost": MODES["sprite"][1][body["quality"]],
-            "unit": plan["unit"], "state": first["name"], "unit_prompt": plan["prompt"],
+            "unit": plan["unit"], "state": first["name"], "unit_prompt": plan["prompt"], "batch": job_id,
             "state_line": first["line"], "state_direction": first["direction"],
             "version": version + 1, "variants_plan": {"states": plan["states"], "shared": plan["shared"],
                                                        "quality": plan["anchor_quality"], "prompt": plan["prompt"]}}))
@@ -1483,7 +1498,7 @@ def run_unit_anchor(job_id: str, plan: dict) -> None:
             return
         image = png_of(answer if isinstance(answer, (bytes, bytearray)) else (answer or {}).get("image_b64"))
         record = save(record_for("sprite", body, image, {"spritelab_id": headers.get("X-SpriteLab-Sprite-Id", ""),
-                                                          "cost": 1, "unit": plan["unit"], "state": extra_state["name"],
+                                                          "cost": 1, "unit": plan["unit"], "state": extra_state["name"], "batch": job_id,
                                                           "unit_prompt": plan["prompt"], "state_line": extra_state["line"],
                                                           "state_direction": extra_state["direction"]}))
         with JOBS_LOCK:
@@ -1545,7 +1560,7 @@ def run_unit_rotate(job_id: str, plan: dict) -> None:
             record = save(record_for("rotation", {**body, "facing": facing}, png_of(frame.get("image_b64")), {
                 "spritelab_id": rotation_id, "rotation_id": rotation_id, "facing": facing, "cost": answer.get("cost") if facing == "S" else 0,
                 "unit": plan["unit"], "state": name, "unit_prompt": plan["prompt"], "state_line": line if facing == "S" else "",
-                "state_direction": (state or {}).get("direction", ""), "version": version + 1,
+                "state_direction": (state or {}).get("direction", ""), "version": version + 1, "batch": job_id,
                 "variants_plan": {"states": plan["states"], "shared": plan["shared"], "quality": quality, "prompt": plan["prompt"]},
                 **({"anchor": True} if facing == "S" and version == 0 and not anchor() else {})}))
             made[facing] = record
@@ -1627,6 +1642,8 @@ def run_variants(job_id: str, anchor_record: dict, plan: dict, per_state: int) -
         for m in made:
             m["unit"] = anchor_record.get("unit", "")
             m["unit_prompt"] = anchor_record.get("unit_prompt", "")
+            m["batch"] = anchor_record.get("batch", "")        # the variants belong to the anchor's version
+            m["version"] = anchor_record.get("version")
             save(m)
         made_by_state[state["name"]] = made[0]
         with JOBS_LOCK:
@@ -1682,7 +1699,10 @@ def sprite_png(request):
 def unit_zip(request):
     """A unit as the game wants it: one folder, one PNG per state, named after the state."""
     wanted = clean_name(request.query.get("unit", ""))
-    frames = [s for s in catalogue() if (s.get("unit") or "") == wanted and wanted]
+    batch = request.query.get("batch", "")
+    version = request.query.get("version")
+    version = int(version) if (version or "").isdigit() else None
+    frames = [s for s in catalogue() if (s.get("unit") or "") == wanted and wanted and in_version(s, batch, version)]
     if not frames:
         return 404, {"error": "no such unit", "code": "not_found"}
     buffer = io.BytesIO()
@@ -2400,17 +2420,20 @@ def game_check_route(request):
     unit = clean_name(request.query.get("unit", ""))
     if not unit:
         return 400, {"error": "which unit?", "code": "bad_unit"}
-    return game_check(unit)
+    version = request.query.get("version")
+    return game_check(unit, request.query.get("batch", ""), int(version) if (version or "").isdigit() else None)
 
 
 @frame.route("POST", "/api/game/push")
 def game_push(request):
     """Validated first, then one file per sheet, then the manifest only if the id is new to it."""
     unit = clean_name(request.json.get("unit"))
-    check = game_check(unit) if unit else {"problems": ["which unit?"]}
+    batch = str(request.json.get("batch") or "")
+    version = request.json.get("version") if isinstance(request.json.get("version"), int) else None
+    check = game_check(unit, batch, version) if unit else {"problems": ["which unit?"]}
     if check["problems"]:
         return 400, {"error": "; ".join(check["problems"]), "code": "not_pushable", "check": check}
-    cells, _ = game_sheets(unit)
+    cells, _ = game_sheets(unit, batch, version)
     pushed = []
     try:
         for cell in cells:
@@ -2585,6 +2608,8 @@ def delete_preset(request):
     wanted = slug(request.json.get("slug") or request.json.get("name"))
     if not wanted:
         return 400, {"error": "which preset?", "code": "bad_name"}
+    if wanted.endswith("-saved"):
+        wanted = wanted[:-6]                                   # the file is the built-in's name; the listing renamed it
     write_atomic(preset_path(wanted), json.dumps({"slug": wanted, "deleted": True,
                                                   "deleted_at": frame.datasync.now()}).encode("utf-8"))
     return {"presets": presets()}
