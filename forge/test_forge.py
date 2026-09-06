@@ -367,3 +367,39 @@ def test_long_descriptions_are_split_so_every_word_reaches_an_encoder():
     assert "thick outline" in second, "and gets the style line"
     one, _ = pipeline.prompts_for("a knight", "", 1, Tok())
     assert one.startswith("pixel art sprite of one character")
+
+
+def test_a_job_answers_at_once_and_is_polled_to_its_result(forge):
+    """SpritesAPI gave up after ten minutes while Forge was still drawing, and the picture was lost. Now a
+    request with wait:false gets a job back in milliseconds; the job says how far it is and hands over
+    the result when done."""
+    status, _, job = call(f"{forge}/sheet", {"prompt": "a red knight", "height": 24, "seed": 5, "wait": False,
+                                             "poses": ["front_idle", "back_idle"]})
+    assert status == 202 and job["status"] in ("queued", "running") and job["id"].startswith("j"), job
+    for _ in range(200):
+        status, _, view = call(f"{forge}/jobs/{job['id']}")
+        if view["status"] == "done":
+            break
+        time.sleep(0.1)
+    assert view["status"] == "done" and view["seconds"] >= 0, view
+    assert [c["pose"] for c in view["result"]["cells"]] == ["front_idle", "back_idle"]
+    assert "body" not in view, "the request body is not echoed back"
+
+    status, _, job = call(f"{forge}/generate", {"prompt": "a goblin", "height": 24, "wait": False})
+    assert status == 202
+    for _ in range(200):
+        view = call(f"{forge}/jobs/{job['id']}")[2]
+        if view["status"] == "done":
+            break
+        time.sleep(0.1)
+    png = base64.b64decode(view["result"]["png_b64"])
+    assert png[:8] == b"\x89PNG\r\n\x1a\n" and view["result"]["headers"]["X-Forge-Seed"]
+
+    bad = call(f"{forge}/sheet", {"prompt": "", "wait": False, "poses": ["front_idle", "back_idle"]})[2]
+    for _ in range(100):
+        view = call(f"{forge}/jobs/{bad['id']}")[2]
+        if view["status"] == "failed":
+            break
+        time.sleep(0.1)
+    assert view["status"] == "failed" and view["code"] == "bad_request"
+    assert call(f"{forge}/jobs/nope")[0] == 404

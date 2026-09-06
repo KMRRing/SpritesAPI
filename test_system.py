@@ -709,7 +709,7 @@ class Running:
             data=json.dumps(body).encode() if body is not None else None,
             headers={"Content-Type": "application/json"})
         try:
-            with urllib.request.urlopen(request, timeout=30) as r:
+            with urllib.request.urlopen(request, timeout=120) as r:
                 raw = r.read()
                 return r.status, (json.loads(raw) if r.headers.get_content_type() == "application/json"
                                   else raw)

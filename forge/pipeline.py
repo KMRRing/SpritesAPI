@@ -275,7 +275,8 @@ class Diffusion:
 
     def generate(self, prompt: str, pose_rows: list, pose_size: int, reference_png: bytes | None, seed: int,
                  steps: int = 28, guidance: float = 6.5, control: float = 0.8, reference_strength: float = 0.6,
-                 negative: str = NEGATIVE, width: int = 0, height: int = 0, prompt_2: str = "", **_) -> tuple:
+                 negative: str = NEGATIVE, width: int = 0, height: int = 0, prompt_2: str = "", progress=None,
+                 **_) -> tuple:
         from PIL import Image
         from cleanup import KEY
         pose_w = len(pose_rows[0]) // 4 if pose_rows else pose_size
@@ -309,6 +310,8 @@ class Diffusion:
 
             def watch(pipe, step, timestep, extra):
                 marks.append(_time.time())
+                if progress:
+                    progress(step + 1, steps)
                 if len(marks) >= 3 and self.device == "cuda":
                     per_step = (marks[-1] - marks[0]) / (len(marks) - 1)
                     if per_step > 30 and max(width, height) > 512:

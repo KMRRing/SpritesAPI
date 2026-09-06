@@ -973,6 +973,39 @@ def forge_call(path: str, body: dict | None = None, method: str = "POST", timeou
         raise Refused(502, "bad_response", "Forge sent something that was neither JSON nor a PNG.") from None
 
 
+FORGE_JOB_LIMIT = 3 * 3600                                     # a sheet on a paging card has taken an hour
+
+
+def forge_job(path: str, body: dict, on_progress=None) -> tuple:
+    """Submit to Forge and wait for the job, however long it takes, polling every two seconds. Returns
+    (result, headers) the way forge_call() would have — for /generate the PNG bytes, for /sheet the JSON.
+    `on_progress(step, steps, eta)` is told how far the model is."""
+    answer, headers = forge_call(path, {**body, "wait": False}, timeout=60)
+    if not isinstance(answer, dict) or not answer.get("id"):
+        raise Refused(502, "bad_response", "Forge did not give a job back.")
+    job_id, started = answer["id"], time.time()
+    while True:
+        time.sleep(2)
+        view, _ = forge_call(f"/jobs/{job_id}", method="GET", timeout=30)
+        if not isinstance(view, dict):
+            raise Refused(502, "bad_response", "Forge lost the job.")
+        if view.get("status") == "done":
+            result = view.get("result") or {}
+            if path == "/generate":
+                try:
+                    return base64.b64decode(result.get("png_b64") or ""), result.get("headers") or {}
+                except (ValueError, TypeError):
+                    raise Refused(502, "bad_response", "Forge returned unreadable image bytes.") from None
+            return result, {}
+        if view.get("status") == "failed":
+            raise Refused(500 if view.get("code") == "pipeline" else 400, view.get("code") or "forge_error",
+                          view.get("error") or "Forge could not draw it.")
+        if on_progress and view.get("steps"):
+            on_progress(view.get("step") or 0, view["steps"], view.get("eta"))
+        if time.time() - started > FORGE_JOB_LIMIT:
+            raise Refused(504, "forge_timeout", "Forge has been drawing this for three hours; something is wrong on that machine.")
+
+
 def forge_body(source: dict, prompt: str, pose: str, reference_png: bytes | None) -> dict:
     """A /generate body for Forge. The reference is a PNG of the character to keep, not an id."""
     body = {"prompt": prompt, "pose": pose,
@@ -995,11 +1028,11 @@ def forge_body(source: dict, prompt: str, pose: str, reference_png: bytes | None
     return body
 
 
-def forge_draw(source: dict, prompt: str, pose: str, reference: dict | None, extra: dict) -> dict:
+def forge_draw(source: dict, prompt: str, pose: str, reference: dict | None, extra: dict, on_progress=None) -> dict:
     """One Forge sprite, saved. `reference` is a stored sprite whose pixels go along as the character."""
     reference_png = pixels(reference) if reference else None
     body = forge_body(source, prompt, pose, reference_png)
-    answer, headers = forge_call("/generate", body)
+    answer, headers = forge_job("/generate", body, on_progress)
     image = png_of(answer if isinstance(answer, (bytes, bytearray)) else (answer or {}).get("image_b64"))
     if not image:
         raise Refused(502, "bad_response", "Forge returned no image.")
@@ -1182,7 +1215,7 @@ def plan_cost(plan: dict) -> int:
     return per_anchor + max(0, len(plan["states"]) - 1)
 
 
-def forge_sheet(source: dict, prompt: str, states: list, reference: dict | None, extra: dict) -> list:
+def forge_sheet(source: dict, prompt: str, states: list, reference: dict | None, extra: dict, on_progress=None) -> list:
     """Up to four states of one character drawn together and saved as one record each, sharing a sheet id.
     Drawn in one image, the figures share their details; that is what keeps a back view from
     contradicting the front, and an attack consistent with its idle."""
@@ -1190,7 +1223,7 @@ def forge_sheet(source: dict, prompt: str, states: list, reference: dict | None,
     body = forge_body(source, prompt, states[0]["pose"], reference_png)
     body.pop("pose", None)
     body["poses"] = [s["pose"] for s in states]
-    answer, _ = forge_call("/sheet", body)
+    answer, _ = forge_job("/sheet", body, on_progress)
     if not isinstance(answer, dict) or not answer.get("cells"):
         raise Refused(502, "bad_response", "Forge returned no sheet.")
     kept = {k: v for k, v in body.items() if k not in ("reference_image_b64", "poses")}
@@ -1237,16 +1270,23 @@ def run_unit_forge(job_id: str, plan: dict) -> None:
             with JOBS_LOCK:
                 for i in indices:
                     JOBS[job_id]["steps"][i]["status"] = "drawing"
+
+            def told(step, steps, eta, indices=indices):
+                text = f"drawing {step}/{steps}" + (f" · {int(eta)}s left" if eta else "")
+                with JOBS_LOCK:
+                    for i in indices:
+                        JOBS[job_id]["steps"][i]["status"] = text
+
             try:
                 if len(group) == 1:
                     state = group[0]
                     made = [forge_draw(plan["shared"], f"{plan['prompt']} {state['line']}".strip(), state["pose"],
                                        reference, {**base_extra, "state": state["name"], "state_line": state["line"],
-                                                   "state_direction": state["direction"]})]
+                                                   "state_direction": state["direction"]}, told)]
                 else:
                     made = forge_sheet(plan["shared"], plan["prompt"], group, reference,
                                        {**base_extra, **({"anchor": True} if start == 0 and reference is None
-                                                          and not anchor() else {})})
+                                                          and not anchor() else {})}, told)
                     if start == 0 and made:                        # only the first cell of the first sheet is the anchor
                         for record in made[1:]:
                             if record.get("anchor"):

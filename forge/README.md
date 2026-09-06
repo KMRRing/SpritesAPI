@@ -55,6 +55,13 @@ loader re-reads its own code from disk, so when a load keeps failing on a line o
 copied over the old one — the next attempt uses it, with nothing restarted. A generation
 that runs out of memory is retried at a smaller canvas before it is given up.
 
+## Jobs
+
+A picture can take minutes, and on a card that is paging, an hour. SpritesAPI never waits on the line for
+that: it sends `"wait": false`, gets a job number back at once, and polls `/api/v1/jobs/<id>` every two
+seconds — step, total steps, an estimate of the time left, and the result when done. The progress list in
+the app shows *drawing 12/24 · 48s left*. One job runs at a time; a GPU is one card.
+
 ## Drawn together
 
 `/sheet` takes two to four poses and draws them in one image — two side by side, three or four in a grid —

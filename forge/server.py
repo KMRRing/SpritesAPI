@@ -23,6 +23,7 @@ import argparse
 import base64
 import json
 import os
+import queue
 import random
 import sys
 import threading
@@ -37,7 +38,7 @@ import pipeline  # noqa: E402
 import poses  # noqa: E402
 from pngio import png_decode, png_encode  # noqa: E402
 
-VERSION = "0.2.1"
+VERSION = "0.4.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get("FORGE_OUT") or os.path.join(HERE, "forge-out")
 LOG_FILE = os.environ.get("FORGE_LOG") or os.path.join(HERE, "forge.log")
@@ -162,8 +163,33 @@ class Busy(Exception):
     pass
 
 
-def generate(body: dict) -> tuple:
+_stamps: dict = {}
+
+
+def refresh_code() -> None:
+    """cleanup.py and poses.py are re-read when they change on disk, so tuning the key, the palette or a
+    skeleton takes effect on the next request — the model stays loaded, nothing restarts."""
+    import importlib
+    for module in (cleanup, poses):
+        path = module.__file__
+        try:
+            stamp = os.stat(path).st_mtime
+        except OSError:
+            continue
+        if _stamps.get(path) is None:
+            _stamps[path] = stamp
+        elif stamp != _stamps[path]:
+            try:
+                importlib.reload(module)
+                _stamps[path] = stamp
+                log(f"  {os.path.basename(path)} changed on disk: reloaded")
+            except Exception as e:                             # noqa: BLE001
+                log(f"  {os.path.basename(path)} changed but did not reload ({type(e).__name__}: {e})")
+
+
+def generate(body: dict, progress=None) -> tuple:
     """(png bytes, headers dict) or raises ValueError with the reason."""
+    refresh_code()
     prompt = " ".join(str(body.get("prompt") or "").split())
     if not prompt:
         raise ValueError("a prompt is needed")
@@ -186,7 +212,7 @@ def generate(body: dict) -> tuple:
     first, second = pipeline.prompts_for(prompt, str(body.get("style_notes") or ""), 1,
                                          getattr(model, "tokenizer", None))
     with LOCK:
-        rows, w, h = model.generate(first, pose_rows, pose_size, reference, seed, prompt_2=second,
+        rows, w, h = model.generate(first, pose_rows, pose_size, reference, seed, prompt_2=second, progress=progress,
                                     steps=whole(body.get("steps"), 4, 80, 24),
                                     guidance=real(body.get("guidance"), 1.0, 15.0, 6.5),
                                     control=real(body.get("control"), 0.0, 1.5, 0.8),
@@ -206,9 +232,10 @@ def generate(body: dict) -> tuple:
                  "X-SpriteLab-Credits-Remaining": "free"}
 
 
-def sheet(body: dict) -> dict:
+def sheet(body: dict, progress=None) -> dict:
     """Two to four poses of one character drawn together in one image, split into cells, each cleaned as a
     sprite. Drawn together, the figures share their details: the model invents the character once."""
+    refresh_code()
     prompt = " ".join(str(body.get("prompt") or "").split())
     if not prompt:
         raise ValueError("a prompt is needed")
@@ -234,6 +261,7 @@ def sheet(body: dict) -> dict:
                                          getattr(model, "tokenizer", None))
     with LOCK:
         rows, w, h = model.generate(first, pose_rows, canvas, reference, seed, width=pw, height=ph, prompt_2=second,
+                                    progress=progress,
                                     steps=whole(body.get("steps"), 4, 80, 24),
                                     guidance=real(body.get("guidance"), 1.0, 15.0, 6.5),
                                     control=real(body.get("control"), 0.0, 1.5, 0.8),
@@ -264,6 +292,78 @@ def sheet(body: dict) -> dict:
                     "image_b64": base64.b64encode(png).decode("ascii"),
                     **({"touched_edge": True} if touched else {})})
     return {"id": sheet_id, "seed": seed, "cells": out, "canvas": [w, h]}
+
+
+# --------------------------------------------------------------------------------- jobs: answer now, draw later
+JOBS: dict = {}
+QUEUE: "queue.Queue" = queue.Queue()
+JOBS_LOCK = threading.Lock()
+
+
+def submit(kind: str, body: dict) -> dict:
+    job = {"id": new_id().replace("f", "j", 1), "kind": kind, "status": "queued", "step": 0, "steps": 0,
+           "started": 0.0, "seconds": 0.0, "eta": None, "error": "", "code": ""}
+    with JOBS_LOCK:
+        JOBS[job["id"]] = {**job, "body": body}
+        stale = sorted((j for j in JOBS.values() if j["status"] in ("done", "failed")), key=lambda j: j["started"])
+        for old in stale[:-50]:                                # keep the last fifty finished ones
+            JOBS.pop(old["id"], None)
+    QUEUE.put(job["id"])
+    return job
+
+
+def job_view(job_id: str) -> dict | None:
+    with JOBS_LOCK:
+        job = JOBS.get(job_id)
+        if job is None:
+            return None
+        view = {k: v for k, v in job.items() if k not in ("body", "result")}
+        if job["status"] == "running" and job["step"] and job["steps"]:
+            elapsed = time.time() - job["started"]
+            view["seconds"] = round(elapsed, 1)
+            view["eta"] = round(elapsed / job["step"] * (job["steps"] - job["step"]), 1)
+        if job["status"] == "done":
+            view["result"] = job["result"]
+        return view
+
+
+def worker() -> None:
+    """One job at a time, in order — a GPU is one card. Progress is written where /jobs/<id> reads it."""
+    while True:
+        job_id = QUEUE.get()
+        with JOBS_LOCK:
+            job = JOBS.get(job_id)
+            if job is None:
+                continue
+            job.update(status="running", started=time.time())
+
+        def progress(step, steps, job_id=job_id):
+            with JOBS_LOCK:
+                if job_id in JOBS:
+                    JOBS[job_id].update(step=step, steps=steps)
+
+        try:
+            if job["kind"] == "sheet":
+                result = sheet(job["body"], progress)
+            else:
+                png, headers = generate(job["body"], progress)
+                result = {"png_b64": base64.b64encode(png).decode("ascii"), "headers": headers}
+            with JOBS_LOCK:
+                JOBS[job_id].update(status="done", result=result, seconds=round(time.time() - job["started"], 1))
+        except Busy as e:
+            with JOBS_LOCK:
+                JOBS[job_id].update(status="failed", error=str(e), code="loading")
+        except ValueError as e:
+            with JOBS_LOCK:
+                JOBS[job_id].update(status="failed", error=str(e), code="bad_request")
+        except Exception as e:                                 # noqa: BLE001
+            log(f"job {job_id} failed: {type(e).__name__}: {e}")
+            log("".join(traceback.format_exception(e)).rstrip())
+            with JOBS_LOCK:
+                JOBS[job_id].update(status="failed", error=f"the model failed: {type(e).__name__}: {e}", code="pipeline")
+
+
+threading.Thread(target=worker, daemon=True).start()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -300,6 +400,11 @@ class Handler(BaseHTTPRequestHandler):
             if name not in poses.POSES:
                 return self.json(404, {"error": f"no pose {name!r}", "code": "not_found"})
             return self.send(200, poses.render_png(poses.POSES[name], 512), "image/png")
+        if path.startswith("/api/v1/jobs/"):
+            view = job_view(path[len("/api/v1/jobs/"):])
+            if view is None:
+                return self.json(404, {"error": "no such job", "code": "not_found"})
+            return self.json(200, view)
         if path.startswith("/api/v1/sprites/") and path.endswith("/download"):
             sprite_id = path[len("/api/v1/sprites/"):-len("/download")]
             file = os.path.join(OUT, f"{sprite_id}.png")
@@ -316,6 +421,10 @@ class Handler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(length) or b"{}")
         except ValueError:
             return self.json(400, {"error": "the body is not JSON", "code": "bad_json"})
+        if path in ("/api/v1/generate", "/api/v1/sheet") and body.get("wait") is False:
+            if MODEL.model is None:
+                return self.json(503, {"error": f"Forge is still loading ({MODEL.stage})", "code": "loading"})
+            return self.json(202, submit("sheet" if path.endswith("/sheet") else "generate", body))
         if path == "/api/v1/generate":
             try:
                 png, headers = generate(body)
