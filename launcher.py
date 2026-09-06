@@ -47,7 +47,7 @@ import urllib.request
 import webbrowser
 import zipfile
 
-LAUNCHER_VERSION = "2.2.0"
+LAUNCHER_VERSION = "2.2.1"
 
 # --- identity: publish.py writes this block from app/appinfo.json --------------------------
 APP_NAME = "SpritesAPI"
@@ -455,6 +455,9 @@ def refresh_icons(code_dir: str, beside: str) -> None:
 
 
 def restart(argv: list) -> None:
+    """Run this launcher again, on its newest copy. Not with os.execv: on Windows that does not replace the
+    process, it starts a new one and exits this one — so Start.bat finishes, the console closes, and the
+    new launcher usually dies with it. A child process, waited for, keeps the window and the batch alive."""
     argv = [a for a in argv if a != "--restarted"] + ["--restarted"]
     me = os.path.abspath(__file__)
     if IOS:                                                    # Pythonista cannot exec; re-enter in-process
@@ -462,7 +465,7 @@ def restart(argv: list) -> None:
         with open(me, encoding="utf-8") as f:
             code = compile(f.read(), me, "exec")
         raise SystemExit(exec(code, {"__name__": "__main__", "__file__": me}))  # noqa: S102
-    os.execv(sys.executable, [sys.executable, me] + argv)
+    raise SystemExit(subprocess.call([sys.executable, me] + argv))
 
 
 # --------------------------------------------------------------------------------- 4. running the app
