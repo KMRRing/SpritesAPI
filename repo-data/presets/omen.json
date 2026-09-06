@@ -1,0 +1,38 @@
+{
+ "anchor_quality": "epic",
+ "device": "Kirby_PC",
+ "match_anchor": true,
+ "mode": "unit",
+ "name": "Omen",
+ "saved_at": "2026-09-06T16:41:26",
+ "settings": {
+  "detail": 2,
+  "height": 128,
+  "max_colours": 24,
+  "outline_thickness": 1,
+  "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+ },
+ "slug": "omen",
+ "states": [
+  {
+   "direction": "front",
+   "line": "Standing at the ready facing the viewer, longbow held low in one hand, arrow nocked but undrawn, weight settled.",
+   "name": "front_idle"
+  },
+  {
+   "direction": "front",
+   "line": "Facing the viewer, bow drawn full to the cheek, string at anchor, arrow aimed toward the viewer.",
+   "name": "front_attack"
+  },
+  {
+   "direction": "back",
+   "line": "Seen from directly behind, back view, longbow held low at the side, quiver and arrow fletchings visible over the shoulder.",
+   "name": "back_idle"
+  },
+  {
+   "direction": "back",
+   "line": "Seen from directly behind, back view, bow drawn full and raised, aiming away from the viewer, shoulder blades tight.",
+   "name": "back_attack"
+  }
+ ]
+}
