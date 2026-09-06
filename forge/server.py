@@ -174,7 +174,7 @@ def generate(body: dict) -> tuple:
     if MODEL.model is None:
         raise Busy(f"Forge is still loading ({MODEL.stage})")
     model = MODEL.model
-    pose_size = 1024 if getattr(model, "size", 1024) >= 1024 else 512
+    pose_size = 768 if getattr(model, "size", 1024) >= 1024 else 512    # 128px sprites do not need a 1024 canvas
     pose_rows = poses.render(template, pose_size, real(body.get("pose_scale"), 0.4, 1.0, 0.92))
     reference = None
     if body.get("reference_image_b64"):
@@ -186,7 +186,7 @@ def generate(body: dict) -> tuple:
     with LOCK:
         rows, w, h = model.generate(pipeline.prompt_for(prompt, str(body.get("style_notes") or "")),
                                     pose_rows, pose_size, reference, seed,
-                                    steps=whole(body.get("steps"), 4, 80, 28),
+                                    steps=whole(body.get("steps"), 4, 80, 24),
                                     guidance=real(body.get("guidance"), 1.0, 15.0, 6.5),
                                     control=real(body.get("control"), 0.0, 1.5, 0.8),
                                     reference_strength=real(body.get("reference_strength"), 0.0, 1.0, 0.6))
@@ -220,7 +220,7 @@ def sheet(body: dict) -> dict:
     if MODEL.model is None:
         raise Busy(f"Forge is still loading ({MODEL.stage})")
     model = MODEL.model
-    canvas = 1024 if getattr(model, "size", 1024) >= 1024 else 512
+    canvas = 896 if getattr(model, "size", 1024) >= 1024 else 512     # 448px cells: 3.5x the sprite, and faster
     pose_rows, pw, ph, cells = poses.render_sheet(names, canvas, real(body.get("pose_scale"), 0.4, 1.0, 0.82))
     reference = None
     if body.get("reference_image_b64"):
@@ -233,7 +233,7 @@ def sheet(body: dict) -> dict:
         f", the same character {len(names)} times, character sheet, figures apart, not touching"
     with LOCK:
         rows, w, h = model.generate(sheet_prompt, pose_rows, canvas, reference, seed, width=pw, height=ph,
-                                    steps=whole(body.get("steps"), 4, 80, 28),
+                                    steps=whole(body.get("steps"), 4, 80, 24),
                                     guidance=real(body.get("guidance"), 1.0, 15.0, 6.5),
                                     control=real(body.get("control"), 0.0, 1.5, 0.8),
                                     reference_strength=real(body.get("reference_strength"), 0.0, 1.0, 0.6))

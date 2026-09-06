@@ -9,6 +9,11 @@ Sizes are what a sprite needs, not what a photo needs: a 1024×1024 input takes 
 """
 from __future__ import annotations
 
+try:
+    import numpy as np
+except ImportError:                                            # the standard-library path below still works
+    np = None
+
 KEY = (255, 0, 255)                                            # the background the model is asked for: magenta, the
                                                                # sprite-sheet transparency colour pixel art knows
 
@@ -255,3 +260,140 @@ def sprite_from(rows: list, w: int, h: int, height: int = 128, max_colours: int 
     palette = quantise(rows, w, h, max_colours)
     rows, w, h = outline(rows, w, h, outline_thickness)
     return rows, w, h, palette
+
+
+# --------------------------------------------------------------------------------- the same, with numpy
+def _to_array(rows: list, w: int, h: int):
+    return np.frombuffer(b"".join(bytes(r) for r in rows), dtype=np.uint8).reshape(h, w, 4).copy()
+
+
+def _to_rows(a) -> list:
+    return [bytearray(a[y].tobytes()) for y in range(a.shape[0])]
+
+
+def _flood_from_border(near) -> "np.ndarray":
+    """The background-coloured region connected to the border. A Python BFS over a boolean array is the
+    slow part left; it walks only the background, once."""
+    h, w = near.shape
+    gone = np.zeros_like(near)
+    flat_near = near.ravel()
+    flat_gone = gone.ravel()
+    stack = [p for p in range(w) if flat_near[p]] + [(h - 1) * w + p for p in range(w) if flat_near[(h - 1) * w + p]] \
+        + [y * w for y in range(h) if flat_near[y * w]] + [y * w + w - 1 for y in range(h) if flat_near[y * w + w - 1]]
+    while stack:
+        p = stack.pop()
+        if flat_gone[p] or not flat_near[p]:
+            continue
+        flat_gone[p] = True
+        x = p % w
+        if x > 0: stack.append(p - 1)
+        if x < w - 1: stack.append(p + 1)
+        if p >= w: stack.append(p - w)
+        if p < (h - 1) * w: stack.append(p + w)
+    return gone
+
+
+def sprite_from_array(a, height: int, max_colours: int, outline_thickness: int, key: tuple | None) -> tuple:
+    """sprite_from() on a numpy array: identical steps, vectorised. Returns (array, palette) or (None, why)."""
+    h, w = a.shape[:2]
+    rgb = a[:, :, :3].astype(np.int32)
+    ring = max(2, min(w, h) // 40)
+    border = np.concatenate([rgb[:ring].reshape(-1, 3), rgb[-ring:].reshape(-1, 3),
+                             rgb[:, :ring].reshape(-1, 3), rgb[:, -ring:].reshape(-1, 3)])
+    if key is None:
+        bins = (border >> 3)
+        packed = bins[:, 0] * 1024 + bins[:, 1] * 32 + bins[:, 2]
+        top = np.bincount(packed).argmax()
+        key = (int(top // 1024) * 8 + 4, int(top // 32 % 32) * 8 + 4, int(top % 32) * 8 + 4)
+    k = np.array(key, dtype=np.int32)
+    d2 = ((rgb - k) ** 2).sum(axis=2)
+    spread = np.sort(((border - k) ** 2).sum(axis=1))
+    tolerance = max(40, min(120, int(spread[len(spread) * 9 // 10] ** 0.5) + 25))
+    loose, tight, halo = tolerance ** 2, (tolerance * 2 // 3) ** 2, (tolerance * 5 // 4) ** 2
+    gone = _flood_from_border(d2 <= loose)
+    alpha = a[:, :, 3] > 0
+    alpha &= ~gone
+    alpha &= ~(d2 <= tight)
+    # the fringe, one pass, decided before any is cleared
+    clear = np.zeros_like(alpha)
+    clear[:, 1:] |= ~alpha[:, :-1]
+    clear[:, :-1] |= ~alpha[:, 1:]
+    clear[1:, :] |= ~alpha[:-1, :]
+    clear[:-1, :] |= ~alpha[1:, :]
+    alpha &= ~(clear & (d2 <= halo))
+    if not alpha.any():
+        return None, f"nothing but background (keyed on {key})"
+    ys, xs = np.where(alpha)
+    top, bottom, left, right = ys.min(), ys.max(), xs.min(), xs.max()
+    if (right - left + 1) * (bottom - top + 1) > 0.9 * w * h:
+        return None, f"the background did not key out (keyed on {key}); the figure fills the frame"
+    rgb, alpha = rgb[top:bottom + 1, left:right + 1], alpha[top:bottom + 1, left:right + 1]
+    ch, cw = alpha.shape
+    inner = max(4, height - 2 * outline_thickness)
+    factor = ch / inner
+    tw = max(1, round(cw / factor))
+    ye = np.minimum((np.arange(inner + 1) * factor).astype(int), ch)
+    xe = np.minimum((np.arange(tw + 1) * factor).astype(int), cw)
+    ye[1:] = np.maximum(ye[1:], ye[:-1] + 1)
+    xe[1:] = np.maximum(xe[1:], xe[:-1] + 1)
+    ye, xe = np.minimum(ye, ch), np.minimum(xe, cw)
+    weighted = rgb * alpha[:, :, None]
+    cum = np.zeros((ch + 1, cw + 1, 3), dtype=np.int64)
+    cum[1:, 1:] = weighted.cumsum(0).cumsum(1)
+    cnt = np.zeros((ch + 1, cw + 1), dtype=np.int64)
+    cnt[1:, 1:] = alpha.astype(np.int64).cumsum(0).cumsum(1)
+    Y0, Y1 = ye[:-1][:, None], ye[1:][:, None]
+    X0, X1 = xe[:-1][None, :], xe[1:][None, :]
+    box_sum = cum[Y1, X1] - cum[Y0, X1] - cum[Y1, X0] + cum[Y0, X0]
+    box_n = cnt[Y1, X1] - cnt[Y0, X1] - cnt[Y1, X0] + cnt[Y0, X0]
+    box_total = (Y1 - Y0) * (X1 - X0)
+    solid = box_n * 2 >= box_total
+    small = np.zeros((inner, tw, 4), dtype=np.uint8)
+    safe = np.maximum(box_n, 1)[:, :, None]
+    small[:, :, :3] = np.where(solid[:, :, None], box_sum // safe, 0).astype(np.uint8)
+    small[:, :, 3] = np.where(solid, 255, 0)
+    # palette: median cut on the distinct colours, refined, then every pixel to its nearest
+    opaque = small[:, :, 3] > 0
+    seen = [tuple(int(v) for v in c) for c in small[opaque][:, :3]]
+    distinct = list(dict.fromkeys(seen))
+    palette = refine(seen if len(seen) <= 4096 else distinct, median_cut(list(distinct), max_colours)) if seen else []
+    if palette:
+        pal = np.array(palette, dtype=np.int32)
+        px = small[:, :, :3].astype(np.int32)[opaque]
+        nearest = ((px[:, None, :] - pal[None, :, :]) ** 2).sum(axis=2).argmin(axis=1)
+        small[:, :, :3][opaque] = pal[nearest].astype(np.uint8)
+    # outline on the transparent side, 4-connected
+    t = outline_thickness
+    if t > 0:
+        oh, ow = inner + 2 * t, tw + 2 * t
+        out = np.zeros((oh, ow, 4), dtype=np.uint8)
+        out[t:t + inner, t:t + tw] = small
+        solid = out[:, :, 3] > 0
+        near = np.zeros_like(solid)
+        for dy in range(-t, t + 1):
+            for dx in range(-t, t + 1):
+                if abs(dx) + abs(dy) > t or (dx == 0 and dy == 0):
+                    continue
+                shifted = np.zeros_like(solid)
+                ys_, ye_ = max(0, dy), oh + min(0, dy)
+                xs_, xe_ = max(0, dx), ow + min(0, dx)
+                shifted[ys_:ye_, xs_:xe_] = solid[ys_ - dy:ye_ - dy, xs_ - dx:xe_ - dx]
+                near |= shifted
+        edge = near & ~solid
+        out[edge] = (20, 16, 24, 255)
+        small = out
+    return small, palette
+
+
+_pure_sprite_from = sprite_from
+
+
+def sprite_from(rows: list, w: int, h: int, height: int = 128, max_colours: int = 24,
+                outline_thickness: int = 1, key: tuple | None = None) -> tuple:
+    """numpy when it is there (a second instead of two minutes on a 1024² picture), the pure path otherwise."""
+    if np is None:
+        return _pure_sprite_from(rows, w, h, height, max_colours, outline_thickness, key)
+    made, palette = sprite_from_array(_to_array(rows, w, h), height, max_colours, outline_thickness, key)
+    if made is None:
+        return None, 0, 0, palette
+    return _to_rows(made), made.shape[1], made.shape[0], palette
