@@ -1757,8 +1757,8 @@ def run_transform(job_id: str, plan: dict) -> None:
                                       "instruction": instruction, "frames": len(frames), "fps": view.get("fps")})
             made += transform_records(anchor_record, state, frames[:1], {"spritelab_id": view.get("id", ""),
                                       "transform": "animate", "instruction": instruction, "frame_of": made[0]["id"]})
-            for i, frame in enumerate(frames[1:], start=2):
-                made += transform_records(anchor_record, f"{state}_f{i}", [frame], {"spritelab_id": view.get("id", ""),
+            for i, frame_png in enumerate(frames[1:], start=2):
+                made += transform_records(anchor_record, f"{state}_f{i}", [frame_png], {"spritelab_id": view.get("id", ""),
                                           "transform": "animate", "instruction": instruction, "frame_of": made[0]["id"]})
         elif method == "merge":
             answer, _ = call("/merge", {"target_b64": image, "donor_b64": image, "apply_as": "custom",
@@ -1784,6 +1784,18 @@ def run_transform(job_id: str, plan: dict) -> None:
             JOBS[job_id]["steps"][0].update(status="failed", error=e.message, code=e.code)
             JOBS[job_id].update(done=True, error=e.message, code=e.code)
         return
+    if plan.get("replace") and made:
+        # the anchor steps aside under the next free _vN in its version; the first result takes its name
+        siblings = {s.get("state") for s in catalogue()
+                    if s.get("unit") == anchor_record.get("unit") and in_version(s, anchor_record.get("batch", ""), anchor_record.get("version"))}
+        n = 2
+        while f"{state}_v{n}" in siblings:
+            n += 1
+        save({**load(anchor_record["id"]), "state": f"{state}_v{n}", "renamed_at": frame.datasync.now(),
+              "replaced_by": made[0]["id"]})
+        for i, m in enumerate(made):
+            fresh = load(m["id"]) or m
+            save({**fresh, "state": state if i == 0 else f"{state}_alt{i + 1}", "replaces": anchor_record["id"]})
     with JOBS_LOCK:
         JOBS[job_id]["steps"][0].update(status="drawn", id=made[0]["id"], ids=[m["id"] for m in made])
         JOBS[job_id].update(done=True, credits_remaining=(answer or {}).get("credits_remaining") if isinstance(answer, dict) else None)
@@ -1802,9 +1814,12 @@ def transform(request):
     if not instruction:
         return 400, {"error": "say what to change", "code": "bad_prompt"}
     method = one_of(request.json.get("method"), ("animate", "merge", "reskin"), "animate")
-    state = clean_name(request.json.get("state")).replace(" ", "_") or f"{anchor_record.get('state') or 'sprite'}_x"
-    plan = {"anchor": anchor_record, "instruction": instruction, "method": method, "state": state,
-            "frames": whole(request.json.get("frames"), 2, 8, 6), "variants": whole(request.json.get("variants"), 1, 6, 2),
+    replace = bool(request.json.get("replace")) and method != "animate"      # a strip cannot take a still's place
+    state = (anchor_record.get("state") or "sprite") if replace else \
+        (clean_name(request.json.get("state")).replace(" ", "_") or f"{anchor_record.get('state') or 'sprite'}_x")
+    plan = {"anchor": anchor_record, "instruction": instruction, "method": method, "state": state, "replace": replace,
+            "frames": whole(request.json.get("frames"), 2, 8, 6),
+            "variants": 1 if replace else whole(request.json.get("variants"), 1, 6, 2),
             "quality": one_of(request.json.get("quality"), ("epic", "mythic"), "epic")}
     cost = {"animate": 20, "merge": (2 if plan["quality"] == "epic" else 6) * plan["variants"],
             "reskin": (2 if plan["quality"] == "epic" else 6) * plan["variants"]}[method]

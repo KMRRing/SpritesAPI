@@ -1065,6 +1065,7 @@ function paintTransformCost() {
   $("#tcost").textContent = m === "animate" ? "20 CR" : `${(q === "epic" ? 2 : 6) * Math.min(n, 6)} CR`;
   $("#tcount").title = m === "animate" ? "frames (2–8)" : "variants (1–6)";
   $("#tquality").hidden = m === "animate";
+  $("#transformreplace").hidden = m === "animate";           // a strip cannot take a still's place
 }
 $("#variantsbtn").onclick = async () => {
   const sprite = state.open;
@@ -1123,18 +1124,20 @@ $("#transformbtn").onclick = () => {
 };
 ["tmethod", "tcount", "tquality"].forEach((id) => { $(`#${id}`).onchange = paintTransformCost; });
 $("#transformcancel").onclick = () => { $("#transform").hidden = true; };
-$("#transformgo").onclick = async () => {
+async function runTransform(replace) {
   const sprite = state.open;
   const body = { id: sprite.id, instruction: $("#tinstruction").value, method: $("#tmethod").value,
-                 state: $("#tstate").value, frames: +$("#tcount").value, variants: +$("#tcount").value,
-                 quality: $("#tquality").value };
-  $("#transformgo").disabled = true;
+                 state: replace ? sprite.state : $("#tstate").value, frames: +$("#tcount").value,
+                 variants: replace ? 1 : +$("#tcount").value, quality: $("#tquality").value, replace };
+  $("#transformgo").disabled = true; $("#transformreplace").disabled = true;
   try {
     const started = await post("/api/transform", body);
     closeSheet();
     showRibbon("spritelab");
     paintProgress(started);
-    say(`${body.method} on ${sprite.state || "the sprite"} — ${started.cost} CR. Results land under ${sprite.unit || "Other"} as ${body.state}.`);
+    say(replace
+      ? `${body.method} on ${sprite.state} — ${started.cost} CR. The result takes the name ${sprite.state}; this one becomes ${sprite.state}_v2.`
+      : `${body.method} on ${sprite.state || "the sprite"} — ${started.cost} CR. Results land under ${sprite.unit || "Other"} as ${body.state}.`);
     clearInterval(state.poll);
     state.poll = setInterval(async () => {
       let job;
@@ -1150,8 +1153,10 @@ $("#transformgo").onclick = async () => {
   } catch (e) {
     say(e.message, "bad");
   }
-  $("#transformgo").disabled = false;
-};
+  $("#transformgo").disabled = false; $("#transformreplace").disabled = false;
+}
+$("#transformgo").onclick = () => runTransform(false);
+$("#transformreplace").onclick = () => runTransform(true);
 
 $("#listroutes").onclick = async () => {
   $("#routesout").textContent = " looking…";

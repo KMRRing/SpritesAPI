@@ -1841,3 +1841,25 @@ def test_rename_and_save_as_new_keep_the_sprite_in_its_version(repo, lab, tmp_pa
         copy = app.ask("/api/sprite/pixels", {"id": soldier["attack_E"]["id"], "width": meta["width"], "height": meta["height"],
                                               "rgba_b64": base64.b64encode(raw).decode(), "as_new": True, "state": "attack_W"})[1]["sprite"]
         assert (copy["state"], copy["batch"], copy["version"]) == ("attack_W", run["id"], 1), "same version row"
+
+
+def test_transform_and_replace_swaps_the_names(repo, lab, tmp_path):
+    """Transform and replace: the result takes the sprite's name, the sprite steps aside as _v2 (then _v3),
+    both in the same version row."""
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        run = app.ask("/api/unit", ROTATE_FLOW)[1]; finished(app, run)
+        old = next(s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("state") == "attack_N")
+        started = app.ask("/api/transform", {"id": old["id"], "instruction": "Change pose: bow drawn", "method": "merge",
+                                             "variants": 3, "replace": True})[1]
+        assert started["cost"] == 2, "replace draws one variant"
+        finished(app, started)
+        names = {s["id"]: s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Soldier"}
+        assert names[old["id"]]["state"] == "attack_N_v2"
+        fresh = next(s for s in names.values() if s.get("replaces") == old["id"])
+        assert fresh["state"] == "attack_N" and fresh["batch"] == run["id"] and fresh["version"] == 1
+        again = app.ask("/api/transform", {"id": fresh["id"], "instruction": "again", "method": "merge", "replace": True})[1]
+        finished(app, again)
+        states = sorted(s["state"] for s in app.ask("/api/sprites")[1]["sprites"]
+                        if s.get("state") in ("attack_N", "attack_N_v2", "attack_N_v3"))
+        assert states == ["attack_N", "attack_N_v2", "attack_N_v3"]
