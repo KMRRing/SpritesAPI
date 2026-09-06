@@ -42,18 +42,19 @@ SLUG, SIGN = INFO["slug"], INFO["name"]          # the tests follow a rename ins
 class Hub:
     """Releases and a contents API. Enough for the launcher and for datasync."""
 
-    def __init__(self):
+    def __init__(self, cert: tuple = ()):
         self.releases, self.contents, self.port, self._srv = [], {}, 0, None
         self.storage_port, self._storage = 0, None
         self.token = "t0k3n"                   # a private repository: the wrong token sees nothing
         self.leaked_token = False              # set if a request to storage carried an Authorization header
+        self.cert = cert                       # (key, cert) files: serve HTTPS that no store trusts
 
     def add_release(self, tag: str, blob: bytes, source: bytes = b"", asset: bool = True):
         self.releases.append({"tag_name": tag, "zip": blob, "source": source or blob, "asset": asset})
 
     @property
     def api(self) -> str:
-        return f"http://127.0.0.1:{self.port}"
+        return f"{'https' if self.cert else 'http'}://127.0.0.1:{self.port}"
 
     def start(self):
         hub = self
@@ -137,6 +138,10 @@ class Hub:
         self.storage_port = self._storage.server_address[1]
         threading.Thread(target=self._storage.serve_forever, daemon=True).start()
         self._srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+        if self.cert:
+            context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+            context.load_cert_chain(self.cert[1], self.cert[0])
+            self._srv.socket = context.wrap_socket(self._srv.socket, server_side=True)
         self.port = self._srv.server_address[1]
         threading.Thread(target=self._srv.serve_forever, daemon=True).start()
         return self.api
@@ -1034,3 +1039,54 @@ def test_the_key_panel_says_what_it_was_handed(repo, lab, tmp_path):
         assert not (data / ".spritelab-key").exists(), "a rejected key is not kept"
 
         assert app.ask("/api/key", {"key": lab.key})[1]["keyed"] is True
+
+
+# --------------------------------------------------------------------------------- 10. desktop 2, behind a proxy
+def test_a_laptop_behind_a_proxy_can_take_the_switch_and_reach_github(repo, tmp_path):
+    """Korbi's second desktop: every GitHub call died on CERTIFICATE_VERIFY_FAILED before the token was
+    even looked at. The launcher now says what that is, offers the switch, and — taken — downloads the
+    release, syncs the data through datasync's own process, and never asks again."""
+    hub = Hub(cert=self_signed(tmp_path))
+    hub.start()
+    try:
+        hub.add_release("v0.1", build(repo, "v0.1"), asset=False)
+        device = device_with(repo, tmp_path / "laptop2")
+        home = tmp_path / "home"
+
+        # first run: the token is right, the network is not; answered "yes" to the offer
+        run = launch(device, home, "--smoke", hub=hub, token="", typed="t0k3n\nyes\n")
+        assert "cannot verify" in run.stdout, run.stdout
+        assert "token accepted" in run.stdout and "found v0.1 from GitHub" in run.stdout, run.stdout
+        assert "smoke: serving" in run.stdout, run.stdout
+        assert json.loads((home / "data" / ".settings.json").read_text())["certificates"] == "trust-network"
+        assert (home / "token.txt").read_text().strip() == "t0k3n", "and the token is kept"
+        assert "repo-data/devices.json" in hub.contents, "the push at the end went through datasync's process"
+
+        # second run: nothing to ask, nothing to explain
+        again = launch(device, home, "--smoke", hub=hub, token="")
+        assert "cannot verify" not in again.stdout and "GitHub token for" not in again.stdout, again.stdout
+        assert "smoke: serving" in again.stdout, again.stdout
+
+        # the switch and the token stay on the device: neither is in what travelled
+        assert not any(name.startswith("repo-data/.") for name in hub.contents), sorted(hub.contents)
+    finally:
+        hub.stop()
+
+
+def test_declining_the_switch_leaves_the_laptop_exactly_as_before(repo, tmp_path):
+    """"No" means the old behaviour: no token kept, no setting written, the zip in Downloads runs."""
+    hub = Hub(cert=self_signed(tmp_path))
+    hub.start()
+    try:
+        hub.add_release("v0.1", build(repo, "v0.1"), asset=False)
+        downloads = tmp_path / "Downloads"
+        downloads.mkdir()
+        (downloads / f"{SLUG}-v0.1.zip").write_bytes(build(repo, "v0.1"))
+        home = tmp_path / "home"
+        run = launch(device_with(repo, tmp_path / "laptop2"), home, "--smoke", "--downloads", str(downloads),
+                     hub=hub, token="", typed="t0k3n\nno\n\n")
+        assert "cannot verify" in run.stdout and "carrying on without GitHub" in run.stdout, run.stdout
+        assert f"found v0.1 from {SLUG}-v0.1.zip" in run.stdout and "smoke: serving" in run.stdout, run.stdout
+        assert not (home / "data" / ".settings.json").exists() and not (home / "token.txt").exists()
+    finally:
+        hub.stop()

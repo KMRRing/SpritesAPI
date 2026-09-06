@@ -22,6 +22,7 @@ import hashlib
 import json
 import os
 import platform
+import ssl
 import sys
 import time
 import urllib.error
@@ -117,6 +118,29 @@ def save_state(st: dict) -> None:
 
 
 # --------------------------------------------------------------------------------- GitHub
+def ssl_context() -> ssl.SSLContext:
+    """How this device verifies HTTPS: the app's setting in DATA/.settings.json, and any extra root at
+    DATA/.ca-bundle.pem. The same rule the launcher and the app apply, read here too because the launcher
+    runs this file as its own process. Both files begin with a dot, so neither travels."""
+    context = ssl.create_default_context()
+    try:
+        with open(os.path.join(DATA, ".settings.json"), encoding="utf-8") as f:
+            trusting = json.load(f).get("certificates") == "trust-network"
+    except (OSError, ValueError):
+        trusting = False
+    if trusting:
+        context.check_hostname = False
+        context.verify_mode = ssl.CERT_NONE
+        return context
+    bundle = os.path.join(DATA, ".ca-bundle.pem")
+    if os.path.isfile(bundle):
+        try:
+            context.load_verify_locations(bundle)
+        except (ssl.SSLError, OSError):
+            pass
+    return context
+
+
 def gh(method: str, path: str, tok: str, body: dict | None = None):
     url = path if path.startswith("http") else API + path
     data = json.dumps(body).encode() if body is not None else None
@@ -125,7 +149,7 @@ def gh(method: str, path: str, tok: str, body: dict | None = None):
                                           "Content-Type": "application/json",
                                           **({"Authorization": f"Bearer {tok}"} if tok else {})})
     try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        with urllib.request.urlopen(req, timeout=TIMEOUT, context=ssl_context()) as r:
             return json.load(r) if r.headers.get_content_type() == "application/json" else r.read()
     except urllib.error.HTTPError as e:
         if e.code == 404:

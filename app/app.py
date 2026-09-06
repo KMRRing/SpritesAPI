@@ -130,17 +130,7 @@ def ssl_context() -> ssl.SSLContext:
     and every call fails with CERTIFICATE_VERIFY_FAILED. Two ways out, both per device: a PEM of extra
     roots at `.ca-bundle.pem`, or the switch that stops verifying — only on a network whose proxy you would
     trust with the key anyway, because that is exactly what it then sees."""
-    context = ssl.create_default_context()
-    if settings()["certificates"] == "trust-network":
-        context.check_hostname = False
-        context.verify_mode = ssl.CERT_NONE
-        return context
-    if os.path.isfile(CA_FILE):
-        try:
-            context.load_verify_locations(CA_FILE)
-        except (ssl.SSLError, OSError):
-            pass                                               # a bad bundle is not a reason to lose the defaults
-    return context
+    return frame.datasync.ssl_context()                        # one rule, shared with datasync and the launcher
 
 
 _connection: tuple = ()                                        # (mode, bundle mtime) the opener was built for

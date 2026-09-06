@@ -36,6 +36,7 @@ import json
 import os
 import re
 import shutil
+import ssl
 import subprocess
 import sys
 import threading
@@ -46,7 +47,7 @@ import urllib.request
 import webbrowser
 import zipfile
 
-LAUNCHER_VERSION = "2.0.0"
+LAUNCHER_VERSION = "2.1.0"
 
 # --- identity: publish.py writes this block from app/appinfo.json --------------------------
 APP_NAME = "SpritesAPI"
@@ -184,19 +185,78 @@ class DropAuthOnRedirect(urllib.request.HTTPRedirectHandler):
 OPENER = urllib.request.build_opener(DropAuthOnRedirect)
 
 
+def https_context(paths: Paths) -> ssl.SSLContext:
+    """How this device verifies HTTPS — the app's own setting, read from its data folder, so the switch under
+    Key on the page covers the launcher too. A corporate proxy re-signs every connection: Windows trusts it,
+    Python's OpenSSL cannot build the chain, and every GitHub call dies with CERTIFICATE_VERIFY_FAILED.
+    Trusting the network stops verifying on this device; a root certificate at data/.ca-bundle.pem keeps
+    verification on with that root added. Neither file travels — datasync skips names beginning with a dot."""
+    context = ssl.create_default_context()
+    if read_json(os.path.join(paths.data, ".settings.json"), {}).get("certificates") == "trust-network":
+        context.check_hostname = False
+        context.verify_mode = ssl.CERT_NONE
+        return context
+    bundle = os.path.join(paths.data, ".ca-bundle.pem")
+    if os.path.isfile(bundle):
+        try:
+            context.load_verify_locations(bundle)
+        except (ssl.SSLError, OSError):
+            pass                                               # a bad bundle is not a reason to lose the defaults
+    return context
+
+
+def connect(paths: Paths) -> None:
+    global OPENER
+    OPENER = urllib.request.build_opener(DropAuthOnRedirect,
+                                         urllib.request.HTTPSHandler(context=https_context(paths)))
+
+
+def confirm(prompt: str) -> bool:
+    """A yes/no dialog where there is one, the console where there is not."""
+    try:
+        import tkinter
+        from tkinter import messagebox
+        root = tkinter.Tk()
+        root.withdraw()
+        answer = messagebox.askyesno(APP_NAME, prompt, parent=root)
+        root.destroy()
+        return bool(answer)
+    except Exception:                                          # noqa: BLE001  (no display, no tkinter, iOS)
+        pass
+    return ask(f"{prompt} (yes/no)").lower() in ("y", "yes")
+
+
+def offer_trust(paths: Paths, why: str) -> bool:
+    """A GitHub call died on the certificate: say what that is, offer the switch once, and take it."""
+    settings_file = os.path.join(paths.data, ".settings.json")
+    if "CERTIFICATE_VERIFY_FAILED" not in why or read_json(settings_file, {}).get("certificates") == "trust-network":
+        return False
+    print(f"\nThis network re-signs HTTPS (a corporate proxy), and Python on this device cannot verify the\n"
+          f"certificate. {APP_NAME} can stop verifying, on this device only. Do that on a network whose proxy\n"
+          f"you would trust with the token anyway, because it then sees it.", flush=True)
+    if not confirm("Trust this network's certificates on this device?"):
+        return False
+    write_json(settings_file, {**read_json(settings_file, {}), "certificates": "trust-network"})
+    connect(paths)
+    log("not verifying certificates on this device — the same switch is under Key on the page")
+    return True
+
+
 def gh(url: str, token: str, accept: str = "application/vnd.github+json"):
     req = urllib.request.Request(url, headers={"Accept": accept, "User-Agent": f"{APP_SLUG}/{LAUNCHER_VERSION}",
                                                **({"Authorization": f"Bearer {token}"} if token else {})})
     return OPENER.open(req, timeout=HTTP_TIMEOUT)
 
 
-def github_source(repo: str, token: str) -> Source | None:
+def github_source(repo: str, token: str, paths: Paths | None = None) -> Source | None:
     if not repo:
         return None
     try:
         with gh(f"{API}/repos/{repo}/releases/latest", token) as r:
             rel = json.load(r)
     except Exception as e:                                     # noqa: BLE001
+        if paths is not None and offer_trust(paths, str(e)):
+            return github_source(repo, token)
         log(f"GitHub not reachable ({e})")
         return None
     return Source("github", rel.get("tag_name", ""), rel) if rel.get("tag_name") else None
@@ -250,12 +310,12 @@ def folder_source(folder: str) -> Source | None:
 def find_source(kind: str, paths: Paths, repo: str, token: str, downloads: list) -> Source | None:
     here = os.path.dirname(os.path.abspath(__file__))
     if kind == "github":
-        return github_source(repo, token)
+        return github_source(repo, token, paths)
     if kind == "zip":
         return zip_source(downloads) or folder_source(here)
     if kind == "folder":
         return folder_source(here)
-    return github_source(repo, token) or zip_source(downloads) or folder_source(here)
+    return github_source(repo, token, paths) or zip_source(downloads) or folder_source(here)
 
 
 # --------------------------------------------------------------------------------- 2. installing it
@@ -582,6 +642,8 @@ def configure(args, paths: Paths) -> tuple:
                 log("no token: carrying on without GitHub")
                 break
             why = check_token(repo, token)
+            if offer_trust(paths, why):
+                why = check_token(repo, token)
             if not why:
                 with open(paths.token_file, "w", encoding="utf-8", newline="\n") as f:
                     f.write(token + "\n")
@@ -610,6 +672,7 @@ def main(argv=None) -> int:
 
     paths = Paths(a.home or default_home())
     os.makedirs(paths.data, exist_ok=True)
+    connect(paths)
     print(f"{APP_NAME} launcher {LAUNCHER_VERSION} · {paths.home}", flush=True)
     repo, token = configure(a, paths)
     state = paths.installed()
