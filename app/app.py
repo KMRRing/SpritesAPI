@@ -317,11 +317,70 @@ def presets() -> list:
                 kept = json.load(f)
         except (OSError, ValueError):
             continue
+        key_ = kept.get("slug") or name[:-5]
         if kept.get("deleted"):
-            found.pop(kept.get("slug") or name[:-5], None)
+            if key_ == OMEN["slug"]:
+                found[key_] = dict(OMEN)                       # deleting the saved Omen brings the built-in back
+            else:
+                found.pop(key_, None)
             continue
-        found[kept.get("slug") or name[:-5]] = kept
+        found[key_] = kept
     return sorted(found.values(), key=lambda p: (not p.get("builtin"), p.get("name", "").lower()))
+
+
+FACING_WORDS = ("front", "back", "left", "right", "top", "angled")
+
+
+def facing_from(name: str) -> str:
+    low = (name or "").lower()
+    return next((w for w in FACING_WORDS if w in low), "front")
+
+
+def shared_prefix(texts: list) -> str:
+    """The words every text starts with — a unit's base description, when the parts were not kept."""
+    if not texts:
+        return ""
+    words = [t.split() for t in texts]
+    keep = []
+    for group in zip(*words):
+        if len(set(group)) != 1:
+            break
+        keep.append(group[0])
+    return " ".join(keep)
+
+
+def preset_from(record: dict) -> dict:
+    """Everything a sprite was made with, as a preset: its settings, and for a unit, every state of that
+    unit with its own line and facing, and the id the rest were matched to."""
+    stored = record.get("settings") or {}
+    settings_ = {k: stored[k] for k in ("height", "detail", "max_colours", "outline_thickness", "isometric",
+                                        "style_notes", "direction", "quality", "size", "grid", "variance")
+                 if k in stored}
+    unit = record.get("unit") or ""
+    if not unit:
+        return {"name": f"From {record.get('prompt', '')[:24]}".strip(), "transient": True,
+                "mode": record.get("mode") if record.get("mode") in ("sprite", "micro", "pack") else "sprite",
+                "settings": settings_, "reference_id": record.get("spritelab_id") or "",
+                "prompt": record.get("prompt") or ""}
+    siblings = sorted([s for s in catalogue() if s.get("unit") == unit], key=lambda s: s.get("id") or "")
+    base = next((s.get("unit_prompt") for s in siblings if s.get("unit_prompt")), "") \
+        or shared_prefix([s.get("prompt") or "" for s in siblings])
+    states, seen = [], set()
+    for s in siblings:
+        name = s.get("state") or ""
+        if not name or name in seen:
+            continue
+        seen.add(name)
+        prompt = s.get("prompt") or ""
+        line = s.get("state_line") or (prompt[len(base):].strip() if base and prompt.startswith(base) else prompt)
+        states.append({"name": name, "line": line,
+                       "direction": s.get("state_direction") or (s.get("settings") or {}).get("direction")
+                       or facing_from(name)})
+    first = next((s for s in siblings if not (s.get("settings") or {}).get("style_reference_id")), None)
+    reference = (first or {}).get("spritelab_id") or record.get("spritelab_id") or ""
+    return {"name": f"From {unit}", "transient": True, "mode": "unit", "settings": settings_, "states": states,
+            "anchor_quality": (first or {}).get("settings", {}).get("quality") or "mythic",
+            "match_anchor": False, "reference_id": reference, "unit": unit, "prompt": base}
 
 
 def anchor() -> dict | None:
@@ -829,6 +888,8 @@ def run_unit(job_id: str, plan: dict) -> None:
         record = save(record_for("sprite", body, image,
                                  {"spritelab_id": sprite_id, "cost": MODES["sprite"][1][body["quality"]],
                                   "unit": plan["unit"], "state": state["name"],
+                                  "unit_prompt": plan["prompt"], "state_line": state["line"],
+                                  "state_direction": state["direction"],
                                   **({"anchor": True} if first and not anchor() else {})}))
         if first and sprite_id:
             reference = sprite_id
@@ -1152,6 +1213,14 @@ def fetch_by_id(request):
     return {"sprites": [summary(r) for r in made], "failed": failed}
 
 
+@frame.route("GET", "/api/preset-from")
+def preset_from_sprite(request):
+    record = load(request.query.get("id", ""))
+    if record is None:
+        return 404, {"error": "no such sprite", "code": "not_found"}
+    return {"preset": preset_from(summary(record))}
+
+
 @frame.route("GET", "/api/presets")
 def list_presets(request):
     return {"presets": presets()}
@@ -1177,6 +1246,9 @@ def save_preset(request):
                           for s in (request.json.get("states") or [])[:MAX_STATES] if clean_name(s.get("name"))]
         if not kept["states"]:
             return 400, {"error": "a unit preset needs at least one state", "code": "bad_states"}
+    reference = str(request.json.get("reference_id") or "").strip()
+    if re.fullmatch(r"[A-Za-z0-9_-]{4,80}", reference):
+        kept["reference_id"] = reference               # a saved preset can carry the id its sprites match
     write_atomic(preset_path(kept["slug"]), json.dumps(kept, indent=1, sort_keys=True).encode("utf-8"))
     return {"preset": kept, "presets": presets()}
 

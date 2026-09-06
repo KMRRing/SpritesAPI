@@ -7,7 +7,7 @@ const DRAW = $("#draw"), DRAW_LABEL = $("#drawlabel"), COST = $("#cost");
 const SHADING = { 1: "1 · flat", 2: "2 · shaded", 3: "3 · rich" };
 const FACINGS = ["front", "back", "left", "right", "top", "angled", "auto"];
 const state = { ribbon: "create", mode: "sprite", costs: {}, sprites: [], units: [], anchor: null,
-                presets: [], preset: null, transport: "", sync: null, lastSync: "",
+                presets: [], preset: null, transient: null, transport: "", sync: null, lastSync: "",
                 reference: null, open: null, busy: false, poll: 0 };
 
 // A worked example for the unit tab, so the shape of it is visible before anything is typed.
@@ -98,8 +98,8 @@ function formSettings(mode) {
 }
 
 function oneRequest(mode, settings, prompt) {
-  return { mode, prompt, ...settings,
-           style_reference_id: mode === "sprite" && state.reference ? state.reference.spritelab_id : "" };
+  const matched = mode === "sprite" ? (refId() || (state.reference ? state.reference.spritelab_id : "")) : "";
+  return { mode, prompt, ...settings, style_reference_id: matched };
 }
 
 // ---------------------------------------------------------------- the unit builder
@@ -129,9 +129,16 @@ function addStateRow(seed = { name: "", line: "", direction: "front" }) {
   return row;
 }
 
+const refId = () => $("#refid").value.trim();
+
 function unitPlan() {
   return { unit: $("#unitname").value, prompt: $("#prompt").value, states: stateRows(),
-           anchor_id: $("#anchorpick").value, anchor_quality: $("#anchorquality").value, ...shared() };
+           anchor_id: refId() || $("#anchorpick").value, anchor_quality: $("#anchorquality").value, ...shared() };
+}
+
+function setStateRows(states) {
+  $("#staterows").innerHTML = "";
+  (states || []).forEach(addStateRow);
 }
 
 function paintAnchorPick() {
@@ -147,67 +154,102 @@ function paintAnchorPick() {
 }
 
 // ---------------------------------------------------------------- presets
+function allPresets() {
+  return state.transient ? [...state.presets, state.transient] : state.presets;
+}
+
 function currentPreset() {
-  return state.presets.find((p) => p.slug === $("#presetpick").value) || state.presets[0] || null;
+  return allPresets().find((p) => p.slug === $("#presetpick").value) || allPresets()[0] || null;
 }
 
 function paintPresetPick() {
   const current = $("#presetpick").value;
-  $("#presetpick").innerHTML = state.presets.map((p) =>
-    `<option value="${esc(p.slug)}">${esc(p.name)} · ${esc(p.mode)}${p.builtin ? " · built in" : ""}</option>`).join("");
+  $("#presetpick").innerHTML = allPresets().map((p) =>
+    `<option value="${esc(p.slug)}">${esc(p.name)} · ${esc(p.mode)}${p.builtin ? " · built in" : p.transient ? " · unsaved" : ""}</option>`).join("");
   if ([...$("#presetpick").options].some((o) => o.value === current)) $("#presetpick").value = current;
   state.preset = currentPreset();
 }
 
 function describePreset(p) {
-  if (!p) return "No presets yet. Save one from any other tab.";
-  const s = p.settings || {};
-  const bits = [];
-  if (p.mode === "unit") {
-    bits.push(`${(p.states || []).length} states: ${(p.states || []).map((x) => x.name).join(", ")}`);
-    bits.push(`anchor ${p.anchor_quality || "mythic"}${p.match_anchor ? ", matched to the army anchor when there is one" : ""}`);
-  }
-  if (s.height) bits.push(`${s.height} px`);
-  if (s.size) bits.push(`${s.size} × ${s.size}`);
-  if (s.grid) bits.push(`${s.grid} ${s.variance || ""}`.trim());
-  if (s.detail) bits.push(`shading ${s.detail}`);
-  if (s.max_colours) bits.push(`${s.max_colours} colours`);
-  if (s.outline_thickness !== undefined && s.outline_thickness !== null) bits.push(`outline ${s.outline_thickness}`);
-  if (s.quality) bits.push(s.quality);
-  if (s.style_notes) bits.push(`“${s.style_notes}”`);
-  return `${p.mode}: ${bits.join(" · ")}. Only the words below are yours to type.`;
+  if (!p) return "No presets yet. Save one from any other tab, or press “Use as preset” on a sprite.";
+  return p.mode === "unit"
+    ? `${p.name}: a unit of ${(p.states || []).length} states. Everything below is loaded from it and can be changed; only the words are missing.`
+    : `${p.name}: one ${p.mode}. Everything below is loaded from it; only the words are missing.`;
 }
 
-function presetCost(p) {
-  if (!p) return "";
+// Put a preset into the form. The words are only touched when the preset carries them (one built from a sprite).
+function loadPreset(p) {
+  if (!p) return;
+  const st = p.settings || {};
+  if (st.height) $("#height").value = st.height;
+  if (st.detail && p.mode !== "micro") $("#detail").value = st.detail;
+  $("#colours").value = st.max_colours || 0;
+  $("#outline").value = st.outline_thickness === undefined || st.outline_thickness === null ? -1 : st.outline_thickness;
+  $("#notes").value = st.style_notes || "";
+  $("#isometric").checked = !!st.isometric;
+  if (st.direction) $("#direction").value = st.direction;
+  if (st.quality) $("#quality").value = st.quality;
+  if (st.size) $("#size").value = st.size;
+  if (st.detail && p.mode === "micro") $("#microdetail").value = st.detail;
+  if (st.grid) $("#grid").value = st.grid;
+  if (st.variance) $("#variance").value = st.variance;
   if (p.mode === "unit") {
-    const n = (p.states || []).length;
-    const matched = p.match_anchor && state.anchor;
-    const first = matched ? 1 : ({ mythic: 6, epic: 1 })[p.anchor_quality || "mythic"];
-    return `${first + Math.max(0, n - 1)} CR`;
+    setStateRows(p.states);
+    $("#anchorquality").value = p.anchor_quality || "mythic";
+    if (p.unit) $("#unitname").value = p.unit;
   }
-  const each = (state.costs[p.mode] || {})[(p.settings || {}).quality || "epic"];
-  return each ? `${each} CR${p.mode === "pack" ? " / grid" : ""}` : "";
+  $("#refid").value = p.reference_id || (p.match_anchor && state.anchor ? state.anchor.spritelab_id : "");
+  if (p.prompt) $("#prompt").value = p.prompt;
 }
 
-function presetRequest(p) {
-  const prompt = $("#prompt").value;
-  if (p.mode === "unit") {
-    const matched = p.match_anchor && state.anchor ? state.anchor.spritelab_id : "";
-    return { unit: $("#unitname").value, prompt, states: p.states, anchor_id: matched,
-             anchor_quality: p.anchor_quality || "mythic", ...(p.settings || {}) };
-  }
-  return { mode: p.mode, prompt, ...(p.settings || {}), style_reference_id: "" };
-}
-
-function savePresetFromTab(name) {
-  const body = { name, mode: state.mode, settings: formSettings(state.mode) };
-  if (state.mode === "unit") {
+function presetBody(name) {
+  const mode = state.mode === "preset" ? (state.preset ? state.preset.mode : "sprite") : state.mode;
+  const body = { name, mode, settings: formSettings(mode), reference_id: refId() };
+  if (mode === "unit") {
     body.states = stateRows();
     body.anchor_quality = $("#anchorquality").value;
-    body.match_anchor = true;
+    body.match_anchor = !refId();
   }
-  return post("/api/presets", body);
+  return body;
+}
+
+const savePresetFromTab = (name) => post("/api/presets", presetBody(name));
+
+// ---------------------------------------------------------------- the paste box
+// A description, then a line per state: `* front_idle — "…"`, `- back_attack: …`. Keyed on the shape, not on
+// any particular names: a new name gets its facing from the name itself, a name the form already has keeps it.
+const facingFrom = (name) => (["front", "back", "left", "right", "top", "angled"].find((w) => name.toLowerCase().includes(w)) || "front");
+
+function extract(text) {
+  const heading = /^(base description|description|per state|per-state|states)\s*:?\s*$/i;
+  const bullet = /^\s*[-*•]\s*([A-Za-z][A-Za-z0-9 _-]{0,40}?)\s*(?:[—–:]|-\s)\s*["“”']?(.+?)["“”']*\s*$/;
+  const states = [], rest = [];
+  let unit = "";
+  for (const raw of text.replace(/\r/g, "").split("\n")) {
+    const l = raw.trim();
+    if (!l || heading.test(l)) continue;
+    const named = l.match(/^(?:unit|name|unit name)\s*:\s*(.+)$/i);
+    if (named) { unit = named[1].trim(); continue; }
+    const m = l.match(bullet);
+    if (m) {
+      states.push({ name: m[1].trim().replace(/\s+/g, "_").toLowerCase(), line: m[2].trim() });
+      continue;
+    }
+    rest.push(l.replace(/^(base description|description)\s*:\s*/i, ""));
+  }
+  return { unit, prompt: rest.join(" ").trim(), states };
+}
+
+function runExtract() {
+  const got = extract($("#pastebox").value);
+  if (!got.prompt && !got.states.length) { $("#extractsays").textContent = "Nothing I could read in that."; return; }
+  const known = Object.fromEntries(stateRows().map((r) => [r.name, r.direction]));
+  if (got.prompt) $("#prompt").value = got.prompt;
+  if (got.unit) $("#unitname").value = got.unit;
+  if (got.states.length) setStateRows(got.states.map((st) => ({ ...st, direction: known[st.name] || facingFrom(st.name) })));
+  $("#extractsays").textContent = `${got.prompt ? "Description" : "No description"}, ${got.states.length} state${got.states.length === 1 ? "" : "s"}`
+    + `${got.unit ? `, unit “${got.unit}”` : ""}. Check the facings, name the unit, draw.`;
+  paintComposer();
 }
 
 // ---------------------------------------------------------------- painting
@@ -226,7 +268,7 @@ function paintComposer() {
     b.setAttribute("aria-selected", String(on));
   });
   const keys = [state.mode];
-  if (state.mode === "preset" && state.preset && state.preset.mode === "unit") keys.push("preset-unit");
+  if (state.mode === "preset" && state.preset) keys.push(state.preset.mode);
   document.querySelectorAll("[data-for]").forEach((row) => {
     row.hidden = !row.dataset.for.split(" ").some((k) => keys.includes(k));
   });
@@ -240,19 +282,17 @@ function paintComposer() {
   $("#reference").hidden = !(state.reference && state.mode === "sprite");
   $("#facingnote").textContent = "";
 
+  const drawn = state.mode === "preset" ? (state.preset ? state.preset.mode : "") : state.mode;
   if (state.mode === "preset") {
-    const p = state.preset;
-    $("#presetsays").textContent = describePreset(p);
-    $("#droppreset").hidden = !p || !!p.builtin;
-    DRAW_LABEL.textContent = p && p.mode === "unit" ? "Draw the unit" : "Draw it";
-    COST.textContent = presetCost(p);
-    DRAW.disabled = state.busy || !p;
-    return;
+    $("#presetsays").textContent = describePreset(state.preset);
+    $("#droppreset").hidden = !state.preset || !!state.preset.builtin || !!state.preset.transient;
+    $("#savepreset").hidden = !state.preset;
+    if (!state.preset) { DRAW_LABEL.textContent = "Draw it"; COST.textContent = ""; DRAW.disabled = true; return; }
   }
   DRAW.disabled = state.busy;
-  if (state.mode === "unit") {
+  if (drawn === "unit") {
     const rows = stateRows().length;
-    const matched = $("#anchorpick").value;
+    const matched = refId() || $("#anchorpick").value;
     const anchorCost = matched ? 1 : ({ mythic: 6, epic: 1 })[$("#anchorquality").value];
     DRAW_LABEL.textContent = "Draw the unit";
     COST.textContent = rows ? `${anchorCost + Math.max(0, rows - 1)} CR` : "";
@@ -262,9 +302,9 @@ function paintComposer() {
       : "";
     return;
   }
-  const each = (state.costs[state.mode] || {})[$("#quality").value];
+  const each = (state.costs[drawn] || {})[$("#quality").value];
   DRAW_LABEL.textContent = "Draw it";
-  COST.textContent = each ? `${each} CR${state.mode === "pack" ? " / grid" : ""}` : "";
+  COST.textContent = each ? `${each} CR${drawn === "pack" ? " / grid" : ""}` : "";
 }
 
 function paintGallery(freshIds = []) {
@@ -369,13 +409,13 @@ async function drawUnit(plan) {
 async function draw() {
   if (state.busy) return;
   if (!$("#prompt").value.trim()) return say("Say what to draw first.", "bad");
-  const p = state.mode === "preset" ? state.preset : null;
-  if (state.mode === "preset" && !p) return say("No preset to draw with.", "bad");
-  const isUnit = state.mode === "unit" || (p && p.mode === "unit");
+  if (state.mode === "preset" && !state.preset) return say("No preset to draw with.", "bad");
+  const drawn = state.mode === "preset" ? state.preset.mode : state.mode;
+  const isUnit = drawn === "unit";
   working(true);
   try {
-    if (isUnit) return await drawUnit(p ? presetRequest(p) : unitPlan());   // the poller releases the button
-    await drawOne(p ? presetRequest(p) : oneRequest(state.mode, formSettings(state.mode), $("#prompt").value));
+    if (isUnit) return await drawUnit(unitPlan());              // the poller releases the button
+    await drawOne(oneRequest(drawn, formSettings(drawn), $("#prompt").value));
   } catch (e) {
     say(e.message, "bad");
   } finally {
@@ -562,6 +602,7 @@ document.querySelectorAll(".mode").forEach((b) => {
       if (!stateRows().length) SEED.states.forEach(addStateRow);
     }
     $("#presetname").hidden = true;
+    if (state.mode === "preset") { state.preset = currentPreset(); loadPreset(state.preset); }
     paintComposer();
   };
 });
@@ -570,7 +611,9 @@ document.querySelectorAll(".mode").forEach((b) => {
 });
 ["anchorpick", "anchorquality"].forEach((id) => { $(`#${id}`).onchange = paintComposer; });
 ["recolours", "reoutline"].forEach((id) => { $(`#${id}`).oninput = paintRetune; });
-$("#presetpick").onchange = () => { state.preset = currentPreset(); paintComposer(); };
+$("#presetpick").onchange = () => { state.preset = currentPreset(); loadPreset(state.preset); paintComposer(); };
+$("#refid").oninput = paintComposer;
+$("#extract").onclick = runExtract;
 
 $("#addstate").onclick = () => { addStateRow().querySelector(".sname").focus(); paintComposer(); };
 DRAW.onclick = draw;
@@ -581,7 +624,7 @@ $("#clearreference").onclick = () => { state.reference = null; paintComposer(); 
 
 $("#savepreset").onclick = () => {
   $("#presetname").hidden = false;
-  $("#presetnamein").value = "";
+  $("#presetnamein").value = state.mode === "preset" && state.preset && !state.preset.transient ? state.preset.name : "";
   $("#presetnamein").focus();
 };
 $("#presetnamecancel").onclick = () => { $("#presetname").hidden = true; };
@@ -591,9 +634,11 @@ async function savePresetNow() {
   try {
     const body = await savePresetFromTab(name);
     $("#presetname").hidden = true;
+    if (state.transient && state.mode === "preset") state.transient = null;
     await reload();
     $("#presetpick").value = body.preset.slug;
     state.preset = currentPreset();
+    paintComposer();
     say(`Saved “${name}” — it is under the preset tab on every device.`, "good");
   } catch (e) {
     say(e.message, "bad");
@@ -640,6 +685,25 @@ $("#usestyle").onclick = () => {
   paintComposer();
   $("#prompt").focus();
   say("The next sprite matches that palette and outline. Its facing comes from the wording.");
+};
+
+$("#usepreset").onclick = async () => {
+  const sprite = state.open;
+  try {
+    const got = await ask(`/api/preset-from?id=${encodeURIComponent(sprite.id)}`);
+    state.transient = { ...got.preset, slug: "unsaved" };
+    closeSheet();
+    showRibbon("create");
+    state.mode = "preset";
+    paintPresetPick();
+    $("#presetpick").value = "unsaved";
+    state.preset = currentPreset();
+    loadPreset(state.preset);
+    paintComposer();
+    say(`Loaded everything ${sprite.unit ? `the unit ${sprite.unit}` : "that sprite"} was made with. Change what you like, then Draw — or Save to presets.`, "good");
+  } catch (e) {
+    say(e.message, "bad");
+  }
 };
 
 $("#makeanchor").onclick = async () => {
@@ -818,6 +882,7 @@ setInterval(where, 60000);
 (async () => {
   showRibbon("create");
   const body = await reload().catch((e) => { say(`The page could not load its sprites: ${e.message}`, "bad"); return {}; });
+  state.preset = currentPreset();
   await where();
   if (body.keyed) credits(); else $("#credits").textContent = "no key";
   if (state.sprites.length && !body.keyed) showRibbon("view");

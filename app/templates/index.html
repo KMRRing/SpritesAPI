@@ -40,7 +40,17 @@
     </div>
     <p class="hint" id="presetsays" data-for="preset"></p>
 
-    <div class="row wide" data-for="unit preset-unit">
+    <div class="paste" data-for="unit">
+      <label for="pastebox" class="hint">Paste what the game asked for &mdash; a description, then a line per state
+        &mdash; and press Extract. The words land below; the settings stay as they are.</label>
+      <textarea id="pastebox" rows="3" spellcheck="false" placeholder="Base description: … Per state: * front_idle — “…”"></textarea>
+      <div class="go slim">
+        <button type="button" id="extract" class="ghost">Extract</button>
+        <span class="hint" id="extractsays"></span>
+      </div>
+    </div>
+
+    <div class="row wide" data-for="unit">
       <label for="unitname">Unit</label>
       <input id="unitname" type="text" spellcheck="false" placeholder="Soldier">
     </div>
@@ -59,6 +69,10 @@
       <div class="row">
         <label for="anchorpick">Match</label>
         <select id="anchorpick"></select>
+      </div>
+      <div class="row wide">
+        <label for="refid">Reference id</label>
+        <input id="refid" type="text" spellcheck="false" placeholder="a SpriteLab sprite id to match instead — pasted from anywhere">
       </div>
       <div class="row">
         <label for="anchorquality">Anchor</label>
@@ -219,6 +233,7 @@
       <button type="button" id="cropone" class="ghost" title="Square it: feet on the bottom edge, centred">Crop</button>
       <a id="download" class="ghost" download>Download PNG</a>
       <button type="button" id="usestyle" class="ghost">Match this style</button>
+      <button type="button" id="usepreset" class="ghost">Use as preset</button>
       <button type="button" id="makeanchor" class="ghost">Make anchor</button>
       <button type="button" id="dropsprite" class="ghost danger">Delete</button>
       <button type="button" id="close" class="ghost">Close</button>

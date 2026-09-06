@@ -1173,9 +1173,14 @@ def test_the_page_boots_and_lists_what_is_on_disk(repo, lab, tmp_path):
         assert report["tiles"] == 2 and report["empty_shown"] is False, report
         assert report["draw_label"] == "Draw it 1 CR" and report["unit_draw"] == "Draw the unit 9 CR", report
         assert report["tabs"] == ["sprite", "micro", "pack", "unit", "preset"] and report["ribbons"] == ["create", "view"]
-        assert report["preset_says"].startswith("unit: 4 states"), report["preset_says"]
+        assert "a unit of 4 states" in report["preset_says"], report["preset_says"]
         assert report["sheet_open"] and report["sheet_closed"], report
         assert report["presets"][1].startswith("Goblins"), report["presets"]
+        assert report["omen_rows"] == 4 and report["omen_colours"] == "24", report
+        assert report["extracted"]["prompt"] == "A huge ogre with a club." and \
+            report["extracted"]["rows"] == ["front_idle:front", "back_attack:back"], report["extracted"]
+        assert report["ref_draw"] == "Draw the unit 2 CR", report
+        assert report["from_sprite"]["mode"] == "preset" and report["from_sprite"]["picked"] == "unsaved", report
 
 
 # --------------------------------------------------------------------------------- 12. finding what went missing
@@ -1218,3 +1223,31 @@ def test_pngs_and_spritelab_ids_come_in_as_records(repo, lab, tmp_path):
         done = app.ask("/api/fetch", {"ids": ["sl-one", "../x"]})[1]
         assert [s["spritelab_id"] for s in done["sprites"]] == ["sl-one"], done
         assert done["failed"] == [{"id": "../x", "why": "not a SpriteLab id"}]
+
+
+# --------------------------------------------------------------------------------- 13. a preset from a sprite
+def test_a_unit_can_be_turned_back_into_a_preset(repo, lab, tmp_path):
+    """Use as preset: everything the unit was made with — each state's own line and facing, the anchor's
+    id to match, the base description — even though the records carry the joined prompt."""
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        finished(app, app.ask("/api/unit", SOLDIER)[1])
+        any_state = next(s for s in app.ask("/api/sprites")[1]["sprites"] if s["state"] == "back_idle")
+        got = app.ask(f"/api/preset-from?id={any_state['id']}")[1]["preset"]
+        assert got["mode"] == "unit" and got["unit"] == "Soldier" and got["transient"] is True
+        assert got["prompt"] == SOLDIER["prompt"]
+        assert [(s["name"], s["direction"], s["line"]) for s in got["states"]] == [
+            (s["name"], s["direction"], s["line"]) for s in SOLDIER["states"]]
+        assert got["reference_id"] == "sl-one", "the id of the anchor, not of the sprite pressed"
+        assert got["anchor_quality"] == "mythic"
+        assert (got["settings"]["max_colours"], got["settings"]["outline_thickness"]) == (24, 1)
+
+        saved = app.ask("/api/presets", {**got, "name": "Legion"})[1]["preset"]
+        assert saved["reference_id"] == "sl-one" and saved["match_anchor"] is False
+        assert [s["name"] for s in saved["states"]] == ["front_idle", "front_attack", "back_idle"]
+
+        # a saved Omen replaces the built-in; deleting it brings the built-in back
+        app.ask("/api/presets", {**got, "name": "Omen"})
+        assert not [p for p in app.ask("/api/presets")[1]["presets"] if p["name"] == "Omen"][0].get("builtin")
+        app.ask("/api/presets/delete", {"slug": "omen"})
+        assert [p for p in app.ask("/api/presets")[1]["presets"] if p["name"] == "Omen"][0]["builtin"] is True

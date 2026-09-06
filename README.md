@@ -60,6 +60,16 @@ Crop all / Export to folder / Zip all, and a line saying whether this session is
 many sprites travel. Tap a sprite for the edit screen: crop, retune, download, match style, make anchor,
 delete.
 
+The preset tab loads a preset *into the form* — every setting, the states, the anchor quality, a
+**Reference id** box — and drawing reads the form, so anything can be changed before pressing Draw and
+saved back under the same name. The reference id is the SpriteLab id the sprites are matched to; paste one
+from anywhere, or leave it empty for the army anchor. **Use as preset** on any sprite under View rebuilds all
+of this from what that sprite (and, for a unit, its siblings) was made with, and lands it in the preset tab
+unsaved. The **paste box** on unit-shaped tabs takes what the game asks for — a description, then a line per
+state as `* front_idle — "…"` — and **Extract** fills the description and the state rows; the parser is keyed
+on the shape, not on any particular state names, so a new name gets its facing from the name itself and a
+name the form already has keeps its facing.
+
 `tests/page_boot.js` boots the real page in jsdom against the app and clicks through it; the suite runs it
 when `node` and `jsdom` are installed and skips it otherwise. It exists because v0.2 shipped a page whose
 startup threw before it asked for the sprites, and every laptop showed "Nothing drawn yet" over a folder

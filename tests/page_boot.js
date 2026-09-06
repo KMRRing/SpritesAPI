@@ -55,6 +55,18 @@ process.on("unhandledRejection", (e) => { console.log(JSON.stringify({ errors: [
     $("#presetpick").value = "goblins"; $("#presetpick").dispatchEvent(new window.Event("change")); await settle();
     walk.goblins_says = text("#presetsays");
     walk.goblins_draw = text("#draw");
+    $("#presetpick").value = "omen"; $("#presetpick").dispatchEvent(new window.Event("change")); await settle();
+    walk.omen_rows = window.document.querySelectorAll(".staterow").length;
+    walk.omen_colours = $("#colours").value;
+    $("#pastebox").value = "Base description:\nA huge ogre with a club.\nPer state:\n* front_idle — \"Standing.\"\n* back_attack — \"Swinging away.\"\n";
+    click("#extract"); await settle();
+    walk.extracted = { says: text("#extractsays"), prompt: $("#prompt").value,
+      rows: [...window.document.querySelectorAll(".staterow")].map((r) => `${r.querySelector(".sname").value}:${r.querySelector(".sdir").value}`) };
+    $("#refid").value = "sl-ref"; $("#refid").dispatchEvent(new window.Event("input")); await settle();
+    walk.ref_draw = text("#draw");
+    click(".ribbon[data-ribbon='view']"); await settle();
+    $(".tile").click(); await settle(); click("#usepreset"); await settle(); await settle();
+    walk.from_sprite = { mode: $(".mode.on").dataset.mode, picked: $("#presetpick").value, says: text("#says") };
   }
   const report = {
     errors,
