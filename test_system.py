@@ -19,6 +19,7 @@ import os
 import re
 import shutil
 import socket
+import ssl
 import struct
 import subprocess
 import sys
@@ -961,3 +962,57 @@ def test_export_writes_the_game_folder_and_a_zip_beside_the_data(repo, lab, tmp_
         assert status == 200 and out["zip"].startswith(str(tmp_path / "exports"))
         with zipfile.ZipFile(out["zip"]) as z:
             assert sorted(z.namelist()) == sorted(written)
+
+
+# --------------------------------------------------------------------------------- 9. a laptop behind a proxy
+def self_signed(tmp_path) -> tuple:
+    """A certificate no store trusts — which is what a corporate proxy's re-signed GitHub looks like to
+    Python on the laptop it was pushed to."""
+    key_file, cert_file = str(tmp_path / "key.pem"), str(tmp_path / "cert.pem")
+    subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", key_file,
+                    "-out", cert_file, "-days", "2", "-subj", "/CN=127.0.0.1",
+                    "-addext", "subjectAltName=IP:127.0.0.1"], check=True, capture_output=True)
+    return key_file, cert_file
+
+
+@pytest.fixture()
+def https_lab(tmp_path):
+    """The same stub SpriteLab, served over HTTPS with a certificate the app has no reason to trust."""
+    stub = Lab()
+    stub.start()
+    key_file, cert_file = self_signed(tmp_path)
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    context.load_cert_chain(cert_file, key_file)
+    stub._srv.socket = context.wrap_socket(stub._srv.socket, server_side=True)
+    stub.cert_file = cert_file
+    yield stub
+    stub.stop()
+
+
+def test_a_corporate_proxy_is_named_and_can_be_worked_around_per_device(repo, https_lab, tmp_path):
+    """Korbi's laptop: CERTIFICATE_VERIFY_FAILED on every call. The app says what that is and where the
+    switch is, the switch fixes it on that device only, and a CA file is the clean alternative."""
+    data = tmp_path / "data"
+    api = f"https://127.0.0.1:{https_lab.port}/api/v1"
+    with Running(repo, data, api) as app:
+        status, body = app.ask("/api/key", {"key": https_lab.key})
+        assert (status, body["code"]) == (503, "certificate"), body
+        assert "Trust this network" in body["error"] and ".ca-bundle.pem" in body["error"]
+        assert not (data / ".spritelab-key").exists(), "a key that could not be checked is not kept"
+
+        assert app.ask("/api/settings", {"certificates": "trust-network"})[1]["certificates"] == "trust-network"
+        status, body = app.ask("/api/key", {"key": https_lab.key})
+        assert status == 200 and body["credits"] == 400, body
+        assert app.ask("/api/generate", {"prompt": "a knight"})[0] == 200, "and the sprite comes through"
+
+        assert app.ask("/api/settings", {"certificates": "verify"})[1]["certificates"] == "verify"
+        assert app.ask("/api/credits")[0] == 503, "back to verifying, back to failing"
+        shutil.copy(https_lab.cert_file, data / ".ca-bundle.pem")
+        assert app.ask("/api/credits")[1]["credits"] == 399, "the proxy's root in .ca-bundle.pem is enough"
+
+    kept = json.loads((data / ".settings.json").read_text())
+    assert kept["certificates"] == "verify"
+    out = subprocess.run([PY, "datasync.py", "status"], cwd=repo / "app", text=True, capture_output=True,
+                         env={**os.environ, "APP_DATA_DIR": str(data), "DEVICE_NAME": "drawing-laptop"})
+    travelling = json.loads(out.stdout)["to_push"]
+    assert not any(p.startswith(".") for p in travelling), "neither the setting nor the bundle travels"

@@ -192,6 +192,7 @@ async function reload(freshIds) {
   state.costs = Object.fromEntries(Object.entries(body.modes || {}).map(([m, d]) => [m, d.cost]));
   $("#keybtn").textContent = body.keyed ? `Key ${body.key}` : "Add key";
   $("#syncsprites").checked = !!(body.settings || {}).sync_sprites;
+  $("#trustnet").checked = (body.settings || {}).certificates === "trust-network";
   paintGallery(freshIds);
   paintAnchorPick();
   paintComposer();
@@ -548,6 +549,19 @@ $("#keyclose").onclick = () => { $("#keysheet").hidden = true; };
 $("#keyin").onkeydown = (e) => { if (e.key === "Enter") saveKey($("#keyin").value); };
 $("#syncsprites").onchange = async () => {
   await post("/api/settings", { sync_sprites: $("#syncsprites").checked }).catch(() => {});
+};
+$("#trustnet").onchange = async () => {
+  const mode = $("#trustnet").checked ? "trust-network" : "verify";
+  $("#keysays").className = "says";
+  try {
+    await post("/api/settings", { certificates: mode });
+    $("#keysays").textContent = mode === "trust-network"
+      ? "Not verifying certificates on this device. Save the key again to test the connection."
+      : "Verifying certificates again.";
+  } catch (e) {
+    $("#keysays").textContent = e.message;
+    $("#keysays").className = "says bad";
+  }
 };
 
 // The heartbeat. When it stops, the server stops, and the launcher pushes the data — which is how closing

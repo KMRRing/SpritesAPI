@@ -28,6 +28,7 @@ import io
 import json
 import os
 import re
+import ssl
 import struct
 import subprocess
 import sys
@@ -44,6 +45,7 @@ API = (os.environ.get("SPRITELAB_API") or "https://spritelab.dev/api/v1").rstrip
 SPRITES = os.path.join(frame.DATA, "sprites")
 KEY_FILE = os.path.join(frame.DATA, ".spritelab-key")          # the dot keeps it out of the sync
 SETTINGS_FILE = os.path.join(frame.DATA, ".settings.json")     # per-device, so it does not travel either
+CA_FILE = os.path.join(frame.DATA, ".ca-bundle.pem")           # extra roots to trust, if this device needs them
 TIMEOUT = 240                                                   # an 8x8 pack is the slow one
 MAX_PROMPT = 2000
 MAX_STATES = 16
@@ -98,13 +100,61 @@ def settings() -> dict:
             kept = json.load(f)
     except (OSError, ValueError):
         kept = {}
-    return {"sync_sprites": bool(kept.get("sync_sprites", True))}
+    return {"sync_sprites": bool(kept.get("sync_sprites", True)),
+            "certificates": "trust-network" if kept.get("certificates") == "trust-network" else "verify"}
 
 
 def save_settings(changes: dict) -> dict:
     now = {**settings(), **changes}
     write_atomic(SETTINGS_FILE, json.dumps(now, indent=1).encode("utf-8"))
+    connect_as_configured()
     return now
+
+
+# --------------------------------------------------------------------------------- HTTPS on this machine
+def ssl_context() -> ssl.SSLContext:
+    """How this device verifies HTTPS. A corporate laptop usually sits behind a proxy that re-signs every
+    connection with its own certificate; Windows trusts it, Python's OpenSSL often cannot build the chain,
+    and every call fails with CERTIFICATE_VERIFY_FAILED. Two ways out, both per device: a PEM of extra
+    roots at `.ca-bundle.pem`, or the switch that stops verifying — only on a network whose proxy you would
+    trust with the key anyway, because that is exactly what it then sees."""
+    context = ssl.create_default_context()
+    if settings()["certificates"] == "trust-network":
+        context.check_hostname = False
+        context.verify_mode = ssl.CERT_NONE
+        return context
+    if os.path.isfile(CA_FILE):
+        try:
+            context.load_verify_locations(CA_FILE)
+        except (ssl.SSLError, OSError):
+            pass                                               # a bad bundle is not a reason to lose the defaults
+    return context
+
+
+_connection: tuple = ()                                        # (mode, bundle mtime) the opener was built for
+
+
+def connection_wanted() -> tuple:
+    try:
+        bundle = os.stat(CA_FILE).st_mtime
+    except OSError:
+        bundle = 0
+    return settings()["certificates"], bundle
+
+
+def connect_as_configured() -> None:
+    """Install the context on urllib's global opener, so `datasync` — which runs inside this process when
+    the page presses Sync — goes out the same way SpriteLab calls do. Public API, this process only. Rebuilt
+    whenever the switch moves or a bundle file appears, so neither needs a restart."""
+    global _connection
+    wanted = connection_wanted()
+    if wanted == _connection:
+        return
+    urllib.request.install_opener(urllib.request.build_opener(urllib.request.HTTPSHandler(context=ssl_context())))
+    _connection = wanted
+
+
+connect_as_configured()
 
 
 # --------------------------------------------------------------------------------- files
@@ -455,6 +505,7 @@ def call(path: str, body: dict | None = None, method: str = "POST") -> tuple:
     token = key()
     if not token:
         raise Refused(401, "no_key", "No SpriteLab key on this device. Add one under Key.")
+    connect_as_configured()
     data = json.dumps(body).encode("utf-8") if body is not None else None
     request = urllib.request.Request(
         API + path, data=data, method=method,
@@ -472,6 +523,11 @@ def call(path: str, body: dict | None = None, method: str = "POST") -> tuple:
         raise Refused(e.code, problem.get("code") or "http_error",
                       problem.get("error") or f"SpriteLab answered {e.code}.") from None
     except (urllib.error.URLError, OSError) as e:
+        if "CERTIFICATE_VERIFY_FAILED" in str(e):
+            raise Refused(503, "certificate",
+                          "This device cannot verify SpriteLab's HTTPS certificate \u2014 usually a corporate proxy "
+                          "that re-signs traffic. Under Key, switch on \u201cTrust this network\u2019s certificates\u201d, "
+                          "or drop the proxy's root certificate at .ca-bundle.pem in the data folder.") from None
         raise Refused(503, "unreachable", f"Could not reach {API}: {e}") from None
     if raw[:8] == b"\x89PNG\r\n\x1a\n":
         return raw, headers
@@ -667,6 +723,7 @@ def a_job_is_running() -> bool:
 # ---------------------------------------------------------------------------------------------------------
 @frame.route("GET", "/api/sprites")
 def list_sprites(request):
+    connect_as_configured()                                    # the page loads before any call: a fresh bundle counts
     stored = catalogue()
     return {"sprites": stored, "count": len(stored), "units": units(stored), "anchor": anchor(),
             "keyed": bool(key()), "key": masked(key()), "api": API, "settings": settings(),
@@ -892,7 +949,12 @@ def save_key(request):
 def change_settings(request):
     """Whether this device's sprites go to GitHub. Ninety units is 360 files, each its own commit on every
     push — worth turning off on a device that is only making them."""
-    return save_settings({"sync_sprites": bool(request.json.get("sync_sprites"))})
+    changes = {}
+    if "sync_sprites" in request.json:
+        changes["sync_sprites"] = bool(request.json["sync_sprites"])
+    if "certificates" in request.json:
+        changes["certificates"] = one_of(request.json["certificates"], ("verify", "trust-network"), "verify")
+    return save_settings(changes)
 
 
 @frame.route("POST", "/api/anchor")

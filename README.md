@@ -115,6 +115,23 @@ write**. Nothing else: no server, no account, no pip.
 The offline laptop needs no GitHub — but it cannot reach SpriteLab either, so it draws nothing. It runs, and
 shows whatever sprites reached it.
 
+## A laptop behind a proxy
+
+A corporate laptop usually sits behind a proxy that re-signs every HTTPS connection with its own certificate.
+Windows trusts it, so the browser is fine; Python's OpenSSL often cannot build the chain, and every call —
+SpriteLab, GitHub — fails with `CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate`. The app
+names this when it happens and offers two ways out, both per device, neither of which travels:
+
+* **Trust this network's certificates**, under Key. Stops verifying on this device. Use it on a network whose
+  proxy you would trust with the key anyway — it then sees it.
+* The proxy's root certificate saved as `<data>/.ca-bundle.pem`. Verification stays on, with that root added.
+  The same file, pointed at by a user environment variable `SSL_CERT_FILE`, makes every Python on the
+  machine trust it — including the launcher.
+
+The launcher's own GitHub calls (finding the release, syncing on start and close) are outside the app's
+reach: on such a laptop, run **Start-Offline.bat** with the release zip in Downloads, and press **Sync** on
+the page, which goes out through the app's setting.
+
 ## The rules
 
 * **Code is disposable, data is sacred.** Code is replaced whole; `data/` is never in a zip and never written

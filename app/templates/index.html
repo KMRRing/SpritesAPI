@@ -202,6 +202,12 @@
       stays on this device, and is never pushed to the repository &mdash; so each device is keyed once.</p>
     <input id="keyin" type="password" spellcheck="false" autocomplete="off" placeholder="sl_live_...">
     <p class="says" id="keysays" role="status" aria-live="polite"></p>
+    <label class="tick"><input id="trustnet" type="checkbox"> Trust this network&rsquo;s certificates</label>
+    <p class="hint">For a laptop behind a corporate proxy that re-signs HTTPS: Python cannot verify the
+      certificate, every call fails with CERTIFICATE_VERIFY_FAILED. This stops verifying on this device only
+      &mdash; use it on a network whose proxy you would trust with the key anyway, because it then sees it.
+      The clean alternative is the proxy&rsquo;s root certificate saved as <code>.ca-bundle.pem</code> in the
+      data folder.</p>
     <label class="tick"><input id="syncsprites" type="checkbox" checked> Push sprites to GitHub</label>
     <p class="hint">Ninety units is 360 files, and every file is its own commit on every push. Turn this off
       on a device that is only making them; the sprites stay here and the zip still works.</p>
