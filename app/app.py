@@ -1188,7 +1188,8 @@ def plan_from(request) -> dict:
                        "instruction": tidy((raw or {}).get("instruction"), 400)})
     if not states:
         raise Refused(400, "bad_states", "A unit needs at least one state.")
-    oversize = [(s["name"], len(f"{base} {s['line']}".strip())) for s in states
+    worded = [s for s in states if not s.get("source")]       # only these go to /generate with the description
+    oversize = [(s["name"], len(f"{base} {s['line']}".strip())) for s in worded
                 if len(f"{base} {s['line']}".strip()) > MAX_PROMPT]
     if oversize:                                               # checked here, before the anchor is paid for
         worst = max(n for _, n in oversize)

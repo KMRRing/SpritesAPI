@@ -1382,6 +1382,13 @@ def test_a_prompt_over_the_cap_is_refused_before_anything_is_spent(repo, lab, tm
         assert "Cut the description by" in body["error"]
         assert len(lab.sent("/generate")) == 1, "only the 500-character sprite above was ever sent"
 
+        # in the anchor flow only the worded state counts: a long line on a derived state is a merge instruction
+        status, body = app.ask("/api/unit", {**SOLDIER, "prompt": base, "states": [
+            {"name": "front_attack", "direction": "front", "source": "", "line": "short"},
+            {"name": "back_attack", "direction": "back", "source": "front_attack",
+             "line": "Seen from directly behind, a long line " * 2}]})
+        assert status == 200, body
+
 
 
 # --------------------------------------------------------------------------------- 16. pushing to the play repository

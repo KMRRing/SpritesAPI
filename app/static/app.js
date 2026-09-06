@@ -357,7 +357,8 @@ function promptBudget(drawn) {
   const base = $("#prompt").value.trim().replace(/\s+/g, " ");
   if (drawn !== "unit") return { total: base.length, over: Math.max(0, base.length - state.maxPrompt), which: "" };
   let worst = { name: "", total: base.length };
-  for (const r of stateRows()) {
+  const rows = stateRows();
+  for (const r of rows.filter((x) => !x.source)) {            // derived states are merge instructions, not prompts
     const total = `${base} ${r.line.trim()}`.trim().replace(/\s+/g, " ").length;
     if (total > worst.total) worst = { name: r.name, total };
   }
