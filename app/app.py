@@ -93,6 +93,18 @@ def masked(value: str) -> str:
     return f"{value[:8]}\u2026{value[-4:]}" if len(value) > 14 else ("set" if value else "")
 
 
+def looks_like_a_spritelab_key(value: str) -> str:
+    """Empty when it does; otherwise why not. The Key field hides what was pasted, so the app has to say
+    what it was handed — the GitHub token and the SpriteLab key live one dialog apart on the same page."""
+    if value.startswith(("github_pat_", "ghp_", "gho_")):
+        return (f"That is a GitHub token ({masked(value)}), not a SpriteLab key. SpriteLab keys start "
+                "sl_live_ and are made at spritelab.dev/app \u2192 Account \u2192 API keys.")
+    if not value.startswith("sl_live_"):
+        return (f"SpriteLab keys start sl_live_; this one starts {value[:8]!r} ({len(value)} characters). "
+                "Copy it again from spritelab.dev/app \u2192 Account \u2192 API keys.")
+    return ""
+
+
 # --------------------------------------------------------------------------------- this device's choices
 def settings() -> dict:
     try:
@@ -933,12 +945,20 @@ def save_key(request):
     if not given:
         set_key("")
         return {"keyed": False, "key": ""}
+    wrong = looks_like_a_spritelab_key(given)
+    if wrong:
+        return 400, {"error": wrong, "code": "not_a_spritelab_key"}
     previous = key()
     set_key(given)
     try:
         answer, _ = call("/credits", method="GET")
     except Refused as e:
         set_key(previous)
+        if e.code == "auth_invalid":
+            e.message = (f"SpriteLab rejected the key it was sent \u2014 {masked(given)}, {len(given)} "
+                         f"characters. If that is not the current one under Account \u2192 API keys, make a "
+                         f"fresh key there and paste it; a key revoked or regenerated in the app stops working "
+                         f"at once.")
         return refusal(e)
     answer = answer if isinstance(answer, dict) else {}
     return {"keyed": True, "key": masked(given), "credits": answer.get("credits"),

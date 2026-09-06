@@ -1016,3 +1016,21 @@ def test_a_corporate_proxy_is_named_and_can_be_worked_around_per_device(repo, ht
                          env={**os.environ, "APP_DATA_DIR": str(data), "DEVICE_NAME": "drawing-laptop"})
     travelling = json.loads(out.stdout)["to_push"]
     assert not any(p.startswith(".") for p in travelling), "neither the setting nor the bundle travels"
+
+
+def test_the_key_panel_says_what_it_was_handed(repo, lab, tmp_path):
+    """The field hides the paste. A GitHub token in it, or a stale SpriteLab key, has to be named as such —
+    "Invalid or revoked API key" on its own sent Korbi to check the wrong website."""
+    data = tmp_path / "data"
+    with Running(repo, data, lab.api) as app:
+        status, body = app.ask("/api/key", {"key": "github_pat_11ABCDEFG0123456789_abcdefghijklmnopqrstuv"})
+        assert status == 400 and body["code"] == "not_a_spritelab_key"
+        assert "GitHub token" in body["error"] and "sl_live_" in body["error"], body
+        assert not lab.calls, "nothing that is not shaped like a key is sent anywhere"
+
+        status, body = app.ask("/api/key", {"key": "sl_live_0000000000000000000000000000dead"})
+        assert status == 401 and body["code"] == "auth_invalid"
+        assert "sl_live_…dead" in body["error"] and "40 characters" in body["error"], body
+        assert not (data / ".spritelab-key").exists(), "a rejected key is not kept"
+
+        assert app.ask("/api/key", {"key": lab.key})[1]["keyed"] is True
