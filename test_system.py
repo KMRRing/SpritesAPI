@@ -1090,3 +1090,87 @@ def test_declining_the_switch_leaves_the_laptop_exactly_as_before(repo, tmp_path
         assert not (home / "data" / ".settings.json").exists() and not (home / "token.txt").exists()
     finally:
         hub.stop()
+
+
+# --------------------------------------------------------------------------------- 11. presets, and the page itself
+def test_a_preset_is_everything_but_the_words(repo, lab, tmp_path):
+    """Omen is built in; a tab's settings can be saved under a name; a saved one travels; a deleted one is
+    a tombstone. Drawing from a preset goes through the same routes as drawing by hand."""
+    data = tmp_path / "data"
+    with Running(repo, data, lab.api) as app:
+        listed = app.ask("/api/presets")[1]["presets"]
+        assert [p["name"] for p in listed] == ["Omen"] and listed[0]["builtin"] and listed[0]["mode"] == "unit"
+        assert [s["name"] for s in listed[0]["states"]] == ["front_idle", "front_attack", "back_idle", "back_attack"]
+
+        status, body = app.ask("/api/presets", {"name": "Goblins", "mode": "sprite",
+                                                "settings": {"height": 64, "max_colours": 16, "quality": "epic",
+                                                             "direction": "front", "bogus": 1}})
+        assert status == 200 and body["preset"]["slug"] == "goblins", body
+        assert body["preset"]["settings"] == {"height": 64, "max_colours": 16, "quality": "epic", "direction": "front"}
+        assert [p["name"] for p in body["presets"]] == ["Omen", "Goblins"], "built-ins first, then saved"
+        assert (data / "presets" / "goblins.json").exists(), "one file per preset"
+
+        assert app.ask("/api/presets", {"name": "Empty unit", "mode": "unit", "states": []})[0] == 400
+        assert app.ask("/api/presets", {"name": "", "mode": "sprite"})[0] == 400
+
+        app.ask("/api/key", {"key": lab.key})
+        request = {"mode": "sprite", "prompt": "a goblin", **body["preset"]["settings"]}
+        assert app.ask("/api/generate", request)[0] == 200
+        sent = lab.sent("/generate")[-1]
+        assert (sent["height"], sent["max_colours"], sent["direction"]) == (64, 16, "front")
+
+        assert [p["name"] for p in app.ask("/api/presets/delete", {"slug": "goblins"})[1]["presets"]] == ["Omen"]
+        kept = json.loads((data / "presets" / "goblins.json").read_text())
+        assert kept["deleted"] is True, "a tombstone, so the next pull does not bring it back"
+
+    out = subprocess.run([PY, "datasync.py", "status"], cwd=repo / "app", text=True, capture_output=True,
+                         env={**os.environ, "APP_DATA_DIR": str(data), "DEVICE_NAME": "drawing-laptop"})
+    assert "presets/goblins.json" in json.loads(out.stdout)["to_push"], "presets travel"
+
+
+def test_turning_the_sync_on_carries_the_sprites_already_here(repo, lab, tmp_path):
+    """Laptop 3: sprites drawn with the switch off are private files. 'Push my sprites' has to mean those."""
+    data = tmp_path / "data"
+    with Running(repo, data, lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        app.ask("/api/settings", {"sync_sprites": False})
+        for prompt in ("a goblin", "a knight"):
+            app.ask("/api/generate", {"prompt": prompt})
+        view = app.ask("/api/sprites")[1]["sync"]
+        assert (view["travelling"], view["private"], view["linked"]) == (0, 2, False)
+
+        body = app.ask("/api/settings", {"sync_sprites": True})[1]
+        assert body["moved"] == 2, body
+        view = app.ask("/api/sprites")[1]["sync"]
+        assert (view["travelling"], view["private"]) == (2, 0)
+        assert all(s["travels"] for s in app.ask("/api/sprites")[1]["sprites"])
+        assert not any(n.startswith(".") for n in os.listdir(data / "sprites") if n.endswith(".json"))
+
+
+NODE = shutil.which("node")
+JSDOM = NODE and subprocess.run([NODE, "-e", "require('jsdom')"], capture_output=True,
+                                cwd=os.path.dirname(os.path.abspath(__file__))).returncode == 0
+
+
+@pytest.mark.skipif(not JSDOM, reason="node with jsdom is not installed on this machine")
+def test_the_page_boots_and_lists_what_is_on_disk(repo, lab, tmp_path):
+    """v0.2 shipped a page whose startup threw before it ever asked for the sprites, so every laptop showed
+    'Nothing drawn yet' over a folder full of them. This boots the real page in jsdom against the app and
+    clicks through every tab, the View ribbon, a tile, and the preset flow. Any uncaught error fails it."""
+    data = tmp_path / "data"
+    with Running(repo, data, lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        app.ask("/api/generate", {"prompt": "a soldier"})
+        app.ask("/api/generate", {"prompt": "a goblin"})
+        run = subprocess.run([NODE, os.path.join(HERE, "tests", "page_boot.js"),
+                              f"http://127.0.0.1:{app.port}", "--walk"],
+                             text=True, capture_output=True, timeout=120, cwd=HERE)
+        assert run.returncode == 0, run.stdout + run.stderr
+        report = json.loads(run.stdout.strip().splitlines()[-1])
+        assert report["errors"] == [], report
+        assert report["tiles"] == 2 and report["empty_shown"] is False, report
+        assert report["draw_label"] == "Draw it 1 CR" and report["unit_draw"] == "Draw the unit 9 CR", report
+        assert report["tabs"] == ["sprite", "micro", "pack", "unit", "preset"] and report["ribbons"] == ["create", "view"]
+        assert report["preset_says"].startswith("unit: 4 states"), report["preset_says"]
+        assert report["sheet_open"] and report["sheet_closed"], report
+        assert report["presets"][1].startswith("Goblins"), report["presets"]

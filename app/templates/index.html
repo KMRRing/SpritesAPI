@@ -15,21 +15,34 @@
   <button id="credits" type="button" class="chip" title="Top-up credits left at SpriteLab">&mdash;</button>
 </header>
 
+<nav class="ribbons" aria-label="Sections">
+  <button type="button" class="ribbon on" data-ribbon="create" aria-pressed="true">Create</button>
+  <button type="button" class="ribbon" data-ribbon="view" aria-pressed="false">View <span id="viewcount"></span></button>
+</nav>
+
 <main>
 
-  <section class="composer" aria-label="Draw a sprite">
+  <section class="composer panel" id="create" aria-label="Create">
     <div class="modes" role="tablist" aria-label="Mode">
       <button type="button" role="tab" class="mode on" data-mode="sprite" aria-selected="true">sprite</button>
       <button type="button" role="tab" class="mode" data-mode="micro" aria-selected="false">micro</button>
       <button type="button" role="tab" class="mode" data-mode="pack" aria-selected="false">pack</button>
       <button type="button" role="tab" class="mode" data-mode="unit" aria-selected="false">unit</button>
+      <button type="button" role="tab" class="mode" data-mode="preset" aria-selected="false">preset</button>
     </div>
 
     <p class="hint" id="modehint"></p>
 
-    <div class="row wide" data-for="unit">
+    <div class="row" data-for="preset">
+      <label for="presetpick">Preset</label>
+      <select id="presetpick"></select>
+      <button type="button" id="droppreset" class="link">delete</button>
+    </div>
+    <p class="hint" id="presetsays" data-for="preset"></p>
+
+    <div class="row wide" data-for="unit preset-unit">
       <label for="unitname">Unit</label>
-      <input id="unitname" type="text" spellcheck="false" placeholder="Soldier" value="Soldier">
+      <input id="unitname" type="text" spellcheck="false" placeholder="Soldier">
     </div>
 
     <label class="visually-hidden" for="prompt">What to draw</label>
@@ -47,7 +60,7 @@
         <label for="anchorpick">Match</label>
         <select id="anchorpick"></select>
       </div>
-      <div class="row" data-for="unit">
+      <div class="row">
         <label for="anchorquality">Anchor</label>
         <select id="anchorquality">
           <option value="mythic" selected>mythic &middot; 6 CR</option>
@@ -138,14 +151,22 @@
     </div>
 
     <div class="go">
-      <button id="draw" type="button" class="primary">Draw it <span class="cost" id="cost">1 CR</span></button>
+      <button id="draw" type="button" class="primary"><span id="drawlabel">Draw it</span> <span class="cost" id="cost"></span></button>
       <button id="fillout" type="button" class="ghost" title="Rewrite the prompt in more detail. Free.">Fill out</button>
+      <button id="savepreset" type="button" class="ghost" data-for="sprite micro pack unit"
+              title="Keep this tab's settings under a name">Save to presets</button>
+    </div>
+    <div class="row presetname" id="presetname" hidden>
+      <label for="presetnamein">Name</label>
+      <input id="presetnamein" type="text" spellcheck="false" placeholder="Omen">
+      <button type="button" id="presetnamesave" class="ghost">Save</button>
+      <button type="button" id="presetnamecancel" class="link">cancel</button>
     </div>
     <p class="says" id="says" role="status" aria-live="polite"></p>
     <ol class="progress" id="progress" hidden></ol>
   </section>
 
-  <section class="gallery" aria-label="Sprites">
+  <section class="gallery panel" id="view" aria-label="View" hidden>
     <div class="tools" id="tools" hidden>
       <button type="button" id="cropall" class="chip" title="Square every sprite: feet on the bottom edge, centred">Crop all</button>
       <button type="button" id="exportfolder" class="chip" data-desktop title="Write every sprite as a PNG and open the folder">Export to folder</button>
@@ -153,7 +174,8 @@
     </div>
     <div class="unitbar" id="unitbar" hidden></div>
     <div id="grid-out" class="tiles"></div>
-    <p class="empty" id="empty">Nothing drawn yet. Say what you want and press Draw it.</p>
+    <p class="empty" id="empty">Nothing drawn yet. Say what you want under Create and press Draw it.</p>
+    <p class="hint syncline" id="syncline"></p>
   </section>
 
 </main>
@@ -178,8 +200,8 @@
       </div>
     </div>
     <div class="sheetgo">
+      <button type="button" id="cropone" class="ghost" title="Square it: feet on the bottom edge, centred">Crop</button>
       <a id="download" class="ghost" download>Download PNG</a>
-      <button type="button" id="cropone" class="ghost">Crop</button>
       <button type="button" id="usestyle" class="ghost">Match this style</button>
       <button type="button" id="makeanchor" class="ghost">Make anchor</button>
       <button type="button" id="dropsprite" class="ghost danger">Delete</button>
@@ -209,8 +231,8 @@
       The clean alternative is the proxy&rsquo;s root certificate saved as <code>.ca-bundle.pem</code> in the
       data folder.</p>
     <label class="tick"><input id="syncsprites" type="checkbox" checked> Push sprites to GitHub</label>
-    <p class="hint">Ninety units is 360 files, and every file is its own commit on every push. Turn this off
-      on a device that is only making them; the sprites stay here and the zip still works.</p>
+    <p class="hint">Off: sprites drawn on this device stay here. On: they travel &mdash; and turning it on
+      carries the ones already here as well. Ninety units is 360 files, each its own commit on every push.</p>
     <div class="sheetgo">
       <button type="button" id="keysave" class="primary">Save key</button>
       <button type="button" id="keyforget" class="ghost danger">Forget</button>

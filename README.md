@@ -49,6 +49,22 @@ The API charges purchased top-up credits only, never a subscription's monthly al
 generations — so the worst a mistake here costs is time. A unit run stops at the first refusal rather than
 spending the rest.
 
+## The page
+
+Two ribbons. **Create** has five tabs — sprite, micro, pack, unit, and **preset**: a preset is everything a
+tab holds except the words, saved under a name from any of the other four with **Save to presets**, and it
+travels, so it is on every device. **Omen** is built in: the unit shape the game asked for, four states,
+128 px, shading 2, 24 colours, 1 px outline, the style line, matched to the army anchor once there is one —
+type the unit's name and its description, press Draw. **View** is the gallery: units as downloadable zips,
+Crop all / Export to folder / Zip all, and a line saying whether this session is linked to GitHub and how
+many sprites travel. Tap a sprite for the edit screen: crop, retune, download, match style, make anchor,
+delete.
+
+`tests/page_boot.js` boots the real page in jsdom against the app and clicks through it; the suite runs it
+when `node` and `jsdom` are installed and skips it otherwise. It exists because v0.2 shipped a page whose
+startup threw before it asked for the sprites, and every laptop showed "Nothing drawn yet" over a folder
+full of them.
+
 ## The files
 
     launcher.py        what every device runs. Self-updating. Finds a version, installs it, syncs, runs the app.

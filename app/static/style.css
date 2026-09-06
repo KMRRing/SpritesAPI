@@ -33,7 +33,7 @@ body {
   color: var(--text);
   font: 15px/1.5 var(--mono);
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
@@ -47,6 +47,21 @@ p { margin: 0 0 8px; }
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
 }
+
+/* ---------------------------------------------------------------- the two ribbons */
+.ribbons { display: flex; background: var(--panel); border-bottom: 1px solid var(--edge); }
+.ribbon {
+  flex: 1; padding: 12px 8px;
+  font: 600 15px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase;
+  color: var(--muted); background: var(--panel);
+  border: 0; border-bottom: 3px solid transparent; cursor: pointer;
+}
+.ribbon.on { color: var(--gold); border-bottom-color: var(--gold); }
+.ribbon span { font-weight: 400; color: var(--muted); }
+.panel[hidden] { display: none !important; }
+
+.presetname { margin-top: -2px; }
+.syncline { margin-top: 12px; }
 
 /* ---------------------------------------------------------------- bars */
 .bar {

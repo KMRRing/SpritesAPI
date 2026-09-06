@@ -43,6 +43,7 @@ import frame
 
 API = (os.environ.get("SPRITELAB_API") or "https://spritelab.dev/api/v1").rstrip("/")
 SPRITES = os.path.join(frame.DATA, "sprites")
+PRESETS = os.path.join(frame.DATA, "presets")                  # one file per preset; they travel
 KEY_FILE = os.path.join(frame.DATA, ".spritelab-key")          # the dot keeps it out of the sync
 SETTINGS_FILE = os.path.join(frame.DATA, ".settings.json")     # per-device, so it does not travel either
 CA_FILE = os.path.join(frame.DATA, ".ca-bundle.pem")           # extra roots to trust, if this device needs them
@@ -62,6 +63,26 @@ DIRECTIONS = ("auto", "front", "left", "right", "back", "top", "angled")
 GRIDS = tuple(f"{n}x{n}" for n in range(2, 9))
 VARIANCE = ("variants", "family", "wild")
 NAME_OK = re.compile(r"[^A-Za-z0-9 _-]")
+
+#: The preset his game starts from: everything but the words. Built in, so it is there on every device
+#: before anything has synced; a saved preset with the same name replaces it.
+OMEN = {
+    "slug": "omen", "name": "Omen", "builtin": True, "mode": "unit",
+    "settings": {"height": 128, "detail": 2, "max_colours": 24, "outline_thickness": 1, "isometric": False,
+                 "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, "
+                                "readable at small size"},
+    "anchor_quality": "mythic", "match_anchor": True,
+    "states": [
+        {"name": "front_idle", "direction": "front",
+         "line": "Standing at the ready, facing the viewer, shield up, sword lowered."},
+        {"name": "front_attack", "direction": "front",
+         "line": "Facing the viewer, lunging forward mid-thrust, sword arm extended, shield swung wide."},
+        {"name": "back_idle", "direction": "back",
+         "line": "Seen from directly behind, back view, shield and cloak visible from the rear, sword lowered."},
+        {"name": "back_attack", "direction": "back",
+         "line": "Seen from directly behind, back view, lunging away from the viewer mid-thrust, sword arm extended."},
+    ],
+}
 ID_OK = re.compile(r"[A-Za-z0-9._-]{1,80}")
 
 
@@ -117,10 +138,36 @@ def settings() -> dict:
 
 
 def save_settings(changes: dict) -> dict:
-    now = {**settings(), **changes}
+    before = settings()
+    now = {**before, **changes}
     write_atomic(SETTINGS_FILE, json.dumps(now, indent=1).encode("utf-8"))
     connect_as_configured()
+    if now["sync_sprites"] and not before["sync_sprites"]:
+        now["moved"] = let_them_travel()                       # "push my sprites" means the ones already here too
     return now
+
+
+def let_them_travel() -> int:
+    """Rename every private record (`.<id>.json`) to its travelling name. The record is the same; only
+    whether datasync will carry it changes."""
+    moved = 0
+    for name in sorted(os.listdir(SPRITES)) if os.path.isdir(SPRITES) else []:
+        if name.startswith(".") and name.endswith(".json"):
+            os.replace(os.path.join(SPRITES, name), os.path.join(SPRITES, name[1:]))
+            _summaries.pop(os.path.join(SPRITES, name), None)
+            moved += 1
+    return moved
+
+
+def sync_view() -> dict:
+    """What this device would push, without asking GitHub: enough to answer 'where did my sprites go'."""
+    travelling = private = 0
+    for name in os.listdir(SPRITES) if os.path.isdir(SPRITES) else []:
+        if name.endswith(".json"):
+            private += name.startswith(".")
+            travelling += not name.startswith(".")
+    return {"linked": bool(frame.datasync.token() and frame.datasync.repo()), "repo": frame.datasync.repo(),
+            "travelling": travelling, "private": private}
 
 
 # --------------------------------------------------------------------------------- HTTPS on this machine
@@ -253,6 +300,28 @@ def units(stored: list) -> list:
             group["states"].append(sprite["state"])
         group["at"] = max(group["at"], sprite.get("created_at") or "")
     return sorted(seen.values(), key=lambda g: g["at"], reverse=True)
+
+
+def preset_path(slug: str) -> str:
+    return os.path.join(PRESETS, f"{slug}.json")
+
+
+def presets() -> list:
+    """Built-ins first, then the saved ones, a saved one replacing a built-in of the same name."""
+    found = {OMEN["slug"]: dict(OMEN)}
+    for name in sorted(os.listdir(PRESETS)) if os.path.isdir(PRESETS) else []:
+        if not name.endswith(".json") or name.startswith("."):
+            continue
+        try:
+            with open(os.path.join(PRESETS, name), encoding="utf-8") as f:
+                kept = json.load(f)
+        except (OSError, ValueError):
+            continue
+        if kept.get("deleted"):
+            found.pop(kept.get("slug") or name[:-5], None)
+            continue
+        found[kept.get("slug") or name[:-5]] = kept
+    return sorted(found.values(), key=lambda p: (not p.get("builtin"), p.get("name", "").lower()))
 
 
 def anchor() -> dict | None:
@@ -728,6 +797,7 @@ def list_sprites(request):
     connect_as_configured()                                    # the page loads before any call: a fresh bundle counts
     stored = catalogue()
     return {"sprites": stored, "count": len(stored), "units": units(stored), "anchor": anchor(),
+            "presets": presets(), "sync": sync_view(),
             "keyed": bool(key()), "key": masked(key()), "api": API, "settings": settings(),
             "exports": EXPORTS, "transport": frame.transport(),
             "modes": {m: {"endpoint": e, "cost": c} for m, (e, c) in MODES.items()}}
@@ -953,6 +1023,46 @@ def save_key(request):
     answer = answer if isinstance(answer, dict) else {}
     return {"keyed": True, "key": masked(given), "credits": answer.get("credits"),
             "tier": answer.get("tier", "")}
+
+
+@frame.route("GET", "/api/presets")
+def list_presets(request):
+    return {"presets": presets()}
+
+
+@frame.route("POST", "/api/presets")
+def save_preset(request):
+    """The whole of a Create tab except the words, under a name. One file per preset; it travels."""
+    name = clean_name(request.json.get("name"))
+    if not name:
+        return 400, {"error": "a preset needs a name", "code": "bad_name"}
+    mode = one_of(request.json.get("mode"), ("sprite", "micro", "pack", "unit"), "sprite")
+    kept = {"slug": slug(name), "name": name, "mode": mode, "saved_at": frame.datasync.now(),
+            "device": frame.datasync.device(),
+            "settings": {k: v for k, v in (request.json.get("settings") or {}).items()
+                         if k in ("height", "detail", "max_colours", "outline_thickness", "isometric",
+                                  "style_notes", "direction", "quality", "size", "grid", "variance")}}
+    if mode == "unit":
+        kept["anchor_quality"] = one_of(request.json.get("anchor_quality"), ("epic", "mythic"), "mythic")
+        kept["match_anchor"] = bool(request.json.get("match_anchor", True))
+        kept["states"] = [{"name": clean_name(s.get("name")).replace(" ", "_"), "line": tidy(s.get("line"), 600),
+                           "direction": one_of(s.get("direction"), DIRECTIONS, "front")}
+                          for s in (request.json.get("states") or [])[:MAX_STATES] if clean_name(s.get("name"))]
+        if not kept["states"]:
+            return 400, {"error": "a unit preset needs at least one state", "code": "bad_states"}
+    write_atomic(preset_path(kept["slug"]), json.dumps(kept, indent=1, sort_keys=True).encode("utf-8"))
+    return {"preset": kept, "presets": presets()}
+
+
+@frame.route("POST", "/api/presets/delete")
+def delete_preset(request):
+    """A tombstone, for the same reason a sprite's is: a removed file comes back on the next pull."""
+    wanted = slug(request.json.get("slug") or request.json.get("name"))
+    if not wanted:
+        return 400, {"error": "which preset?", "code": "bad_name"}
+    write_atomic(preset_path(wanted), json.dumps({"slug": wanted, "deleted": True,
+                                                  "deleted_at": frame.datasync.now()}).encode("utf-8"))
+    return {"presets": presets()}
 
 
 @frame.route("POST", "/api/settings")

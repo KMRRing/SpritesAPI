@@ -1,0 +1,75 @@
+// Boots templates/index.html + static/app.js in jsdom against a running app, exactly as a browser would,
+// and prints a JSON report of what the page ended up showing. Any uncaught error fails the boot.
+//   node page_boot.js http://127.0.0.1:PORT
+const { JSDOM } = require("jsdom");
+
+const base = process.argv[2];
+if (!base) { console.error("usage: node page_boot.js http://127.0.0.1:PORT"); process.exit(2); }
+
+process.on("unhandledRejection", (e) => { console.log(JSON.stringify({ errors: [`unhandled: ${e && e.message}`] })); process.exit(1); });
+(async () => {
+  const html = await (await fetch(`${base}/`)).text();
+  const errors = [];
+  const dom = new JSDOM(html, {
+    url: `${base}/`,
+    runScripts: "outside-only",
+    pretendToBeVisual: true,
+    beforeParse(window) {
+      window.fetch = (path, opts) => fetch(path.startsWith("http") ? path : base + path, opts);
+      window.addEventListener("error", (e) => errors.push(`error: ${e.message}`));
+      window.addEventListener("unhandledrejection", (e) => errors.push(`rejection: ${e.reason && e.reason.message}`));
+    },
+  });
+  const { window } = dom;
+  const js = await (await fetch(`${base}/static/app.js`)).text();
+  try {
+    window.eval(js);
+  } catch (e) {
+    errors.push(`eval: ${e.message}`);
+  }
+  await new Promise((r) => setTimeout(r, 1500));               // let the startup fetches land
+  const $ = (s) => window.document.querySelector(s);
+  const text = (s) => ($(s) ? $(s).textContent.trim() : null);
+  const settle = () => new Promise((r) => setTimeout(r, 400));
+  const click = (s) => { const el = $(s); if (!el) { errors.push(`no element ${s}`); return; } el.click(); };
+  const walk = {};
+  if (process.argv.includes("--walk")) {
+    for (const mode of ["micro", "pack", "unit", "preset", "sprite"]) {
+      click(`.mode[data-mode="${mode}"]`); await settle();
+      walk[`${mode}_draw`] = text("#draw");
+      if (mode === "preset") walk.preset_says = text("#presetsays");
+      if (mode === "unit") walk.unit_states = window.document.querySelectorAll(".staterow").length;
+    }
+    click(".ribbon[data-ribbon='view']"); await settle();
+    walk.view_visible = !$("#view").hidden && $("#create").hidden;
+    const tile = $(".tile");
+    if (tile) { tile.click(); await settle(); walk.sheet_open = !$("#sheet").hidden; walk.sheet_prompt = text("#sheetprompt"); click("#close"); await settle(); walk.sheet_closed = $("#sheet").hidden; }
+    click(".ribbon[data-ribbon='create']"); await settle();
+    click(`.mode[data-mode="sprite"]`); await settle();
+    $("#prompt").value = "a goblin"; $("#colours").value = 16; $("#colours").dispatchEvent(new window.Event("input"));
+    click("#savepreset"); await settle();
+    $("#presetnamein").value = "Goblins"; click("#presetnamesave"); await settle(); await settle();
+    walk.after_save_says = text("#says");
+    click(`.mode[data-mode="preset"]`); await settle();
+    walk.presets = [...$("#presetpick").options].map((o) => o.textContent.trim());
+    $("#presetpick").value = "goblins"; $("#presetpick").dispatchEvent(new window.Event("change")); await settle();
+    walk.goblins_says = text("#presetsays");
+    walk.goblins_draw = text("#draw");
+  }
+  const report = {
+    errors,
+    title: window.document.title,
+    draw_label: text("#draw"),
+    tiles: window.document.querySelectorAll(".tile").length,
+    empty_shown: $("#empty") ? !$("#empty").hidden : null,
+    key_button: text("#keybtn"),
+    credits: text("#credits"),
+    where: text("#where"),
+    ribbons: [...window.document.querySelectorAll("[data-ribbon]")].map((b) => b.dataset.ribbon),
+    tabs: [...window.document.querySelectorAll(".mode")].map((b) => b.dataset.mode),
+    says: text("#says"),
+    ...walk,
+  };
+  console.log(JSON.stringify(report));
+  process.exit(errors.length ? 1 : 0);
+})().catch((e) => { console.log(JSON.stringify({ errors: [`harness: ${e.message}`] })); process.exit(1); });

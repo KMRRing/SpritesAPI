@@ -6,3 +6,4 @@ __pycache__/
 *.zip
 token.txt
 .pytest_cache/
+node_modules/
