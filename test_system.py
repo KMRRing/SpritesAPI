@@ -1863,3 +1863,37 @@ def test_transform_and_replace_swaps_the_names(repo, lab, tmp_path):
         states = sorted(s["state"] for s in app.ask("/api/sprites")[1]["sprites"]
                         if s.get("state") in ("attack_N", "attack_N_v2", "attack_N_v3"))
         assert states == ["attack_N", "attack_N_v2", "attack_N_v3"]
+
+
+def test_regenerate_missing_picks_the_best_source_and_merges_the_rest(repo, lab, tmp_path):
+    """A version missing states: each is proposed from the best sprite it has — the attack on the same
+    facing for an idle, the mirror or a neighbour for an attack — with an instruction that names the
+    facing; the user's edits are what is sent; the results join the version."""
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        four = {**ROTATE_FLOW, "states": [s for s in ROTATE_FLOW["states"]
+                                          if s["source"] in ("rotate:S", "rotate:N") or s["name"].endswith("_idle")]}
+        run = app.ask("/api/unit", four)[1]; finished(app, run)        # S, E, N, W drawn; the idles wait
+        got = app.ask(f"/api/version/missing?unit=Soldier&batch={run['id']}")[1]
+        assert got["have"] == ["attack_E", "attack_N", "attack_S", "attack_W"]
+        by = {m["state"]: m for m in got["missing"]}
+        assert set(by) == {"front_idle", "back_idle", "attack_NE", "attack_NW", "attack_SE", "attack_SW"}
+        assert by["front_idle"]["source_state"] == "attack_S" and by["back_idle"]["source_state"] == "attack_N"
+        assert by["attack_NE"]["source_state"] in ("attack_N", "attack_E"), "no mirror there: a 45-degree neighbour"
+        assert by["attack_SW"]["source_state"] in ("attack_S", "attack_W")
+        assert by["front_idle"]["instruction"] == "Change pose: standing at the ready", "the unit's own idle line"
+        assert "north-east" in by["attack_NE"]["instruction"]
+
+        items = [{"state": "front_idle", "source_id": by["front_idle"]["source_id"], "instruction": "Change pose: at ease"},
+                 {"state": "attack_NE", "source_id": by["attack_NE"]["source_id"], "instruction": by["attack_NE"]["instruction"]}]
+        started = app.ask("/api/version/regenerate", {"unit": "Soldier", "quality": "mythic", "items": items})[1]
+        assert started["cost"] == 12
+        job = finished(app, started)
+        assert not job["error"] and [s["status"] for s in job["steps"]] == ["drawn", "drawn"], job
+        sent = lab.sent("/merge")
+        assert sent[0]["instructions"] == "Change pose: at ease" and sent[0]["quality"] == "mythic" and sent[0]["variants"] == 1
+        made = {s["state"]: s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("regenerated")}
+        assert set(made) == {"front_idle", "attack_NE"} and all(s["batch"] == run["id"] for s in made.values())
+        after = app.ask(f"/api/version/missing?unit=Soldier&batch={run['id']}")[1]
+        assert {m["state"] for m in after["missing"]} == {"back_idle", "attack_NW", "attack_SE", "attack_SW"}
+        assert app.ask("/api/version/regenerate", {"unit": "Soldier", "items": []})[1]["code"] == "empty"

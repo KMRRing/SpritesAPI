@@ -377,3 +377,6 @@ button[disabled], .primary[disabled] { opacity: .5; cursor: default; }
   .eside { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--edge); }
   .editor { grid-template-rows: auto minmax(0, 1fr); }
 }
+.regenitem { margin: 6px 0; padding: 6px 8px; border-left: 3px solid var(--edge); display: grid; gap: 4px; }
+.regenitem .rstate { min-width: 90px; }
+.regenitem textarea { min-height: 44px; font-size: 12.5px; }

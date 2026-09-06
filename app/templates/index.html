@@ -204,6 +204,18 @@ back_attack — “…”"></textarea>
       <div class="rows" id="rows"></div>
     </div>
     <div class="unitbar" id="unitbar" hidden></div>
+    <div class="gamecheck" id="regen" hidden>
+      <p id="regensays"></p>
+      <div id="regenitems"></div>
+      <div class="row">
+        <label for="regenquality">Quality</label>
+        <select id="regenquality"><option value="epic">epic · 2 CR each</option><option value="mythic">mythic · 6 CR each</option></select>
+      </div>
+      <div class="go slim">
+        <button type="button" id="regengo" class="primary">Regenerate <span class="cost" id="regencost"></span></button>
+        <button type="button" id="regencancel" class="link">cancel</button>
+      </div>
+    </div>
     <div class="gamecheck" id="gamecheck" hidden>
       <p id="gamesays"></p>
       <ul class="facts-list" id="gamefacts"></ul>

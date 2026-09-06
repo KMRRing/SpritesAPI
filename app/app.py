@@ -2316,6 +2316,145 @@ def rename_sprite(request):
     return {"sprite": summary(save({**record, **changes, "renamed_at": frame.datasync.now()}))}
 
 
+UNIT_STATES = ("front_idle", "back_idle", "attack_S", "attack_SW", "attack_W", "attack_NW", "attack_N", "attack_NE",
+               "attack_E", "attack_SE")
+FACING_WORDS = {"N": "directly away from the viewer (north)", "S": "the viewer (south)",
+                "E": "the viewer's right (east)", "W": "the viewer's left (west)",
+                "NE": "away from the viewer and to the right (north-east)", "NW": "away from the viewer and to the left (north-west)",
+                "SE": "toward the viewer and to the right (south-east)", "SW": "toward the viewer and to the left (south-west)"}
+COMPASS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
+MIRROR = {"E": "W", "W": "E", "NE": "NW", "NW": "NE", "SE": "SW", "SW": "SE"}
+
+
+def source_preference(state: str) -> list:
+    """The states to make `state` from, best first: the most information about the same view, so the
+    transform has the least to invent. A missing attack: its mirror, then its neighbours at 45°, then the
+    idle of its half, then 90°, 135°, the opposite. A missing idle: the attack on its own facing outward."""
+    if state == "front_idle":
+        return ["attack_S", "attack_SE", "attack_SW", "attack_E", "attack_W", "attack_NE", "attack_NW", "attack_N", "back_idle"]
+    if state == "back_idle":
+        return ["attack_N", "attack_NE", "attack_NW", "attack_E", "attack_W", "attack_SE", "attack_SW", "attack_S", "front_idle"]
+    facing = state[len("attack_"):]
+    i = COMPASS.index(facing)
+    ring = lambda k: [f"attack_{COMPASS[(i + k) % 8]}", f"attack_{COMPASS[(i - k) % 8]}"]
+    idle = "back_idle" if facing in ("N", "NE", "NW") else "front_idle" if facing in ("S", "SE", "SW") else ""
+    if facing in ("E", "W"):                                   # his order: the mirror, ±45°, ±135°, then N and S
+        out = [f"attack_{MIRROR[facing]}"] + ring(1) + ring(3) + ring(2) + ["front_idle", "back_idle"]
+    else:
+        out = ([f"attack_{MIRROR[facing]}"] if facing in MIRROR else []) + ring(1) + ([idle] if idle else []) \
+            + ring(2) + ring(3) + [f"attack_{COMPASS[(i + 4) % 8]}"] + [n for n in ("front_idle", "back_idle") if n != idle]
+    seen, ordered = set(), []
+    for n in out:
+        if n not in seen:
+            seen.add(n); ordered.append(n)
+    return ordered
+
+
+def missing_instruction(state: str, source_state: str, plan: dict | None) -> str:
+    """What to tell the merge: the state's own line when the unit's plan has one, else the facing spelled out."""
+    lines = {s["name"]: s.get("line", "") for s in (plan or {}).get("states", [])}
+    if state in ("front_idle", "back_idle"):
+        if lines.get(state):
+            return f"Change pose: {lines[state]}"
+        return ("Change pose: standing at the ready, facing the viewer, weapon lowered." if state == "front_idle"
+                else "Change pose: seen from directly behind, standing at the ready, weapon lowered.")
+    facing = state[len("attack_"):]
+    if source_state in ("front_idle", "back_idle"):
+        return f"Change pose: attacking, mid-strike, facing {FACING_WORDS[facing]}."
+    return f"Change pose: the same attack, turned to face {FACING_WORDS[facing]}."
+
+
+def version_missing(unit: str, batch: str, version) -> dict:
+    have = {}
+    for sprite in catalogue():                                 # newest first
+        if sprite.get("unit") == unit and in_version(sprite, batch, version) and sprite.get("state") in UNIT_STATES:
+            have.setdefault(sprite["state"], sprite)
+    plan = next((load(s["id"]).get("variants_plan") for s in have.values() if load(s["id"]) and load(s["id"]).get("variants_plan")), None)
+    items = []
+    for state in UNIT_STATES:
+        if state in have:
+            continue
+        chain = [n for n in source_preference(state) if n in have]
+        if not chain:
+            continue
+        items.append({"state": state, "source_state": chain[0], "source_id": have[chain[0]]["id"],
+                      "alternatives": [{"state": n, "id": have[n]["id"]} for n in chain],
+                      "instruction": missing_instruction(state, chain[0], plan)})
+    return {"unit": unit, "batch": batch, "version": version, "have": sorted(have), "missing": items}
+
+
+@frame.route("GET", "/api/version/missing")
+def version_missing_route(request):
+    unit = clean_name(request.query.get("unit", ""))
+    if not unit:
+        return 400, {"error": "which unit?", "code": "bad_unit"}
+    version = request.query.get("version")
+    return version_missing(unit, request.query.get("batch", ""), int(version) if (version or "").isdigit() else None)
+
+
+def run_regenerate(job_id: str, items: list, quality: str) -> None:
+    """Each missing state as one /merge from the sprite chosen for it, with the instruction as edited."""
+    for i, item in enumerate(items):
+        source_record = load(item["source_id"])
+        with JOBS_LOCK:
+            JOBS[job_id]["steps"][i]["status"] = f"from {item['source_state']}"
+        if source_record is None or not pixels(source_record):
+            with JOBS_LOCK:
+                JOBS[job_id]["steps"][i].update(status="failed", error="the source sprite is gone")
+            continue
+        image = base64.b64encode(pixels(source_record)).decode("ascii")
+        try:
+            answer, _ = call("/merge", {"target_b64": image, "donor_b64": image, "apply_as": "custom",
+                                        "instructions": item["instruction"], "variants": 1, "quality": quality})
+        except Refused as e:
+            with JOBS_LOCK:
+                JOBS[job_id]["steps"][i].update(status="failed", error=e.message, code=e.code)
+                JOBS[job_id].update(done=True, error=e.message, code=e.code)
+            return
+        answer = answer if isinstance(answer, dict) else {}
+        pngs = [base64.b64decode(png_of(v.get("image_b64"))) for v in answer.get("variants") or []]
+        if not pngs:
+            with JOBS_LOCK:
+                JOBS[job_id]["steps"][i].update(status="failed", error="SpriteLab returned no variant")
+            continue
+        made = transform_records(source_record, item["state"], pngs[:1], {
+            "spritelab_id": answer.get("id", ""), "cost": answer.get("cost"), "transform": "merge",
+            "instruction": item["instruction"], "regenerated": True})
+        with JOBS_LOCK:
+            JOBS[job_id]["steps"][i].update(status="drawn", id=made[0]["id"], ids=[made[0]["id"]])
+            JOBS[job_id]["credits_remaining"] = answer.get("credits_remaining")
+    with JOBS_LOCK:
+        JOBS[job_id].update(done=True)
+
+
+@frame.route("POST", "/api/version/regenerate")
+def version_regenerate(request):
+    """Regenerate missing: the states a version lacks, each merged from the sprite chosen for it with the
+    instruction as the user left it, at the quality picked."""
+    if a_job_is_running():
+        return 409, {"error": "something is already being drawn", "code": "busy"}
+    unit = clean_name(request.json.get("unit"))
+    quality = one_of(request.json.get("quality"), ("epic", "mythic"), "epic")
+    items = []
+    for raw in (request.json.get("items") or [])[:len(UNIT_STATES)]:
+        state = clean_name((raw or {}).get("state")).replace(" ", "_")
+        source = load(str((raw or {}).get("source_id") or ""))
+        instruction = tidy((raw or {}).get("instruction"), 400)
+        if state in UNIT_STATES and source is not None and instruction:
+            items.append({"state": state, "source_id": source["id"], "source_state": source.get("state", ""),
+                          "instruction": instruction})
+    if not unit or not items:
+        return 400, {"error": "nothing to regenerate", "code": "empty"}
+    job_id = new_id("j")
+    with JOBS_LOCK:
+        JOBS.clear()
+        JOBS[job_id] = {"id": job_id, "unit": unit, "done": False, "error": "", "credits_remaining": None,
+                        "cost": variant_cost(quality, 1) * len(items),
+                        "steps": [{"name": it["state"], "status": "waiting"} for it in items]}
+    threading.Thread(target=run_regenerate, args=(job_id, items, quality), daemon=True).start()
+    return job_snapshot(job_id)
+
+
 @frame.route("POST", "/api/version/delete")
 def delete_version(request):
     """Every sprite of one version of a unit — the run's batch (and version within it) — tombstoned the same

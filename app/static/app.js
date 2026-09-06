@@ -520,6 +520,7 @@ function paintGallery(freshIds = []) {
           <span class="hint">${sorted.map((s) => s.state).filter(Boolean).join(" · ")}</span>
           <span class="rowgo"><a class="chip" href="/api/unit.zip?${q}" download="${esc(unit)}-${esc(label)}.zip">zip ↓</a>
             <button type="button" class="chip togame" data-unit="${esc(unit)}" data-batch="${esc(batch)}" data-version="${esc(version)}" title="This version, checked against the game and pushed">→ game</button>
+            <button type="button" class="chip regen" data-unit="${esc(unit)}" data-batch="${esc(batch)}" data-version="${esc(version)}" title="Whatever this version lacks, transformed from the best sprite it has">regenerate missing</button>
             <button type="button" class="chip danger delversion" data-unit="${esc(unit)}" data-batch="${esc(batch)}" data-version="${esc(version)}" data-count="${sorted.length}" title="Delete every sprite of this version">delete</button></span></div>
         <div class="tiles">${sorted.map((s) => tileHtml(s, fresh)).join("")}</div></div>`;
     }).join("");
@@ -529,6 +530,7 @@ function paintGallery(freshIds = []) {
   $("#unitlinks").innerHTML = ordered.map(([unit, list]) =>
     `<a class="unitlink" href="#${unit ? `row-${esc(slug(unit))}` : "row-loose"}">${esc(unit || "Other")} <span class="hint">${list.length}</span></a>`).join("");
   document.querySelectorAll(".togame").forEach((b) => { b.onclick = () => gameCheck(b.dataset.unit, b.dataset.batch || "", b.dataset.version || ""); });
+  document.querySelectorAll(".regen").forEach((b) => { b.onclick = () => regenOpen(b.dataset.unit, b.dataset.batch || "", b.dataset.version || ""); });
   document.querySelectorAll(".delversion").forEach((b) => {
     b.onclick = async () => {
       const n = +b.dataset.count;
@@ -1198,6 +1200,71 @@ $("#dropsprite").onclick = async () => {
 
 // ---------------------------------------------------------------- the game
 let gameUnit = "", gameBatch = "", gameVersion = "";
+
+// ---------------------------------------------------------------- regenerate missing
+let regenTarget = { unit: "", batch: "", version: "" };
+
+function paintRegenCost() {
+  const n = document.querySelectorAll("#regenitems .regenitem").length;
+  const q = $("#regenquality").value;
+  $("#regencost").textContent = n ? `${n * (q === "epic" ? 2 : 6)} CR` : "";
+  $("#regengo").disabled = !n;
+}
+
+async function regenOpen(unit, batch, version) {
+  regenTarget = { unit, batch, version };
+  $("#gamecheck").hidden = true;
+  $("#regen").hidden = false;
+  $("#regensays").textContent = `Looking at what ${unit} is missing…`;
+  $("#regenitems").innerHTML = "";
+  try {
+    const r = await ask(`/api/version/missing?unit=${encodeURIComponent(unit)}${batch ? `&batch=${encodeURIComponent(batch)}` : ""}${version ? `&version=${version}` : ""}`);
+    if (!r.missing.length) {
+      $("#regensays").textContent = r.have.length ? `${unit} has all ten.` : `${unit} has nothing to start from.`;
+      paintRegenCost();
+      return;
+    }
+    $("#regensays").textContent = `${r.missing.length} missing. Each is merged from the sprite chosen for it with the instruction below — change either.`;
+    $("#regenitems").innerHTML = r.missing.map((m, i) => `
+      <div class="regenitem" data-state="${esc(m.state)}">
+        <div class="row"><b class="rstate">${esc(m.state)}</b>
+          <label class="tight">from</label>
+          <select class="rsource">${m.alternatives.map((a) => `<option value="${esc(a.id)}"${a.id === m.source_id ? " selected" : ""}>${esc(a.state)}</option>`).join("")}</select>
+          <button type="button" class="link rdrop">skip</button></div>
+        <textarea class="rinstruction" rows="2" spellcheck="false">${esc(m.instruction)}</textarea>
+      </div>`).join("");
+    document.querySelectorAll("#regenitems .rdrop").forEach((b) => { b.onclick = () => { b.closest(".regenitem").remove(); paintRegenCost(); }; });
+    paintRegenCost();
+  } catch (e) {
+    $("#regensays").textContent = e.message;
+  }
+}
+$("#regenquality").onchange = paintRegenCost;
+$("#regencancel").onclick = () => { $("#regen").hidden = true; };
+$("#regengo").onclick = async () => {
+  const items = [...document.querySelectorAll("#regenitems .regenitem")].map((d) => ({
+    state: d.dataset.state, source_id: d.querySelector(".rsource").value, instruction: d.querySelector(".rinstruction").value,
+  }));
+  $("#regengo").disabled = true;
+  try {
+    const started = await post("/api/version/regenerate", { unit: regenTarget.unit, quality: $("#regenquality").value, items });
+    $("#regen").hidden = true;
+    showRibbon("spritelab");
+    paintProgress(started);
+    say(`Regenerating ${items.length} for ${regenTarget.unit} — ${started.cost} CR.`);
+    clearInterval(state.poll);
+    state.poll = setInterval(async () => {
+      let job;
+      try { job = await ask(`/api/job?id=${encodeURIComponent(started.id)}`); } catch { return; }
+      paintProgress(job);
+      if (!job.done) return;
+      clearInterval(state.poll);
+      await reload(job.steps.filter((s) => s.id).map((s) => s.id));
+      if (job.error) say(job.error, "bad");
+      else { say(`${regenTarget.unit}: ${job.steps.filter((s) => s.id).length} regenerated — under View.`, "good"); showRibbon("view"); }
+    }, 2000);
+  } catch (e) { say(e.message, "bad"); $("#regengo").disabled = false; }
+};
 
 async function gameCheck(unit, batch = "", version = "") {
   gameUnit = unit; gameBatch = batch; gameVersion = version;
