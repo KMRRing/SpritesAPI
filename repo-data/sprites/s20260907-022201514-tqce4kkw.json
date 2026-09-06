@@ -1,0 +1,117 @@
+{
+ "app_version": "v0.34",
+ "batch": "j20260907-022120864-exmhcqqz",
+ "cost": 0,
+ "created_at": "2026-09-07T02:22:01",
+ "device": "Kirby_PC",
+ "facing": "NE",
+ "height": 128,
+ "id": "s20260907-022201514-tqce4kkw",
+ "image_b64": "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",
+ "mode": "rotation",
+ "prompt": "A rank-and-file archer of a grim medieval legion at full draw, bow arm extended, string pulled to the cheek, arrow nocked, body turned into the shot. Lean and wiry; a battered kettle helm, a padded gambeson under a faded crimson tabard, a quiver of grey-fletched arrows at the hip, a tall yew longbow, a bracer on the bow arm. Muted steel-grey, oxblood and dusty brown; a weathered common bowman who has marched a long way.",
+ "rotation_id": "013de8501d2844df91c7d4197a7c328f",
+ "settings": {
+  "detail": 2,
+  "directions": 8,
+  "facing": "NE",
+  "height": 128,
+  "max_colours": 24,
+  "outline_thickness": 1,
+  "prompt": "A rank-and-file archer of a grim medieval legion at full draw, bow arm extended, string pulled to the cheek, arrow nocked, body turned into the shot. Lean and wiry; a battered kettle helm, a padded gambeson under a faded crimson tabard, a quiver of grey-fletched arrows at the hip, a tall yew longbow, a bracer on the bow arm. Muted steel-grey, oxblood and dusty brown; a weathered common bowman who has marched a long way.",
+  "quality": "mythic",
+  "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+ },
+ "spritelab_id": "013de8501d2844df91c7d4197a7c328f",
+ "state": "attack_NE",
+ "state_direction": "angled",
+ "state_line": "",
+ "unit": "Archer",
+ "unit_prompt": "A rank-and-file archer of a grim medieval legion at full draw, bow arm extended, string pulled to the cheek, arrow nocked, body turned into the shot. Lean and wiry; a battered kettle helm, a padded gambeson under a faded crimson tabard, a quiver of grey-fletched arrows at the hip, a tall yew longbow, a bracer on the bow arm. Muted steel-grey, oxblood and dusty brown; a weathered common bowman who has marched a long way.",
+ "variants_plan": {
+  "prompt": "A rank-and-file archer of a grim medieval legion at full draw, bow arm extended, string pulled to the cheek, arrow nocked, body turned into the shot. Lean and wiry; a battered kettle helm, a padded gambeson under a faded crimson tabard, a quiver of grey-fletched arrows at the hip, a tall yew longbow, a bracer on the bow arm. Muted steel-grey, oxblood and dusty brown; a weathered common bowman who has marched a long way.",
+  "quality": "mythic",
+  "shared": {
+   "detail": 2,
+   "height": 128,
+   "isometric": null,
+   "max_colours": 24,
+   "outline_thickness": 1,
+   "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+  },
+  "states": [
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "",
+    "name": "attack_S",
+    "source": "rotate:S"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SW",
+    "source": "rotate:SW"
+   },
+   {
+    "direction": "left",
+    "instruction": "",
+    "line": "",
+    "name": "attack_W",
+    "source": "rotate:W"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NW",
+    "source": "rotate:NW"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "",
+    "name": "attack_N",
+    "source": "rotate:N"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NE",
+    "source": "rotate:NE"
+   },
+   {
+    "direction": "right",
+    "instruction": "",
+    "line": "",
+    "name": "attack_E",
+    "source": "rotate:E"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SE",
+    "source": "rotate:SE"
+   },
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "Standing at the ready, facing the viewer, bow held loose at the side, an arrow in the other hand, feet planted.",
+    "name": "front_idle",
+    "source": "attack_S"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "Seen from directly behind, standing at the ready, bow held loose at the side, quiver and tabard visible from the rear.",
+    "name": "back_idle",
+    "source": "attack_N"
+   }
+  ]
+ },
+ "version": 1,
+ "width": 87
+}
