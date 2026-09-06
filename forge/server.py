@@ -37,13 +37,15 @@ import pipeline  # noqa: E402
 import poses  # noqa: E402
 from pngio import png_decode, png_encode  # noqa: E402
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get("FORGE_OUT") or os.path.join(HERE, "forge-out")
 LOG_FILE = os.environ.get("FORGE_LOG") or os.path.join(HERE, "forge.log")
 MODEL = None
 LOCK = threading.Lock()                                        # one generation at a time on one GPU
 RETRY = [60, 120, 300, 600, 900]                                # seconds between load attempts, then every 15 min
+if os.environ.get("FORGE_RETRY"):                              # the tests wait seconds, not minutes
+    RETRY = [int(os.environ["FORGE_RETRY"])]
 #: Windows keeps ranges of ports for Hyper-V and WSL and refuses a bind inside them (WinError 10013), and
 #: 5040 has been seen inside one. These are spread across the space so one of them is outside any range.
 PORTS = [5040, 5041, 5047, 5140, 5540, 6040, 6540, 7040, 7540, 8040, 8540, 9040, 9540, 10040]
@@ -76,6 +78,8 @@ class Loader:
         while self.model is None:
             self.attempts += 1
             self.status, self.stage, self.error = "loading", f"attempt {self.attempts}", ""
+            if self.attempts > 1:
+                self.reload_code()                             # a fix dropped into the folder counts on the next try
             try:
                 log(f"loading the model ({self.kind}) — attempt {self.attempts}")
                 self.model = pipeline.load(self.kind, log=self.step, **self.kwargs)
@@ -92,6 +96,17 @@ class Loader:
         self.status, self.stage = "testing", "loaded; drawing one sprite to prove the path"
         self.self_test()
         self.status, self.stage = "ready", "loaded and self-tested"
+
+    def reload_code(self) -> None:
+        """Re-read pipeline.py, cleanup.py and poses.py from disk. When a load keeps failing on a line of
+        code, the fix is a file copied over the old one — and this makes the next attempt use it, without
+        anyone restarting anything. A file that will not import is logged and the old one kept."""
+        import importlib
+        for module in (pipeline, cleanup, poses):
+            try:
+                importlib.reload(module)
+            except Exception as e:                             # noqa: BLE001
+                log(f"  {module.__name__}.py did not reload ({type(e).__name__}: {e}); keeping the loaded one")
 
     def step(self, text: str) -> None:
         self.stage = text

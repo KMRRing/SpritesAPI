@@ -49,7 +49,9 @@ network drop or a rate limit costs time, not the evening. Each optional piece lo
 that will not load means poses are ignored for now, a missing IP-Adapter means references are, a missing
 LoRA means the style is — and `/health` (Keys → Forge → Test in SpritesAPI) says which. Once loaded it draws
 one small sprite unprompted, so the log carries proof the whole path works, or the exact error, by the time
-anyone looks. Everything is written to `forge.log` beside the server as well as to the window. A generation
+anyone looks. Everything is written to `forge.log` beside the server as well as to the window. Between attempts the
+loader re-reads its own code from disk, so when a load keeps failing on a line of code, the fix is a file
+copied over the old one — the next attempt uses it, with nothing restarted. A generation
 that runs out of memory is retried at a smaller canvas before it is given up.
 
 ## Drawn together

@@ -278,3 +278,42 @@ def test_a_sheet_draws_the_poses_together_and_splits_them(forge):
     assert abs(w - 3 * h) <= 3 and [c["pose"] for c in three["cells"]][2] == "front_attack_diag", "three in a row"
     assert call(f"{forge}/sheet", {"prompt": "x", "poses": ["front_idle"]})[0] == 400
     assert call(f"{forge}/sheet", {"prompt": "x", "poses": ["front_idle", "cartwheel"]})[0] == 400
+
+
+def test_a_fix_copied_over_a_failing_file_is_picked_up_on_the_next_attempt(tmp_path):
+    """The failure on his box was one line of code; the answer is a file copied over the old one. The
+    loader re-reads the code between attempts, so that copy is enough — no restart."""
+    import shutil
+    folder = tmp_path / "forge"
+    shutil.copytree(HERE, folder, ignore=shutil.ignore_patterns("__pycache__", "forge-out", "*.log", ".venv"))
+    good = (folder / "pipeline.py").read_text(encoding="utf-8")
+    broken = good.replace("class Fake:", "class Fake:\n    def __init__(self, *_, **__):\n        raise RuntimeError('a bug in the code')\n\nclass _Unused:", 1)
+    (folder / "pipeline.py").write_text(broken, encoding="utf-8")
+    port = free_port()
+    proc = subprocess.Popen([sys.executable, str(folder / "server.py"), "--port", str(port), "--model", "fake"],
+                            env={**os.environ, "FORGE_OUT": str(tmp_path / "out"), "FORGE_LOG": str(tmp_path / "forge.log"),
+                                 "FORGE_ADDRESS": str(tmp_path / "addr"), "FORGE_RETRY": "2"},
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    base = f"http://127.0.0.1:{port}/api/v1"
+    try:
+        for _ in range(80):
+            try:
+                with urllib.request.urlopen(f"{base}/health", timeout=1) as r:
+                    if json.load(r)["status"] == "retrying":
+                        break
+            except Exception:                                  # noqa: BLE001
+                pass
+            time.sleep(0.25)
+        else:
+            raise AssertionError("never saw it retrying")
+        (folder / "pipeline.py").write_text(good, encoding="utf-8")          # the fix, copied over
+        for _ in range(200):
+            with urllib.request.urlopen(f"{base}/health", timeout=1) as r:
+                health = json.load(r)
+            if health["status"] == "ready":
+                break
+            time.sleep(0.25)
+        assert health["status"] == "ready" and health["attempts"] >= 2, health
+        assert "a bug in the code" in (tmp_path / "forge.log").read_text(encoding="utf-8")
+    finally:
+        proc.terminate()

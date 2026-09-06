@@ -162,15 +162,26 @@ class Diffusion:
             except Exception as e:                             # noqa: BLE001
                 log(f"  the LoRA did not load ({e}); drawing without it")
         vram = torch.cuda.get_device_properties(0).total_memory / 2 ** 30 if self.device == "cuda" else 0
+        self.vram = vram
+        self.torch = torch
         if offload is None:
             offload = self.device == "cuda" and vram < 14
         if offload:
-            self.pipe.enable_model_cpu_offload()               # fits SDXL in ~8 GB, slower
+            try:
+                self.pipe.enable_model_cpu_offload()           # fits SDXL in ~8 GB, slower
+            except Exception as e:                             # noqa: BLE001
+                log(f"  offloading is not available ({e}); loading everything onto the GPU")
+                self.pipe.to(self.device)
         else:
             self.pipe.to(self.device)
-        self.pipe.enable_vae_slicing()
-        self.vram = vram
-        self.torch = torch
+        # Niceties, each optional: diffusers has moved these between versions, and none is worth a failed load.
+        for name, call in (("vae slicing", lambda: self.pipe.vae.enable_slicing()),
+                           ("vae tiling", lambda: self.pipe.vae.enable_tiling())):
+            try:
+                call()
+            except Exception as e:                             # noqa: BLE001
+                log(f"  {name}: not available ({type(e).__name__}); carrying on without")
+        log("  loaded")
 
     def status(self) -> dict:
         name = self.torch.cuda.get_device_name(0) if self.device == "cuda" else self.device
