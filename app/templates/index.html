@@ -240,6 +240,18 @@ back_attack — “…”"></textarea>
     <div class="big checker"><img id="sheetimg" alt=""></div>
     <p class="sheetprompt" id="sheetprompt"></p>
     <dl class="facts" id="sheetfacts"></dl>
+    <div class="transform" id="rename" hidden>
+      <div class="row">
+        <label for="rnstate">State</label>
+        <input id="rnstate" type="text" spellcheck="false" placeholder="attack_W" class="seedin">
+        <label for="rnunit" class="tight">unit</label>
+        <input id="rnunit" type="text" spellcheck="false" placeholder="Archer" class="seedin">
+      </div>
+      <div class="go slim">
+        <button type="button" id="renamego" class="primary">Rename</button>
+        <button type="button" id="renamecancel" class="link">cancel</button>
+      </div>
+    </div>
     <div class="transform" id="transform" hidden>
       <span class="hint">This sprite plus an instruction, through the SpriteLab route you pick. Which one is
         &ldquo;smart transform&rdquo; is what a few credits here find out.</span>
@@ -284,6 +296,7 @@ back_attack — “…”"></textarea>
       <a id="download" class="ghost" download>Download PNG</a>
       <button type="button" id="variantsbtn" class="primary" title="The rest of this unit, transformed from this sprite">Create variants <span class="cost" id="variantscost"></span></button>
       <button type="button" id="transformbtn" class="ghost" title="An instruction against this sprite, through SpriteLab">Transform</button>
+      <button type="button" id="renamebtn" class="ghost" title="Change this sprite's state name or unit">Rename</button>
       <button type="button" id="usestyle" class="ghost">Match this style</button>
       <button type="button" id="usepreset" class="ghost">Use as preset</button>
       <button type="button" id="makeanchor" class="ghost">Make anchor</button>

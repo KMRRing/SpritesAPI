@@ -211,7 +211,11 @@ const Editor = (() => {
     const d = ed.doc;
     const body = { id: ed.id, width: d.w, height: d.h, rgba_b64: Pix.toB64(d.data) };
     if (asNew) {
-      const name = window.prompt ? window.prompt("State name for the copy", (ed.meta.state || "copy") + "_v2") : (ed.meta.state || "copy") + "_v2";
+      // a flipped attack is usually the missing opposite facing: propose it
+      const mirror = { E: "W", W: "E", NE: "NW", NW: "NE", SE: "SW", SW: "SE" };
+      const m = /^attack_(E|W|NE|NW|SE|SW)$/.exec(ed.meta.state || "");
+      const proposed = m ? `attack_${mirror[m[1]]}` : (ed.meta.state || "copy") + "_v2";
+      const name = window.prompt ? window.prompt("State name for the copy (it stays in this version of the unit)", proposed) : proposed;
       if (name === null) return;
       body.as_new = true; body.state = name;
     }

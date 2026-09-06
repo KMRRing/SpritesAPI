@@ -1821,3 +1821,23 @@ def test_a_version_of_a_unit_can_be_deleted_whole(repo, lab, tmp_path):
         left = [s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Soldier"]
         assert len(left) == 8 and all(s["batch"] == second["id"] for s in left)
         assert app.ask("/api/version/delete", {"unit": "", "batch": first["id"]})[0] == 400
+
+
+# --------------------------------------------------------------------------------- 24. fixing a rotation by hand
+def test_rename_and_save_as_new_keep_the_sprite_in_its_version(repo, lab, tmp_path):
+    """A rotation's facing under the wrong tag is renamed on the spot; a flipped copy saved as the missing
+    facing lands in the same version row, and so does a transform."""
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        run = app.ask("/api/unit", ROTATE_FLOW)[1]; finished(app, run)
+        soldier = {s["state"]: s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Soldier"}
+
+        done = app.ask("/api/sprite/rename", {"id": soldier["attack_SW"]["id"], "state": "attack_S"})[1]
+        assert done["sprite"]["state"] == "attack_S" and done["sprite"]["batch"] == run["id"] and done["sprite"]["version"] == 1
+        assert app.ask("/api/sprite/rename", {"id": soldier["attack_E"]["id"], "state": ""})[1]["code"] == "bad_name"
+        assert app.ask("/api/sprite/rename", {"id": soldier["attack_E"]["id"], "unit": "Bowman"})[1]["sprite"]["unit"] == "Bowman"
+
+        meta, raw = rgba_of(app, soldier["attack_E"]["id"])
+        copy = app.ask("/api/sprite/pixels", {"id": soldier["attack_E"]["id"], "width": meta["width"], "height": meta["height"],
+                                              "rgba_b64": base64.b64encode(raw).decode(), "as_new": True, "state": "attack_W"})[1]["sprite"]
+        assert (copy["state"], copy["batch"], copy["version"]) == ("attack_W", run["id"], 1), "same version row"

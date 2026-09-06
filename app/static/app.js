@@ -698,6 +698,7 @@ function openSheet(id) {
   $("#makeanchor").textContent = sprite.anchor ? "Clear anchor" : "Make anchor";
   $("#cropone").hidden = !!sprite.cropped;
   $("#transform").hidden = true;
+  $("#rename").hidden = true;
   $("#transformbtn").hidden = !sprite.width;
   const planned = (sprite.variants_plan || {}).states ? sprite.variants_plan.states.filter((x) => x.source && !x.source.startsWith("rotate:")).length : 0;
   $("#variantsbtn").hidden = !planned;
@@ -1090,6 +1091,26 @@ $("#variantsbtn").onclick = async () => {
     say(e.message, "bad");
   }
   $("#variantsbtn").disabled = false;
+};
+
+$("#renamebtn").onclick = () => {
+  const s = state.open;
+  $("#rename").hidden = false;
+  $("#rnstate").value = s.state || "";
+  $("#rnunit").value = s.unit || "";
+  $("#rnstate").focus();
+};
+$("#renamecancel").onclick = () => { $("#rename").hidden = true; };
+$("#renamego").onclick = async () => {
+  const sprite = state.open;
+  $("#renamego").disabled = true;
+  try {
+    const done = await post("/api/sprite/rename", { id: sprite.id, state: $("#rnstate").value, unit: $("#rnunit").value });
+    closeSheet();
+    await reload([done.sprite.id]);
+    say(`Now ${done.sprite.unit ? `${done.sprite.unit} · ` : ""}${done.sprite.state}.`, "good");
+  } catch (e) { say(e.message, "bad"); }
+  $("#renamego").disabled = false;
 };
 
 $("#transformbtn").onclick = () => {

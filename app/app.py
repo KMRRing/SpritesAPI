@@ -1591,7 +1591,8 @@ def save_pixels(request):
                                {"spritelab_id": "", "cost": 0, "unit": record.get("unit") or "",
                                 "state": clean_name(request.json.get("state")).replace(" ", "_")
                                 or record.get("state") or "", "edited": True, "edited_at": now,
-                                "edited_from": record["id"], "image_original_b64": png_of(png)}))
+                                "edited_from": record["id"], "image_original_b64": png_of(png),
+                                "batch": record.get("batch", ""), "version": record.get("version")}))   # same version row
         return {"sprite": summary(made), "as_new": True}
     keep = {k: v for k, v in record.items() if k not in ("cropped", "cropped_at")}
     if not record.get("spritelab_id") and not record.get("image_original_b64"):
@@ -1716,7 +1717,8 @@ def transform_records(anchor_record: dict, state: str, pngs: list, extra: dict) 
     for png in pngs:
         made.append(save(record_for("transform", {"prompt": anchor_record.get("prompt", "")}, png_of(png), {
             "unit": anchor_record.get("unit", ""), "state": state, "unit_prompt": anchor_record.get("unit_prompt", ""),
-            "transform_of": anchor_record["id"], "cost": extra.pop("cost", None), **extra})))
+            "transform_of": anchor_record["id"], "cost": extra.pop("cost", None),
+            "batch": anchor_record.get("batch", ""), "version": anchor_record.get("version"), **extra})))
     return made
 
 
@@ -2277,6 +2279,26 @@ def delete_sprite(request):
     save({**summary(record), "deleted": True, "deleted_at": frame.datasync.now(),
           "deleted_by": frame.datasync.device()})
     return {"ok": True, "id": record["id"]}
+
+
+@frame.route("POST", "/api/sprite/rename")
+def rename_sprite(request):
+    """A new state name and/or unit for one sprite — the fix when a rotation's facing came back under the
+    wrong tag. Everything else about the record, its version included, stays."""
+    record = load(str(request.json.get("id") or ""))
+    if record is None:
+        return 404, {"error": "no such sprite", "code": "not_found"}
+    changes = {}
+    if "state" in request.json:
+        state = clean_name(request.json.get("state")).replace(" ", "_")
+        if not state:
+            return 400, {"error": "a state needs a name", "code": "bad_name"}
+        changes["state"] = state
+    if "unit" in request.json:
+        changes["unit"] = clean_name(request.json.get("unit"))
+    if not changes:
+        return 400, {"error": "nothing to rename", "code": "bad_request"}
+    return {"sprite": summary(save({**record, **changes, "renamed_at": frame.datasync.now()}))}
 
 
 @frame.route("POST", "/api/version/delete")
