@@ -78,8 +78,7 @@ OMEN = {
     "anchor_quality": "epic",
     "states": [
         # one /rotate: the attack, drawn once, in all eight facings — every facing is a state of its own
-        {"name": "attack_S", "direction": "front", "source": "rotate:S",
-         "line": "Lunging forward mid-thrust, sword arm extended, shield swung wide."},
+        {"name": "attack_S", "direction": "front", "source": "rotate:S", "line": ""},
         {"name": "attack_SW", "direction": "angled", "source": "rotate:SW", "line": ""},
         {"name": "attack_W", "direction": "left", "source": "rotate:W", "line": ""},
         {"name": "attack_NW", "direction": "angled", "source": "rotate:NW", "line": ""},
@@ -324,7 +323,7 @@ def preset_path(slug: str) -> str:
 
 OMEN_FORGE = {**OMEN, "slug": "omen-forge", "name": "Omen (Forge)", "backend": "forge", "match_anchor": False,
               "anchor_quality": "mythic", "flow": "poses",
-              "states": [{**s, "pose": pose, "source": "", "line": s["line"] or f"{s['name'].replace('_', ' ')}."}
+              "states": [{**s, "pose": pose, "source": "", "line": s["line"] or f"{s['name'].replace('_', ' ')}, mid-attack."}
                          for s in OMEN["states"]
                          for pose in [{"attack_S": "front_attack", "attack_N": "back_attack", "attack_SW": "front_attack_diag",
                                        "attack_NW": "back_attack_diag", "front_idle": "front_idle", "back_idle": "back_idle"}.get(s["name"])]

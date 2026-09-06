@@ -1824,12 +1824,12 @@ ROTATE_FLOW = {
     "unit": "Soldier", "prompt": "A rank-and-file foot soldier.", "anchor_quality": "epic", "versions": 1,
     "height": 128, "detail": 2, "outline_thickness": 1, "max_colours": 24, "style_notes": "thick outline",
     "states": [
-        {"name": "front_attack", "direction": "front", "source": "rotate:S", "line": "lunging mid-thrust"},
-        {"name": "back_attack", "direction": "back", "source": "rotate:N", "line": ""},
-        {"name": "front_attack_diag", "direction": "angled", "source": "rotate:SW", "line": ""},
-        {"name": "back_attack_diag", "direction": "angled", "source": "rotate:NW", "line": ""},
-        {"name": "front_idle", "direction": "front", "source": "front_attack", "line": "standing at the ready"},
-        {"name": "back_idle", "direction": "back", "source": "back_attack", "line": "seen from behind, standing"},
+        {"name": "attack_S", "direction": "front", "source": "rotate:S", "line": "lunging mid-thrust"},
+        {"name": "attack_N", "direction": "back", "source": "rotate:N", "line": ""},
+        {"name": "attack_SW", "direction": "angled", "source": "rotate:SW", "line": ""},
+        {"name": "attack_NW", "direction": "angled", "source": "rotate:NW", "line": ""},
+        {"name": "front_idle", "direction": "front", "source": "attack_S", "line": "standing at the ready"},
+        {"name": "back_idle", "direction": "back", "source": "attack_N", "line": "seen from behind, standing"},
     ],
 }
 
@@ -1846,7 +1846,8 @@ def test_the_first_request_is_one_rotation_and_the_idles_are_merged_from_it(repo
         assert not job["error"], job
         assert [s["status"] for s in job["steps"]] == ["drawn"] * 4 + ["waits for Create variants"] * 2
         sent = lab.sent("/rotate")[0]
-        assert sent["directions"] == 8 and sent["prompt"] == "A rank-and-file foot soldier. lunging mid-thrust"
+        assert sent["directions"] == 8 and sent["prompt"] == "A rank-and-file foot soldier. lunging mid-thrust", \
+            "a line on a rotation state still goes in; the built-in has none"
 
         # a rotation whose own line is empty gets the description alone — never an idle's line
         bare = {**ROTATE_FLOW, "unit": "Bare", "states": [{**s, "line": "" if s["source"].startswith("rotate:") else s["line"]}
@@ -1858,21 +1859,20 @@ def test_the_first_request_is_one_rotation_and_the_idles_are_merged_from_it(repo
         assert not lab.sent("/generate") and not lab.sent("/merge")
 
         soldier = {s["state"]: s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Soldier"}
-        assert set(soldier) == {"front_attack", "back_attack", "front_attack_diag", "back_attack_diag",
-                                "attack_SE", "attack_E", "attack_NE", "attack_W"}, set(soldier)
-        assert soldier["front_attack"]["facing"] == "S" and soldier["front_attack_diag"]["facing"] == "SW"
-        assert soldier["back_attack_diag"]["facing"] == "NW" and soldier["front_attack"]["anchor"] is True
+        assert set(soldier) == {f"attack_{d}" for d in ("S", "SE", "E", "NE", "N", "NW", "W", "SW")}, set(soldier)
+        assert soldier["attack_S"]["facing"] == "S" and soldier["attack_SW"]["facing"] == "SW"
+        assert soldier["attack_NW"]["facing"] == "NW" and soldier["attack_S"]["anchor"] is True
         assert len({s["rotation_id"] for s in soldier.values()}) == 1
 
-        started = app.ask("/api/variants", {"id": soldier["front_attack_diag"]["id"]})[1]
+        started = app.ask("/api/variants", {"id": soldier["attack_SW"]["id"]})[1]
         assert started["cost"] == 4, "two merges at epic, from any frame of the rotation"
         job = finished(app, started)
         assert not job["error"] and [s["status"] for s in job["steps"]] == ["drawn", "drawn"], job
         merges = lab.sent("/merge")
         assert [m["instructions"] for m in merges] == ["Change pose: standing at the ready", "Change pose: seen from behind, standing"]
         after = {s["state"]: s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Soldier"}
-        assert after["front_idle"]["transform_of"] == soldier["front_attack"]["id"], "the front idle from the front attack"
-        assert after["back_idle"]["transform_of"] == soldier["back_attack"]["id"], "the back idle from the back attack"
+        assert after["front_idle"]["transform_of"] == soldier["attack_S"]["id"], "the front idle from the S attack"
+        assert after["back_idle"]["transform_of"] == soldier["attack_N"]["id"], "the back idle from the N attack"
 
         four = {**ROTATE_FLOW, "unit": "Grunt", "states": [s for s in ROTATE_FLOW["states"] if s["source"] in ("rotate:S", "rotate:N")]}
         started = app.ask("/api/unit", four)[1]
@@ -1914,7 +1914,7 @@ def test_each_run_of_a_unit_is_its_own_version_and_saved_presets_sit_beside_buil
         batches = {s["batch"] for s in soldier}
         assert len(batches) == 2 and all(s.get("batch") for s in soldier), "one batch per run"
         newest = max(batches, key=lambda b: min(s["id"] for s in soldier if s["batch"] == b))
-        anchor_new = next(s for s in soldier if s["batch"] == newest and s["state"] == "front_attack")
+        anchor_new = next(s for s in soldier if s["batch"] == newest and s["state"] == "attack_S")
         finished(app, app.ask("/api/variants", {"id": anchor_new["id"]})[1])
         idles = [s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Soldier" and s.get("transform")]
         assert idles and all(s["batch"] == newest for s in idles), "variants belong to the version they came from"

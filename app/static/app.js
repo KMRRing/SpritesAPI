@@ -85,7 +85,7 @@ function showRibbon(name) {
   if (creating) {
     state.backend = name;
     if (state.backend === "forge" && (state.mode === "micro" || state.mode === "pack")) state.mode = "sprite";
-    if (state.mode === "preset") { paintPresetPick(); state.preset = currentPreset(); loadPreset(state.preset); }
+    if (state.mode === "preset") { paintPresetPick(); state.preset = currentPreset(); }
     paintComposer();
   }
 }
@@ -387,6 +387,7 @@ function promptBudget(drawn) {
   let worst = { name: "", total: base.length };
   const rows = stateRows();
   for (const r of rows.filter((x) => !x.source || x.source.startsWith("rotate:"))) {   // merge instructions are not prompts
+    if (!r.line.trim()) continue;
     const total = `${base} ${r.line.trim()}`.trim().replace(/\s+/g, " ").length;
     if (total > worst.total) worst = { name: r.name, total };
   }
@@ -469,7 +470,7 @@ function paintComposer() {
       DRAW_LABEL.textContent = versions > 1 ? `Draw ${versions} rotations` : "Draw the rotation";
       COST.textContent = `${rotateCost * versions + worded} CR`;
       $("#anchorhint").textContent = `quality of the whole unit`;
-      $("#stateshint").textContent = `States — the front_attack line goes into the rotation with the description; the idle lines are the merge instructions`;
+      $("#stateshint").textContent = `States — the rotation draws the description as it is (put the attack pose in the description); only the idle lines are used, as merge instructions`;
       $("#planline").hidden = false;
       $("#planline").innerHTML = `<b>Step 1 · Draw the rotation</b> — one /rotate, ${rotated.length} attack facings drawn at once: `
         + `${rotated.map((r) => `${esc(r.name)} (${esc(r.source.slice(7))})`).join(", ")} — <b>${rotateCost} CR</b>${versions > 1 ? ` × ${versions}` : ""}.<br>`
