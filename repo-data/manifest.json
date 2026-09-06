@@ -2,8 +2,8 @@
  "version": 1,
  "files": {
   "devices.json": {
-   "sha256": "c6acaabcd1f8a6916741e2e06edf424524f4393f1fdb084a95622d2bb0685956",
-   "updated_at": "2026-09-07T01:47:06",
+   "sha256": "526851d0551f3f43f29eea6fdfafb77f2dc2d04dc1a504105ad45d7f2712fd13",
+   "updated_at": "2026-09-07T01:56:08",
    "device": "Kirby_PC",
    "bytes": 229
   },
@@ -56,10 +56,10 @@
    "bytes": 7650
   },
   "presets/omen.json": {
-   "sha256": "34d4e70c509c1c14270ef11c73cbc8b164fd68c5a0d3d57e11774f2874232a52",
-   "updated_at": "2026-09-06T17:27:18",
+   "sha256": "0a8a44a5a96c321c95330e239e3f36ad1cdce09d7535ee043b5b39fce6384dfa",
+   "updated_at": "2026-09-07T01:56:09",
    "device": "Kirby_PC",
-   "bytes": 1130
+   "bytes": 2149
   },
   "sprites/s20260906-164125424-vvebfrmp.json": {
    "sha256": "50fb91b82adac8603ee174a08420df1fb38483bad71832262ca32a91a9571543",
@@ -188,6 +188,6 @@
    "bytes": 6682
   }
  },
- "generated": "2026-09-07T01:47:45",
+ "generated": "2026-09-07T01:56:09",
  "device": "Kirby_PC"
 }
