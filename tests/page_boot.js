@@ -17,11 +17,16 @@ process.on("unhandledRejection", (e) => { console.log(JSON.stringify({ errors: [
     beforeParse(window) {
       window.fetch = (path, opts) => fetch(path.startsWith("http") ? path : base + path, opts);
       window.addEventListener("error", (e) => errors.push(`error: ${e.message}`));
+      window.HTMLCanvasElement.prototype.getContext = () => null;      // no drawing here; the model is what is tested
       window.addEventListener("unhandledrejection", (e) => errors.push(`rejection: ${e.reason && e.reason.message}`));
     },
   });
   const { window } = dom;
-  const js = await (await fetch(`${base}/static/app.js`)).text();
+  window.confirm = () => true;
+  window.prompt = (_, d) => d;
+  // every <script src> in the page, in order, in one scope — as a browser shares top-level consts between them
+  const srcs = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]);
+  const js = (await Promise.all(srcs.map((s) => fetch(base + s).then((r) => r.text())))).join("\n;\n");
   try {
     window.eval(js);
   } catch (e) {
@@ -71,6 +76,22 @@ process.on("unhandledRejection", (e) => { console.log(JSON.stringify({ errors: [
     click(".ribbon[data-ribbon='view']"); await settle();
     $(".tile").click(); await settle(); click("#usepreset"); await settle(); await settle();
     walk.from_sprite = { mode: $(".mode.on").dataset.mode, picked: $("#presetpick").value, says: text("#says") };
+    // the editor: open from the sheet, crop to a cell, undo, flip, overlay, save
+    click(".ribbon[data-ribbon='view']"); await settle();
+    walk.rows = [...window.document.querySelectorAll(".unitrow h3")].map((h) => h.firstChild.textContent.trim());
+    $("#search").value = "goblin"; $("#search").dispatchEvent(new window.Event("input")); await settle();
+    walk.search_tiles = window.document.querySelectorAll(".tile").length;
+    $("#search").value = ""; $("#search").dispatchEvent(new window.Event("input")); await settle();
+    $(".tile").click(); await settle(); click("#editone"); await settle(); await settle();
+    const st = window.Editor.state;
+    walk.editor_open = !$("#e-root").hidden && !!st.doc;
+    $("#e-cell").value = 8; click("#e-feet"); await settle();
+    walk.editor_cell = st.doc ? [st.doc.w, st.doc.h] : null;
+    click("#e-undoBtn"); walk.editor_undo = st.doc ? [st.doc.w, st.doc.h] : null;
+    click("#e-redoBtn"); click("#e-flipH"); click("#e-saveBtn"); await settle(); await settle();
+    walk.editor_saved = text("#e-says");
+    click("#e-closeBtn"); await settle();
+    walk.editor_closed = $("#e-root").hidden;
   }
   const report = {
     errors,

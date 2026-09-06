@@ -76,6 +76,30 @@ state as `* front_idle — "…"` — and **Extract** fills the description and 
 on the shape, not on any particular state names, so a new name gets its facing from the name itself and a
 name the form already has keeps its facing.
 
+**View** is one row per unit, states in the game's order, with a search box and a unit list down the left;
+sprites without a unit sit under *Other*. Tap a sprite for the sheet; **Edit** opens the pixel editor.
+
+## The editor
+
+Full screen, checkerboard, a grid from 4× up. Tools down the left — Draw, Erase, Line, Rect (shift fills),
+Fill, Pick (or right-click), Replace (click a colour and every pixel of it becomes the current colour), Pan
+(or space + drag) — a brush from 1 to 8, and Mirror to paint both halves. Wheel or +/− to zoom. Across the
+top: Undo/Redo, Flip ⇄ ⇅, Rotate, Grid, BG, Download, Revert, Close, Save as new, Save (Ctrl+S). Down the
+right: the colour (hex or a picker), the sprite's own palette as swatches (right-click one to replace it
+with the current colour), **Crop** as a cell size and where the art sits in it — Feet on floor, Centre, and
+arrow nudges — and **Overlay**: any other state of the same unit at a chosen opacity, aligned
+bottom-centre, so a mismatch in feet or width shows as a mismatch.
+
+Every operation is a pure function in `static/pixels.js` over an RGBA array, tested headless in node
+(`tests/pixels_test.js`); `static/editor.js` only paints the result and reads the pointer. The browser
+never encodes or decodes a PNG: `/api/sprite/pixels` hands raw rows out and takes them back, and the
+server's own decoder writes the record.
+
+Two rules follow from what SpriteLab holds. **Retune** re-runs SpriteLab's pipeline on *its* copy, so once a
+sprite is hand-edited Retune refuses unless told to discard the edits. **Revert** downloads SpriteLab's
+copy back (free); for a sprite SpriteLab never held, the first edit keeps the original so Revert still has
+one. Style matching uses SpriteLab's copy too — editing the anchor does not change what later units match.
+
 `tests/page_boot.js` boots the real page in jsdom against the app and clicks through it; the suite runs it
 when `node` and `jsdom` are installed and skips it otherwise. It exists because v0.2 shipped a page whose
 startup threw before it asked for the sprites, and every laptop showed "Nothing drawn yet" over a folder

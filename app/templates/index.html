@@ -188,10 +188,17 @@ back_attack — “…”"></textarea>
   </section>
 
   <section class="gallery panel" id="view" aria-label="View" hidden>
-    <div class="tools" id="tools" hidden>
-      <button type="button" id="cropall" class="chip" title="Square every sprite: feet on the bottom edge, centred">Crop all</button>
-      <button type="button" id="exportfolder" class="chip" data-desktop title="Write every sprite as a PNG and open the folder">Export to folder</button>
-      <button type="button" id="zipall" class="chip" data-desktop title="Zip every sprite and open the folder it landed in">Zip all</button>
+    <div class="viewgrid">
+      <aside class="unitlist">
+        <input id="search" type="search" spellcheck="false" placeholder="search units, states, words" aria-label="Search">
+        <div id="unitlinks"></div>
+        <div class="tools" id="tools" hidden>
+          <button type="button" id="cropall" class="chip" title="Square every sprite: feet on the bottom edge, centred">Crop all</button>
+          <button type="button" id="exportfolder" class="chip" data-desktop title="Write every sprite as a PNG and open the folder">Export to folder</button>
+          <button type="button" id="zipall" class="chip" data-desktop title="Zip every sprite and open the folder it landed in">Zip all</button>
+        </div>
+      </aside>
+      <div class="rows" id="rows"></div>
     </div>
     <div class="unitbar" id="unitbar" hidden></div>
     <div class="gamecheck" id="gamecheck" hidden>
@@ -202,7 +209,7 @@ back_attack — “…”"></textarea>
         <button type="button" id="gamecancel" class="link">cancel</button>
       </div>
     </div>
-    <div id="grid-out" class="tiles"></div>
+    <div id="grid-out" class="tiles" hidden></div>
     <p class="empty" id="empty">Nothing drawn yet. Say what you want under Create and press Draw it.</p>
     <p class="hint syncline" id="syncline"></p>
     <div class="recover">
@@ -245,6 +252,7 @@ back_attack — “…”"></textarea>
       </div>
     </div>
     <div class="sheetgo">
+      <button type="button" id="editone" class="primary" title="Open the pixel editor">Edit</button>
       <button type="button" id="cropone" class="ghost" title="Square it: feet on the bottom edge, centred">Crop</button>
       <a id="download" class="ghost" download>Download PNG</a>
       <button type="button" id="usestyle" class="ghost">Match this style</button>
@@ -252,6 +260,71 @@ back_attack — “…”"></textarea>
       <button type="button" id="makeanchor" class="ghost">Make anchor</button>
       <button type="button" id="dropsprite" class="ghost danger">Delete</button>
       <button type="button" id="close" class="ghost">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="editor" id="e-root" hidden>
+  <div class="ebar">
+    <strong class="etitle" id="e-title"></strong> <span class="hint" id="e-edited"></span>
+    <span class="espacer"></span>
+    <button type="button" id="e-undoBtn" class="chip" title="Ctrl+Z">Undo</button>
+    <button type="button" id="e-redoBtn" class="chip" title="Ctrl+Shift+Z">Redo</button>
+    <button type="button" id="e-flipH" class="chip">Flip ⇄</button>
+    <button type="button" id="e-flipV" class="chip">Flip ⇅</button>
+    <button type="button" id="e-rotate" class="chip">Rotate ↻</button>
+    <button type="button" id="e-grid" class="chip">Grid</button>
+    <button type="button" id="e-bg" class="chip">BG</button>
+    <button type="button" id="e-zoomOut" class="chip" title="−">−</button>
+    <button type="button" id="e-zoomIn" class="chip" title="+">+</button>
+    <span class="espacer"></span>
+    <button type="button" id="e-downloadBtn" class="chip">Download</button>
+    <button type="button" id="e-revertBtn" class="chip danger">Revert</button>
+    <button type="button" id="e-closeBtn" class="chip">Close</button>
+    <button type="button" id="e-saveNewBtn" class="chip">Save as new</button>
+    <button type="button" id="e-saveBtn" class="primary small" title="Ctrl+S">Save</button>
+  </div>
+  <div class="ebody">
+    <div class="etools">
+      <button type="button" class="etool on" data-tool="draw" title="B">Draw</button>
+      <button type="button" class="etool" data-tool="erase" title="E">Erase</button>
+      <button type="button" class="etool" data-tool="line" title="L">Line</button>
+      <button type="button" class="etool" data-tool="rect" title="R — shift fills">Rect</button>
+      <button type="button" class="etool" data-tool="fill" title="G">Fill</button>
+      <button type="button" class="etool" data-tool="pick" title="I, or right-click">Pick</button>
+      <button type="button" class="etool" data-tool="replace" title="X — click a colour to turn every pixel of it into the current colour">Replace</button>
+      <button type="button" class="etool" data-tool="pan" title="H, or space + drag">Pan</button>
+      <div class="ebrush"><span class="hint">brush</span>
+        <button type="button" id="e-brushMinus" class="chip">−</button><span id="e-brushOut">1</span><button type="button" id="e-brushPlus" class="chip">+</button></div>
+      <button type="button" id="e-mirror" class="etool" title="Paint both halves">Mirror</button>
+      <p class="hint" id="e-coords">–</p>
+      <p class="hint" id="e-info"></p>
+    </div>
+    <div class="escroll" id="e-scroll">
+      <div class="estage checker" id="e-stage">
+        <canvas id="e-canvas"></canvas>
+        <canvas id="e-overlay" class="elayer" hidden></canvas>
+        <canvas id="e-preview" class="elayer"></canvas>
+        <div id="e-gridlines" class="egrid"></div>
+      </div>
+    </div>
+    <div class="eside">
+      <h3>Colour</h3>
+      <div class="row"><span id="e-swatchNow" class="bigswatch"></span><input id="e-hex" type="text" spellcheck="false" maxlength="7"><input id="e-picker" type="color"></div>
+      <h3>Palette <span class="hint">of this sprite</span></h3>
+      <div id="e-palette" class="epalette"></div>
+      <h3>Crop <span class="hint">cell and placement</span></h3>
+      <div class="row"><label for="e-cell">Cell</label><input id="e-cell" type="number" min="8" max="2048" step="1"><button type="button" id="e-cellApply" class="chip">apply</button></div>
+      <p class="hint" id="e-placement"></p>
+      <div class="row">
+        <button type="button" id="e-feet" class="chip" title="Centre, feet on the bottom edge">Feet on floor</button>
+        <button type="button" id="e-centre" class="chip">Centre</button>
+        <span class="nudge"><button type="button" id="e-left" class="chip">←</button><button type="button" id="e-up" class="chip">↑</button><button type="button" id="e-down" class="chip">↓</button><button type="button" id="e-right" class="chip">→</button></span>
+      </div>
+      <h3>Overlay <span class="hint">another state, aligned bottom-centre</span></h3>
+      <div class="row"><select id="e-overlayPick"></select></div>
+      <div class="row"><label for="e-overlayAlpha">Opacity</label><input id="e-overlayAlpha" type="range" min="10" max="90" value="40"></div>
+      <p class="esays" id="e-says"></p>
     </div>
   </div>
 </div>
@@ -338,6 +411,8 @@ back_attack — “…”"></textarea>
   </div>
 </div>
 
+<script src="/static/pixels.js"></script>
+<script src="/static/editor.js"></script>
 <script src="/static/app.js"></script>
 </body>
 </html>

@@ -1197,6 +1197,9 @@ def test_the_page_boots_and_lists_what_is_on_disk(repo, lab, tmp_path):
         assert report["ref_draw"] == "Draw the unit 2 CR", report
         assert report["from_sprite"]["mode"] == "preset" and report["from_sprite"]["picked"] == "unsaved", report
         assert report["over"]["draw_disabled"] and "over" in report["over"]["count"], report["over"]
+        assert report["rows"] == ["Other"] and report["search_tiles"] == 1, report
+        assert report["editor_open"] and report["editor_cell"] == [8, 8] and report["editor_undo"] == [4, 4], report
+        assert report["editor_saved"] == "Saved." and report["editor_closed"], report
         assert not report["under"]["draw_disabled"] and "/ 500" in report["under"]["count"], report["under"]
 
 
@@ -1439,3 +1442,73 @@ def test_each_key_is_tested_for_what_it_will_actually_be_asked_to_do(repo, lab, 
             assert app.ask("/api/keys")[1]["github"]["set"] is False and not (home / "token.txt").exists()
     finally:
         hub.stop()
+
+
+# --------------------------------------------------------------------------------- 18. the editor's back end
+def rgba_of(app, sprite_id: str) -> tuple:
+    body = app.ask(f"/api/sprite/pixels?id={sprite_id}")[1]
+    return body, base64.b64decode(body["rgba_b64"])
+
+
+def test_pixels_go_out_raw_and_come_back_as_the_sprite(repo, lab, tmp_path):
+    """The browser edits RGBA; this end is the codec. Save keeps the sprite, Save as new makes a sibling,
+    Retune refuses to throw edits away, Revert fetches SpriteLab's copy back."""
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        finished(app, app.ask("/api/unit", {**SOLDIER, "states": SOLDIER["states"][:1]})[1])
+        sprite = app.ask("/api/sprites")[1]["sprites"][0]
+
+        meta, raw = rgba_of(app, sprite["id"])
+        assert (meta["width"], meta["height"], len(raw)) == (4, 4, 64) and meta["revertable"] is True
+        assert raw[:4] == bytes((200, 40, 40, 255)), "the stub's red pixel, as RGBA"
+
+        edited = bytearray(raw)
+        edited[0:4] = (0, 0, 255, 255)                          # top-left goes blue
+        status, body = app.ask("/api/sprite/pixels", {"id": sprite["id"], "width": 4, "height": 4,
+                                                      "rgba_b64": base64.b64encode(bytes(edited)).decode()})
+        assert status == 200 and body["sprite"]["edited"] is True and body["as_new"] is False, body
+        meta, back = rgba_of(app, sprite["id"])
+        assert back[:4] == bytes((0, 0, 255, 255)) and meta["edited"] is True
+        assert app.ask(f"/api/sprite.png?id={sprite['id']}")[1][:8] == b"\x89PNG\r\n\x1a\n"
+
+        status, body = app.ask("/api/sprite/pixels", {"id": sprite["id"], "width": 4, "height": 4, "rgba_b64": "AAAA"})
+        assert status == 400 and body["code"] == "bad_pixels"
+
+        status, body = app.ask("/api/retune", {"id": sprite["id"], "max_colours": 8})
+        assert (status, body["code"]) == (409, "edited"), "retune would discard the edit — refused"
+        assert app.ask("/api/retune", {"id": sprite["id"], "max_colours": 8, "discard_edits": True})[0] == 200
+        assert app.ask("/api/sprites")[1]["sprites"][0].get("edited") is None, "and the edit flag is gone"
+
+        body = app.ask("/api/sprite/pixels", {"id": sprite["id"], "width": 4, "height": 4,
+                                              "rgba_b64": base64.b64encode(bytes(edited)).decode(),
+                                              "as_new": True, "state": "front_idle_v2"})[1]
+        assert body["as_new"] is True and body["sprite"]["state"] == "front_idle_v2"
+        assert body["sprite"]["edited_from"] == sprite["id"] and body["sprite"]["unit"] == "Soldier"
+        assert app.ask("/api/sprites")[1]["count"] == 2
+
+        app.ask("/api/sprite/pixels", {"id": sprite["id"], "width": 4, "height": 4,
+                                       "rgba_b64": base64.b64encode(bytes(edited)).decode()})
+        body = app.ask("/api/sprite/revert", {"id": sprite["id"]})[1]
+        assert body["sprite"].get("edited") is None and body["sprite"]["reverted_at"]
+        _, back = rgba_of(app, sprite["id"])
+        assert back[:4] == bytes((200, 40, 40, 255)), "SpriteLab's copy again"
+
+        # an imported sprite has no SpriteLab copy: the first edit keeps the original for Revert
+        made = app.ask("/api/import", {"files": [{"name": "loose.png", "b64": base64.b64encode(png_bytes()).decode()}]})[1]
+        loose = made["sprites"][0]["id"]
+        assert rgba_of(app, loose)[0]["revertable"] is False
+        app.ask("/api/sprite/pixels", {"id": loose, "width": 4, "height": 4,
+                                       "rgba_b64": base64.b64encode(bytes(edited)).decode()})
+        assert rgba_of(app, loose)[0]["revertable"] is True
+        app.ask("/api/sprite/revert", {"id": loose})
+        assert rgba_of(app, loose)[1][:4] == bytes((200, 40, 40, 255))
+
+
+
+@pytest.mark.skipif(not NODE, reason="node is not installed on this machine")
+def test_every_editor_operation_holds_on_a_tiny_document():
+    """The pixel model — pencil, brush, mirror, line, rect, fill, replace, flips, rotation, nudge, bounds,
+    feet-on-floor, recanvas, palette, base64 — checked headless; the canvas only paints what this computes."""
+    run = subprocess.run([NODE, os.path.join(HERE, "tests", "pixels_test.js")], text=True, capture_output=True,
+                         timeout=60, cwd=HERE)
+    assert run.returncode == 0 and "pixels: ok" in run.stdout, run.stdout + run.stderr

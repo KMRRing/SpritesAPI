@@ -344,26 +344,54 @@ function paintComposer() {
   COST.textContent = each ? `${each} CR${drawn === "pack" ? " / grid" : ""}` : "";
 }
 
+const SHEET_ORDER = ["front_idle", "front_attack", "back_idle", "back_attack", "front_death", "back_death"];
+const stateRank = (st) => { const i = SHEET_ORDER.indexOf(st || ""); return i < 0 ? 99 : i; };
+
+function matches(s, q) {
+  if (!q) return true;
+  return `${s.unit || ""} ${s.state || ""} ${s.prompt || ""}`.toLowerCase().includes(q);
+}
+
+function tileHtml(s, fresh) {
+  return `
+    <figure class="tile checker${fresh.has(s.id) ? " fresh" : ""}" data-id="${esc(s.id)}" tabindex="0" role="button">
+      <img src="/api/sprite.png?id=${encodeURIComponent(s.id)}&v=${esc(s.edited_at || s.cropped_at || s.retuned_at || "")}" alt="${esc(s.prompt)}" loading="lazy">
+      ${s.anchor ? '<span class="star" title="the style anchor">★</span>' : ""}
+      ${s.edited ? '<span class="pen" title="hand-edited">✎</span>' : ""}
+      <figcaption>${esc(s.state || s.prompt)}</figcaption>
+    </figure>`;
+}
+
 function paintGallery(freshIds = []) {
   const fresh = new Set(freshIds);
+  const q = ($("#search").value || "").trim().toLowerCase();
   $("#empty").hidden = state.sprites.length > 0;
   $("#tools").hidden = state.sprites.length === 0;
   document.querySelectorAll("[data-desktop]").forEach((b) => { b.hidden = state.transport === "ios"; });
   $("#viewcount").textContent = state.sprites.length ? `· ${state.sprites.length}` : "";
-  $("#unitbar").hidden = state.units.length === 0;
-  $("#unitbar").innerHTML = state.units.map((u) => `
-    <span class="unitchip">
-      <a class="chip" href="/api/unit.zip?unit=${encodeURIComponent(u.unit)}" download="${esc(u.unit)}.zip">
-        ${esc(u.unit)} · ${u.count} ↓</a>
-      <button type="button" class="chip togame" data-unit="${esc(u.unit)}" title="Check this unit against the game and push its sheets">→ game</button>
-    </span>`).join("");
+
+  const groups = new Map();
+  for (const s of state.sprites) {
+    if (!matches(s, q)) continue;
+    const key = s.unit || "";
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(s);
+  }
+  const ordered = [...groups.entries()].sort((a, b) => (a[0] === "" ? 1 : b[0] === "" ? -1 : 0)
+    || (state.units.findIndex((u) => u.unit === a[0]) - state.units.findIndex((u) => u.unit === b[0])));
+  $("#rows").innerHTML = ordered.map(([unit, list]) => {
+    const sorted = [...list].sort((a, b) => (stateRank(a.state) - stateRank(b.state)) || (a.id < b.id ? 1 : -1));
+    const head = unit ? `<h3 id="row-${esc(slug(unit))}">${esc(unit)} <span class="hint">· ${sorted.length}</span>
+        <span class="rowgo">
+          <a class="chip" href="/api/unit.zip?unit=${encodeURIComponent(unit)}" download="${esc(unit)}.zip">zip ↓</a>
+          <button type="button" class="chip togame" data-unit="${esc(unit)}" title="Check against the game and push its sheets">→ game</button>
+        </span></h3>` : `<h3 id="row-loose">Other <span class="hint">· ${sorted.length}</span></h3>`;
+    return `<section class="unitrow">${head}<div class="tiles">${sorted.map((s) => tileHtml(s, fresh)).join("")}</div></section>`;
+  }).join("") || (state.sprites.length ? `<p class="hint">Nothing matches “${esc(q)}”.</p>` : "");
+
+  $("#unitlinks").innerHTML = ordered.map(([unit, list]) =>
+    `<a class="unitlink" href="#${unit ? `row-${esc(slug(unit))}` : "row-loose"}">${esc(unit || "Other")} <span class="hint">${list.length}</span></a>`).join("");
   document.querySelectorAll(".togame").forEach((b) => { b.onclick = () => gameCheck(b.dataset.unit); });
-  $("#grid-out").innerHTML = state.sprites.map((s) => `
-    <figure class="tile checker${fresh.has(s.id) ? " fresh" : ""}" data-id="${esc(s.id)}" tabindex="0" role="button">
-      <img src="/api/sprite.png?id=${encodeURIComponent(s.id)}" alt="${esc(s.prompt)}" loading="lazy">
-      ${s.anchor ? '<span class="star" title="the style anchor">★</span>' : ""}
-      <figcaption>${esc(s.unit ? `${s.unit}/${s.state}` : s.prompt)}</figcaption>
-    </figure>`).join("");
   paintSyncLine();
 }
 
@@ -486,6 +514,7 @@ const FACTS = [
   ["Unit", (s) => (s.unit ? `${s.unit} / ${s.state || "?"}` : "")],
   ["Pixels", (s) => (s.width ? `${s.width} × ${s.height}` : "")],
   ["Cropped", (s) => (s.cropped ? "feet on the floor" : "")],
+  ["Edited", (s) => (s.edited ? `by hand${s.edited_by ? ` on ${s.edited_by}` : ""}` : "")],
   ["Made", (s) => `${ago(s.created_at)} on ${s.device || "?"}`],
   ["Cost", (s) => (s.cost == null ? "" : `${s.cost} CR`)],
   ["Quality", (s) => (s.settings || {}).quality],
@@ -516,6 +545,7 @@ function openSheet(id) {
   $("#makeanchor").textContent = sprite.anchor ? "Clear anchor" : "Make anchor";
   $("#cropone").hidden = !!sprite.cropped;
   $("#doretune").disabled = !(sprite.spritelab_id && sprite.width);
+  $("#doretune").title = sprite.edited ? "This sprite has hand edits; retuning would throw them away" : "";
   $("#recolours").value = (sprite.settings || {}).max_colours || 24;
   $("#reoutline").value = (sprite.settings || {}).outline_thickness ?? 1;
   paintRetune();
@@ -770,13 +800,21 @@ $("#droppreset").onclick = async () => {
   }
 };
 
-$("#grid-out").onclick = (e) => {
+$("#rows").onclick = (e) => {
   const tile = e.target.closest(".tile");
   if (tile) openSheet(tile.dataset.id);
 };
-$("#grid-out").onkeydown = (e) => {
+$("#rows").onkeydown = (e) => {
   const tile = e.target.closest(".tile");
   if (tile && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openSheet(tile.dataset.id); }
+};
+$("#search").oninput = () => paintGallery();
+$("#unitlinks").onclick = (e) => {
+  const a = e.target.closest(".unitlink");
+  if (!a) return;
+  e.preventDefault();
+  const target = document.getElementById(a.getAttribute("href").slice(1));
+  if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
 };
 
 $("#close").onclick = closeSheet;
@@ -833,14 +871,29 @@ $("#doretune").onclick = async () => {
   const sprite = state.open;
   $("#doretune").disabled = true;
   try {
-    await post("/api/retune", { id: sprite.id, max_colours: +$("#recolours").value,
-                                outline_thickness: +$("#reoutline").value });
+    const wanted = { id: sprite.id, max_colours: +$("#recolours").value, outline_thickness: +$("#reoutline").value };
+    if (sprite.edited) {
+      if (!(window.confirm && window.confirm("This sprite has hand edits. Retune throws them away — go on?"))) { $("#doretune").disabled = false; return; }
+      wanted.discard_edits = true;
+    }
+    await post("/api/retune", wanted);
     await reload();
     openSheet(sprite.id);
     say("Retuned. That one was free.", "good");
   } catch (e) {
     say(e.message, "bad");
     $("#doretune").disabled = false;
+  }
+};
+
+$("#editone").onclick = async () => {
+  const sprite = state.open;
+  const siblings = state.sprites.filter((s) => sprite.unit && s.unit === sprite.unit);
+  closeSheet();
+  try {
+    await Editor.open(sprite.id, siblings, async () => { await reload([sprite.id]); });
+  } catch (e) {
+    say(e.message, "bad");
   }
 };
 
@@ -1087,6 +1140,8 @@ $("#trustnet").onchange = async () => {
 // this window means the same thing on a laptop and on the phone. Do not remove it.
 setInterval(() => fetch("/api/ping").catch(() => {}), 30000);
 setInterval(where, 60000);
+
+Editor.wire();
 
 (async () => {
   showRibbon("create");

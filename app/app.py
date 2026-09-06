@@ -1205,6 +1205,9 @@ def retune(request):
         return 404, {"error": "no such sprite", "code": "not_found"}
     if not record.get("spritelab_id"):
         return 400, {"error": "this sprite has no SpriteLab id to retune", "code": "no_spritelab_id"}
+    if record.get("edited") and not request.json.get("discard_edits"):
+        return 409, {"error": "this sprite has hand edits; retuning re-runs SpriteLab on its own copy and would "
+                              "throw them away", "code": "edited"}
     width, height = record.get("width") or 0, record.get("height") or 0
     if not (width and height):
         return 400, {"error": "this sprite's dimensions were not recorded", "code": "no_size"}
@@ -1219,11 +1222,92 @@ def retune(request):
     image = png_of(answer if isinstance(answer, (bytes, bytearray)) else (answer or {}).get("image_b64"))
     if not image:
         return 502, {"error": "SpriteLab returned no image.", "code": "bad_response"}
-    redone = save({**record, "image_b64": image, "settings": {**(record.get("settings") or {}), **asked},
+    redone = save({**{k: v for k, v in record.items() if k not in ("edited", "edited_at", "image_original_b64")},
+                   "image_b64": image, "settings": {**(record.get("settings") or {}), **asked},
                    "retuned_at": frame.datasync.now()})
     if record.get("cropped"):
         crop_record(redone)                                    # SpriteLab sends the full canvas back
     return {"ok": True, "id": record["id"], **asked}
+
+
+@frame.route("GET", "/api/sprite/pixels")
+def sprite_pixels(request):
+    """The stored PNG as raw RGBA rows for the editor. The browser never decodes a PNG; this file does."""
+    record = load(request.query.get("id", ""))
+    data = pixels(record) if record else b""
+    if not data:
+        return 404, {"error": "no such sprite", "code": "not_found"}
+    try:
+        width, height, rows = png_decode(data)
+    except (ValueError, zlib.error, KeyError, struct.error) as e:
+        return 500, {"error": f"the stored image could not be read: {e}", "code": "bad_record"}
+    return {"id": record["id"], "width": width, "height": height, "unit": record.get("unit") or "",
+            "state": record.get("state") or "", "prompt": record.get("prompt") or "",
+            "spritelab_id": record.get("spritelab_id") or "", "edited": bool(record.get("edited")),
+            "cropped": bool(record.get("cropped")), "revertable": bool(record.get("spritelab_id")
+                                                                       or record.get("image_original_b64")),
+            "rgba_b64": base64.b64encode(b"".join(bytes(r) for r in rows)).decode("ascii")}
+
+
+@frame.route("POST", "/api/sprite/pixels")
+def save_pixels(request):
+    """Raw RGBA back from the editor, encoded here, kept as the sprite's pixels — or as a new sprite beside
+    it. The first edit of a sprite SpriteLab does not hold keeps the original, so Revert has something."""
+    record = load(str(request.json.get("id") or ""))
+    if record is None:
+        return 404, {"error": "no such sprite", "code": "not_found"}
+    width, height = whole(request.json.get("width"), 1, 2048, 0), whole(request.json.get("height"), 1, 2048, 0)
+    try:
+        raw = base64.b64decode(str(request.json.get("rgba_b64") or ""))
+    except (ValueError, TypeError):
+        raw = b""
+    if not (width and height) or len(raw) != width * height * 4:
+        return 400, {"error": f"expected {width}x{height}x4 = {width * height * 4} bytes, got {len(raw)}",
+                     "code": "bad_pixels"}
+    png = png_encode(width, height, [bytearray(raw[y * width * 4:(y + 1) * width * 4]) for y in range(height)])
+    now = frame.datasync.now()
+    if request.json.get("as_new"):
+        made = save(record_for("edit", {"prompt": record.get("prompt", "")}, png_of(png),
+                               {"spritelab_id": "", "cost": 0, "unit": record.get("unit") or "",
+                                "state": clean_name(request.json.get("state")).replace(" ", "_")
+                                or record.get("state") or "", "edited": True, "edited_at": now,
+                                "edited_from": record["id"], "image_original_b64": png_of(png)}))
+        return {"sprite": summary(made), "as_new": True}
+    keep = {k: v for k, v in record.items() if k not in ("cropped", "cropped_at")}
+    if not record.get("spritelab_id") and not record.get("image_original_b64"):
+        keep["image_original_b64"] = record.get("image_b64", "")
+    made = save({**keep, "image_b64": png_of(png), "width": width, "height": height,
+                 "edited": True, "edited_at": now, "edited_by": frame.datasync.device()})
+    return {"sprite": summary(made), "as_new": False}
+
+
+@frame.route("POST", "/api/sprite/revert")
+def revert_sprite(request):
+    """Back to what SpriteLab drew (a free download of its copy), or to the original kept at the first edit
+    for a sprite SpriteLab never held. Edits are gone; a crop that was on the record is redone."""
+    record = load(str(request.json.get("id") or ""))
+    if record is None:
+        return 404, {"error": "no such sprite", "code": "not_found"}
+    if record.get("spritelab_id"):
+        try:
+            answer, _ = call(f"/sprites/{record['spritelab_id']}/download", method="GET")
+        except Refused as e:
+            return refusal(e)
+        image = png_of(answer if isinstance(answer, (bytes, bytearray)) else (answer or {}).get("image_b64"))
+        if not image:
+            return 502, {"error": "SpriteLab returned no image.", "code": "bad_response"}
+    elif record.get("image_original_b64"):
+        image = record["image_original_b64"]
+    else:
+        return 400, {"error": "nothing to revert to: not SpriteLab's, and no original was kept", "code": "no_original"}
+    width, height = png_size(base64.b64decode(image))
+    clean = {k: v for k, v in record.items()
+             if k not in ("edited", "edited_at", "edited_by", "cropped", "cropped_at")}
+    made = save({**clean, "image_b64": image, "width": width, "height": height,
+                 "reverted_at": frame.datasync.now()})
+    if record.get("cropped"):
+        crop_record(made)
+    return {"sprite": summary(load(record["id"]) or made)}
 
 
 @frame.route("POST", "/api/crop")
