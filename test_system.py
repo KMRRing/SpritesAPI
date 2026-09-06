@@ -676,6 +676,15 @@ class Lab:
                 if self.path.endswith("/animate"):
                     lab.credits -= 20
                     return self._send(202, b'{"job_id":"anim-1","status":"queued"}')
+                if self.path.endswith("/rotate"):
+                    n = int(body.get("directions") or 4)
+                    lab.credits -= {4: 4, 8: 6}[n] if body.get("quality", "epic") == "epic" else {4: 12, 8: 16}[n]
+                    dirs = ["S", "E", "N", "W"] if n == 4 else ["S", "SE", "E", "NE", "N", "NW", "W", "SW"]
+                    return self._send(200, json.dumps({"id": "sl-rot", "mode": "rotation", "cost": 6 if n == 8 else 4,
+                                                       "credits_remaining": lab.credits, "directions": n,
+                                                       "frames": [{"dir": d, "image_b64": base64.b64encode(png_bytes(4 + i, 6)).decode()}
+                                                                  for i, d in enumerate(dirs)],
+                                                       "sheet_b64": base64.b64encode(png_bytes()).decode()}).encode())
                 if self.path.endswith("/merge") or self.path.endswith("/reskin"):
                     n = int(body.get("variants") or 2)
                     lab.credits -= 2 * n
@@ -1159,8 +1168,8 @@ def test_a_preset_is_everything_but_the_words(repo, lab, tmp_path):
     with Running(repo, data, lab.api) as app:
         listed = app.ask("/api/presets")[1]["presets"]
         assert [p["name"] for p in listed] == ["Omen", "Omen (Forge)"] and listed[0]["builtin"] and listed[0]["mode"] == "unit"
-        assert [s["name"] for s in listed[0]["states"]] == ["front_attack", "front_idle", "back_attack", "back_idle",
-                                                             "front_attack_diag", "back_attack_diag"]
+        assert [s["name"] for s in listed[0]["states"]] == ["front_attack", "back_attack", "front_attack_diag",
+                                                             "back_attack_diag", "front_idle", "back_idle"]
 
         status, body = app.ask("/api/presets", {"name": "Goblins", "mode": "sprite",
                                                 "settings": {"height": 64, "max_colours": 16, "quality": "epic",
@@ -1237,8 +1246,9 @@ def test_the_page_boots_and_lists_what_is_on_disk(repo, lab, tmp_path):
         assert report["presets"][1].startswith("Goblins"), report["presets"]
         assert report["omen_rows"] == 6 and report["omen_colours"] == "24", report
         assert report["extracted"]["prompt"] == "A huge ogre with a club — big, and mean." and \
-            report["extracted"]["rows"] == ["front_attack:front", "front_idle:front", "back_attack:back"], report["extracted"]
-        assert report["ref_draw"] == "Draw the anchor 1 CR", report
+            report["extracted"]["rows"] == ["front_attack:front", "back_attack:back", "front_attack_diag:angled",
+                                            "back_attack_diag:angled", "front_idle:front"], report["extracted"]
+        assert report["ref_draw"] == "Draw the rotation 16 CR", report   # eight facings at mythic, the Omen default
         assert report["from_sprite"]["mode"] == "preset" and report["from_sprite"]["picked"] == "unsaved", report
         assert report["over"]["draw_disabled"] and "over" in report["over"]["count"], report["over"]
         assert report["rows"] == ["Other"] and report["search_tiles"] == 1, report
@@ -1643,7 +1653,7 @@ def test_forge_draws_a_unit_as_one_character_in_four_poses(repo, lab, forge, tmp
 
         listed = {p["slug"]: p for p in app.ask("/api/presets")[1]["presets"]}
         assert [s["pose"] for s in listed["omen-forge"]["states"]] == \
-            ["front_attack", "front_idle", "back_attack", "back_idle", "front_attack_diag", "back_attack_diag"]
+            ["front_attack", "back_attack", "front_attack_diag", "back_attack_diag", "front_idle", "back_idle"]
 
         again = app.ask("/api/forge/again", {"id": grunt[1]["id"]})[1]["sprite"]
         assert again["again_of"] == grunt[1]["id"] and again["pose"] == "front_attack" and again["seed"] != grunt[1]["seed"]
@@ -1793,6 +1803,65 @@ def test_the_anchor_is_drawn_from_the_words_and_the_rest_transformed_from_it(rep
         assert app.ask("/api/variants", {"id": krieg["front_idle"]["id"]})[1]["code"] == "no_plan"
 
         omen = next(p for p in app.ask("/api/presets")[1]["presets"] if p["slug"] == "omen")
-        assert omen["flow"] == "anchor" and [s["source"] for s in omen["states"]] == \
-            ["", "front_attack", "front_attack", "back_attack", "front_attack", "back_attack"]
+        assert omen["flow"] == "rotate"
         assert app.ask("/api/unit", {**KRIEG_FLOW, "states": [{"name": "a", "source": "b", "line": "x"}]})[1]["code"] == "bad_states"
+
+
+
+# --------------------------------------------------------------------------------- 22. the rotation flow
+ROTATE_FLOW = {
+    "unit": "Soldier", "prompt": "A rank-and-file foot soldier.", "anchor_quality": "epic", "versions": 1,
+    "height": 128, "detail": 2, "outline_thickness": 1, "max_colours": 24, "style_notes": "thick outline",
+    "states": [
+        {"name": "front_attack", "direction": "front", "source": "rotate:S", "line": "lunging mid-thrust"},
+        {"name": "back_attack", "direction": "back", "source": "rotate:N", "line": ""},
+        {"name": "front_attack_diag", "direction": "angled", "source": "rotate:SW", "line": ""},
+        {"name": "back_attack_diag", "direction": "angled", "source": "rotate:NW", "line": ""},
+        {"name": "front_idle", "direction": "front", "source": "front_attack", "line": "standing at the ready"},
+        {"name": "back_idle", "direction": "back", "source": "back_attack", "line": "seen from behind, standing"},
+    ],
+}
+
+
+def test_the_first_request_is_one_rotation_and_the_idles_are_merged_from_it(repo, lab, tmp_path):
+    """His first request: front, back, back-attacking-top-left, front-attacking-bottom-left — one /rotate
+    with 8 facings, one character. The four facings asked for become those states, the other four are
+    kept by compass point, and Create variants merges the idles from the attacks."""
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        started = app.ask("/api/unit", ROTATE_FLOW)[1]
+        assert started["cost"] == 6, "one 8-facing rotation at epic"
+        job = finished(app, started)
+        assert not job["error"], job
+        assert [s["status"] for s in job["steps"]] == ["drawn"] * 4 + ["waits for Create variants"] * 2
+        sent = lab.sent("/rotate")[0]
+        assert sent["directions"] == 8 and sent["prompt"] == "A rank-and-file foot soldier. lunging mid-thrust"
+        assert (sent["height"], sent["detail"], sent["max_colours"], sent["outline_thickness"]) == (128, 2, 24, 1)
+        assert sent["style_notes"] == "thick outline" and "mirror_sides" not in sent
+        assert not lab.sent("/generate") and not lab.sent("/merge")
+
+        soldier = {s["state"]: s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Soldier"}
+        assert set(soldier) == {"front_attack", "back_attack", "front_attack_diag", "back_attack_diag",
+                                "attack_SE", "attack_E", "attack_NE", "attack_W"}, set(soldier)
+        assert soldier["front_attack"]["facing"] == "S" and soldier["front_attack_diag"]["facing"] == "SW"
+        assert soldier["back_attack_diag"]["facing"] == "NW" and soldier["front_attack"]["anchor"] is True
+        assert len({s["rotation_id"] for s in soldier.values()}) == 1
+
+        started = app.ask("/api/variants", {"id": soldier["front_attack_diag"]["id"]})[1]
+        assert started["cost"] == 4, "two merges at epic, from any frame of the rotation"
+        job = finished(app, started)
+        assert not job["error"] and [s["status"] for s in job["steps"]] == ["drawn", "drawn"], job
+        merges = lab.sent("/merge")
+        assert [m["instructions"] for m in merges] == ["Change pose: standing at the ready", "Change pose: seen from behind, standing"]
+        after = {s["state"]: s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Soldier"}
+        assert after["front_idle"]["transform_of"] == soldier["front_attack"]["id"], "the front idle from the front attack"
+        assert after["back_idle"]["transform_of"] == soldier["back_attack"]["id"], "the back idle from the back attack"
+
+        four = {**ROTATE_FLOW, "unit": "Grunt", "states": [s for s in ROTATE_FLOW["states"] if s["source"] in ("rotate:S", "rotate:N")]}
+        started = app.ask("/api/unit", four)[1]
+        assert started["cost"] == 4 and finished(app, started)["error"] == ""
+        assert lab.sent("/rotate")[-1]["directions"] == 4 and lab.sent("/rotate")[-1]["mirror_sides"] is True
+
+        omen = next(p for p in app.ask("/api/presets")[1]["presets"] if p["slug"] == "omen")
+        assert omen["flow"] == "rotate" and [s["source"] for s in omen["states"]] == \
+            ["rotate:S", "rotate:N", "rotate:SW", "rotate:NW", "front_attack", "back_attack"]

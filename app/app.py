@@ -70,24 +70,21 @@ NAME_OK = re.compile(r"[^A-Za-z0-9 _-]")
 #: before anything has synced; a saved preset with the same name replaces it.
 OMEN = {
     "slug": "omen", "name": "Omen", "builtin": True, "mode": "unit", "backend": "spritelab",
-    "flow": "anchor",                                          # one state from the words, the rest transformed from it
+    "flow": "rotate",                                          # one rotation for the attacks, the idles merged from them
     "settings": {"height": 128, "detail": 2, "max_colours": 24, "outline_thickness": 1, "isometric": False,
                  "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, "
                                 "readable at small size"},
     "anchor_quality": "mythic", "match_anchor": True,
     "states": [
-        {"name": "front_attack", "direction": "front", "source": "",
-         "line": "Facing the viewer, lunging forward mid-thrust, sword arm extended, shield swung wide."},
+        {"name": "front_attack", "direction": "front", "source": "rotate:S",
+         "line": "Lunging forward mid-thrust, sword arm extended, shield swung wide."},
+        {"name": "back_attack", "direction": "back", "source": "rotate:N", "line": ""},
+        {"name": "front_attack_diag", "direction": "angled", "source": "rotate:SW", "line": ""},
+        {"name": "back_attack_diag", "direction": "angled", "source": "rotate:NW", "line": ""},
         {"name": "front_idle", "direction": "front", "source": "front_attack",
          "line": "Standing at the ready, facing the viewer, shield up, sword lowered."},
-        {"name": "back_attack", "direction": "back", "source": "front_attack",
-         "line": "Seen from directly behind, back view, lunging away from the viewer mid-thrust, sword arm extended."},
         {"name": "back_idle", "direction": "back", "source": "back_attack",
-         "line": "Seen from directly behind, back view, standing at the ready, shield and cloak visible from the rear, sword lowered."},
-        {"name": "front_attack_diag", "direction": "angled", "source": "front_attack",
-         "line": "Three-quarter view turned toward the viewer's right, lunging that way mid-thrust, sword arm extended."},
-        {"name": "back_attack_diag", "direction": "angled", "source": "back_attack",
-         "line": "Seen from behind and turned away to the viewer's right, three-quarter back view, lunging that way mid-thrust."},
+         "line": "Seen from directly behind, standing at the ready, shield and sword lowered."},
     ],
 }
 ID_OK = re.compile(r"[A-Za-z0-9._-]{1,80}")
@@ -319,7 +316,8 @@ def preset_path(slug: str) -> str:
 
 
 OMEN_FORGE = {**OMEN, "slug": "omen-forge", "name": "Omen (Forge)", "backend": "forge", "match_anchor": False,
-              "flow": "poses", "states": [{**s, "pose": s["name"], "source": ""} for s in OMEN["states"]]}
+              "flow": "poses", "states": [{**s, "pose": s["name"], "source": "",
+                                           "line": s["line"] or f"{s['name'].replace('_', ' ')}."} for s in OMEN["states"]]}
 
 
 def presets() -> list:
@@ -1184,7 +1182,8 @@ def plan_from(request) -> dict:
             continue
         states.append({"name": name, "line": tidy(raw.get("line"), 600),
                        "direction": one_of(raw.get("direction"), DIRECTIONS, "front"),
-                       "source": clean_name((raw or {}).get("source")).replace(" ", "_"),
+                       "source": (str((raw or {}).get("source") or "").strip() if str((raw or {}).get("source") or "").startswith("rotate:")
+                                  else clean_name((raw or {}).get("source")).replace(" ", "_")),
                        "instruction": tidy((raw or {}).get("instruction"), 400)})
     if not states:
         raise Refused(400, "bad_states", "A unit needs at least one state.")
@@ -1202,6 +1201,12 @@ def plan_from(request) -> dict:
         s["pose"] = one_of(raw.get("pose"), FORGE_POSES, "") or (frame_pose_for(s["name"]) or "front_idle")
     names = {s["name"] for s in states}
     for s in states:
+        if s["source"].startswith("rotate:"):
+            facing = s["source"][7:].upper()
+            if facing not in ROTATE_DIRS:
+                raise Refused(400, "bad_states", f"{s['name']}: {facing!r} is not a facing; one of {', '.join(ROTATE_DIRS)}.")
+            s["source"] = f"rotate:{facing}"
+            continue
         if s["source"] and s["source"] not in names:
             raise Refused(400, "bad_states", f"{s['name']} says it comes from {s['source']!r}, which is not a state here.")
         if s["source"] == s["name"]:
@@ -1227,12 +1232,26 @@ def frame_pose_for(state: str) -> str:
     return f"{facing}_{action}"
 
 
+ROTATE_DIRS = ("S", "SE", "E", "NE", "N", "NW", "W", "SW")
+ROTATE_COST = {4: {"epic": 4, "mythic": 12}, 8: {"epic": 6, "mythic": 16}}
+
+
 def derived_states(plan: dict) -> list:
-    return [s for s in plan["states"] if s.get("source")]
+    return [s for s in plan["states"] if s.get("source") and not s["source"].startswith("rotate:")]
+
+
+def rotate_states(plan: dict) -> list:
+    return [s for s in plan["states"] if (s.get("source") or "").startswith("rotate:")]
 
 
 def text_states(plan: dict) -> list:
     return [s for s in plan["states"] if not s.get("source")]
+
+
+def rotate_directions(plan: dict) -> int:
+    """8 when any facing asked for is a diagonal, else 4 (front, right, back, left)."""
+    facings = {s["source"][7:] for s in rotate_states(plan)}
+    return 8 if any(len(f) == 2 for f in facings) else 4
 
 
 def variant_cost(quality: str, count: int) -> int:
@@ -1243,6 +1262,8 @@ def plan_cost(plan: dict) -> int:
     if plan.get("backend") == "forge":
         return 0
     per_anchor = MODES["sprite"][1][plan["anchor_quality"]]
+    if rotate_states(plan):                                    # one rotation, as many versions as asked
+        return ROTATE_COST[rotate_directions(plan)][plan["anchor_quality"]] * plan.get("versions", 1) + len(text_states(plan))
     if derived_states(plan):                                   # the anchor flow: versions of the first state now
         return per_anchor * plan.get("versions", 1) + max(0, len(text_states(plan)) - 1)
     if plan["anchor_id"]:
@@ -1369,6 +1390,8 @@ def run_unit(job_id: str, plan: dict) -> None:
     the first refusal is what keeps a bad key or an empty balance from spending three more calls."""
     if plan.get("backend") == "forge":
         return run_unit_forge(job_id, plan)
+    if rotate_states(plan):
+        return run_unit_rotate(job_id, plan)
     if derived_states(plan):
         return run_unit_anchor(job_id, plan)
     reference = plan["anchor_id"]
@@ -1471,6 +1494,78 @@ def run_unit_anchor(job_id: str, plan: dict) -> None:
         JOBS[job_id].update(done=True)
 
 
+def run_unit_rotate(job_id: str, plan: dict) -> None:
+    """The first request as he described it: one /rotate with the attack, one character drawn once and
+    returned in every facing. The facings the states ask for become those states; the other facings are
+    kept as extra states named by compass point, so nothing paid for is thrown away. The idles wait for
+    Create variants, which merges them from the attacks."""
+    wanted = rotate_states(plan)
+    index_of = {s["name"]: i for i, s in enumerate(plan["states"])}
+    by_facing = {s["source"][7:]: s for s in wanted}
+    line = next((s["line"] for s in wanted if s["line"]), "") or next((s["line"] for s in plan["states"] if s["line"]), "")
+    directions = rotate_directions(plan)
+    quality = plan["anchor_quality"]
+    for version in range(plan.get("versions", 1)):
+        with JOBS_LOCK:
+            for s in wanted:
+                JOBS[job_id]["steps"][index_of[s["name"]]]["status"] = f"rotating · version {version + 1}" if plan.get("versions", 1) > 1 else "rotating"
+        shared = plan["shared"]
+        body = {"prompt": f"{plan['prompt']} {line}".strip(), "quality": quality, "directions": directions,
+                "height": whole(shared.get("height"), 16, 512, 128), "detail": whole(shared.get("detail"), 1, 3, 1),
+                **tuning(shared)}
+        if directions == 4:
+            body["mirror_sides"] = True
+        if tidy(shared.get("style_notes"), 400):
+            body["style_notes"] = tidy(shared.get("style_notes"), 400)
+        if len(body["prompt"]) > MAX_PROMPT:
+            message = too_long(body["prompt"], "The description with the attack line")
+            with JOBS_LOCK:
+                JOBS[job_id].update(done=True, error=message, code="prompt_too_long")
+            return
+        try:
+            answer, headers = call("/rotate", body)
+        except Refused as e:
+            with JOBS_LOCK:
+                for s in wanted:
+                    JOBS[job_id]["steps"][index_of[s["name"]]].update(status="failed", error=e.message, code=e.code)
+                JOBS[job_id].update(done=True, error=e.message, code=e.code)
+            return
+        answer = answer if isinstance(answer, dict) else {}
+        frames = answer.get("frames") or []
+        if not frames:
+            with JOBS_LOCK:
+                JOBS[job_id].update(done=True, error="SpriteLab returned a rotation with no frames.", code="bad_response")
+            return
+        rotation_id = answer.get("id", "")
+        made = {}
+        for frame in frames:
+            facing = str(frame.get("dir") or "").upper()
+            state = by_facing.get(facing)
+            name = state["name"] if state else f"attack_{facing}"
+            record = save(record_for("rotation", {**body, "facing": facing}, png_of(frame.get("image_b64")), {
+                "spritelab_id": rotation_id, "rotation_id": rotation_id, "facing": facing, "cost": answer.get("cost") if facing == "S" else 0,
+                "unit": plan["unit"], "state": name, "unit_prompt": plan["prompt"], "state_line": line if facing == "S" else "",
+                "state_direction": (state or {}).get("direction", ""), "version": version + 1,
+                "variants_plan": {"states": plan["states"], "shared": plan["shared"], "quality": quality, "prompt": plan["prompt"]},
+                **({"anchor": True} if facing == "S" and version == 0 and not anchor() else {})}))
+            made[facing] = record
+        with JOBS_LOCK:
+            for s in wanted:
+                facing = s["source"][7:]
+                if facing in made:
+                    JOBS[job_id]["steps"][index_of[s["name"]]].update(
+                        status=f"drawn ×{version + 1}" if plan.get("versions", 1) > 1 else "drawn", id=made[facing]["id"])
+                else:
+                    JOBS[job_id]["steps"][index_of[s["name"]]].update(status="failed", error=f"the rotation had no {facing} facing")
+            JOBS[job_id]["credits_remaining"] = answer.get("credits_remaining")
+    with JOBS_LOCK:
+        for s in text_states(plan):
+            JOBS[job_id]["steps"][index_of[s["name"]]].update(status="waits for Create variants (from the words)")
+        for s in derived_states(plan):
+            JOBS[job_id]["steps"][index_of[s["name"]]].update(status="waits for Create variants")
+        JOBS[job_id].update(done=True)
+
+
 def variant_order(states: list, have: set) -> list:
     """Derived states in an order where every source exists first — the anchor, or one made earlier."""
     pending = [s for s in states if s.get("source")]
@@ -1492,8 +1587,14 @@ def run_variants(job_id: str, anchor_record: dict, plan: dict, per_state: int) -
     that one; all of it stays one character because all of it starts from the one that was approved."""
     quality = plan.get("quality") or "epic"
     made_by_state = {anchor_record.get("state"): anchor_record}
+    if anchor_record.get("rotation_id"):                       # the whole rotation is the starting set
+        for sibling in catalogue():
+            if sibling.get("rotation_id") == anchor_record["rotation_id"] and sibling.get("version") == anchor_record.get("version"):
+                record = load(sibling["id"])
+                if record:
+                    made_by_state[record.get("state")] = record
     index_of = {s["name"]: i for i, s in enumerate(JOBS[job_id]["steps"])}
-    for state in variant_order(plan["states"], {anchor_record.get("state")}):
+    for state in variant_order(plan["states"], set(made_by_state)):
         source_record = made_by_state.get(state["source"])
         i = index_of[state["name"]]
         if source_record is None:
@@ -1753,14 +1854,14 @@ def create_variants(request):
     if anchor_record is None or not pixels(anchor_record):
         return 404, {"error": "no such sprite", "code": "not_found"}
     plan = anchor_record.get("variants_plan")
-    if not plan or not any(s.get("source") for s in plan.get("states", [])):
+    if not plan or not any(s.get("source") and not s["source"].startswith("rotate:") for s in plan.get("states", [])):
         return 400, {"error": "this sprite has no variants planned \u2014 draw it as the anchor of a unit first",
                      "code": "no_plan"}
     quality = one_of(request.json.get("quality"), ("epic", "mythic"), "") or \
         (anchor_record.get("settings") or {}).get("quality") or plan.get("quality") or "epic"
     plan = {**plan, "quality": quality}
     per_state = whole(request.json.get("variants"), 1, 3, 1)
-    derived = [s for s in plan["states"] if s.get("source")]
+    derived = [s for s in plan["states"] if s.get("source") and not s["source"].startswith("rotate:")]
     job_id = new_id("j")
     with JOBS_LOCK:
         JOBS.clear()
@@ -2462,10 +2563,12 @@ def save_preset(request):
         kept["states"] = [{"name": clean_name(s.get("name")).replace(" ", "_"), "line": tidy(s.get("line"), 600),
                            "direction": one_of(s.get("direction"), DIRECTIONS, "front"),
                            "pose": one_of(s.get("pose"), FORGE_POSES, "") or frame_pose_for(clean_name(s.get("name"))),
-                           "source": clean_name((s or {}).get("source")).replace(" ", "_"),
+                           "source": (str((s or {}).get("source") or "").strip() if str((s or {}).get("source") or "").startswith("rotate:")
+                                      else clean_name((s or {}).get("source")).replace(" ", "_")),
                            "instruction": tidy((s or {}).get("instruction"), 400)}
                           for s in (request.json.get("states") or [])[:MAX_STATES] if clean_name(s.get("name"))]
-        kept["flow"] = "anchor" if any(s["source"] for s in kept["states"]) else "matched"
+        kept["flow"] = ("rotate" if any(s["source"].startswith("rotate:") for s in kept["states"])
+                        else "anchor" if any(s["source"] for s in kept["states"]) else "matched")
         kept["versions"] = whole(request.json.get("versions"), 1, 4, 1)
         if not kept["states"]:
             return 400, {"error": "a unit preset needs at least one state", "code": "bad_states"}

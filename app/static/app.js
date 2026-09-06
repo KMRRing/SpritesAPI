@@ -143,8 +143,13 @@ function paintSources() {
     const sel = row.querySelector(".ssource");
     const me = row.querySelector(".sname").value.trim();
     const want = row.dataset.source || "";
-    sel.innerHTML = `<option value="">from the words</option>` + names.filter((n) => n && n !== me)
-      .map((n) => `<option value="${esc(n)}"${n === want ? " selected" : ""}>from ${esc(n)}</option>`).join("");
+    const facings = ["S", "N", "SW", "NW", "SE", "NE", "E", "W"];
+    const facingLabel = { S: "front", N: "back", SW: "front, toward the left", NW: "back, toward the left",
+                          SE: "front, toward the right", NE: "back, toward the right", E: "right side", W: "left side" };
+    sel.innerHTML = `<option value="">from the words</option>`
+      + facings.map((f) => `<option value="rotate:${f}"${`rotate:${f}` === want ? " selected" : ""}>rotation · ${f} (${facingLabel[f]})</option>`).join("")
+      + names.filter((n) => n && n !== me)
+        .map((n) => `<option value="${esc(n)}"${n === want ? " selected" : ""}>merge from ${esc(n)}</option>`).join("");
     if (![...sel.options].some((o) => o.value === want)) { sel.value = ""; row.dataset.source = ""; }
     sel.hidden = state.backend !== "spritelab";
   });
@@ -320,17 +325,21 @@ function runExtract() {
   if (got.unit) $("#unitname").value = got.unit;
   const rows = stateRows();
   const sources = Object.fromEntries(rows.map((r) => [r.name, r.source]));
-  const anchorRow = rows.find((r) => !r.source && rows.some((o) => o.source === r.name));
-  const anchorName = anchorRow ? anchorRow.name : "";
+  const isRotation = (r) => (r.source || "").startsWith("rotate:");
+  const anchorRow = rows.find((r) => !isRotation(r) && !r.source && rows.some((o) => o.source === r.name));
+  const anchorName = anchorRow ? anchorRow.name : (rows.find((r) => r.source === "rotate:S") || {}).name || "";
   const usesAnchor = rows.some((r) => r.source);
   if (got.states.length) {
     const pasted = got.states.map((st) => ({
       ...st, direction: known[st.name] || facingFrom(st.name),
       source: st.name in sources ? sources[st.name] : (usesAnchor && st.name !== anchorName ? anchorName : ""),
     }));
-    // the anchor everything else comes from stays even when the paste has no line for it
-    if (anchorRow && !pasted.some((st) => st.name === anchorName)) pasted.unshift({ ...anchorRow });
-    setStateRows(pasted);
+    // the rows everything else comes from stay even when the paste has no line for them: the anchor, and
+    // every facing of the rotation (the paste's line for the S facing is the rotation's prompt)
+    const kept = rows.filter((r) => (isRotation(r) || r === anchorRow) && !pasted.some((st) => st.name === r.name));
+    const order = rows.map((r) => r.name);                     // the preset's order for the rows it already knew
+    const rank = (st) => (isRotation(st) || st === anchorRow ? 0 : 1) * 1000 + (order.indexOf(st.name) < 0 ? 999 : order.indexOf(st.name));
+    setStateRows([...kept, ...pasted].sort((a, b) => rank(a) - rank(b)));
   }
   $("#extractsays").textContent = `${got.prompt ? "Description" : "No description"}, ${got.states.length} state${got.states.length === 1 ? "" : "s"}`
     + `${got.unit ? `, unit “${got.unit}”` : ""}. Check the facings, name the unit, draw.`;
@@ -358,7 +367,7 @@ function promptBudget(drawn) {
   if (drawn !== "unit") return { total: base.length, over: Math.max(0, base.length - state.maxPrompt), which: "" };
   let worst = { name: "", total: base.length };
   const rows = stateRows();
-  for (const r of rows.filter((x) => !x.source)) {            // derived states are merge instructions, not prompts
+  for (const r of rows.filter((x) => !x.source || x.source.startsWith("rotate:"))) {   // merge instructions are not prompts
     const total = `${base} ${r.line.trim()}`.trim().replace(/\s+/g, " ").length;
     if (total > worst.total) worst = { name: r.name, total };
   }
@@ -426,10 +435,22 @@ function paintComposer() {
     paintSources();
     const all = stateRows();
     const rows = all.length;
-    const derived = all.filter((r) => r.source).length;
+    const rotated = all.filter((r) => (r.source || "").startsWith("rotate:"));
+    const derived = all.filter((r) => r.source && !r.source.startsWith("rotate:")).length;
     const matched = refId() || $("#anchorpick").value;
     const q = $("#anchorquality").value;
     const anchorCost = matched ? 1 : ({ mythic: 6, epic: 1 })[q];
+    if (rotated.length) {
+      const eight = rotated.some((r) => r.source.length === 9);          // "rotate:SW" — a diagonal
+      const rotateCost = (eight ? { epic: 6, mythic: 16 } : { epic: 4, mythic: 12 })[q];
+      const versions = +$("#versions").value || 1;
+      const worded = all.filter((r) => !r.source).length;
+      DRAW_LABEL.textContent = versions > 1 ? `Draw ${versions} rotations` : "Draw the rotation";
+      COST.textContent = `${rotateCost * versions + worded} CR`;
+      $("#anchorhint").textContent = `one /rotate, ${eight ? 8 : 4} facings of the attack — then Create variants: ${derived} × ${q === "epic" ? 2 : 6} CR`;
+      $("#facingnote").textContent = "";
+      return;
+    }
     if (derived) {
       const versions = +$("#versions").value || 1;
       const drawnNow = rows - derived;
@@ -644,6 +665,7 @@ const FACTS = [
   ["Forge", (s) => (s.backend === "forge" ? `${s.pose || ""} · seed ${s.seed}${s.sheet_id ? " · drawn on a sheet" : ""}${s.touched_edge ? " · touched its cell's edge" : ""}` : "")],
   ["Transform", (s) => (s.transform ? `${s.transform}: “${(s.instruction || "").slice(0, 60)}”${s.frames ? ` · ${s.frames} frames` : ""}` : "")],
   ["Version", (s) => (s.version ? `${s.version} of the anchor` : "")],
+  ["Rotation", (s) => (s.rotation_id ? `facing ${s.facing}` : "")],
   ["Synced", (s) => (s.travels ? "" : "this device only")],
 ];
 
@@ -667,7 +689,7 @@ function openSheet(id) {
   $("#cropone").hidden = !!sprite.cropped;
   $("#transform").hidden = true;
   $("#transformbtn").hidden = !sprite.width;
-  const planned = (sprite.variants_plan || {}).states ? sprite.variants_plan.states.filter((x) => x.source).length : 0;
+  const planned = (sprite.variants_plan || {}).states ? sprite.variants_plan.states.filter((x) => x.source && !x.source.startsWith("rotate:")).length : 0;
   $("#variantsbtn").hidden = !planned;
   if (planned) {
     const q = (sprite.settings || {}).quality || sprite.variants_plan.quality || "epic";

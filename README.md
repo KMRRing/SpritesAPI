@@ -33,7 +33,15 @@ red when over, and Draw waits until it fits. The app refuses before anything is 
 after an anchor has been paid for. With state lines of 110–130 characters, a description has about 370 to
 work with.
 
-**The anchor flow** is what Omen does now. Each state in a unit either comes *from the words* or *from
+**The rotation flow** is what Omen does now. The first request is one `/rotate` with the attack: one
+character, drawn once, returned in eight facings (6 CR epic, 16 mythic; four facings — front, right, back,
+left — for 4 / 12). A state whose source is `rotation · S` becomes that facing: front attack from S, back
+attack from N, the two three-quarter attacks from SW and NW (toward the viewer's left; the game mirrors),
+and the other four facings are kept as `attack_E`, `attack_SE`, and so on, so nothing paid for is thrown
+away. Then **Create variants** merges the idles from the attacks — front idle from front attack, back idle
+from back attack — at the unit's quality. `versions` draws that many rotations to choose from.
+
+**The anchor flow** is the same idea without the rotation. Each state in a unit either comes *from the words* or *from
 another state*: the attack is drawn from the words (as many versions as you ask for, to choose from) and
 nothing else is spent; then **Create variants** on the version you like turns it into every other state
 through `/merge` with `apply_as: custom` and the instruction "Change pose: <that state's line>" — the
