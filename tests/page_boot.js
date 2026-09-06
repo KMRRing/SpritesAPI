@@ -45,10 +45,6 @@ process.on("unhandledRejection", (e) => { console.log(JSON.stringify({ errors: [
       if (mode === "preset") walk.preset_says = text("#presetsays");
       if (mode === "unit") walk.unit_states = window.document.querySelectorAll(".staterow").length;
     }
-    click(".ribbon[data-ribbon='forge']"); await settle();
-    walk.forge = { modes: [...window.document.querySelectorAll(".mode")].filter((b) => !b.hidden).map((b) => b.dataset.mode),
-                   draw: text("#draw"), pose_visible: !$("#pose").closest("[data-for]").hidden };
-    click(".ribbon[data-ribbon='spritelab']"); await settle();
     click(".ribbon[data-ribbon='view']"); await settle();
     walk.view_visible = !$("#view").hidden && $("#create").hidden;
     const tile = $(".tile");

@@ -73,28 +73,9 @@ The API charges purchased top-up credits only, never a subscription's monthly al
 generations — so the worst a mistake here costs is time. A unit run stops at the first refusal rather than
 spending the rest.
 
-## Forge
-
-The **Forge** ribbon is SpritesAPI's own model: Stable Diffusion with a ControlNet for the pose and an
-IP-Adapter for the character, running as its own service on a machine with a GPU — the `forge/` folder,
-with its own README. It exists for the thing SpriteLab cannot do: one character in several stances. A Forge
-unit draws its states *together*: up to four on one canvas, each in its own pose (the six the game reads, as
-skeletons the model is made to follow), so the model invents the character once and the views agree — the
-back does not contradict the front, the attack matches the idle. A larger unit is split by facing: the front-facing states on one sheet, the back-facing on another drawn
-against the front sheet's first state. **Omen (Forge)** has six states — idle, attack and a three-quarter
-attack, front and back; the game mirrors the three-quarter ones for the left, once its loader knows the
-two names. **Reroll the sheet** redraws a sheet's states together again.
-Drawing is free and seeded, so **Reroll** on any Forge sprite tries the same words, pose and character
-again with a new seed. **Training set** under View writes your sprites with their captions as the zip
-Forge's trainer eats, so the model can learn your game's style from your approved sprites.
-
-Everything in Forge except the model call runs and is tested without a GPU, against a fake that paints a
-figure over the skeleton; the app's suite starts the real Forge server with that fake. Keys → Forge is where
-the service's address goes, with a Test that asks it what it has loaded.
-
 ## The page
 
-Three ribbons. **SpriteLab** has five tabs — sprite, micro, pack, unit, and **preset**: a preset is everything a
+Two ribbons. **SpriteLab** has five tabs — sprite, micro, pack, unit, and **preset**: a preset is everything a
 tab holds except the words, saved under a name from any of the other four with **Save to presets** (a saved
 preset never replaces a built-in: one saved as "Omen" lists as "Omen (saved)" beside it), and it
 travels, so it is on every device. **Omen** is built in: the unit shape the game asked for, four states,
@@ -116,7 +97,7 @@ name the form already has keeps its facing.
 
 **View** is one row per unit and, inside it, one row per *version* — every run of a unit is a version,
 labelled 1, 2, 3 in the order they were made, the variants belonging to the version they came from, each
-with its own zip and → game when there is more than one — states in the game's order, with a search box and
+with its own zip, → game and delete — states in the game's order, with a search box and
 a unit list down the left;
 sprites without a unit sit under *Other*. Tap a sprite for the sheet; **Edit** opens the pixel editor.
 

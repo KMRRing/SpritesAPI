@@ -592,12 +592,13 @@ def png_bytes(w: int = 4, h: int = 4) -> bytes:
 
 
 def _png_strip(rows: list) -> bytes:
-    """Encode RGBA rows with the app's own encoder (imported lazily from app/)."""
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("pngio_app", os.path.join(HERE, "forge", "pngio.py"))
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod.png_encode(len(rows[0]) // 4, len(rows), rows)
+    """Encode RGBA rows as a PNG, the plain way: one filter byte per row, zlib, four chunks."""
+    width, height = len(rows[0]) // 4, len(rows)
+    raw = b"".join(b"\x00" + bytes(r) for r in rows)
+    def chunk(kind, body):
+        return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body) & 0xFFFFFFFF)
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
 
 
 class Lab:
@@ -1167,7 +1168,7 @@ def test_a_preset_is_everything_but_the_words(repo, lab, tmp_path):
     data = tmp_path / "data"
     with Running(repo, data, lab.api) as app:
         listed = app.ask("/api/presets")[1]["presets"]
-        assert [p["name"] for p in listed] == ["Omen", "Omen (Forge)"] and listed[0]["builtin"] and listed[0]["mode"] == "unit"
+        assert [p["name"] for p in listed] == ["Omen"] and listed[0]["builtin"] and listed[0]["mode"] == "unit"
         assert [s["name"] for s in listed[0]["states"]] == ["attack_S", "attack_SW", "attack_W", "attack_NW", "attack_N",
                                                              "attack_NE", "attack_E", "attack_SE", "front_idle", "back_idle"], \
             "ten: eight facings by compass, two idles"
@@ -1177,7 +1178,7 @@ def test_a_preset_is_everything_but_the_words(repo, lab, tmp_path):
                                                              "direction": "front", "bogus": 1}})
         assert status == 200 and body["preset"]["slug"] == "goblins", body
         assert body["preset"]["settings"] == {"height": 64, "max_colours": 16, "quality": "epic", "direction": "front"}
-        assert [p["name"] for p in body["presets"]] == ["Omen", "Omen (Forge)", "Goblins"], "built-ins first, then saved"
+        assert [p["name"] for p in body["presets"]] == ["Omen", "Goblins"], "built-ins first, then saved"
         assert (data / "presets" / "goblins.json").exists(), "one file per preset"
 
         assert app.ask("/api/presets", {"name": "Empty unit", "mode": "unit", "states": []})[0] == 400
@@ -1189,7 +1190,7 @@ def test_a_preset_is_everything_but_the_words(repo, lab, tmp_path):
         sent = lab.sent("/generate")[-1]
         assert (sent["height"], sent["max_colours"], sent["direction"]) == (64, 16, "front")
 
-        assert [p["name"] for p in app.ask("/api/presets/delete", {"slug": "goblins"})[1]["presets"]] == ["Omen", "Omen (Forge)"]
+        assert [p["name"] for p in app.ask("/api/presets/delete", {"slug": "goblins"})[1]["presets"]] == ["Omen"]
         kept = json.loads((data / "presets" / "goblins.json").read_text())
         assert kept["deleted"] is True, "a tombstone, so the next pull does not bring it back"
 
@@ -1240,8 +1241,7 @@ def test_the_page_boots_and_lists_what_is_on_disk(repo, lab, tmp_path):
         assert report["errors"] == [], report
         assert report["tiles"] == 2 and report["empty_shown"] is False, report
         assert report["draw_label"] == "Draw it 1 CR" and report["unit_draw"] == "Draw the unit 9 CR", report
-        assert report["tabs"] == ["sprite", "micro", "pack", "unit", "preset"] and report["ribbons"] == ["spritelab", "forge", "view"]
-        assert report["forge"] == {"modes": ["sprite", "unit", "preset"], "draw": "Draw it free · local", "pose_visible": True}, report["forge"]
+        assert report["tabs"] == ["sprite", "micro", "pack", "unit", "preset"] and report["ribbons"] == ["spritelab", "view"]
         assert "a unit of 10 states" in report["preset_says"], report["preset_says"]
         assert report["sheet_open"] and report["sheet_closed"], report
         assert report["presets"][1].startswith("Goblins"), report["presets"]
@@ -1588,140 +1588,6 @@ def test_every_editor_operation_holds_on_a_tiny_document():
     assert run.returncode == 0 and "pixels: ok" in run.stdout, run.stdout + run.stderr
 
 
-# --------------------------------------------------------------------------------- 19. Forge, the local service
-@pytest.fixture()
-def forge(tmp_path):
-    """The real Forge server with the fake model — the same code the GPU box runs, minus the model."""
-    port = free_port()
-    proc = subprocess.Popen([PY, os.path.join(HERE, "forge", "server.py"), "--port", str(port), "--model", "fake"],
-                            env={**os.environ, "FORGE_OUT": str(tmp_path / "forge-out"),
-                                 "FORGE_ADDRESS": str(tmp_path / "forge-address.txt"), "FORGE_LOG": str(tmp_path / "forge.log")},
-                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-    base = f"http://127.0.0.1:{port}/api/v1"
-    for _ in range(120):
-        try:
-            with urllib.request.urlopen(f"{base}/health", timeout=1) as r:
-                if json.load(r).get("status") == "ready":
-                    break
-        except Exception:                                      # noqa: BLE001
-            pass
-        time.sleep(0.25)
-    else:
-        proc.terminate()
-        raise AssertionError("Forge never became ready")
-    yield base
-    proc.terminate()
-
-
-def test_forge_draws_a_unit_as_one_character_in_four_poses(repo, lab, forge, tmp_path):
-    """The reason Forge exists: the first state from the words, every later state carrying that sprite as
-    the character, each in its own pose. Free, seeded, and rerollable."""
-    with Running(repo, tmp_path / "data", lab.api, {"FORGE_API": forge}) as app:
-        health = app.ask("/api/forge/health")[1]
-        assert health["ok"] and health["family"] == "fake" and len(health["poses"]) == 8
-
-        status, body = app.ask("/api/forge/generate", {"prompt": "a goblin", "pose": "back_attack", "height": 32,
-                                                       "max_colours": 8, "seed": 11})
-        assert status == 200, body
-        one = body["sprites"][0]
-        assert (one["backend"], one["pose"], one["seed"], one["height"]) == ("forge", "back_attack", 11, 32)
-        assert one["forge_id"].startswith("f") and one["spritelab_id"] == "" and one["cost"] == 0
-
-        plan = {**SOLDIER, "unit": "Grunt", "backend": "forge",
-                "states": [{"name": "front_idle", "direction": "front", "line": "standing"},
-                           {"name": "front_attack", "direction": "front", "line": "swinging"},
-                           {"name": "back_idle", "direction": "back", "line": "seen from behind"}]}
-        started = app.ask("/api/unit", plan)[1]
-        assert started["cost"] == 0
-        job = finished(app, started)
-        assert not job["error"] and [s["status"] for s in job["steps"]] == ["drawn"] * 3, job
-        grunt = sorted([s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Grunt"], key=lambda s: s["id"])
-        assert [s["pose"] for s in grunt] == ["front_idle", "front_attack", "back_idle"]
-        assert grunt[0]["anchor"] is True and all(not s.get("anchor") for s in grunt[1:])
-        assert len({s["sheet_id"] for s in grunt}) == 1 and grunt[0]["sheet_id"].startswith("s"), \
-            "three states drawn together on one sheet — one character by construction"
-        assert len({s["seed"] for s in grunt}) == 1, "one seed for the whole sheet"
-        assert all(s["settings"].get("reference_image_b64") is None for s in grunt), "the pixels are not kept twice"
-
-        redone = app.ask("/api/forge/sheet-again", {"id": grunt[1]["id"]})[1]["sprites"]
-        assert [s["state"] for s in redone] == ["front_idle", "front_attack", "back_idle"]
-        assert len({s["sheet_id"] for s in redone}) == 1 and redone[0]["sheet_id"] != grunt[0]["sheet_id"]
-        assert redone[0]["again_of"] == grunt[0]["sheet_id"] and redone[0]["seed"] != grunt[0]["seed"]
-
-        # more than four states: a second sheet, drawn against the first sheet's first state
-        six = {**plan, "unit": "Brute", "states": plan["states"] + [
-            {"name": "back_attack", "direction": "back", "line": "swinging away"},
-            {"name": "front_death", "direction": "front", "line": "fallen"},
-            {"name": "back_death", "direction": "back", "line": "fallen, from behind"}]}
-        job = finished(app, app.ask("/api/unit", six)[1])
-        assert [s["status"] for s in job["steps"]] == ["drawn"] * 6, job
-        brute = {s["state"]: s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Brute"}
-        front = {brute[k]["sheet_id"] for k in ("front_idle", "front_attack", "front_death")}
-        back = {brute[k]["sheet_id"] for k in ("back_idle", "back_attack", "back_death")}
-        assert len(front) == 1 and len(back) == 1 and front != back, "the front family on one sheet, the back on another"
-        assert all(brute[k]["reference_id"] == brute["front_idle"]["id"] for k in ("back_idle", "back_attack", "back_death")), \
-            "the back sheet keeps the front sheet's character"
-
-        listed = {p["slug"]: p for p in app.ask("/api/presets")[1]["presets"]}
-        assert [s["pose"] for s in listed["omen-forge"]["states"]] == \
-            ["front_attack", "front_attack_diag", "back_attack_diag", "back_attack", "front_idle", "back_idle"]
-
-        again = app.ask("/api/forge/again", {"id": grunt[1]["id"]})[1]["sprite"]
-        assert again["again_of"] == grunt[1]["id"] and again["pose"] == "front_attack" and again["seed"] != grunt[1]["seed"]
-        fixed = app.ask("/api/forge/again", {"id": grunt[1]["id"], "seed": 4242})[1]["sprite"]
-        assert fixed["seed"] == 4242
-
-        assert app.ask("/api/forge/again", {"id": one["id"], "seed": "x"})[0] == 200
-        with zipfile.ZipFile(io.BytesIO(app.ask("/api/unit.zip?unit=Grunt")[1])) as z:
-            assert "Grunt/front_idle.png" in z.namelist(), "Forge sprites export like any other"
-
-        listed = app.ask("/api/presets")[1]["presets"]
-        omen_forge = next(p for p in listed if p["slug"] == "omen-forge")
-        assert omen_forge["backend"] == "forge" and len(omen_forge["states"]) == 6
-
-        done = app.ask("/api/forge/trainingset", {"units": ["Grunt"], "open": False})[1]
-        assert done["sprites"] == 8 and done["zip"].endswith(".zip")
-        with zipfile.ZipFile(done["zip"]) as z:
-            names = sorted(z.namelist())
-            assert "Grunt/front_idle.png" in names and "Grunt/front_idle.txt" in names
-            assert z.read("Grunt/front_idle.txt").decode().endswith("standing")
-
-
-def test_forge_being_down_is_said_plainly(repo, lab, tmp_path):
-    with Running(repo, tmp_path / "data", lab.api, {"FORGE_API": f"http://127.0.0.1:{free_port()}/api/v1"}) as app:
-        status, body = app.ask("/api/forge/generate", {"prompt": "a goblin"})
-        assert status == 503 and body["code"] == "forge_unreachable" and "Start-Forge" in body["error"], body
-        assert app.ask("/api/forge/health")[0] == 503
-
-
-def test_a_forge_that_moved_ports_on_this_machine_is_found(repo, lab, tmp_path):
-    """Windows refused 5040 on his machine (a reserved range); Forge took another of its ports, and the app
-    is told about the old one. It finds the new one on the first failure and keeps it."""
-    port = 9540                                                # one of the ports Forge itself tries
-    proc = subprocess.Popen([PY, os.path.join(HERE, "forge", "server.py"), "--port", str(port), "--model", "fake"],
-                            env={**os.environ, "FORGE_OUT": str(tmp_path / "forge-out"),
-                                 "FORGE_ADDRESS": str(tmp_path / "forge-address.txt"), "FORGE_LOG": str(tmp_path / "forge.log")},
-                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-    try:
-        for _ in range(120):
-            try:
-                with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/v1/health", timeout=1) as r:
-                    if json.load(r).get("status") == "ready":
-                        break
-            except Exception:                                  # noqa: BLE001
-                pass
-            time.sleep(0.25)
-        dead = f"http://127.0.0.1:{free_port()}/api/v1"
-        with Running(repo, tmp_path / "data", lab.api) as app:
-            app.ask("/api/settings", {"forge_url": dead})
-            health = app.ask("/api/forge/health")[1]
-            assert health["ok"] and health["url"].endswith(f":{port}/api/v1"), health
-            assert app.ask("/api/sprites")[1]["settings"]["forge_url"].endswith(f":{port}/api/v1"), "and kept"
-            assert app.ask("/api/forge/generate", {"prompt": "a goblin", "height": 24})[0] == 200
-    finally:
-        proc.terminate()
-
-
 # --------------------------------------------------------------------------------- 20. transforms of an anchor
 def test_an_instruction_against_an_anchor_goes_through_the_route_chosen(repo, lab, tmp_path):
     """Three SpriteLab routes take an image and words; which one is 'smart transform' is what these find
@@ -1928,7 +1794,23 @@ def test_each_run_of_a_unit_is_its_own_version_and_saved_presets_sit_beside_buil
 
         app.ask("/api/presets", {"name": "Omen", "mode": "unit", "states": [{"name": "front_idle", "line": "x"}]})
         names = [p["name"] for p in app.ask("/api/presets")[1]["presets"]]
-        assert names[:2] == ["Omen", "Omen (Forge)"] and "Omen (saved)" in names, names
+        assert names[0] == "Omen" and "Omen (saved)" in names, names
         assert next(p for p in app.ask("/api/presets")[1]["presets"] if p["name"] == "Omen")["flow"] == "rotate", "the built-in stays"
         app.ask("/api/presets/delete", {"slug": "omen-saved"})
         assert "Omen (saved)" not in [p["name"] for p in app.ask("/api/presets")[1]["presets"]]
+
+
+
+def test_a_version_of_a_unit_can_be_deleted_whole(repo, lab, tmp_path):
+    """delete next to zip and → game on a version row: every sprite of that run, tombstoned, the other
+    version untouched."""
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        first = app.ask("/api/unit", ROTATE_FLOW)[1]; finished(app, first)
+        second = app.ask("/api/unit", ROTATE_FLOW)[1]; finished(app, second)
+        assert len([s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Soldier"]) == 16
+        done = app.ask("/api/version/delete", {"unit": "Soldier", "batch": first["id"]})[1]
+        assert done["count"] == 8
+        left = [s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Soldier"]
+        assert len(left) == 8 and all(s["batch"] == second["id"] for s in left)
+        assert app.ask("/api/version/delete", {"unit": "", "batch": first["id"]})[0] == 400
