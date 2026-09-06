@@ -1536,7 +1536,7 @@ def run_unit_rotate(job_id: str, plan: dict) -> None:
     wanted = rotate_states(plan)
     index_of = {s["name"]: i for i, s in enumerate(plan["states"])}
     by_facing = {s["source"][7:]: s for s in wanted}
-    line = next((s["line"] for s in wanted if s["line"]), "") or next((s["line"] for s in plan["states"] if s["line"]), "")
+    line = next((s["line"] for s in wanted if s["line"]), "")   # the rotation's own line, or nothing — never an idle's
     directions = rotate_directions(plan)
     quality = plan["anchor_quality"]
     for version in range(plan.get("versions", 1)):

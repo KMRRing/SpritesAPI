@@ -1847,6 +1847,12 @@ def test_the_first_request_is_one_rotation_and_the_idles_are_merged_from_it(repo
         assert [s["status"] for s in job["steps"]] == ["drawn"] * 4 + ["waits for Create variants"] * 2
         sent = lab.sent("/rotate")[0]
         assert sent["directions"] == 8 and sent["prompt"] == "A rank-and-file foot soldier. lunging mid-thrust"
+
+        # a rotation whose own line is empty gets the description alone — never an idle's line
+        bare = {**ROTATE_FLOW, "unit": "Bare", "states": [{**s, "line": "" if s["source"].startswith("rotate:") else s["line"]}
+                                                           for s in ROTATE_FLOW["states"]]}
+        finished(app, app.ask("/api/unit", bare)[1])
+        assert lab.sent("/rotate")[-1]["prompt"] == "A rank-and-file foot soldier."
         assert (sent["height"], sent["detail"], sent["max_colours"], sent["outline_thickness"]) == (128, 2, 24, 1)
         assert sent["style_notes"] == "thick outline" and "mirror_sides" not in sent
         assert not lab.sent("/generate") and not lab.sent("/merge")

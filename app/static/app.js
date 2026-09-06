@@ -337,6 +337,9 @@ function runExtract() {
   if (got.unit) $("#unitname").value = got.unit;
   paintSources();                                             // make sure the rows' sources are readable first
   const rows = stateRows();
+  const canon = (n) => (n || "").toLowerCase();
+  const byLower = Object.fromEntries(rows.map((r) => [canon(r.name), r.name]));
+  got.states = got.states.map((st) => ({ ...st, name: byLower[canon(st.name)] || st.name }));   // a row's name wins over the paste's case
   const sources = Object.fromEntries(rows.map((r) => [r.name, r.source]));
   const isRotation = (r) => (r.source || "").startsWith("rotate:");
   const anchorRow = rows.find((r) => !isRotation(r) && !r.source && rows.some((o) => o.source === r.name));
