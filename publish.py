@@ -106,6 +106,16 @@ def signature() -> tuple:
     return ("-c", f"user.email={app['slug']}@localhost", "-c", f"user.name={app['name']} publish")
 
 
+def catch_up(remote: str, branch: str) -> None:
+    """The app's own data sync commits `repo-data/` to this branch every time a device closes, so a working
+    copy is behind more often than it is level. Replay on top of what is there rather than refusing to push."""
+    try:
+        git("fetch", "-q", remote, branch)
+    except RuntimeError:
+        return                                                 # nothing pushed to that branch yet
+    git(*signature(), "rebase", "-q", "FETCH_HEAD")
+
+
 def gh(method: str, url: str, tok: str, body=None, ctype: str = "application/json"):
     data = json.dumps(body).encode() if isinstance(body, (dict, list)) else body
     req = urllib.request.Request(url, data=data, method=method,
@@ -130,14 +140,15 @@ def publish(tag: str, notes: str, tok: str) -> str:
     app = info()
     if not tok:
         raise RuntimeError("a token is needed (Contents: read and write)")
+    remote = f"https://x-access-token:{tok}@github.com/{app['repo']}.git"
+    branch = git("rev-parse", "--abbrev-ref", "HEAD") or "main"
+    catch_up(remote, branch)
     set_version(tag)
     stamp_launcher()
     git("add", "app/VERSION", "launcher.py")
     if git("status", "--porcelain", "app/VERSION", "launcher.py"):
         git(*signature(), "commit", "-q", "-m", f"release {tag}")
     git(*signature(), "tag", "-a", tag, "-m", f"{app['name']} {tag}")
-    remote = f"https://x-access-token:{tok}@github.com/{app['repo']}.git"
-    branch = git("rev-parse", "--abbrev-ref", "HEAD") or "main"
     git("push", "-q", remote, f"HEAD:{branch}")
     git("push", "-q", remote, tag)
     release = gh("POST", f"{API}/repos/{app['repo']}/releases", tok,
