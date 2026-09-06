@@ -2,34 +2,34 @@
  "version": 1,
  "files": {
   "devices.json": {
-   "sha256": "35909e79b3b553a2b4d71ea33b08d3e2f25480e8da1d3e46e868b5847162701e",
-   "updated_at": "2026-09-07T01:31:35",
+   "sha256": "c6acaabcd1f8a6916741e2e06edf424524f4393f1fdb084a95622d2bb0685956",
+   "updated_at": "2026-09-07T01:47:06",
    "device": "Kirby_PC",
    "bytes": 229
   },
   "sprites/s20260906-032316586-mddhfhw6.json": {
-   "sha256": "85c31c7b8ac2d71074c04c50f276cde831a049be03e7f298e6a3acb97c17d187",
-   "updated_at": "2026-09-06T16:25:55",
+   "sha256": "4ca68620382d74683d55826f66d9b41de0b22fab4c5b1c364e43004b32d96039",
+   "updated_at": "2026-09-07T01:47:07",
    "device": "Kirby_PC",
-   "bytes": 6934
+   "bytes": 1619
   },
   "sprites/s20260906-032332755-6yniade5.json": {
-   "sha256": "b095b4df742977e4f8e67bbf84db86f7c59e5c848cef948635217d546d4d3dc4",
-   "updated_at": "2026-09-06T16:25:56",
+   "sha256": "b06b113cf0ad5cd7d838036bdc2dffc2506e1066a222fd0fd3449b937cc5ec4d",
+   "updated_at": "2026-09-07T01:47:09",
    "device": "Kirby_PC",
-   "bytes": 8103
+   "bytes": 1640
   },
   "sprites/s20260906-032345407-aecwxtjv.json": {
-   "sha256": "1ee384e900df4fe18db7126309d3b6b91f1af92c881683b2b7f81a8809eb6a60",
-   "updated_at": "2026-09-06T16:25:58",
+   "sha256": "1d35063df6d0d97ef57d8093575158665e3cd3bacc33b65b2e5ec04d803b1c5d",
+   "updated_at": "2026-09-07T01:47:10",
    "device": "Kirby_PC",
-   "bytes": 7401
+   "bytes": 1650
   },
   "sprites/s20260906-032403300-ij5hflys.json": {
-   "sha256": "571f23ef468a9d274d605836aef157b3467e81063a8d7f746f2a9400836c39fe",
-   "updated_at": "2026-09-06T16:25:59",
+   "sha256": "61733bd9d3a59959e02d2e6302a085bcb5f0ec1f8b4ccab4d63c355a69e661d8",
+   "updated_at": "2026-09-07T01:47:12",
    "device": "Kirby_PC",
-   "bytes": 7439
+   "bytes": 1664
   },
   "sprites/s20260906-142032302-ot2bf6zo.json": {
    "sha256": "4ab1d1ba364b4e11af2d29ac576b30387229fb75718370301e281938a88719c5",
@@ -44,10 +44,10 @@
    "bytes": 10024
   },
   "sprites/s20260906-142108945-bhk7slhq.json": {
-   "sha256": "283fcc4995e0b2d86a2ded569789f3330ef1cb5564a02e8d8a65aa287f4721d3",
-   "updated_at": "2026-09-06T16:33:55",
+   "sha256": "6bf51204cc58206e013b615961192ade007ac9641e7bd50286b3c835bd92006b",
+   "updated_at": "2026-09-07T01:47:15",
    "device": "Kirby_PC",
-   "bytes": 15802
+   "bytes": 15858
   },
   "sprites/s20260906-142127539-n6htfdy6.json": {
    "sha256": "0a9e2bcbc325522ce3f2980e7d134691e5d19c82ef05ea42f94987c271914adc",
@@ -62,66 +62,132 @@
    "bytes": 1130
   },
   "sprites/s20260906-164125424-vvebfrmp.json": {
-   "sha256": "c6ae6066bce151a5743c3ba2d2a06a32207cb64cea7bda9b22d887c07123f573",
-   "updated_at": "2026-09-07T00:11:59",
+   "sha256": "50fb91b82adac8603ee174a08420df1fb38483bad71832262ca32a91a9571543",
+   "updated_at": "2026-09-07T01:47:18",
    "device": "Kirby_PC",
-   "bytes": 18063
+   "bytes": 13240
   },
   "sprites/s20260906-164144073-zlasiii5.json": {
-   "sha256": "63d3295b634ff9d10e5141897dfc8bdd781fdb7ee21cb800b9362359b0ad5644",
-   "updated_at": "2026-09-06T17:27:21",
+   "sha256": "6b1548ee4d0fdad778b54a4ebce0c3ffc57537babb054b0f29aa6b250694b064",
+   "updated_at": "2026-09-07T01:47:19",
    "device": "Kirby_PC",
-   "bytes": 9593
+   "bytes": 2098
   },
   "sprites/s20260906-164202005-gl7dslhf.json": {
-   "sha256": "d429c83fcae66a66fb8666a837c02e098db02d8e7500cf25a353d8f993e09c8c",
-   "updated_at": "2026-09-07T00:12:01",
+   "sha256": "c2f5a6e16dd73cbb069104a83737089d4a5b183a8058370773dfde736d7d55fd",
+   "updated_at": "2026-09-07T01:47:21",
    "device": "Kirby_PC",
-   "bytes": 16688
+   "bytes": 12301
   },
   "sprites/s20260906-164220335-gy45g7eg.json": {
-   "sha256": "56f03ed08cf430a5e3d1206f127aadabdff40193f314646bb1c61ba7de8b9d44",
-   "updated_at": "2026-09-06T17:27:24",
+   "sha256": "2c180e283d2bf16472d3b86cff75c33afde995cb6be4621721a4982f077e3905",
+   "updated_at": "2026-09-07T01:47:22",
    "device": "Kirby_PC",
-   "bytes": 10566
+   "bytes": 2155
   },
   "sprites/s20260907-004439638-7mgujzmy.json": {
-   "sha256": "a3dc96bdc440ba8785fb5703ca84de4b68d367a8920e5fe9101d885ea8746fdd",
-   "updated_at": "2026-09-07T00:57:35",
+   "sha256": "405edd324726c5f7f6b7a8318f4e5ae2fe220e6b9bcb9edafb2416258932553a",
+   "updated_at": "2026-09-07T01:47:24",
    "device": "Kirby_PC",
-   "bytes": 14409
+   "bytes": 2090
   },
   "sprites/s20260907-004455597-lruz3veg.json": {
-   "sha256": "e8e6fd280f74bd20f648ab8af8da5972f7b1e321cf91a024f4d7f807023c6e5c",
-   "updated_at": "2026-09-07T00:57:37",
+   "sha256": "ac000aa96ebc525021e41548ec75cef64ec2e004c3432e4bca315f8c7c74a241",
+   "updated_at": "2026-09-07T01:47:25",
    "device": "Kirby_PC",
-   "bytes": 16826
+   "bytes": 2031
   },
   "sprites/s20260907-004510219-krlncsie.json": {
-   "sha256": "5dc03dde9e48b2f2c0fccad7d880eff6b466d5812ff74ee0a05af7ad48503976",
-   "updated_at": "2026-09-07T00:57:38",
+   "sha256": "77c8915dc4a0d5c7dda85d64b2780d3832e6b84656738db4086fbce3439ea890",
+   "updated_at": "2026-09-07T01:47:27",
    "device": "Kirby_PC",
-   "bytes": 12782
+   "bytes": 2175
   },
   "sprites/s20260907-010742862-tjqn26ik.json": {
-   "sha256": "16cb84250da947807bfb9114b89633c3356b924c838291d6db4450ccd24919ad",
-   "updated_at": "2026-09-07T01:18:43",
+   "sha256": "3fe3afaf35504a89656b1ab191c03b6570f74f007cbb50ac15e9d5f1c8da54dd",
+   "updated_at": "2026-09-07T01:47:28",
    "device": "Kirby_PC",
-   "bytes": 17125
+   "bytes": 2090
   },
   "sprites/s20260907-010757625-leahrhta.json": {
-   "sha256": "5c68c9c6afce51fc218bf4bd1cf0e76690063d002f79103357cca5a8eda52bac",
-   "updated_at": "2026-09-07T01:18:44",
+   "sha256": "e410c31bcac4f4b6d190a08cb46d6244bbf172fc1c7c4147163635a71a86764c",
+   "updated_at": "2026-09-07T01:47:29",
    "device": "Kirby_PC",
-   "bytes": 14690
+   "bytes": 2115
   },
   "sprites/s20260907-010814500-x2rlkd7y.json": {
-   "sha256": "4bcb191fef1875b16a3eeb1d063a4558199606f13b3c71d303b24391469a7ca8",
-   "updated_at": "2026-09-07T01:18:46",
+   "sha256": "d75687ec51bab821a25e44b9826a040132f00c8eac50c5356c079fec10a0a613",
+   "updated_at": "2026-09-07T01:47:31",
    "device": "Kirby_PC",
-   "bytes": 13824
+   "bytes": 2217
+  },
+  "sprites/s20260907-013255098-xavtxtqx.json": {
+   "sha256": "9f275b4db0ef4bd3be8777a2c03be656855558a83195051d768e14833cc23feb",
+   "updated_at": "2026-09-07T01:47:32",
+   "device": "Kirby_PC",
+   "bytes": 9472
+  },
+  "sprites/s20260907-013255111-ynglnpwu.json": {
+   "sha256": "c1753503e7338e90471f63f230e69a151536bf05850b6af72a81b09a02b9b54d",
+   "updated_at": "2026-09-07T01:47:34",
+   "device": "Kirby_PC",
+   "bytes": 9989
+  },
+  "sprites/s20260907-013255115-hmksgmgs.json": {
+   "sha256": "ade9e52c2c0c883ffdb9c4cea0598c5bb60da407353316ab8b6edbeaf684704c",
+   "updated_at": "2026-09-07T01:47:35",
+   "device": "Kirby_PC",
+   "bytes": 9285
+  },
+  "sprites/s20260907-013255118-no6shdgr.json": {
+   "sha256": "0212232ae9691ccd3952f9c99c0c6851b50b01de80ad74f847439d6fcc21c4f9",
+   "updated_at": "2026-09-07T01:47:36",
+   "device": "Kirby_PC",
+   "bytes": 10049
+  },
+  "sprites/s20260907-013255121-6bz4gbgx.json": {
+   "sha256": "a0b2ec55c9b0d913b3475087ce6edb974daff56a2a460c90a9f530c0b1524239",
+   "updated_at": "2026-09-07T01:47:38",
+   "device": "Kirby_PC",
+   "bytes": 9711
+  },
+  "sprites/s20260907-013255124-wcfefwlk.json": {
+   "sha256": "98c9114b660dbe505edd1af188dc846c0cd3ebb0d03817f8a74bd9eb9213c93f",
+   "updated_at": "2026-09-07T01:47:39",
+   "device": "Kirby_PC",
+   "bytes": 10152
+  },
+  "sprites/s20260907-013255127-orqxptxa.json": {
+   "sha256": "3dfa9e4aa60e8b62e726e8bcc5254f0a642856a12909d078f22d2c12ea880ab9",
+   "updated_at": "2026-09-07T01:47:40",
+   "device": "Kirby_PC",
+   "bytes": 9344
+  },
+  "sprites/s20260907-013255130-itaydui5.json": {
+   "sha256": "3f7ced965edefb12d6d081410907f77aa7ba14aab65a681b5d8435c47399da27",
+   "updated_at": "2026-09-07T01:47:42",
+   "device": "Kirby_PC",
+   "bytes": 9949
+  },
+  "sprites/s20260907-013508770-frrcpyf5.json": {
+   "sha256": "1bb89fccd3331629f4c851681c4cb76baf9bd41890da4b12e13d3922b25f036e",
+   "updated_at": "2026-09-07T01:47:43",
+   "device": "Kirby_PC",
+   "bytes": 7099
+  },
+  "sprites/s20260907-013524932-smpavdic.json": {
+   "sha256": "35ccd328dedd3a09f7beae024ea1efaa048ab0ed3eb3963f6b2ae55520045f09",
+   "updated_at": "2026-09-07T01:47:44",
+   "device": "Kirby_PC",
+   "bytes": 7203
+  },
+  "sprites/s20260907-013858352-2lug2ahb.json": {
+   "sha256": "866cb0892c47cc338de155e39112873b2c8383572506578add7721341b136aeb",
+   "updated_at": "2026-09-07T01:47:45",
+   "device": "Kirby_PC",
+   "bytes": 6682
   }
  },
- "generated": "2026-09-07T01:31:35",
+ "generated": "2026-09-07T01:47:45",
  "device": "Kirby_PC"
 }
