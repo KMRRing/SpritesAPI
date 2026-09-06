@@ -352,6 +352,13 @@ function promptBudget(drawn) {
 function paintCount(drawn) {
   const b = promptBudget(drawn);
   const el = $("#count");
+  if (drawn === "unit" && stateRows().some((r) => r.source)) {
+    // the rotation and the merges are separate requests: the description stands alone, the lines are
+    // instructions of their own, and nothing is added together — so nothing here is checked against a cap
+    el.textContent = `${b.base} characters`;
+    el.classList.remove("over");
+    return false;
+  }
   if (drawn === "unit") {
     el.textContent = b.which
       ? `${b.base} description + longest state (${b.which}) = ${b.total} / ${state.maxPrompt}${b.over ? ` — ${b.over} over; SpriteLab refuses above ${state.maxPrompt}` : ""}`

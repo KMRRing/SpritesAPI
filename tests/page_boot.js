@@ -70,7 +70,11 @@ process.on("unhandledRejection", (e) => { console.log(JSON.stringify({ errors: [
     $("#refid").value = "sl-ref"; $("#refid").dispatchEvent(new window.Event("input")); await settle();
     walk.ref_draw = text("#draw");
     $("#prompt").value = "x".repeat(495); $("#prompt").dispatchEvent(new window.Event("input")); await settle();
+    walk.rotation_no_cap = { count: text("#count"), draw_disabled: $("#draw").disabled };
+    click(".mode[data-mode='sprite']"); await settle();
+    $("#prompt").value = "x".repeat(520); $("#prompt").dispatchEvent(new window.Event("input")); await settle();
     walk.over = { count: text("#count"), draw_disabled: $("#draw").disabled };
+    click(".mode[data-mode='preset']"); await settle();
     $("#prompt").value = "A huge ogre with a club."; $("#prompt").dispatchEvent(new window.Event("input")); await settle();
     walk.under = { count: text("#count"), draw_disabled: $("#draw").disabled };
     click(".ribbon[data-ribbon='view']"); await settle();
@@ -109,6 +113,7 @@ process.on("unhandledRejection", (e) => { console.log(JSON.stringify({ errors: [
     click("#extract"); await settle();
     walk.rotation_rows = [...window.document.querySelectorAll(".staterow")].map((r) => `${r.querySelector(".sname").value}<-${r.querySelector(".ssource").value}`);
     walk.rotation_draw = text("#draw");
+    walk.rotation_count = text("#count");
     click(".mode[data-mode='sprite']"); await settle();
   }
   const report = {

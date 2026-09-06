@@ -1252,7 +1252,9 @@ def test_the_page_boots_and_lists_what_is_on_disk(repo, lab, tmp_path):
                                             "front_idle:front"], report["extracted"]
         assert report["ref_draw"] == "Draw the rotation 6 CR", report   # eight facings at epic, the Omen default
         assert report["from_sprite"]["mode"] == "preset" and report["from_sprite"]["picked"] == "unsaved", report
-        assert report["over"]["draw_disabled"] and "over" in report["over"]["count"], report["over"]
+        assert report["rotation_no_cap"] == {"count": "495 characters", "draw_disabled": False}, \
+            "in the rotation flow the description stands alone: no cap, nothing disabled"
+        assert report["over"]["draw_disabled"] and "over" in report["over"]["count"], "a plain sprite still has the cap"
         assert report["rows"] == ["Other"] and report["search_tiles"] == 1, report
         assert report["editor_open"] and report["editor_cell"] == [8, 8] and report["editor_undo"] == [4, 4], report
         assert report["editor_saved"] == "Saved." and report["editor_closed"], report
@@ -1263,8 +1265,9 @@ def test_the_page_boots_and_lists_what_is_on_disk(repo, lab, tmp_path):
                                            "attack_E<-rotate:E", "attack_SE<-rotate:SE",
                                            "front_idle<-attack_S", "back_idle<-attack_N"], report["rotation_rows"]
         assert report["rotation_draw"].startswith("Draw the rotation"), report["rotation_draw"]
+        assert report["rotation_count"].endswith(" characters") and "/" not in report["rotation_count"], report["rotation_count"]
         assert len(report["rotation_rows"]) == 10, "a pasted attack_S lands on the attack_S row, not beside it"
-        assert not report["under"]["draw_disabled"] and "/ 500" in report["under"]["count"], report["under"]
+        assert not report["under"]["draw_disabled"] and report["under"]["count"] == "24 characters", report["under"]
 
 
 # --------------------------------------------------------------------------------- 12. finding what went missing

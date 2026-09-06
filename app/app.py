@@ -1249,12 +1249,7 @@ def run_unit_rotate(job_id: str, plan: dict) -> None:
             body["mirror_sides"] = True
         if tidy(shared.get("style_notes"), 400):
             body["style_notes"] = tidy(shared.get("style_notes"), 400)
-        if len(body["prompt"]) > MAX_PROMPT:
-            message = too_long(body["prompt"], "The description with the attack line")
-            with JOBS_LOCK:
-                JOBS[job_id].update(done=True, error=message, code="prompt_too_long")
-            return
-        try:
+        try:                                                   # no length check here: SpriteLab's own answer decides
             answer, headers = call("/rotate", body)
         except Refused as e:
             with JOBS_LOCK:
