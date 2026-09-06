@@ -16,7 +16,8 @@
 </header>
 
 <nav class="ribbons" aria-label="Sections">
-  <button type="button" class="ribbon on" data-ribbon="create" aria-pressed="true">Create</button>
+  <button type="button" class="ribbon on" data-ribbon="spritelab" aria-pressed="true">SpriteLab</button>
+  <button type="button" class="ribbon" data-ribbon="forge" aria-pressed="false">Forge</button>
   <button type="button" class="ribbon" data-ribbon="view" aria-pressed="false">View <span id="viewcount"></span></button>
 </nav>
 
@@ -25,8 +26,8 @@
   <section class="composer panel" id="create" aria-label="Create">
     <div class="modes" role="tablist" aria-label="Mode">
       <button type="button" role="tab" class="mode on" data-mode="sprite" aria-selected="true">sprite</button>
-      <button type="button" role="tab" class="mode" data-mode="micro" aria-selected="false">micro</button>
-      <button type="button" role="tab" class="mode" data-mode="pack" aria-selected="false">pack</button>
+      <button type="button" role="tab" class="mode" data-mode="micro" aria-selected="false" data-backend="spritelab">micro</button>
+      <button type="button" role="tab" class="mode" data-mode="pack" aria-selected="false" data-backend="spritelab">pack</button>
       <button type="button" role="tab" class="mode" data-mode="unit" aria-selected="false">unit</button>
       <button type="button" role="tab" class="mode" data-mode="preset" aria-selected="false">preset</button>
     </div>
@@ -73,15 +74,15 @@ back_attack — “…”"></textarea>
       </div>
       <div id="staterows"></div>
       <p class="hint" id="facingnote"></p>
-      <div class="row">
+      <div class="row" data-backend="spritelab">
         <label for="anchorpick">Match</label>
         <select id="anchorpick"></select>
       </div>
-      <div class="row wide">
+      <div class="row wide" data-backend="spritelab">
         <label for="refid">Reference id</label>
         <input id="refid" type="text" spellcheck="false" placeholder="a SpriteLab sprite id to match instead — pasted from anywhere">
       </div>
-      <div class="row">
+      <div class="row" data-backend="spritelab">
         <label for="anchorquality">Anchor</label>
         <select id="anchorquality">
           <option value="mythic" selected>mythic &middot; 6 CR</option>
@@ -92,12 +93,34 @@ back_attack — “…”"></textarea>
     </div>
 
     <div class="settings" id="settings">
+      <div class="row" data-for="sprite" data-backend="forge">
+        <label for="pose">Pose</label>
+        <select id="pose">
+          <option value="front_idle">front_idle</option><option value="front_attack">front_attack</option>
+          <option value="back_idle">back_idle</option><option value="back_attack">back_attack</option>
+          <option value="front_death">front_death</option><option value="back_death">back_death</option>
+        </select>
+        <span class="hint">the skeleton the model is made to follow</span>
+      </div>
+      <div class="row" data-for="sprite unit" data-backend="forge">
+        <label for="character">Character</label>
+        <select id="character"></select>
+      </div>
+      <p class="hint" data-for="sprite unit" data-backend="forge">A sprite from the library goes to the model as the
+        character to keep — for a unit, leave it empty and the first state becomes the character for the rest.</p>
+      <div class="row" data-for="sprite unit" data-backend="forge">
+        <label for="refstrength">Hold</label>
+        <input id="refstrength" type="range" min="0" max="100" step="5" value="60">
+        <output for="refstrength" id="refstrengthout">60%</output>
+        <label for="seed" class="tight">seed</label>
+        <input id="seed" type="number" min="0" max="2147483647" placeholder="random" class="seedin">
+      </div>
       <div class="row" data-for="sprite unit">
         <label for="height">Height</label>
         <input id="height" type="range" min="16" max="512" step="16" value="128">
         <output for="height" id="heightout">128 px</output>
       </div>
-      <div class="row" data-for="sprite">
+      <div class="row" data-for="sprite" data-backend="spritelab">
         <label for="direction">Facing</label>
         <select id="direction">
           <option value="right" selected>right</option>
@@ -153,7 +176,7 @@ back_attack — “…”"></textarea>
         </select>
       </div>
 
-      <div class="row" data-for="sprite micro pack">
+      <div class="row" data-for="sprite micro pack" data-backend="spritelab">
         <label for="quality">Quality</label>
         <select id="quality">
           <option value="epic" selected>epic</option>
@@ -196,6 +219,7 @@ back_attack — “…”"></textarea>
           <button type="button" id="cropall" class="chip" title="Square every sprite: feet on the bottom edge, centred">Crop all</button>
           <button type="button" id="exportfolder" class="chip" data-desktop title="Write every sprite as a PNG and open the folder">Export to folder</button>
           <button type="button" id="zipall" class="chip" data-desktop title="Zip every sprite and open the folder it landed in">Zip all</button>
+          <button type="button" id="trainingset" class="chip" data-desktop title="Every sprite with its words as a caption — what Forge's trainer eats">Training set</button>
         </div>
       </aside>
       <div class="rows" id="rows"></div>
@@ -253,6 +277,7 @@ back_attack — “…”"></textarea>
     </div>
     <div class="sheetgo">
       <button type="button" id="editone" class="primary" title="Open the pixel editor">Edit</button>
+      <button type="button" id="reroll" class="ghost" title="The same words, pose and character, a new seed. Free.">Reroll</button>
       <button type="button" id="cropone" class="ghost" title="Square it: feet on the bottom edge, centred">Crop</button>
       <a id="download" class="ghost" download>Download PNG</a>
       <button type="button" id="usestyle" class="ghost">Match this style</button>
@@ -390,6 +415,19 @@ back_attack — “…”"></textarea>
         <div class="sheetgo"><button type="button" id="gamesave" class="ghost">Save destination</button></div>
       </details>
       <p class="says" id="kr-game" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="keyblock" data-key="forge">
+      <h3>4 &middot; Forge <span class="hint">the local sprite service &mdash; no key, just where it is</span></h3>
+      <p class="keystate" id="ks-forge"></p>
+      <div class="row wide">
+        <input id="in-forge" type="text" spellcheck="false" placeholder="http://127.0.0.1:5040/api/v1">
+        <span class="keygo">
+          <button type="button" class="ghost" id="forgesave">Save</button>
+          <button type="button" class="ghost keytest" data-key="forge">Test</button>
+        </span>
+      </div>
+      <p class="says" id="kr-forge" role="status" aria-live="polite"></p>
     </section>
 
     <section class="keyblock">

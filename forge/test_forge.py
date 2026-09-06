@@ -1,0 +1,178 @@
+"""Forge without a GPU: the poses draw, the cleanup turns a green picture into a sprite, the server
+answers as the app expects — all against the fake model.    python -m pytest forge/test_forge.py -q"""
+from __future__ import annotations
+
+import base64
+import json
+import os
+import socket
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+
+import pytest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import cleanup  # noqa: E402
+import pipeline  # noqa: E402
+import poses  # noqa: E402
+from pngio import png_decode, png_encode  # noqa: E402
+
+
+# --------------------------------------------------------------------------------- poses
+def test_the_six_poses_are_the_six_sheets_and_back_views_have_no_face():
+    assert list(poses.POSES) == ["front_idle", "front_attack", "front_death", "back_idle", "back_attack", "back_death"]
+    back = poses.POSES["back_idle"]
+    assert all(back[k] is None for k in poses.FACE), "no face from behind"
+    front = poses.POSES["front_idle"]
+    assert back["l_wrist"][0] == round(1 - front["r_wrist"][0], 3), "sides swap when the body turns"
+    assert poses.pose_for("front_swing") is poses.POSES["front_attack"], "a name maps by its words"
+    assert poses.pose_for("back_death_2") is poses.POSES["back_death"]
+    assert poses.pose_for("nonsense") is None, "a name that says nothing maps to nothing"
+    assert poses.pose_for("idle") is poses.POSES["front_idle"] and poses.pose_for("back") is poses.POSES["back_idle"]
+
+
+def test_a_rendered_pose_is_a_coloured_skeleton_on_black():
+    rows = poses.render(poses.POSES["front_idle"], 128)
+    lit = [(x, y) for y, row in enumerate(rows) for x in range(128) if row[4 * x] or row[4 * x + 1] or row[4 * x + 2]]
+    assert 300 < len(lit) < 6000, f"a skeleton, not a blob: {len(lit)} lit pixels"
+    xs, ys = [p[0] for p in lit], [p[1] for p in lit]
+    assert min(ys) < 30 and max(ys) > 110, "head near the top, feet near the bottom"
+    assert 30 < min(xs) and max(xs) < 100, "and inside the frame"
+    colours = {tuple(rows[y][4 * x:4 * x + 3]) for x, y in lit}
+    assert len(colours) >= 10, "OpenPose's per-limb colours, not one"
+    png = poses.render_png(poses.POSES["back_attack"], 64)
+    assert png[:8] == b"\x89PNG\r\n\x1a\n" and png_decode(png)[:2] == (64, 64)
+
+
+def test_a_client_pose_is_checked_keypoint_by_keypoint():
+    got = poses.from_json({"neck": [0.5, 0.2], "nose": [2, 2], "r_wrist": "no", "l_wrist": [0.1, 0.9]})
+    assert got["neck"] == (0.5, 0.2) and got["nose"] is None and got["r_wrist"] is None and got["l_wrist"] == (0.1, 0.9)
+
+
+# --------------------------------------------------------------------------------- cleanup
+def green_picture(size: int = 64, figure=(120, 40, 200)) -> list:
+    rows = [bytearray((*cleanup.KEY, 255) * size) for _ in range(size)]
+    for y in range(20, 60):
+        for x in range(24, 40):
+            rows[y][4 * x:4 * x + 4] = (*figure, 255)
+    rows[30][4 * 41:4 * 41 + 4] = (30, 250, 30, 255)            # a nearly-green pixel on the edge
+    return rows
+
+
+def test_the_cleanup_turns_a_green_picture_into_a_small_outlined_sprite():
+    rows, w, h, palette = cleanup.sprite_from(green_picture(), 64, 64, height=16, max_colours=4, outline_thickness=1)
+    assert (w, h) == (8, 16), f"16 tall on the outline's canvas, width from the figure: {w}x{h}"
+    assert 1 <= len(palette) <= 4
+    opaque = sum(1 for row in rows for i in range(3, 4 * w, 4) if row[i])
+    assert opaque == w * h - 4, "figure plus a 4-connected outline: everything but the four corners"
+    edge = tuple(rows[0][4:7])
+    assert edge == (20, 16, 24), "the outline colour along the top edge (the corners stay clear)"
+    inside = tuple(rows[8][4 * 4:4 * 4 + 3])
+    assert inside in palette and abs(inside[0] - 120) < 40, "the figure's colour, palette-snapped"
+
+
+def test_nothing_but_green_is_reported_not_crashed():
+    rows = [bytearray((*cleanup.KEY, 255) * 8) for _ in range(8)]
+    out, w, h, why = cleanup.sprite_from(rows, 8, 8)
+    assert out is None and "background" in why
+
+
+def test_median_cut_finds_the_obvious_palette():
+    colours = [(250, 10, 10)] * 50 + [(10, 10, 250)] * 50 + [(10, 250, 10)] * 50
+    got = sorted(cleanup.refine(colours, cleanup.median_cut(list(colours), 3)))
+    assert got == [(10, 10, 250), (10, 250, 10), (250, 10, 10)], "median cut alone splits at counts; refined, it is exact"
+    assert len(cleanup.median_cut(list(colours), 64)) == 3, "never more colours than there are"
+
+
+# --------------------------------------------------------------------------------- the server, fake model
+def free_port() -> int:
+    s = socket.socket()
+    s.bind(("127.0.0.1", 0))
+    port = s.getsockname()[1]
+    s.close()
+    return port
+
+
+@pytest.fixture()
+def forge(tmp_path):
+    port = free_port()
+    proc = subprocess.Popen([sys.executable, os.path.join(HERE, "server.py"), "--port", str(port), "--model", "fake"],
+                            env={**os.environ, "FORGE_OUT": str(tmp_path / "out")}, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, text=True)
+    base = f"http://127.0.0.1:{port}/api/v1"
+    for _ in range(80):
+        try:
+            urllib.request.urlopen(f"{base}/health", timeout=1)
+            break
+        except Exception:                                      # noqa: BLE001
+            time.sleep(0.25)
+    else:
+        proc.terminate()
+        raise AssertionError("Forge never answered")
+    yield base
+    proc.terminate()
+
+
+def call(url: str, body: dict | None = None):
+    req = urllib.request.Request(url, data=json.dumps(body).encode() if body is not None else None,
+                                 headers={"Content-Type": "application/json"}, method="POST" if body is not None else "GET")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            raw = r.read()
+            return r.status, dict(r.headers), (json.loads(raw) if r.headers.get_content_type() == "application/json" else raw)
+    except urllib.error.HTTPError as e:
+        return e.code, dict(e.headers), json.loads(e.read() or b"{}")
+
+
+def test_the_service_answers_the_way_the_app_expects(forge):
+    status, _, health = call(f"{forge}/health")
+    assert status == 200 and health["ok"] and health["family"] == "fake" and "front_idle" in health["poses"]
+    assert call(f"{forge}/credits")[2] == {"credits": "free", "tier": "forge"}
+    assert set(call(f"{forge}/poses")[2]["poses"]) == set(poses.POSES)
+    assert call(f"{forge}/poses/back_idle.png")[2][:8] == b"\x89PNG\r\n\x1a\n"
+    assert call(f"{forge}/poses/nope.png")[0] == 404
+
+    status, headers, png = call(f"{forge}/generate", {"prompt": "a knight", "pose": "front_attack", "height": 32,
+                                                       "max_colours": 8, "seed": 7})
+    assert status == 200 and png[:8] == b"\x89PNG\r\n\x1a\n", png[:80]
+    w, h, rows = png_decode(png)
+    assert h == 32 and 8 <= w <= 40, f"{w}x{h}"
+    assert headers["X-Forge-Seed"] == "7" and headers["X-Forge-Sprite-Id"].startswith("f")
+    assert headers["X-SpriteLab-Sprite-Id"] == headers["X-Forge-Sprite-Id"], "the app reads SpriteLab's header"
+    again = call(f"{forge}/generate", {"prompt": "a knight", "pose": "front_attack", "height": 32, "max_colours": 8, "seed": 7})[2]
+    assert again == png, "the same seed draws the same picture"
+
+    status, _, back = call(f"{forge}/sprites/{headers['X-Forge-Sprite-Id']}/download")
+    assert status == 200 and back == png
+
+    status, _, body = call(f"{forge}/generate", {"prompt": "", "pose": "front_idle"})
+    assert status == 400 and body["code"] == "bad_request"
+    assert call(f"{forge}/generate", {"prompt": "x", "pose": "cartwheel"})[0] == 400
+
+
+def test_a_reference_image_carries_the_character_across_poses(forge):
+    _, _, first = call(f"{forge}/generate", {"prompt": "a red knight", "pose": "front_idle", "height": 24, "seed": 1})
+    _, _, second = call(f"{forge}/generate", {"prompt": "a red knight", "pose": "back_attack", "height": 24, "seed": 99,
+                                              "reference_image_b64": base64.b64encode(first).decode()})
+    def dominant(png):
+        w, h, rows = png_decode(png)
+        counts = {}
+        for row in rows:
+            for i in range(0, 4 * w, 4):
+                c = tuple(row[i:i + 3])
+                if row[i + 3] and c != (20, 16, 24):
+                    counts[c] = counts.get(c, 0) + 1
+        return max(counts, key=counts.get)
+    close = lambda a, b: sum((x - y) ** 2 for x, y in zip(a, b)) ** 0.5
+    _, _, unreferenced = call(f"{forge}/generate", {"prompt": "a red knight", "pose": "back_attack", "height": 24, "seed": 99})
+    assert close(dominant(second), dominant(first)) < close(dominant(unreferenced), dominant(first)), \
+        "with a reference the fake keeps its colour, as the IP-Adapter keeps the character; without one, a new reading"
+
+
+def test_the_prompt_asks_for_a_keyable_background():
+    text = pipeline.prompt_for("a knight", "thick outline")
+    assert text.startswith("pixel art sprite of a knight") and "green background" in text and "thick outline" in text

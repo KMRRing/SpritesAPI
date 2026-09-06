@@ -215,12 +215,15 @@ button[disabled], .primary[disabled] { opacity: .5; cursor: default; }
   font-size: 12.5px; color: var(--muted);
 }
 .staterow {
-  display: grid; gap: 6px; grid-template-columns: 1fr auto auto;
+  display: grid; gap: 6px; grid-template-columns: 1fr auto auto auto;
   padding: 8px; border: 1px solid var(--edge); background: var(--raised);
 }
 .staterow .sline { grid-column: 1 / -1; }
 .staterow input, .staterow select { background: var(--panel); font-size: 13px; padding: 6px 8px; }
 .staterow .removestate { justify-self: end; font-size: 12px; }
+.staterow .spose[hidden] { display: none !important; }
+.seedin { width: 120px; }
+.ribbon[data-ribbon="forge"].on { color: #8fd3ff; border-bottom-color: #8fd3ff; }
 
 .progress { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; }
 .step {

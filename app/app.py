@@ -69,7 +69,7 @@ NAME_OK = re.compile(r"[^A-Za-z0-9 _-]")
 #: The preset his game starts from: everything but the words. Built in, so it is there on every device
 #: before anything has synced; a saved preset with the same name replaces it.
 OMEN = {
-    "slug": "omen", "name": "Omen", "builtin": True, "mode": "unit",
+    "slug": "omen", "name": "Omen", "builtin": True, "mode": "unit", "backend": "spritelab",
     "settings": {"height": 128, "detail": 2, "max_colours": 24, "outline_thickness": 1, "isometric": False,
                  "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, "
                                 "readable at small size"},
@@ -139,6 +139,7 @@ def settings() -> dict:
             "certificates": "trust-network" if kept.get("certificates") == "trust-network" else "verify",
             "game_repo": str(kept.get("game_repo") or ""), "game_branch": str(kept.get("game_branch") or ""),
             "game_path": str(kept.get("game_path") or ""),
+            "forge_url": str(kept.get("forge_url") or "http://127.0.0.1:5040/api/v1").rstrip("/"),
             "editor_keys": {str(k)[:1].lower(): v for k, v in (kept.get("editor_keys") or {}).items()
                             if isinstance(v, str) and v in EDITOR_TOOLS and str(k)}}
 
@@ -312,9 +313,13 @@ def preset_path(slug: str) -> str:
     return os.path.join(PRESETS, f"{slug}.json")
 
 
+OMEN_FORGE = {**OMEN, "slug": "omen-forge", "name": "Omen (Forge)", "backend": "forge", "match_anchor": False,
+              "states": [{**s, "pose": s["name"]} for s in OMEN["states"]]}
+
+
 def presets() -> list:
     """Built-ins first, then the saved ones, a saved one replacing a built-in of the same name."""
-    found = {OMEN["slug"]: dict(OMEN)}
+    found = {OMEN["slug"]: dict(OMEN), OMEN_FORGE["slug"]: dict(OMEN_FORGE)}
     for name in sorted(os.listdir(PRESETS)) if os.path.isdir(PRESETS) else []:
         if not name.endswith(".json") or name.startswith("."):
             continue
@@ -325,8 +330,8 @@ def presets() -> list:
             continue
         key_ = kept.get("slug") or name[:-5]
         if kept.get("deleted"):
-            if key_ == OMEN["slug"]:
-                found[key_] = dict(OMEN)                       # deleting the saved Omen brings the built-in back
+            if key_ in (OMEN["slug"], OMEN_FORGE["slug"]):
+                found[key_] = dict(OMEN if key_ == OMEN["slug"] else OMEN_FORGE)   # deleting a saved built-in restores it
             else:
                 found.pop(key_, None)
             continue
@@ -365,6 +370,7 @@ def preset_from(record: dict) -> dict:
     unit = record.get("unit") or ""
     if not unit:
         return {"name": f"From {record.get('prompt', '')[:24]}".strip(), "transient": True,
+                "backend": record.get("backend") or "spritelab",
                 "mode": record.get("mode") if record.get("mode") in ("sprite", "micro", "pack") else "sprite",
                 "settings": settings_, "reference_id": record.get("spritelab_id") or "",
                 "prompt": record.get("prompt") or ""}
@@ -384,7 +390,10 @@ def preset_from(record: dict) -> dict:
                        or facing_from(name)})
     first = next((s for s in siblings if not (s.get("settings") or {}).get("style_reference_id")), None)
     reference = (first or {}).get("spritelab_id") or record.get("spritelab_id") or ""
+    for s, sib in zip(states, siblings):
+        s["pose"] = sib.get("pose") or frame_pose_for(s["name"])
     return {"name": f"From {unit}", "transient": True, "mode": "unit", "settings": settings_, "states": states,
+            "backend": record.get("backend") or "spritelab", "reference_record_id": (first or {}).get("id", ""),
             "anchor_quality": (first or {}).get("settings", {}).get("quality") or "mythic",
             "match_anchor": False, "reference_id": reference, "unit": unit, "prompt": base}
 
@@ -886,6 +895,78 @@ def call(path: str, body: dict | None = None, method: str = "POST") -> tuple:
         raise Refused(502, "bad_response", "SpriteLab sent something that was neither JSON nor a PNG.") from None
 
 
+# --------------------------------------------------------------------------------- Forge, the local service
+FORGE_POSES = ("front_idle", "front_attack", "back_idle", "back_attack", "front_death", "back_death")
+
+
+def forge_url() -> str:
+    return os.environ.get("FORGE_API") or settings()["forge_url"]
+
+
+def forge_call(path: str, body: dict | None = None, method: str = "POST", timeout: int = 600) -> tuple:
+    """Same shape as call(): (parsed body or PNG bytes, headers). No key; Forge is yours."""
+    connect_as_configured()
+    data = json.dumps(body).encode("utf-8") if body is not None else None
+    request = urllib.request.Request(forge_url() + path, data=data, method=method,
+                                     headers={"Content-Type": "application/json", "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            raw, headers = response.read(), dict(response.headers)
+    except urllib.error.HTTPError as e:
+        raw = e.read()
+        try:
+            problem = json.loads(raw or b"{}")
+        except ValueError:
+            problem = {}
+        raise Refused(e.code, problem.get("code") or "forge_error", problem.get("error") or f"Forge answered {e.code}.") from None
+    except (urllib.error.URLError, OSError) as e:
+        raise Refused(503, "forge_unreachable",
+                      f"Forge is not answering at {forge_url()} \u2014 is Start-Forge running? ({e})") from None
+    if raw[:8] == b"\x89PNG\r\n\x1a\n":
+        return raw, headers
+    try:
+        return json.loads(raw or b"{}"), headers
+    except ValueError:
+        raise Refused(502, "bad_response", "Forge sent something that was neither JSON nor a PNG.") from None
+
+
+def forge_body(source: dict, prompt: str, pose: str, reference_png: bytes | None) -> dict:
+    """A /generate body for Forge. The reference is a PNG of the character to keep, not an id."""
+    body = {"prompt": prompt, "pose": pose,
+            "height": whole(source.get("height"), 16, 512, 128),
+            "max_colours": whole(source.get("max_colours"), 2, 64, 24),
+            "outline_thickness": whole(source.get("outline_thickness"), 0, 3, 1),
+            "reference_strength": max(0.0, min(1.0, float(source.get("reference_strength") or 0.6)))}
+    notes = tidy(source.get("style_notes"), 400)
+    if notes:
+        body["style_notes"] = notes
+    seed = whole(source.get("seed"), 0, 2 ** 31 - 1, None)
+    if seed is not None:
+        body["seed"] = seed
+    for k, low, high, fallback in (("steps", 4, 80, None), ("guidance", 1, 15, None), ("control", 0, 2, None)):
+        v = source.get(k)
+        if v not in (None, ""):
+            body[k] = max(low, min(high, float(v))) if k != "steps" else whole(v, low, high, fallback)
+    if reference_png:
+        body["reference_image_b64"] = base64.b64encode(reference_png).decode("ascii")
+    return body
+
+
+def forge_draw(source: dict, prompt: str, pose: str, reference: dict | None, extra: dict) -> dict:
+    """One Forge sprite, saved. `reference` is a stored sprite whose pixels go along as the character."""
+    reference_png = pixels(reference) if reference else None
+    body = forge_body(source, prompt, pose, reference_png)
+    answer, headers = forge_call("/generate", body)
+    image = png_of(answer if isinstance(answer, (bytes, bytearray)) else (answer or {}).get("image_b64"))
+    if not image:
+        raise Refused(502, "bad_response", "Forge returned no image.")
+    kept = {k: v for k, v in body.items() if k != "reference_image_b64"}
+    return save(record_for("forge", kept, image, {
+        "backend": "forge", "forge_id": headers.get("X-Forge-Sprite-Id", ""), "spritelab_id": "", "cost": 0,
+        "seed": int(headers.get("X-Forge-Seed") or body.get("seed") or 0), "pose": pose,
+        "reference_id": (reference or {}).get("id", ""), **extra}))
+
+
 def remaining_credits(answer, headers) -> object:
     left = headers.get("X-SpriteLab-Credits-Remaining")
     if left is None and isinstance(answer, dict):
@@ -1026,22 +1107,68 @@ def plan_from(request) -> dict:
                       f"With the description, {', '.join(f'{n} would be {c} characters' for n, c in oversize)}; "
                       f"SpriteLab allows {MAX_PROMPT}. Cut the description by {worst - MAX_PROMPT}, or the lines.")
     existing = str(request.json.get("anchor_id") or "").strip()
-    return {"unit": unit, "prompt": base, "states": states, "anchor_id": existing,
+    backend = one_of(request.json.get("backend"), ("spritelab", "forge"), "spritelab")
+    for s, raw in zip(states, [r for r in (request.json.get("states") or [])[:MAX_STATES] if clean_name((r or {}).get("name"))]):
+        s["pose"] = one_of(raw.get("pose"), FORGE_POSES, "") or (frame_pose_for(s["name"]) or "front_idle")
+    return {"unit": unit, "prompt": base, "states": states, "anchor_id": existing, "backend": backend,
+            "reference_record_id": str(request.json.get("reference_record_id") or "").strip(),
             "anchor_quality": one_of(request.json.get("anchor_quality"), ("epic", "mythic"), "mythic"),
             "shared": {k: request.json.get(k) for k in
                        ("height", "detail", "max_colours", "outline_thickness", "style_notes", "isometric")}}
 
 
+def frame_pose_for(state: str) -> str:
+    """The Forge pose a state name maps to — the same words poses.py uses."""
+    low = (state or "").lower()
+    if low in FORGE_POSES:
+        return low
+    facing = "back" if "back" in low else "front"
+    action = "attack" if any(w in low for w in ("attack", "strike", "swing", "hit")) else \
+        "death" if any(w in low for w in ("death", "dead", "die", "down")) else "idle"
+    return f"{facing}_{action}"
+
+
 def plan_cost(plan: dict) -> int:
+    if plan.get("backend") == "forge":
+        return 0
     per_anchor = MODES["sprite"][1][plan["anchor_quality"]]
     if plan["anchor_id"]:
         return len(plan["states"])
     return per_anchor + max(0, len(plan["states"]) - 1)
 
 
+def run_unit_forge(job_id: str, plan: dict) -> None:
+    """The same run against Forge: the first state from the words (or a chosen sprite as the character),
+    every later state carrying that sprite's pixels as the reference, each in its own pose."""
+    reference = load(plan["reference_record_id"]) if plan["reference_record_id"] else None
+    for index, state in enumerate(plan["states"]):
+        prompt = f"{plan['prompt']} {state['line']}".strip()
+        with JOBS_LOCK:
+            JOBS[job_id]["steps"][index]["status"] = "drawing"
+        try:
+            record = forge_draw(plan["shared"], prompt, state["pose"], reference,
+                                {"unit": plan["unit"], "state": state["name"], "unit_prompt": plan["prompt"],
+                                 "state_line": state["line"], "state_direction": state["direction"],
+                                 **({"anchor": True} if index == 0 and reference is None and not anchor() else {})})
+        except Refused as e:
+            with JOBS_LOCK:
+                JOBS[job_id]["steps"][index].update(status="failed", error=e.message, code=e.code)
+                JOBS[job_id].update(done=True, error=e.message, code=e.code)
+            return
+        if reference is None:
+            reference = record                                 # the first state is the character from here on
+        with JOBS_LOCK:
+            JOBS[job_id]["steps"][index].update(status="drawn", id=record["id"], anchor=index == 0)
+            JOBS[job_id]["credits_remaining"] = "free"
+    with JOBS_LOCK:
+        JOBS[job_id].update(done=True)
+
+
 def run_unit(job_id: str, plan: dict) -> None:
     """Sequential on purpose: the anchor has to come back before anything can reference it, and stopping at
     the first refusal is what keeps a bad key or an empty balance from spending three more calls."""
+    if plan.get("backend") == "forge":
+        return run_unit_forge(job_id, plan)
     reference = plan["anchor_id"]
     for index, state in enumerate(plan["states"]):
         first = index == 0 and not plan["anchor_id"]
@@ -1169,6 +1296,76 @@ def generate(request):
         made.append(save(record_for(mode, sent, image, extra)))
 
     return {"sprites": [summary(r) for r in made], "credits_remaining": remaining_credits(answer, headers)}
+
+
+@frame.route("POST", "/api/forge/generate")
+def forge_generate(request):
+    """One sprite from Forge: the words, a pose, and optionally a stored sprite as the character."""
+    try:
+        prompt = prompt_from(request)
+        reference = load(str(request.json.get("reference_record_id") or "")) if request.json.get("reference_record_id") else None
+        pose = one_of(request.json.get("pose"), FORGE_POSES, "front_idle")
+        made = forge_draw(request.json, prompt, pose, reference, {})
+    except Refused as e:
+        return refusal(e)
+    return {"sprites": [summary(made)], "credits_remaining": "free"}
+
+
+@frame.route("POST", "/api/forge/again")
+def forge_again(request):
+    """The same sprite again: same words, pose and reference, a new seed (or the one given). Free, so
+    rerolling until it reads right is the normal way to work."""
+    record = load(str(request.json.get("id") or ""))
+    if record is None or record.get("backend") != "forge":
+        return 404, {"error": "no such Forge sprite", "code": "not_found"}
+    source = {**(record.get("settings") or {})}
+    source.pop("seed", None)
+    if request.json.get("seed") not in (None, ""):
+        source["seed"] = request.json["seed"]
+    reference = load(record.get("reference_id") or "") if record.get("reference_id") else None
+    keep = {k: record[k] for k in ("unit", "state", "unit_prompt", "state_line", "state_direction") if k in record}
+    try:
+        made = forge_draw(source, record.get("prompt", ""), record.get("pose") or "front_idle", reference,
+                          {**keep, "again_of": record["id"]})
+    except Refused as e:
+        return refusal(e)
+    return {"sprite": summary(made)}
+
+
+@frame.route("GET", "/api/forge/health")
+def forge_health(request):
+    try:
+        answer, _ = forge_call("/health", method="GET", timeout=15)
+    except Refused as e:
+        return refusal(e)
+    return {"ok": True, "url": forge_url(), **(answer if isinstance(answer, dict) else {})}
+
+
+@frame.route("POST", "/api/forge/trainingset")
+def training_set(request):
+    """The sprites of the chosen units (or all) with their words as captions — what train_lora.py eats."""
+    wanted = {clean_name(u) for u in (request.json.get("units") or []) if clean_name(u)}
+    stored = [s for s in catalogue() if not wanted or s.get("unit") in wanted]
+    if not stored:
+        return 404, {"error": "nothing to export", "code": "empty"}
+    os.makedirs(EXPORTS, exist_ok=True)
+    target = os.path.join(EXPORTS, f"forge-trainingset-{time.strftime('%Y%m%d-%H%M%S')}.zip")
+    buffer = io.BytesIO()
+    n = 0
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as z:
+        for sprite, name in export_names(stored):
+            record = load(sprite["id"])
+            data = pixels(record) if record else b""
+            if not data:
+                continue
+            base = name[:-4]
+            z.writestr(name, data)
+            z.writestr(base + ".txt", (record.get("unit_prompt") or record.get("prompt") or "")
+                       + (f" {record['state_line']}" if record.get("state_line") else ""))
+            n += 1
+    write_atomic(target, buffer.getvalue())
+    why = reveal(EXPORTS) if request.json.get("open", True) else ""
+    return {"zip": target, "sprites": n, "opened": not why, "why": why}
 
 
 @frame.route("POST", "/api/unit")
@@ -1714,6 +1911,7 @@ def save_preset(request):
         return 400, {"error": "a preset needs a name", "code": "bad_name"}
     mode = one_of(request.json.get("mode"), ("sprite", "micro", "pack", "unit"), "sprite")
     kept = {"slug": slug(name), "name": name, "mode": mode, "saved_at": frame.datasync.now(),
+            "backend": one_of(request.json.get("backend"), ("spritelab", "forge"), "spritelab"),
             "device": frame.datasync.device(),
             "settings": {k: v for k, v in (request.json.get("settings") or {}).items()
                          if k in ("height", "detail", "max_colours", "outline_thickness", "isometric",
@@ -1722,7 +1920,8 @@ def save_preset(request):
         kept["anchor_quality"] = one_of(request.json.get("anchor_quality"), ("epic", "mythic"), "mythic")
         kept["match_anchor"] = bool(request.json.get("match_anchor", True))
         kept["states"] = [{"name": clean_name(s.get("name")).replace(" ", "_"), "line": tidy(s.get("line"), 600),
-                           "direction": one_of(s.get("direction"), DIRECTIONS, "front")}
+                           "direction": one_of(s.get("direction"), DIRECTIONS, "front"),
+                           "pose": one_of(s.get("pose"), FORGE_POSES, "") or frame_pose_for(clean_name(s.get("name")))}
                           for s in (request.json.get("states") or [])[:MAX_STATES] if clean_name(s.get("name"))]
         if not kept["states"]:
             return 400, {"error": "a unit preset needs at least one state", "code": "bad_states"}
@@ -1753,9 +1952,9 @@ def change_settings(request):
         changes["sync_sprites"] = bool(request.json["sync_sprites"])
     if "certificates" in request.json:
         changes["certificates"] = one_of(request.json["certificates"], ("verify", "trust-network"), "verify")
-    for key_ in ("game_repo", "game_branch", "game_path"):
+    for key_ in ("game_repo", "game_branch", "game_path", "forge_url"):
         if key_ in request.json:
-            changes[key_] = tidy(request.json[key_], 120)
+            changes[key_] = tidy(request.json[key_], 200).rstrip("/")
     if isinstance(request.json.get("editor_keys"), dict):
         changes["editor_keys"] = {str(k)[:1].lower(): v for k, v in request.json["editor_keys"].items()
                                   if isinstance(v, str) and v in EDITOR_TOOLS and str(k).strip()}

@@ -1,0 +1,9 @@
+# Forge's real model. Installed by Install-Forge.bat into its own venv; SpritesAPI itself needs none of this.
+torch
+torchvision
+diffusers>=0.30
+transformers
+accelerate
+peft
+safetensors
+Pillow

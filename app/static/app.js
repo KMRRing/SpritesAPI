@@ -6,7 +6,7 @@ const DRAW = $("#draw"), DRAW_LABEL = $("#drawlabel"), COST = $("#cost");
 
 const SHADING = { 1: "1 · flat", 2: "2 · shaded", 3: "3 · rich" };
 const FACINGS = ["front", "back", "left", "right", "top", "angled", "auto"];
-const state = { ribbon: "create", mode: "sprite", costs: {}, sprites: [], units: [], anchor: null, maxPrompt: 500,
+const state = { ribbon: "spritelab", backend: "spritelab", mode: "sprite", costs: {}, sprites: [], units: [], anchor: null, maxPrompt: 500,
                 presets: [], preset: null, transient: null, transport: "", sync: null, lastSync: "",
                 reference: null, open: null, busy: false, poll: 0 };
 
@@ -59,6 +59,15 @@ function say(text, kind) {
 }
 
 // ---------------------------------------------------------------- ribbons
+const POSE_NAMES = ["front_idle", "front_attack", "back_idle", "back_attack", "front_death", "back_death"];
+const poseFor = (name) => {
+  const low = (name || "").toLowerCase();
+  if (POSE_NAMES.includes(low)) return low;
+  const facing = low.includes("back") ? "back" : "front";
+  const action = /attack|strike|swing|hit/.test(low) ? "attack" : /death|dead|die|down/.test(low) ? "death" : "idle";
+  return `${facing}_${action}`;
+};
+
 function showRibbon(name) {
   state.ribbon = name;
   document.querySelectorAll(".ribbon").forEach((b) => {
@@ -66,8 +75,15 @@ function showRibbon(name) {
     b.classList.toggle("on", on);
     b.setAttribute("aria-pressed", String(on));
   });
-  $("#create").hidden = name !== "create";
+  const creating = name === "spritelab" || name === "forge";
+  $("#create").hidden = !creating;
   $("#view").hidden = name !== "view";
+  if (creating) {
+    state.backend = name;
+    if (state.backend === "forge" && (state.mode === "micro" || state.mode === "pack")) state.mode = "sprite";
+    if (state.mode === "preset") { paintPresetPick(); state.preset = currentPreset(); loadPreset(state.preset); }
+    paintComposer();
+  }
 }
 
 // ---------------------------------------------------------------- settings the shapes share
@@ -75,13 +91,18 @@ const colours = () => (+$("#colours").value || null);
 const outline = () => (+$("#outline").value < 0 ? null : +$("#outline").value);
 
 function shared() {
-  return {
+  const out = {
     height: +$("#height").value,
     detail: +$("#detail").value,
     max_colours: colours(),
     outline_thickness: outline(),
     style_notes: $("#notes").value,
   };
+  if (state.backend === "forge") {
+    out.reference_strength = +$("#refstrength").value / 100;
+    if ($("#seed").value !== "") out.seed = +$("#seed").value;
+  }
+  return out;
 }
 
 function formSettings(mode) {
@@ -108,7 +129,15 @@ function stateRows() {
     name: row.querySelector(".sname").value,
     line: row.querySelector(".sline").value,
     direction: row.querySelector(".sdir").value,
+    pose: row.querySelector(".spose").value,
   })).filter((s) => s.name.trim());
+}
+
+function paintCharacterPick() {
+  const current = $("#character").value;
+  $("#character").innerHTML = `<option value="">${state.mode === "unit" || (state.preset && state.preset.mode === "unit") ? "the first state, once drawn" : "none — from the words alone"}</option>`
+    + state.sprites.map((s) => `<option value="${esc(s.id)}">${esc(s.unit ? `${s.unit} · ${s.state}` : (s.state || s.prompt).slice(0, 40))}</option>`).join("");
+  if ([...$("#character").options].some((o) => o.value === current)) $("#character").value = current;
 }
 
 function addStateRow(seed = { name: "", line: "", direction: "front" }) {
@@ -120,9 +149,13 @@ function addStateRow(seed = { name: "", line: "", direction: "front" }) {
     <select class="sdir" aria-label="Facing">
       ${FACINGS.map((f) => `<option value="${f}"${f === seed.direction ? " selected" : ""}>${f}</option>`).join("")}
     </select>
+    <select class="spose" aria-label="Pose" title="Forge: the skeleton for this state">
+      ${POSE_NAMES.map((p) => `<option value="${p}"${p === (seed.pose || poseFor(seed.name)) ? " selected" : ""}>${p}</option>`).join("")}
+    </select>
     <button type="button" class="link removestate" aria-label="Remove state">drop</button>
     <input class="sline" type="text" spellcheck="false" placeholder="what the sprite is doing"
            value="${esc(seed.line)}" aria-label="State line">`;
+  row.querySelector(".sname").onchange = () => { row.querySelector(".spose").value = poseFor(row.querySelector(".sname").value); };
   row.querySelector(".removestate").onclick = () => { row.remove(); paintComposer(); };
   row.querySelector(".sname").oninput = paintComposer;
   row.querySelector(".sline").oninput = paintComposer;
@@ -133,8 +166,13 @@ function addStateRow(seed = { name: "", line: "", direction: "front" }) {
 const refId = () => $("#refid").value.trim();
 
 function unitPlan() {
-  return { unit: $("#unitname").value, prompt: $("#prompt").value, states: stateRows(),
-           anchor_id: refId() || $("#anchorpick").value, anchor_quality: $("#anchorquality").value, ...shared() };
+  return { unit: $("#unitname").value, prompt: $("#prompt").value, states: stateRows(), backend: state.backend,
+           anchor_id: refId() || $("#anchorpick").value, anchor_quality: $("#anchorquality").value,
+           reference_record_id: state.backend === "forge" ? $("#character").value : "", ...shared() };
+}
+
+function forgeRequest(prompt) {
+  return { prompt, pose: $("#pose").value, reference_record_id: $("#character").value, ...shared() };
 }
 
 function setStateRows(states) {
@@ -156,7 +194,8 @@ function paintAnchorPick() {
 
 // ---------------------------------------------------------------- presets
 function allPresets() {
-  return state.transient ? [...state.presets, state.transient] : state.presets;
+  const all = state.transient ? [...state.presets, state.transient] : state.presets;
+  return all.filter((p) => (p.backend || "spritelab") === state.backend);
 }
 
 function currentPreset() {
@@ -199,13 +238,15 @@ function loadPreset(p) {
     $("#anchorquality").value = p.anchor_quality || "mythic";
     if (p.unit) $("#unitname").value = p.unit;
   }
+  if (p.reference_record_id !== undefined) $("#character").value = p.reference_record_id || "";
+  if (st.pose) $("#pose").value = st.pose;
   $("#refid").value = p.reference_id || (p.match_anchor && state.anchor ? state.anchor.spritelab_id : "");
   if (p.prompt) $("#prompt").value = p.prompt;
 }
 
 function presetBody(name) {
   const mode = state.mode === "preset" ? (state.preset ? state.preset.mode : "sprite") : state.mode;
-  const body = { name, mode, settings: formSettings(mode), reference_id: refId() };
+  const body = { name, mode, settings: formSettings(mode), reference_id: refId(), backend: state.backend };
   if (mode === "unit") {
     body.states = stateRows();
     body.anchor_quality = $("#anchorquality").value;
@@ -262,6 +303,11 @@ function runExtract() {
 }
 
 // ---------------------------------------------------------------- painting
+const FORGE_HINTS = {
+  sprite: "One sprite from your own model. Pick the pose; give it a character from the library to keep, or none.",
+  unit: "One description, a line per state, each state in its pose. The first state becomes the character every later state keeps. Free, and rerolls are free.",
+  preset: "Everything already set for Forge. Pick one, type the words, draw.",
+};
 const HINTS = {
   sprite: "One sprite from a description. Height is exact; the width follows the subject.",
   micro: "An exact square icon, every pixel on the grid. Not resizable afterwards.",
@@ -302,13 +348,21 @@ function paintComposer() {
     const on = b.dataset.mode === state.mode;
     b.classList.toggle("on", on);
     b.setAttribute("aria-selected", String(on));
+    b.hidden = !!b.dataset.backend && b.dataset.backend !== state.backend;
   });
   const keys = [state.mode];
   if (state.mode === "preset" && state.preset) keys.push(state.preset.mode);
   document.querySelectorAll("[data-for]").forEach((row) => {
-    row.hidden = !row.dataset.for.split(" ").some((k) => keys.includes(k));
+    row.hidden = !row.dataset.for.split(" ").some((k) => keys.includes(k))
+      || (!!row.dataset.backend && row.dataset.backend !== state.backend);
   });
-  $("#modehint").textContent = HINTS[state.mode];
+  document.querySelectorAll("[data-backend]:not([data-for])").forEach((row) => {
+    if (!row.classList.contains("mode")) row.hidden = row.dataset.backend !== state.backend;
+  });
+  document.querySelectorAll(".staterow .spose").forEach((sel) => { sel.hidden = state.backend !== "forge"; });
+  $("#refstrengthout").textContent = `${$("#refstrength").value}%`;
+  if (state.backend === "forge") paintCharacterPick();
+  $("#modehint").textContent = state.backend === "forge" && FORGE_HINTS[state.mode] ? FORGE_HINTS[state.mode] : HINTS[state.mode];
   $("#heightout").textContent = `${$("#height").value} px`;
   $("#detailout").textContent = SHADING[$("#detail").value];
   $("#sizeout").textContent = `${$("#size").value} × ${$("#size").value}`;
@@ -327,6 +381,11 @@ function paintComposer() {
   }
   const over = paintCount(drawn);
   DRAW.disabled = state.busy || over;
+  if (state.backend === "forge") {
+    DRAW_LABEL.textContent = drawn === "unit" ? "Draw the unit" : "Draw it";
+    COST.textContent = "free · local";
+    return;
+  }
   if (drawn === "unit") {
     const rows = stateRows().length;
     const matched = refId() || $("#anchorpick").value;
@@ -446,6 +505,14 @@ async function drawOne(request) {
   if (left != null) $("#credits").textContent = `${left} CR`;
 }
 
+async function drawForge(request) {
+  say("Forge is drawing. A minute on a GPU, longer on a CPU.");
+  const made = await post("/api/forge/generate", request);
+  const ids = (made.sprites || []).map((s) => s.id);
+  await reload(ids);
+  say(`Drawn — under View. Seed ${(made.sprites[0] || {}).seed}; Reroll on the sprite tries another.`, "good");
+}
+
 function paintProgress(job) {
   $("#progress").hidden = false;
   $("#progress").innerHTML = (job.steps || []).map((s) => `
@@ -486,6 +553,7 @@ async function draw() {
   working(true);
   try {
     if (isUnit) return await drawUnit(unitPlan());              // the poller releases the button
+    if (state.backend === "forge") { await drawForge(forgeRequest($("#prompt").value)); return; }
     await drawOne(oneRequest(drawn, formSettings(drawn), $("#prompt").value));
   } catch (e) {
     say(e.message, "bad");
@@ -523,6 +591,7 @@ const FACTS = [
   ["Outline", (s) => (s.settings || {}).outline_thickness],
   ["Matched", (s) => (s.settings || {}).style_reference_id],
   ["SpriteLab", (s) => s.spritelab_id],
+  ["Forge", (s) => (s.backend === "forge" ? `${s.pose || ""} · seed ${s.seed}` : "")],
   ["Synced", (s) => (s.travels ? "" : "this device only")],
 ];
 
@@ -545,6 +614,8 @@ function openSheet(id) {
   $("#makeanchor").textContent = sprite.anchor ? "Clear anchor" : "Make anchor";
   $("#cropone").hidden = !!sprite.cropped;
   $("#doretune").disabled = !(sprite.spritelab_id && sprite.width);
+  $("#reroll").hidden = sprite.backend !== "forge";
+  $("#doretune").closest(".retune").hidden = sprite.backend === "forge";
   $("#doretune").title = sprite.edited ? "This sprite has hand edits; retuning would throw them away" : "";
   $("#recolours").value = (sprite.settings || {}).max_colours || 24;
   $("#reoutline").value = (sprite.settings || {}).outline_thickness ?? 1;
@@ -597,7 +668,7 @@ async function exportAll(kind) {
 }
 
 // ---------------------------------------------------------------- the three keys
-const KEY_LABEL = { spritelab: "SpriteLab", github: "GitHub (SpritesAPI)", game: "GitHub (the game)" };
+const KEY_LABEL = { spritelab: "SpriteLab", github: "GitHub (SpritesAPI)", game: "GitHub (the game)", forge: "Forge" };
 
 function keySay(which, text, kind) {
   const el = $(`#kr-${which}`);
@@ -618,6 +689,11 @@ async function paintKeys() {
     ? (k.game.own ? `its own token, kept here: ${k.game.masked}` : `falls back to the SpritesAPI token (${k.game.masked}) — fine if that token covers both repositories`)
     : "none";
   $("#gamerepo").value = k.game.repo; $("#gamebranch").value = k.game.branch; $("#gamepath").value = k.game.path;
+  try {
+    const body = await ask("/api/sprites");
+    $("#in-forge").value = (body.settings || {}).forge_url || "";
+    $("#ks-forge").textContent = `Forge is asked for at ${$("#in-forge").value}`;
+  } catch { /* fine */ }
 }
 
 function openKey() {
@@ -629,6 +705,13 @@ function openKey() {
 
 async function testKey(which) {
   keySay(which, "Testing…");
+  if (which === "forge") {
+    try {
+      const r = await ask("/api/forge/health");
+      keySay(which, `✓ Forge ${r.forge || ""} — ${r.family} on ${r.device}${r.vram_gb ? `, ${r.vram_gb} GB` : ""}; poses: ${(r.poses || []).length}.`, "good");
+      return true;
+    } catch (e) { keySay(which, `✗ ${e.message}`, "bad"); return false; }
+  }
   try {
     const r = await post("/api/keys/test", { which });
     if (which === "spritelab") {
@@ -674,11 +757,18 @@ document.querySelectorAll(".keyforget").forEach((b) => { b.onclick = () => saveK
 $("#keytestall").onclick = async () => {
   $("#keytestall").disabled = true;
   const results = [];
-  for (const w of ["spritelab", "github", "game"]) results.push([w, await testKey(w)]);
+  for (const w of ["spritelab", "github", "game", "forge"]) results.push([w, await testKey(w)]);
   const bad = results.filter(([, ok]) => !ok).map(([w]) => KEY_LABEL[w]);
   $("#keysays").className = "says " + (bad.length ? "bad" : "good");
-  $("#keysays").textContent = bad.length ? `Not working: ${bad.join(", ")}.` : "All three work.";
+  $("#keysays").textContent = bad.length ? `Not working: ${bad.join(", ")}.` : "All four work.";
   $("#keytestall").disabled = false;
+};
+$("#forgesave").onclick = async () => {
+  try {
+    await post("/api/settings", { forge_url: $("#in-forge").value });
+    keySay("forge", "Address saved.", "good");
+    await testKey("forge");
+  } catch (e) { keySay("forge", e.message, "bad"); }
 };
 $("#gamesave").onclick = async () => {
   try {
@@ -746,7 +836,7 @@ document.querySelectorAll(".mode").forEach((b) => {
     paintComposer();
   };
 });
-["height", "detail", "size", "quality", "colours", "outline"].forEach((id) => {
+["height", "detail", "size", "quality", "colours", "outline", "refstrength"].forEach((id) => {
   $(`#${id}`).oninput = paintComposer;
 });
 ["anchorpick", "anchorquality"].forEach((id) => { $(`#${id}`).onchange = paintComposer; });
@@ -830,7 +920,7 @@ $("#usestyle").onclick = () => {
   state.mode = "sprite";
   $("#referencename").textContent = (state.open.state || state.open.prompt).slice(0, 40);
   closeSheet();
-  showRibbon("create");
+  showRibbon("spritelab");
   paintComposer();
   $("#prompt").focus();
   say("The next sprite matches that palette and outline. Its facing comes from the wording.");
@@ -842,7 +932,7 @@ $("#usepreset").onclick = async () => {
     const got = await ask(`/api/preset-from?id=${encodeURIComponent(sprite.id)}`);
     state.transient = { ...got.preset, slug: "unsaved" };
     closeSheet();
-    showRibbon("create");
+    showRibbon(got.preset.backend === "forge" ? "forge" : "spritelab");
     state.mode = "preset";
     paintPresetPick();
     $("#presetpick").value = "unsaved";
@@ -895,6 +985,21 @@ $("#editone").onclick = async () => {
   } catch (e) {
     say(e.message, "bad");
   }
+};
+
+$("#reroll").onclick = async () => {
+  const sprite = state.open;
+  $("#reroll").disabled = true;
+  say("Forge is drawing it again.");
+  try {
+    const done = await post("/api/forge/again", { id: sprite.id });
+    closeSheet();
+    await reload([done.sprite.id]);
+    say(`Drawn again as a new sprite, seed ${done.sprite.seed}. Delete whichever you like less.`, "good");
+  } catch (e) {
+    say(e.message, "bad");
+  }
+  $("#reroll").disabled = false;
 };
 
 $("#cropone").onclick = async () => {
@@ -1045,6 +1150,15 @@ $("#fetchgo").onclick = async () => {
   $("#fetchgo").disabled = false;
 };
 
+$("#trainingset").onclick = async () => {
+  $("#trainingset").disabled = true;
+  say("Writing the training set.");
+  try {
+    const done = await post("/api/forge/trainingset", {});
+    say(`${done.sprites} sprites with captions → ${done.zip}${done.opened ? " — opened." : ""} Train on the GPU box: see forge/README.md.`, "good");
+  } catch (e) { say(e.message, "bad"); }
+  $("#trainingset").disabled = false;
+};
 $("#cropall").onclick = cropAll;
 $("#exportfolder").onclick = () => exportAll("folder");
 $("#zipall").onclick = () => exportAll("zip");
@@ -1144,7 +1258,7 @@ setInterval(where, 60000);
 Editor.wire();
 
 (async () => {
-  showRibbon("create");
+  showRibbon("spritelab");
   const body = await reload().catch((e) => { say(`The page could not load its sprites: ${e.message}`, "bad"); return {}; });
   state.preset = currentPreset();
   await where();

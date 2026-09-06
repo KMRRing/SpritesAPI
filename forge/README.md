@@ -1,0 +1,55 @@
+# Forge
+
+SpritesAPI's own sprite service: Stable Diffusion with a ControlNet for the pose and an IP-Adapter for the
+character, behind the same request shape SpriteLab has, with a cleanup pipeline that turns the model's
+picture into a game sprite. Its reason to exist is the thing SpriteLab cannot do — one character, several
+stances — and, once a LoRA is trained on your approved sprites, a model that draws your game natively.
+
+    poses.py       six pose templates (the six sheets the game reads), drawn as OpenPose skeletons
+    cleanup.py     chroma key, crop, box-filter downscale, median-cut palette, outline — standard library
+    pipeline.py    the model: Diffusion (diffusers) and Fake (for everything that is not a GPU)
+    server.py      the HTTP service, port 5040
+    train_lora.py  a style LoRA from SpritesAPI's training-set zip
+    test_forge.py  the poses, the cleanup and the service, against the fake — no GPU needed
+
+## Setting up the GPU box
+
+1. Python 3.10–3.12 from python.org (tick "Add python.exe to PATH"). An NVIDIA driver for a GPU with 8 GB
+   or more (SDXL; 6 GB for the sd15 family). A Mac with Apple Silicon works, slowly.
+2. Double-click **Install-Forge.bat** (or .command). Several GB, once.
+3. Double-click **Start-Forge.bat**. The first start downloads the models, about 10 GB, once. When it says
+   `Forge is at http://127.0.0.1:5040/api/v1`, it is up.
+4. In SpritesAPI, **Keys → Forge**: the address, then Test. Then the **Forge** ribbon.
+
+If Forge runs on a different machine from SpritesAPI, start it with `--host 0.0.0.0` and give SpritesAPI
+that machine's address. There is no authentication; keep it on a network you trust.
+
+`--model sd15` picks the lighter family. `--lora <repo or folder>` swaps the style LoRA; `--lora ""`
+runs without one. `--model fake` is the stand-in the tests use.
+
+## How a sprite is made
+
+The description becomes a prompt asking for pixel art on a flat bright green. The pose template for the
+state is drawn as a skeleton and given to the ControlNet, so the figure takes that pose. When a reference
+sprite is sent — the unit's first state, or any sprite you pick — it goes to the IP-Adapter, and the model
+draws *that* character. The picture comes back at 1024 (sdxl) or 512 (sd15); the cleanup keys out the
+green, crops to the figure, averages it down to the requested height on a pixel grid, snaps every pixel to
+the palette size, draws a one-pixel outline, and answers with PNG bytes and the seed. The same seed with the
+same inputs draws the same sprite, so a good seed is worth keeping.
+
+## Training the style
+
+Under View, **Training set** writes a zip of the sprites you choose with their captions. Then, on the box:
+
+    .venv\Scripts\python.exe train_lora.py --data <that zip> --out lora\omen --steps 800
+
+and start Forge with `--lora lora\omen`. Fifty to a hundred sprites is enough to teach a style. The trainer
+was written from the diffusers examples and has not been run here; it is short on purpose, so the first
+failure on the box is one line to fix.
+
+## What is tested, and what is not
+
+Everything except the model: the poses render as OpenPose expects; the cleanup makes a small, outlined,
+palette-snapped sprite out of a green picture; the service answers exactly as SpritesAPI expects, keeps
+the same seed reproducible, and carries a reference's character across poses — all against `Fake`, which
+paints a figure over the skeleton. `Diffusion` and `train_lora.py` run only where there is a GPU.

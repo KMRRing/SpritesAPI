@@ -55,9 +55,24 @@ The API charges purchased top-up credits only, never a subscription's monthly al
 generations — so the worst a mistake here costs is time. A unit run stops at the first refusal rather than
 spending the rest.
 
+## Forge
+
+The **Forge** ribbon is SpritesAPI's own model: Stable Diffusion with a ControlNet for the pose and an
+IP-Adapter for the character, running as its own service on a machine with a GPU — the `forge/` folder,
+with its own README. It exists for the thing SpriteLab cannot do: one character in several stances. A Forge
+unit draws the first state from the words and hands that sprite to the model as the character every later
+state keeps, each state in its own pose (the six the game reads, as skeletons the model is made to follow).
+Drawing is free and seeded, so **Reroll** on any Forge sprite tries the same words, pose and character
+again with a new seed. **Training set** under View writes your sprites with their captions as the zip
+Forge's trainer eats, so the model can learn your game's style from your approved sprites.
+
+Everything in Forge except the model call runs and is tested without a GPU, against a fake that paints a
+figure over the skeleton; the app's suite starts the real Forge server with that fake. Keys → Forge is where
+the service's address goes, with a Test that asks it what it has loaded.
+
 ## The page
 
-Two ribbons. **Create** has five tabs — sprite, micro, pack, unit, and **preset**: a preset is everything a
+Three ribbons. **SpriteLab** has five tabs — sprite, micro, pack, unit, and **preset**: a preset is everything a
 tab holds except the words, saved under a name from any of the other four with **Save to presets**, and it
 travels, so it is on every device. **Omen** is built in: the unit shape the game asked for, four states,
 128 px, shading 2, 24 colours, 1 px outline, the style line, matched to the army anchor once there is one —

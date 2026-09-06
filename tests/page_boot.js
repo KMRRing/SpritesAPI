@@ -45,11 +45,15 @@ process.on("unhandledRejection", (e) => { console.log(JSON.stringify({ errors: [
       if (mode === "preset") walk.preset_says = text("#presetsays");
       if (mode === "unit") walk.unit_states = window.document.querySelectorAll(".staterow").length;
     }
+    click(".ribbon[data-ribbon='forge']"); await settle();
+    walk.forge = { modes: [...window.document.querySelectorAll(".mode")].filter((b) => !b.hidden).map((b) => b.dataset.mode),
+                   draw: text("#draw"), pose_visible: !$("#pose").closest("[data-for]").hidden };
+    click(".ribbon[data-ribbon='spritelab']"); await settle();
     click(".ribbon[data-ribbon='view']"); await settle();
     walk.view_visible = !$("#view").hidden && $("#create").hidden;
     const tile = $(".tile");
     if (tile) { tile.click(); await settle(); walk.sheet_open = !$("#sheet").hidden; walk.sheet_prompt = text("#sheetprompt"); click("#close"); await settle(); walk.sheet_closed = $("#sheet").hidden; }
-    click(".ribbon[data-ribbon='create']"); await settle();
+    click(".ribbon[data-ribbon='spritelab']"); await settle();
     click(`.mode[data-mode="sprite"]`); await settle();
     $("#prompt").value = "a goblin"; $("#colours").value = 16; $("#colours").dispatchEvent(new window.Event("input"));
     click("#savepreset"); await settle();

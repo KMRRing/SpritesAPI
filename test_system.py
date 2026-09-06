@@ -1116,7 +1116,7 @@ def test_a_preset_is_everything_but_the_words(repo, lab, tmp_path):
     data = tmp_path / "data"
     with Running(repo, data, lab.api) as app:
         listed = app.ask("/api/presets")[1]["presets"]
-        assert [p["name"] for p in listed] == ["Omen"] and listed[0]["builtin"] and listed[0]["mode"] == "unit"
+        assert [p["name"] for p in listed] == ["Omen", "Omen (Forge)"] and listed[0]["builtin"] and listed[0]["mode"] == "unit"
         assert [s["name"] for s in listed[0]["states"]] == ["front_idle", "front_attack", "back_idle", "back_attack"]
 
         status, body = app.ask("/api/presets", {"name": "Goblins", "mode": "sprite",
@@ -1124,7 +1124,7 @@ def test_a_preset_is_everything_but_the_words(repo, lab, tmp_path):
                                                              "direction": "front", "bogus": 1}})
         assert status == 200 and body["preset"]["slug"] == "goblins", body
         assert body["preset"]["settings"] == {"height": 64, "max_colours": 16, "quality": "epic", "direction": "front"}
-        assert [p["name"] for p in body["presets"]] == ["Omen", "Goblins"], "built-ins first, then saved"
+        assert [p["name"] for p in body["presets"]] == ["Omen", "Omen (Forge)", "Goblins"], "built-ins first, then saved"
         assert (data / "presets" / "goblins.json").exists(), "one file per preset"
 
         assert app.ask("/api/presets", {"name": "Empty unit", "mode": "unit", "states": []})[0] == 400
@@ -1136,7 +1136,7 @@ def test_a_preset_is_everything_but_the_words(repo, lab, tmp_path):
         sent = lab.sent("/generate")[-1]
         assert (sent["height"], sent["max_colours"], sent["direction"]) == (64, 16, "front")
 
-        assert [p["name"] for p in app.ask("/api/presets/delete", {"slug": "goblins"})[1]["presets"]] == ["Omen"]
+        assert [p["name"] for p in app.ask("/api/presets/delete", {"slug": "goblins"})[1]["presets"]] == ["Omen", "Omen (Forge)"]
         kept = json.loads((data / "presets" / "goblins.json").read_text())
         assert kept["deleted"] is True, "a tombstone, so the next pull does not bring it back"
 
@@ -1187,7 +1187,8 @@ def test_the_page_boots_and_lists_what_is_on_disk(repo, lab, tmp_path):
         assert report["errors"] == [], report
         assert report["tiles"] == 2 and report["empty_shown"] is False, report
         assert report["draw_label"] == "Draw it 1 CR" and report["unit_draw"] == "Draw the unit 9 CR", report
-        assert report["tabs"] == ["sprite", "micro", "pack", "unit", "preset"] and report["ribbons"] == ["create", "view"]
+        assert report["tabs"] == ["sprite", "micro", "pack", "unit", "preset"] and report["ribbons"] == ["spritelab", "forge", "view"]
+        assert report["forge"] == {"modes": ["sprite", "unit", "preset"], "draw": "Draw it free · local", "pose_visible": True}, report["forge"]
         assert "a unit of 4 states" in report["preset_says"], report["preset_says"]
         assert report["sheet_open"] and report["sheet_closed"], report
         assert report["presets"][1].startswith("Goblins"), report["presets"]
@@ -1514,3 +1515,83 @@ def test_every_editor_operation_holds_on_a_tiny_document():
     run = subprocess.run([NODE, os.path.join(HERE, "tests", "pixels_test.js")], text=True, capture_output=True,
                          timeout=60, cwd=HERE)
     assert run.returncode == 0 and "pixels: ok" in run.stdout, run.stdout + run.stderr
+
+
+# --------------------------------------------------------------------------------- 19. Forge, the local service
+@pytest.fixture()
+def forge(tmp_path):
+    """The real Forge server with the fake model — the same code the GPU box runs, minus the model."""
+    port = free_port()
+    proc = subprocess.Popen([PY, os.path.join(HERE, "forge", "server.py"), "--port", str(port), "--model", "fake"],
+                            env={**os.environ, "FORGE_OUT": str(tmp_path / "forge-out")},
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    base = f"http://127.0.0.1:{port}/api/v1"
+    for _ in range(80):
+        try:
+            urllib.request.urlopen(f"{base}/health", timeout=1)
+            break
+        except Exception:                                      # noqa: BLE001
+            time.sleep(0.25)
+    else:
+        proc.terminate()
+        raise AssertionError("Forge never answered")
+    yield base
+    proc.terminate()
+
+
+def test_forge_draws_a_unit_as_one_character_in_four_poses(repo, lab, forge, tmp_path):
+    """The reason Forge exists: the first state from the words, every later state carrying that sprite as
+    the character, each in its own pose. Free, seeded, and rerollable."""
+    with Running(repo, tmp_path / "data", lab.api, {"FORGE_API": forge}) as app:
+        health = app.ask("/api/forge/health")[1]
+        assert health["ok"] and health["family"] == "fake" and len(health["poses"]) == 6
+
+        status, body = app.ask("/api/forge/generate", {"prompt": "a goblin", "pose": "back_attack", "height": 32,
+                                                       "max_colours": 8, "seed": 11})
+        assert status == 200, body
+        one = body["sprites"][0]
+        assert (one["backend"], one["pose"], one["seed"], one["height"]) == ("forge", "back_attack", 11, 32)
+        assert one["forge_id"].startswith("f") and one["spritelab_id"] == "" and one["cost"] == 0
+
+        plan = {**SOLDIER, "unit": "Grunt", "backend": "forge",
+                "states": [{"name": "front_idle", "direction": "front", "line": "standing"},
+                           {"name": "front_attack", "direction": "front", "line": "swinging"},
+                           {"name": "back_idle", "direction": "back", "line": "seen from behind"}]}
+        started = app.ask("/api/unit", plan)[1]
+        assert started["cost"] == 0
+        job = finished(app, started)
+        assert not job["error"] and [s["status"] for s in job["steps"]] == ["drawn"] * 3, job
+        grunt = sorted([s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Grunt"], key=lambda s: s["id"])
+        assert [s["pose"] for s in grunt] == ["front_idle", "front_attack", "back_idle"]
+        assert grunt[0]["reference_id"] == "" and grunt[0]["anchor"] is True
+        assert grunt[1]["reference_id"] == grunt[0]["id"] == grunt[2]["reference_id"], "the first state is the character"
+        assert all(s["settings"].get("reference_image_b64") is None for s in grunt), "the pixels are not kept twice"
+
+        again = app.ask("/api/forge/again", {"id": grunt[1]["id"]})[1]["sprite"]
+        assert again["again_of"] == grunt[1]["id"] and again["reference_id"] == grunt[0]["id"]
+        assert again["pose"] == "front_attack" and again["seed"] != grunt[1]["seed"]
+        fixed = app.ask("/api/forge/again", {"id": grunt[1]["id"], "seed": 4242})[1]["sprite"]
+        assert fixed["seed"] == 4242
+
+        assert app.ask("/api/forge/again", {"id": one["id"], "seed": "x"})[0] == 200
+        with zipfile.ZipFile(io.BytesIO(app.ask("/api/unit.zip?unit=Grunt")[1])) as z:
+            assert "Grunt/front_idle.png" in z.namelist(), "Forge sprites export like any other"
+
+        listed = app.ask("/api/presets")[1]["presets"]
+        omen_forge = next(p for p in listed if p["slug"] == "omen-forge")
+        assert omen_forge["backend"] == "forge" and [s["pose"] for s in omen_forge["states"]] == \
+            ["front_idle", "front_attack", "back_idle", "back_attack"]
+
+        done = app.ask("/api/forge/trainingset", {"units": ["Grunt"], "open": False})[1]
+        assert done["sprites"] == 5 and done["zip"].endswith(".zip")
+        with zipfile.ZipFile(done["zip"]) as z:
+            names = sorted(z.namelist())
+            assert "Grunt/front_idle.png" in names and "Grunt/front_idle.txt" in names
+            assert z.read("Grunt/front_idle.txt").decode().endswith("standing")
+
+
+def test_forge_being_down_is_said_plainly(repo, lab, tmp_path):
+    with Running(repo, tmp_path / "data", lab.api, {"FORGE_API": f"http://127.0.0.1:{free_port()}/api/v1"}) as app:
+        status, body = app.ask("/api/forge/generate", {"prompt": "a goblin"})
+        assert status == 503 and body["code"] == "forge_unreachable" and "Start-Forge" in body["error"], body
+        assert app.ask("/api/forge/health")[0] == 503
