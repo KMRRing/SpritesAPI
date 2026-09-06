@@ -1,12 +1,13 @@
 {
- "anchor_quality": "mythic",
+ "anchor_quality": "epic",
  "backend": "spritelab",
  "device": "Kirby_PC",
  "flow": "rotate",
- "match_anchor": true,
+ "match_anchor": false,
  "mode": "unit",
  "name": "Omen",
- "saved_at": "2026-09-07T01:56:00",
+ "reference_id": "bef882cb9c954fd2b6e7e0211f4fa1a2",
+ "saved_at": "2026-09-07T02:09:38",
  "settings": {
   "detail": 2,
   "height": 128,
@@ -19,7 +20,7 @@
   {
    "direction": "front",
    "instruction": "",
-   "line": "",
+   "line": "Mid-swing, the greatsword hauled across the body in a wide horizontal cleave, weight thrown forward.",
    "name": "attack_S",
    "pose": "front_attack",
    "source": "rotate:S"
