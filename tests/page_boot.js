@@ -105,6 +105,15 @@ process.on("unhandledRejection", (e) => { console.log(JSON.stringify({ errors: [
     walk.pick_returns = { bound: st2.keys.q, during, after: st2.tool, colour: st2.colour };
     click("#e-closeBtn"); await settle();
     walk.editor_closed = $("#e-root").hidden;
+    // the rotation flow: pick built-in Omen, paste a soldier, the rows carry rotation sources
+    click(".ribbon[data-ribbon='spritelab']"); await settle();
+    click(".mode[data-mode='preset']"); await settle();
+    $("#presetpick").value = "omen"; $("#presetpick").dispatchEvent(new window.Event("change")); await settle();
+    $("#pastebox").value = "Unit: Grunt\nBase description:\nA goblin grunt.\nPer state:\nfront_attack — \"swinging low\"\nfront_idle — \"standing\"\nback_idle — \"standing, from behind\"\n";
+    click("#extract"); await settle();
+    walk.rotation_rows = [...window.document.querySelectorAll(".staterow")].map((r) => `${r.querySelector(".sname").value}<-${r.querySelector(".ssource").value}`);
+    walk.rotation_draw = text("#draw");
+    click(".mode[data-mode='sprite']"); await settle();
   }
   const report = {
     errors,

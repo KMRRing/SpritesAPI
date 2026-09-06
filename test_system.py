@@ -1256,6 +1256,10 @@ def test_the_page_boots_and_lists_what_is_on_disk(repo, lab, tmp_path):
         assert report["editor_saved"] == "Saved." and report["editor_closed"], report
         assert report["pick_returns"] == {"bound": "pick", "during": "pick", "after": "erase",
                                           "colour": [200, 40, 40, 255]}, report["pick_returns"]
+        assert report["rotation_rows"] == ["front_attack<-rotate:S", "back_attack<-rotate:N",
+                                           "front_attack_diag<-rotate:SW", "back_attack_diag<-rotate:NW",
+                                           "front_idle<-front_attack", "back_idle<-back_attack"], report["rotation_rows"]
+        assert report["rotation_draw"].startswith("Draw the rotation"), report["rotation_draw"]
         assert not report["under"]["draw_disabled"] and "/ 500" in report["under"]["count"], report["under"]
 
 

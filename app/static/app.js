@@ -131,7 +131,9 @@ function stateRows() {
     line: row.querySelector(".sline").value,
     direction: row.querySelector(".sdir").value,
     pose: row.querySelector(".spose").value,
-    source: state.backend === "spritelab" ? (row.querySelector(".ssource").value || "") : "",
+    source: state.backend === "spritelab"
+      ? (row.querySelector(".ssource").options.length ? row.querySelector(".ssource").value : (row.dataset.seedSource || ""))
+      : "",
   })).filter((s) => s.name.trim());
 }
 
@@ -139,18 +141,18 @@ function stateRows() {
 function paintSources() {
   const rows = [...document.querySelectorAll("#staterows .staterow")];
   const names = rows.map((r) => r.querySelector(".sname").value.trim()).filter(Boolean);
+  const facings = ["S", "N", "SW", "NW", "SE", "NE", "E", "W"];
+  const facingLabel = { S: "front", N: "back", SW: "front, toward the left", NW: "back, toward the left",
+                        SE: "front, toward the right", NE: "back, toward the right", E: "right side", W: "left side" };
   rows.forEach((row) => {
     const sel = row.querySelector(".ssource");
     const me = row.querySelector(".sname").value.trim();
-    const want = row.dataset.source || "";
-    const facings = ["S", "N", "SW", "NW", "SE", "NE", "E", "W"];
-    const facingLabel = { S: "front", N: "back", SW: "front, toward the left", NW: "back, toward the left",
-                          SE: "front, toward the right", NE: "back, toward the right", E: "right side", W: "left side" };
+    const want = sel.options.length ? sel.value : (row.dataset.seedSource || "");   // keep what is chosen; else the seed
     sel.innerHTML = `<option value="">from the words</option>`
-      + facings.map((f) => `<option value="rotate:${f}"${`rotate:${f}` === want ? " selected" : ""}>rotation · ${f} (${facingLabel[f]})</option>`).join("")
-      + names.filter((n) => n && n !== me)
-        .map((n) => `<option value="${esc(n)}"${n === want ? " selected" : ""}>merge from ${esc(n)}</option>`).join("");
-    if (![...sel.options].some((o) => o.value === want)) { sel.value = ""; row.dataset.source = ""; }
+      + facings.map((f) => `<option value="rotate:${f}">rotation · ${f} (${facingLabel[f]})</option>`).join("")
+      + names.filter((n) => n && n !== me).map((n) => `<option value="${esc(n)}">merge from ${esc(n)}</option>`).join("");
+    sel.value = [...sel.options].some((o) => o.value === want) ? want : "";
+    row.dataset.seedSource = sel.value;
     sel.hidden = state.backend !== "spritelab";
   });
 }
@@ -178,9 +180,9 @@ function addStateRow(seed = { name: "", line: "", direction: "front" }) {
     <button type="button" class="link removestate" aria-label="Remove state">drop</button>
     <input class="sline" type="text" spellcheck="false" placeholder="what the sprite is doing"
            value="${esc(seed.line)}" aria-label="State line">`;
+  row.dataset.seedSource = seed.source || "";                 // remembered until the options exist
   row.querySelector(".sname").onchange = () => { row.querySelector(".spose").value = poseFor(row.querySelector(".sname").value); paintSources(); };
-  row.dataset.source = seed.source || "";
-  row.querySelector(".ssource").onchange = () => { row.dataset.source = row.querySelector(".ssource").value; paintComposer(); };
+  row.querySelector(".ssource").onchange = () => { paintComposer(); };
   row.querySelector(".removestate").onclick = () => { row.remove(); paintComposer(); };
   row.querySelector(".sname").oninput = paintComposer;
   row.querySelector(".sline").oninput = paintComposer;
@@ -323,6 +325,7 @@ function runExtract() {
   const known = Object.fromEntries(stateRows().map((r) => [r.name, r.direction]));
   if (got.prompt) $("#prompt").value = got.prompt;
   if (got.unit) $("#unitname").value = got.unit;
+  paintSources();                                             // make sure the rows' sources are readable first
   const rows = stateRows();
   const sources = Object.fromEntries(rows.map((r) => [r.name, r.source]));
   const isRotation = (r) => (r.source || "").startsWith("rotate:");
