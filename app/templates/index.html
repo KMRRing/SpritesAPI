@@ -88,7 +88,9 @@ back_attack — “…”"></textarea>
           <option value="mythic" selected>mythic &middot; 6 CR</option>
           <option value="epic">epic &middot; 1 CR</option>
         </select>
-        <span class="hint">the first state, which the rest are matched to</span>
+        <label for="versions" class="tight">versions</label>
+        <input id="versions" type="number" min="1" max="4" value="1" class="seedin">
+        <span class="hint" id="anchorhint">the state drawn from the words; the rest come from it</span>
       </div>
     </div>
 
@@ -307,6 +309,7 @@ back_attack — “…”"></textarea>
       <button type="button" id="rerollsheet" class="ghost" title="Every state drawn together with this one, drawn together again with a new seed. Free.">Reroll the sheet</button>
       <button type="button" id="cropone" class="ghost" title="Square it: feet on the bottom edge, centred">Crop</button>
       <a id="download" class="ghost" download>Download PNG</a>
+      <button type="button" id="variantsbtn" class="primary" title="The rest of this unit, transformed from this sprite">Create variants <span class="cost" id="variantscost"></span></button>
       <button type="button" id="transformbtn" class="ghost" title="An instruction against this sprite, through SpriteLab">Transform</button>
       <button type="button" id="usestyle" class="ghost">Match this style</button>
       <button type="button" id="usepreset" class="ghost">Use as preset</button>

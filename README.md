@@ -33,6 +33,15 @@ red when over, and Draw waits until it fits. The app refuses before anything is 
 after an anchor has been paid for. With state lines of 110–130 characters, a description has about 370 to
 work with.
 
+**The anchor flow** is what Omen does now. Each state in a unit either comes *from the words* or *from
+another state*: the attack is drawn from the words (as many versions as you ask for, to choose from) and
+nothing else is spent; then **Create variants** on the version you like turns it into every other state
+through `/merge` with `apply_as: custom` and the instruction "Change pose: <that state's line>" — the
+back attack from the front attack, the back idle from the back attack, and so on, at the unit's quality
+(mythic variants for a mythic anchor, 6 CR each; epic, 2 CR). All of it starts from the one picture you
+approved, which is what keeps it one character. The old flow — every state from the words, matched by
+`style_reference_id` — is still there: leave every state "from the words".
+
 One thing SpriteLab does that is easy to trip over: `direction` is **ignored** whenever
 `style_reference_id` is set. Every matched state therefore gets its facing from the wording of its line, not
 from the facing field, which is why a back view has to say "seen from directly behind" in the prompt.

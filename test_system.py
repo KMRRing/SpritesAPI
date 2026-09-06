@@ -1159,7 +1159,8 @@ def test_a_preset_is_everything_but_the_words(repo, lab, tmp_path):
     with Running(repo, data, lab.api) as app:
         listed = app.ask("/api/presets")[1]["presets"]
         assert [p["name"] for p in listed] == ["Omen", "Omen (Forge)"] and listed[0]["builtin"] and listed[0]["mode"] == "unit"
-        assert [s["name"] for s in listed[0]["states"]] == ["front_idle", "front_attack", "back_idle", "back_attack"]
+        assert [s["name"] for s in listed[0]["states"]] == ["front_attack", "front_idle", "back_attack", "back_idle",
+                                                             "front_attack_diag", "back_attack_diag"]
 
         status, body = app.ask("/api/presets", {"name": "Goblins", "mode": "sprite",
                                                 "settings": {"height": 64, "max_colours": 16, "quality": "epic",
@@ -1231,13 +1232,13 @@ def test_the_page_boots_and_lists_what_is_on_disk(repo, lab, tmp_path):
         assert report["draw_label"] == "Draw it 1 CR" and report["unit_draw"] == "Draw the unit 9 CR", report
         assert report["tabs"] == ["sprite", "micro", "pack", "unit", "preset"] and report["ribbons"] == ["spritelab", "forge", "view"]
         assert report["forge"] == {"modes": ["sprite", "unit", "preset"], "draw": "Draw it free · local", "pose_visible": True}, report["forge"]
-        assert "a unit of 4 states" in report["preset_says"], report["preset_says"]
+        assert "a unit of 6 states" in report["preset_says"], report["preset_says"]
         assert report["sheet_open"] and report["sheet_closed"], report
         assert report["presets"][1].startswith("Goblins"), report["presets"]
-        assert report["omen_rows"] == 4 and report["omen_colours"] == "24", report
+        assert report["omen_rows"] == 6 and report["omen_colours"] == "24", report
         assert report["extracted"]["prompt"] == "A huge ogre with a club — big, and mean." and \
-            report["extracted"]["rows"] == ["front_idle:front", "back_attack:back"], report["extracted"]
-        assert report["ref_draw"] == "Draw the unit 2 CR", report
+            report["extracted"]["rows"] == ["front_attack:front", "front_idle:front", "back_attack:back"], report["extracted"]
+        assert report["ref_draw"] == "Draw the anchor 1 CR", report
         assert report["from_sprite"]["mode"] == "preset" and report["from_sprite"]["picked"] == "unsaved", report
         assert report["over"]["draw_disabled"] and "over" in report["over"]["count"], report["over"]
         assert report["rows"] == ["Other"] and report["search_tiles"] == 1, report
@@ -1635,7 +1636,7 @@ def test_forge_draws_a_unit_as_one_character_in_four_poses(repo, lab, forge, tmp
 
         listed = {p["slug"]: p for p in app.ask("/api/presets")[1]["presets"]}
         assert [s["pose"] for s in listed["omen-forge"]["states"]] == \
-            ["front_idle", "front_attack", "back_idle", "back_attack", "front_attack_diag", "back_attack_diag"]
+            ["front_attack", "front_idle", "back_attack", "back_idle", "front_attack_diag", "back_attack_diag"]
 
         again = app.ask("/api/forge/again", {"id": grunt[1]["id"]})[1]["sprite"]
         assert again["again_of"] == grunt[1]["id"] and again["pose"] == "front_attack" and again["seed"] != grunt[1]["seed"]
@@ -1733,3 +1734,58 @@ def test_an_instruction_against_an_anchor_goes_through_the_route_chosen(repo, la
         check = app.ask("/api/game/check?unit=Soldier")
         routes = app.ask("/api/spritelab/routes")[1]
         assert routes["count"] == 3 and any(r["path"] == "/transform" for r in routes["routes"]), "undocumented routes show up"
+
+
+# --------------------------------------------------------------------------------- 21. the anchor flow
+KRIEG_FLOW = {
+    "unit": "Krieg", "prompt": "A towering war-champion.", "anchor_quality": "mythic", "versions": 2,
+    "height": 128, "detail": 2, "outline_thickness": 1, "max_colours": 24,
+    "states": [
+        {"name": "front_attack", "direction": "front", "source": "", "line": "mid-swing"},
+        {"name": "front_idle", "direction": "front", "source": "front_attack", "line": "standing at the ready"},
+        {"name": "back_attack", "direction": "back", "source": "front_attack", "line": "seen from behind, swinging"},
+        {"name": "back_idle", "direction": "back", "source": "back_attack", "line": "seen from behind, standing"},
+    ],
+}
+
+
+def test_the_anchor_is_drawn_from_the_words_and_the_rest_transformed_from_it(repo, lab, tmp_path):
+    """His flow: one attack from the words (two versions to pick from), nothing else spent; then Create
+    variants on the chosen one turns it into every other state through /merge, at the unit's quality,
+    each from the state it is meant to come from."""
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        started = app.ask("/api/unit", KRIEG_FLOW)[1]
+        assert started["cost"] == 12, "two mythic anchors, nothing else yet"
+        job = finished(app, started)
+        assert not job["error"], job
+        assert [s["status"] for s in job["steps"]] == ["drawn ×2", "waits for Create variants",
+                                                        "waits for Create variants", "waits for Create variants"]
+        assert len(lab.sent("/generate")) == 2 and all(b["quality"] == "mythic" for b in lab.sent("/generate"))
+        assert not lab.sent("/merge"), "nothing derived is spent before a version is chosen"
+        anchors = sorted([s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Krieg"], key=lambda s: s["id"])
+        assert [s["version"] for s in anchors] == [1, 2] and all(s["variants_plan"] for s in anchors)
+
+        chosen = anchors[1]
+        started = app.ask("/api/variants", {"id": chosen["id"]})[1]
+        assert started["cost"] == 18, "three merges at mythic, the unit's quality"
+        job = finished(app, started)
+        assert not job["error"] and [s["status"] for s in job["steps"]] == ["drawn"] * 3, job
+        merges = lab.sent("/merge")
+        assert [m["instructions"] for m in merges] == ["Change pose: standing at the ready", "Change pose: seen from behind, swinging",
+                                                       "Change pose: seen from behind, standing"]
+        assert all(m["apply_as"] == "custom" and m["quality"] == "mythic" and m["variants"] == 1 for m in merges)
+        assert merges[0]["target_b64"] == merges[1]["target_b64"], "front idle and back attack both start from the anchor"
+        assert merges[2]["target_b64"] != merges[0]["target_b64"], "back idle starts from the back attack"
+
+        krieg = {s["state"]: s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Krieg" and s.get("transform")}
+        assert set(krieg) == {"front_idle", "back_attack", "back_idle"}
+        assert all(v["variant_of"] == chosen["id"] and v["transform"] == "merge" for v in krieg.values())
+        assert krieg["back_idle"]["transform_of"] == krieg["back_attack"]["id"]
+
+        assert app.ask("/api/variants", {"id": krieg["front_idle"]["id"]})[1]["code"] == "no_plan"
+
+        omen = next(p for p in app.ask("/api/presets")[1]["presets"] if p["slug"] == "omen")
+        assert omen["flow"] == "anchor" and [s["source"] for s in omen["states"]] == \
+            ["", "front_attack", "front_attack", "back_attack", "front_attack", "back_attack"]
+        assert app.ask("/api/unit", {**KRIEG_FLOW, "states": [{"name": "a", "source": "b", "line": "x"}]})[1]["code"] == "bad_states"

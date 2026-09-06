@@ -131,7 +131,23 @@ function stateRows() {
     line: row.querySelector(".sline").value,
     direction: row.querySelector(".sdir").value,
     pose: row.querySelector(".spose").value,
+    source: state.backend === "spritelab" ? (row.querySelector(".ssource").value || "") : "",
   })).filter((s) => s.name.trim());
+}
+
+// every row's "from" list holds the other rows' names; the row remembers its choice across repaints
+function paintSources() {
+  const rows = [...document.querySelectorAll("#staterows .staterow")];
+  const names = rows.map((r) => r.querySelector(".sname").value.trim()).filter(Boolean);
+  rows.forEach((row) => {
+    const sel = row.querySelector(".ssource");
+    const me = row.querySelector(".sname").value.trim();
+    const want = row.dataset.source || "";
+    sel.innerHTML = `<option value="">from the words</option>` + names.filter((n) => n && n !== me)
+      .map((n) => `<option value="${esc(n)}"${n === want ? " selected" : ""}>from ${esc(n)}</option>`).join("");
+    if (![...sel.options].some((o) => o.value === want)) { sel.value = ""; row.dataset.source = ""; }
+    sel.hidden = state.backend !== "spritelab";
+  });
 }
 
 function paintCharacterPick() {
@@ -153,10 +169,13 @@ function addStateRow(seed = { name: "", line: "", direction: "front" }) {
     <select class="spose" aria-label="Pose" title="Forge: the skeleton for this state">
       ${POSE_NAMES.map((p) => `<option value="${p}"${p === (seed.pose || poseFor(seed.name)) ? " selected" : ""}>${p}</option>`).join("")}
     </select>
+    <select class="ssource" aria-label="From" title="SpriteLab: drawn from the words, or transformed from another state"></select>
     <button type="button" class="link removestate" aria-label="Remove state">drop</button>
     <input class="sline" type="text" spellcheck="false" placeholder="what the sprite is doing"
            value="${esc(seed.line)}" aria-label="State line">`;
-  row.querySelector(".sname").onchange = () => { row.querySelector(".spose").value = poseFor(row.querySelector(".sname").value); };
+  row.querySelector(".sname").onchange = () => { row.querySelector(".spose").value = poseFor(row.querySelector(".sname").value); paintSources(); };
+  row.dataset.source = seed.source || "";
+  row.querySelector(".ssource").onchange = () => { row.dataset.source = row.querySelector(".ssource").value; paintComposer(); };
   row.querySelector(".removestate").onclick = () => { row.remove(); paintComposer(); };
   row.querySelector(".sname").oninput = paintComposer;
   row.querySelector(".sline").oninput = paintComposer;
@@ -169,6 +188,7 @@ const refId = () => $("#refid").value.trim();
 function unitPlan() {
   return { unit: $("#unitname").value, prompt: $("#prompt").value, states: stateRows(), backend: state.backend,
            anchor_id: refId() || $("#anchorpick").value, anchor_quality: $("#anchorquality").value,
+           versions: +$("#versions").value || 1,
            reference_record_id: state.backend === "forge" ? $("#character").value : "", ...shared() };
 }
 
@@ -179,6 +199,7 @@ function forgeRequest(prompt) {
 function setStateRows(states) {
   $("#staterows").innerHTML = "";
   (states || []).forEach(addStateRow);
+  paintSources();
 }
 
 function paintAnchorPick() {
@@ -297,7 +318,20 @@ function runExtract() {
   const known = Object.fromEntries(stateRows().map((r) => [r.name, r.direction]));
   if (got.prompt) $("#prompt").value = got.prompt;
   if (got.unit) $("#unitname").value = got.unit;
-  if (got.states.length) setStateRows(got.states.map((st) => ({ ...st, direction: known[st.name] || facingFrom(st.name) })));
+  const rows = stateRows();
+  const sources = Object.fromEntries(rows.map((r) => [r.name, r.source]));
+  const anchorRow = rows.find((r) => !r.source && rows.some((o) => o.source === r.name));
+  const anchorName = anchorRow ? anchorRow.name : "";
+  const usesAnchor = rows.some((r) => r.source);
+  if (got.states.length) {
+    const pasted = got.states.map((st) => ({
+      ...st, direction: known[st.name] || facingFrom(st.name),
+      source: st.name in sources ? sources[st.name] : (usesAnchor && st.name !== anchorName ? anchorName : ""),
+    }));
+    // the anchor everything else comes from stays even when the paste has no line for it
+    if (anchorRow && !pasted.some((st) => st.name === anchorName)) pasted.unshift({ ...anchorRow });
+    setStateRows(pasted);
+  }
   $("#extractsays").textContent = `${got.prompt ? "Description" : "No description"}, ${got.states.length} state${got.states.length === 1 ? "" : "s"}`
     + `${got.unit ? `, unit “${got.unit}”` : ""}. Check the facings, name the unit, draw.`;
   paintComposer();
@@ -388,9 +422,23 @@ function paintComposer() {
     return;
   }
   if (drawn === "unit") {
-    const rows = stateRows().length;
+    paintSources();
+    const all = stateRows();
+    const rows = all.length;
+    const derived = all.filter((r) => r.source).length;
     const matched = refId() || $("#anchorpick").value;
-    const anchorCost = matched ? 1 : ({ mythic: 6, epic: 1 })[$("#anchorquality").value];
+    const q = $("#anchorquality").value;
+    const anchorCost = matched ? 1 : ({ mythic: 6, epic: 1 })[q];
+    if (derived) {
+      const versions = +$("#versions").value || 1;
+      const drawnNow = rows - derived;
+      DRAW_LABEL.textContent = versions > 1 ? `Draw ${versions} anchors` : "Draw the anchor";
+      COST.textContent = `${anchorCost * versions + Math.max(0, drawnNow - 1)} CR`;
+      $("#anchorhint").textContent = `then Create variants on the one you like: ${derived} × ${q === "epic" ? 2 : 6} CR`;
+      $("#facingnote").textContent = "";
+      return;
+    }
+    $("#anchorhint").textContent = "the first state, which the rest are matched to";
     DRAW_LABEL.textContent = "Draw the unit";
     COST.textContent = rows ? `${anchorCost + Math.max(0, rows - 1)} CR` : "";
     $("#facingnote").textContent = matched || rows > 1
@@ -594,6 +642,7 @@ const FACTS = [
   ["SpriteLab", (s) => s.spritelab_id],
   ["Forge", (s) => (s.backend === "forge" ? `${s.pose || ""} · seed ${s.seed}${s.sheet_id ? " · drawn on a sheet" : ""}${s.touched_edge ? " · touched its cell's edge" : ""}` : "")],
   ["Transform", (s) => (s.transform ? `${s.transform}: “${(s.instruction || "").slice(0, 60)}”${s.frames ? ` · ${s.frames} frames` : ""}` : "")],
+  ["Version", (s) => (s.version ? `${s.version} of the anchor` : "")],
   ["Synced", (s) => (s.travels ? "" : "this device only")],
 ];
 
@@ -617,6 +666,12 @@ function openSheet(id) {
   $("#cropone").hidden = !!sprite.cropped;
   $("#transform").hidden = true;
   $("#transformbtn").hidden = !sprite.width;
+  const planned = (sprite.variants_plan || {}).states ? sprite.variants_plan.states.filter((x) => x.source).length : 0;
+  $("#variantsbtn").hidden = !planned;
+  if (planned) {
+    const q = (sprite.settings || {}).quality || sprite.variants_plan.quality || "epic";
+    $("#variantscost").textContent = `${planned * (q === "epic" ? 2 : 6)} CR`;
+  }
   $("#doretune").disabled = !(sprite.spritelab_id && sprite.width);
   $("#reroll").hidden = sprite.backend !== "forge";
   $("#rerollsheet").hidden = !(sprite.backend === "forge" && sprite.sheet_id);
@@ -852,7 +907,7 @@ document.querySelectorAll(".mode").forEach((b) => {
 ["height", "detail", "size", "quality", "colours", "outline", "refstrength"].forEach((id) => {
   $(`#${id}`).oninput = paintComposer;
 });
-["anchorpick", "anchorquality"].forEach((id) => { $(`#${id}`).onchange = paintComposer; });
+["anchorpick", "anchorquality", "versions"].forEach((id) => { $(`#${id}`).onchange = paintComposer; });
 ["recolours", "reoutline"].forEach((id) => { $(`#${id}`).oninput = paintRetune; });
 $("#presetpick").onchange = () => { state.preset = currentPreset(); loadPreset(state.preset); paintComposer(); };
 $("#refid").oninput = paintComposer;
@@ -1007,6 +1062,33 @@ function paintTransformCost() {
   $("#tcount").title = m === "animate" ? "frames (2–8)" : "variants (1–6)";
   $("#tquality").hidden = m === "animate";
 }
+$("#variantsbtn").onclick = async () => {
+  const sprite = state.open;
+  $("#variantsbtn").disabled = true;
+  try {
+    const started = await post("/api/variants", { id: sprite.id });
+    closeSheet();
+    showRibbon("spritelab");
+    paintProgress(started);
+    say(`Creating ${started.steps.length} variants of ${sprite.unit || "the unit"} from this ${sprite.state || "sprite"} — ${started.cost} CR.`);
+    clearInterval(state.poll);
+    state.poll = setInterval(async () => {
+      let job;
+      try { job = await ask(`/api/job?id=${encodeURIComponent(started.id)}`); } catch { return; }
+      paintProgress(job);
+      if (job.credits_remaining != null) $("#credits").textContent = `${job.credits_remaining} CR`;
+      if (!job.done) return;
+      clearInterval(state.poll);
+      await reload(job.steps.filter((s) => s.id).map((s) => s.id));
+      if (job.error) say(job.error, "bad");
+      else { say(`${sprite.unit || "The unit"} is complete — under View.`, "good"); showRibbon("view"); }
+    }, 2000);
+  } catch (e) {
+    say(e.message, "bad");
+  }
+  $("#variantsbtn").disabled = false;
+};
+
 $("#transformbtn").onclick = () => {
   const s = state.open;
   $("#transform").hidden = false;

@@ -70,19 +70,24 @@ NAME_OK = re.compile(r"[^A-Za-z0-9 _-]")
 #: before anything has synced; a saved preset with the same name replaces it.
 OMEN = {
     "slug": "omen", "name": "Omen", "builtin": True, "mode": "unit", "backend": "spritelab",
+    "flow": "anchor",                                          # one state from the words, the rest transformed from it
     "settings": {"height": 128, "detail": 2, "max_colours": 24, "outline_thickness": 1, "isometric": False,
                  "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, "
                                 "readable at small size"},
     "anchor_quality": "mythic", "match_anchor": True,
     "states": [
-        {"name": "front_idle", "direction": "front",
-         "line": "Standing at the ready, facing the viewer, shield up, sword lowered."},
-        {"name": "front_attack", "direction": "front",
+        {"name": "front_attack", "direction": "front", "source": "",
          "line": "Facing the viewer, lunging forward mid-thrust, sword arm extended, shield swung wide."},
-        {"name": "back_idle", "direction": "back",
-         "line": "Seen from directly behind, back view, shield and cloak visible from the rear, sword lowered."},
-        {"name": "back_attack", "direction": "back",
+        {"name": "front_idle", "direction": "front", "source": "front_attack",
+         "line": "Standing at the ready, facing the viewer, shield up, sword lowered."},
+        {"name": "back_attack", "direction": "back", "source": "front_attack",
          "line": "Seen from directly behind, back view, lunging away from the viewer mid-thrust, sword arm extended."},
+        {"name": "back_idle", "direction": "back", "source": "back_attack",
+         "line": "Seen from directly behind, back view, standing at the ready, shield and cloak visible from the rear, sword lowered."},
+        {"name": "front_attack_diag", "direction": "angled", "source": "front_attack",
+         "line": "Three-quarter view turned toward the viewer's right, lunging that way mid-thrust, sword arm extended."},
+        {"name": "back_attack_diag", "direction": "angled", "source": "back_attack",
+         "line": "Seen from behind and turned away to the viewer's right, three-quarter back view, lunging that way mid-thrust."},
     ],
 }
 ID_OK = re.compile(r"[A-Za-z0-9._-]{1,80}")
@@ -314,11 +319,7 @@ def preset_path(slug: str) -> str:
 
 
 OMEN_FORGE = {**OMEN, "slug": "omen-forge", "name": "Omen (Forge)", "backend": "forge", "match_anchor": False,
-              "states": [{**s, "pose": s["name"]} for s in OMEN["states"]] + [
-                  {"name": "front_attack_diag", "direction": "angled", "pose": "front_attack_diag",
-                   "line": "Three-quarter view turned toward the viewer's right, lunging that way mid-thrust, sword arm extended."},
-                  {"name": "back_attack_diag", "direction": "angled", "pose": "back_attack_diag",
-                   "line": "Seen from behind and turned away to the viewer's right, three-quarter back view, lunging that way mid-thrust."}]}
+              "flow": "poses", "states": [{**s, "pose": s["name"], "source": ""} for s in OMEN["states"]]}
 
 
 def presets() -> list:
@@ -1182,7 +1183,9 @@ def plan_from(request) -> dict:
         if not name:
             continue
         states.append({"name": name, "line": tidy(raw.get("line"), 600),
-                       "direction": one_of(raw.get("direction"), DIRECTIONS, "front")})
+                       "direction": one_of(raw.get("direction"), DIRECTIONS, "front"),
+                       "source": clean_name((raw or {}).get("source")).replace(" ", "_"),
+                       "instruction": tidy((raw or {}).get("instruction"), 400)})
     if not states:
         raise Refused(400, "bad_states", "A unit needs at least one state.")
     oversize = [(s["name"], len(f"{base} {s['line']}".strip())) for s in states
@@ -1196,7 +1199,14 @@ def plan_from(request) -> dict:
     backend = one_of(request.json.get("backend"), ("spritelab", "forge"), "spritelab")
     for s, raw in zip(states, [r for r in (request.json.get("states") or [])[:MAX_STATES] if clean_name((r or {}).get("name"))]):
         s["pose"] = one_of(raw.get("pose"), FORGE_POSES, "") or (frame_pose_for(s["name"]) or "front_idle")
+    names = {s["name"] for s in states}
+    for s in states:
+        if s["source"] and s["source"] not in names:
+            raise Refused(400, "bad_states", f"{s['name']} says it comes from {s['source']!r}, which is not a state here.")
+        if s["source"] == s["name"]:
+            raise Refused(400, "bad_states", f"{s['name']} cannot come from itself.")
     return {"unit": unit, "prompt": base, "states": states, "anchor_id": existing, "backend": backend,
+            "versions": whole(request.json.get("versions"), 1, 4, 1),
             "reference_record_id": str(request.json.get("reference_record_id") or "").strip(),
             "anchor_quality": one_of(request.json.get("anchor_quality"), ("epic", "mythic"), "mythic"),
             "shared": {k: request.json.get(k) for k in
@@ -1216,10 +1226,24 @@ def frame_pose_for(state: str) -> str:
     return f"{facing}_{action}"
 
 
+def derived_states(plan: dict) -> list:
+    return [s for s in plan["states"] if s.get("source")]
+
+
+def text_states(plan: dict) -> list:
+    return [s for s in plan["states"] if not s.get("source")]
+
+
+def variant_cost(quality: str, count: int) -> int:
+    return (2 if quality == "epic" else 6) * count
+
+
 def plan_cost(plan: dict) -> int:
     if plan.get("backend") == "forge":
         return 0
     per_anchor = MODES["sprite"][1][plan["anchor_quality"]]
+    if derived_states(plan):                                   # the anchor flow: versions of the first state now
+        return per_anchor * plan.get("versions", 1) + max(0, len(text_states(plan)) - 1)
     if plan["anchor_id"]:
         return len(plan["states"])
     return per_anchor + max(0, len(plan["states"]) - 1)
@@ -1344,6 +1368,8 @@ def run_unit(job_id: str, plan: dict) -> None:
     the first refusal is what keeps a bad key or an empty balance from spending three more calls."""
     if plan.get("backend") == "forge":
         return run_unit_forge(job_id, plan)
+    if derived_states(plan):
+        return run_unit_anchor(job_id, plan)
     reference = plan["anchor_id"]
     for index, state in enumerate(plan["states"]):
         first = index == 0 and not plan["anchor_id"]
@@ -1374,6 +1400,136 @@ def run_unit(job_id: str, plan: dict) -> None:
         with JOBS_LOCK:
             JOBS[job_id]["steps"][index].update(status="drawn", id=record["id"], anchor=first)
             JOBS[job_id]["credits_remaining"] = remaining_credits(answer, headers)
+    with JOBS_LOCK:
+        JOBS[job_id].update(done=True)
+
+
+def run_unit_anchor(job_id: str, plan: dict) -> None:
+    """The anchor flow: the source-less states are drawn from the words — the first of them `versions` times,
+    so there is something to choose from — and each record carries the plan for the rest, which Create
+    variants runs from whichever version is chosen. Nothing derived is spent until then."""
+    drawn = text_states(plan)
+    if not drawn:
+        with JOBS_LOCK:
+            JOBS[job_id].update(done=True, error="every state comes from another; one must come from the words",
+                                code="bad_states")
+        return
+    first = drawn[0]
+    index_of = {s["name"]: i for i, s in enumerate(plan["states"])}
+    versions_made = []
+    for version in range(plan.get("versions", 1)):
+        i = index_of[first["name"]]
+        with JOBS_LOCK:
+            JOBS[job_id]["steps"][i]["status"] = f"drawing version {version + 1}" if plan.get("versions", 1) > 1 else "drawing"
+        source = {**plan["shared"], "direction": first["direction"], "quality": plan["anchor_quality"]}
+        try:
+            body = sprite_body(source, f"{plan['prompt']} {first['line']}".strip(), plan["anchor_id"])
+            answer, headers = call("/generate", body)
+        except Refused as e:
+            with JOBS_LOCK:
+                JOBS[job_id]["steps"][i].update(status="failed", error=e.message, code=e.code)
+                JOBS[job_id].update(done=True, error=e.message, code=e.code)
+            return
+        image = png_of(answer if isinstance(answer, (bytes, bytearray)) else (answer or {}).get("image_b64"))
+        sprite_id = (headers.get("X-SpriteLab-Sprite-Id", "") if isinstance(answer, (bytes, bytearray))
+                     else (answer or {}).get("id", ""))
+        record = save(record_for("sprite", body, image, {
+            "spritelab_id": sprite_id, "cost": MODES["sprite"][1][body["quality"]],
+            "unit": plan["unit"], "state": first["name"], "unit_prompt": plan["prompt"],
+            "state_line": first["line"], "state_direction": first["direction"],
+            "version": version + 1, "variants_plan": {"states": plan["states"], "shared": plan["shared"],
+                                                       "quality": plan["anchor_quality"], "prompt": plan["prompt"]}}))
+        versions_made.append(record)
+        with JOBS_LOCK:
+            JOBS[job_id]["steps"][i].update(status=f"drawn ×{len(versions_made)}" if plan.get("versions", 1) > 1 else "drawn",
+                                            id=record["id"], anchor=True)
+            JOBS[job_id]["credits_remaining"] = remaining_credits(answer, headers)
+    for extra_state in drawn[1:]:                               # other text states, matched to the first version
+        i = index_of[extra_state["name"]]
+        with JOBS_LOCK:
+            JOBS[job_id]["steps"][i]["status"] = "drawing"
+        source = {**plan["shared"], "direction": extra_state["direction"], "quality": "epic"}
+        try:
+            body = sprite_body(source, f"{plan['prompt']} {extra_state['line']}".strip(), versions_made[0].get("spritelab_id", ""))
+            answer, headers = call("/generate", body)
+        except Refused as e:
+            with JOBS_LOCK:
+                JOBS[job_id]["steps"][i].update(status="failed", error=e.message, code=e.code)
+                JOBS[job_id].update(done=True, error=e.message, code=e.code)
+            return
+        image = png_of(answer if isinstance(answer, (bytes, bytearray)) else (answer or {}).get("image_b64"))
+        record = save(record_for("sprite", body, image, {"spritelab_id": headers.get("X-SpriteLab-Sprite-Id", ""),
+                                                          "cost": 1, "unit": plan["unit"], "state": extra_state["name"],
+                                                          "unit_prompt": plan["prompt"], "state_line": extra_state["line"],
+                                                          "state_direction": extra_state["direction"]}))
+        with JOBS_LOCK:
+            JOBS[job_id]["steps"][i].update(status="drawn", id=record["id"])
+    with JOBS_LOCK:
+        for s in derived_states(plan):
+            JOBS[job_id]["steps"][index_of[s["name"]]].update(status="waits for Create variants")
+        JOBS[job_id].update(done=True)
+
+
+def variant_order(states: list, have: set) -> list:
+    """Derived states in an order where every source exists first — the anchor, or one made earlier."""
+    pending = [s for s in states if s.get("source")]
+    ordered = []
+    while pending:
+        ready = [s for s in pending if s["source"] in have]
+        if not ready:
+            break                                              # a cycle, or a source that is not there: left out
+        for s in ready:
+            ordered.append(s)
+            have.add(s["name"])
+            pending.remove(s)
+    return ordered
+
+
+def run_variants(job_id: str, anchor_record: dict, plan: dict, per_state: int) -> None:
+    """Create variants: every derived state as a /merge with the instruction — "Change pose: …" — against
+    the picture it comes from, at the unit's quality. A state that comes from a derived state waits for
+    that one; all of it stays one character because all of it starts from the one that was approved."""
+    quality = plan.get("quality") or "epic"
+    made_by_state = {anchor_record.get("state"): anchor_record}
+    index_of = {s["name"]: i for i, s in enumerate(JOBS[job_id]["steps"])}
+    for state in variant_order(plan["states"], {anchor_record.get("state")}):
+        source_record = made_by_state.get(state["source"])
+        i = index_of[state["name"]]
+        if source_record is None:
+            with JOBS_LOCK:
+                JOBS[job_id]["steps"][i].update(status="failed", error=f"no {state['source']} to start from")
+            continue
+        with JOBS_LOCK:
+            JOBS[job_id]["steps"][i]["status"] = f"transforming from {state['source']}"
+        instruction = state.get("instruction") or f"Change pose: {state['line']}"
+        image = base64.b64encode(pixels(source_record)).decode("ascii")
+        try:
+            answer, _ = call("/merge", {"target_b64": image, "donor_b64": image, "apply_as": "custom",
+                                        "instructions": instruction, "variants": per_state, "quality": quality})
+        except Refused as e:
+            with JOBS_LOCK:
+                JOBS[job_id]["steps"][i].update(status="failed", error=e.message, code=e.code)
+                JOBS[job_id].update(done=True, error=e.message, code=e.code)
+            return
+        answer = answer if isinstance(answer, dict) else {}
+        pngs = [base64.b64decode(png_of(v.get("image_b64"))) for v in answer.get("variants") or []]
+        if not pngs:
+            with JOBS_LOCK:
+                JOBS[job_id]["steps"][i].update(status="failed", error="SpriteLab returned no variants")
+                JOBS[job_id].update(done=True, error="SpriteLab returned no variants", code="bad_response")
+            return
+        made = transform_records(source_record, state["name"], pngs, {
+            "spritelab_id": answer.get("id", ""), "cost": answer.get("cost"), "transform": "merge",
+            "instruction": instruction, "state_line": state["line"], "state_direction": state["direction"],
+            "variant_of": anchor_record["id"]})
+        for m in made:
+            m["unit"] = anchor_record.get("unit", "")
+            m["unit_prompt"] = anchor_record.get("unit_prompt", "")
+            save(m)
+        made_by_state[state["name"]] = made[0]
+        with JOBS_LOCK:
+            JOBS[job_id]["steps"][i].update(status="drawn", id=made[0]["id"], ids=[m["id"] for m in made])
+            JOBS[job_id]["credits_remaining"] = answer.get("credits_remaining")
     with JOBS_LOCK:
         JOBS[job_id].update(done=True)
 
@@ -1584,6 +1740,33 @@ def draw_unit(request):
                         "error": "", "credits_remaining": None,
                         "steps": [{"name": s["name"], "status": "waiting"} for s in plan["states"]]}
     threading.Thread(target=run_unit, args=(job_id, plan), daemon=True).start()
+    return job_snapshot(job_id)
+
+
+@frame.route("POST", "/api/variants")
+def create_variants(request):
+    """From a chosen anchor, the rest of its unit — the plan the anchor was drawn with."""
+    if a_job_is_running():
+        return 409, {"error": "something is already being drawn", "code": "busy"}
+    anchor_record = load(str(request.json.get("id") or ""))
+    if anchor_record is None or not pixels(anchor_record):
+        return 404, {"error": "no such sprite", "code": "not_found"}
+    plan = anchor_record.get("variants_plan")
+    if not plan or not any(s.get("source") for s in plan.get("states", [])):
+        return 400, {"error": "this sprite has no variants planned \u2014 draw it as the anchor of a unit first",
+                     "code": "no_plan"}
+    quality = one_of(request.json.get("quality"), ("epic", "mythic"), "") or \
+        (anchor_record.get("settings") or {}).get("quality") or plan.get("quality") or "epic"
+    plan = {**plan, "quality": quality}
+    per_state = whole(request.json.get("variants"), 1, 3, 1)
+    derived = [s for s in plan["states"] if s.get("source")]
+    job_id = new_id("j")
+    with JOBS_LOCK:
+        JOBS.clear()
+        JOBS[job_id] = {"id": job_id, "unit": anchor_record.get("unit") or "", "done": False, "error": "",
+                        "cost": variant_cost(quality, per_state) * len(derived), "credits_remaining": None,
+                        "steps": [{"name": s["name"], "status": "waiting"} for s in derived]}
+    threading.Thread(target=run_variants, args=(job_id, anchor_record, plan, per_state), daemon=True).start()
     return job_snapshot(job_id)
 
 
@@ -2277,8 +2460,12 @@ def save_preset(request):
         kept["match_anchor"] = bool(request.json.get("match_anchor", True))
         kept["states"] = [{"name": clean_name(s.get("name")).replace(" ", "_"), "line": tidy(s.get("line"), 600),
                            "direction": one_of(s.get("direction"), DIRECTIONS, "front"),
-                           "pose": one_of(s.get("pose"), FORGE_POSES, "") or frame_pose_for(clean_name(s.get("name")))}
+                           "pose": one_of(s.get("pose"), FORGE_POSES, "") or frame_pose_for(clean_name(s.get("name"))),
+                           "source": clean_name((s or {}).get("source")).replace(" ", "_"),
+                           "instruction": tidy((s or {}).get("instruction"), 400)}
                           for s in (request.json.get("states") or [])[:MAX_STATES] if clean_name(s.get("name"))]
+        kept["flow"] = "anchor" if any(s["source"] for s in kept["states"]) else "matched"
+        kept["versions"] = whole(request.json.get("versions"), 1, 4, 1)
         if not kept["states"]:
             return 400, {"error": "a unit preset needs at least one state", "code": "bad_states"}
     reference = str(request.json.get("reference_id") or "").strip()
