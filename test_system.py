@@ -1168,9 +1168,9 @@ def test_a_preset_is_everything_but_the_words(repo, lab, tmp_path):
     with Running(repo, data, lab.api) as app:
         listed = app.ask("/api/presets")[1]["presets"]
         assert [p["name"] for p in listed] == ["Omen", "Omen (Forge)"] and listed[0]["builtin"] and listed[0]["mode"] == "unit"
-        assert [s["name"] for s in listed[0]["states"]] == ["front_attack", "front_attack_diag", "attack_W", "back_attack_diag",
-                                                             "back_attack", "attack_NE", "attack_E", "attack_SE",
-                                                             "front_idle", "back_idle"], "ten: eight facings, two idles"
+        assert [s["name"] for s in listed[0]["states"]] == ["attack_S", "attack_SW", "attack_W", "attack_NW", "attack_N",
+                                                             "attack_NE", "attack_E", "attack_SE", "front_idle", "back_idle"], \
+            "ten: eight facings by compass, two idles"
 
         status, body = app.ask("/api/presets", {"name": "Goblins", "mode": "sprite",
                                                 "settings": {"height": 64, "max_colours": 16, "quality": "epic",
@@ -1247,9 +1247,9 @@ def test_the_page_boots_and_lists_what_is_on_disk(repo, lab, tmp_path):
         assert report["presets"][1].startswith("Goblins"), report["presets"]
         assert report["omen_rows"] == 10 and report["omen_colours"] == "24", report
         assert report["extracted"]["prompt"] == "A huge ogre with a club — big, and mean." and \
-            report["extracted"]["rows"] == ["front_attack:front", "front_attack_diag:angled", "attack_W:left",
-                                            "back_attack_diag:angled", "back_attack:back", "attack_NE:angled",
-                                            "attack_E:right", "attack_SE:angled", "front_idle:front"], report["extracted"]
+            report["extracted"]["rows"] == ["attack_S:front", "attack_SW:angled", "attack_W:left", "attack_NW:angled",
+                                            "attack_N:back", "attack_NE:angled", "attack_E:right", "attack_SE:angled",
+                                            "front_idle:front"], report["extracted"]
         assert report["ref_draw"] == "Draw the rotation 6 CR", report   # eight facings at epic, the Omen default
         assert report["from_sprite"]["mode"] == "preset" and report["from_sprite"]["picked"] == "unsaved", report
         assert report["over"]["draw_disabled"] and "over" in report["over"]["count"], report["over"]
@@ -1258,10 +1258,10 @@ def test_the_page_boots_and_lists_what_is_on_disk(repo, lab, tmp_path):
         assert report["editor_saved"] == "Saved." and report["editor_closed"], report
         assert report["pick_returns"] == {"bound": "pick", "during": "pick", "after": "erase",
                                           "colour": [200, 40, 40, 255]}, report["pick_returns"]
-        assert report["rotation_rows"] == ["front_attack<-rotate:S", "front_attack_diag<-rotate:SW", "attack_W<-rotate:W",
-                                           "back_attack_diag<-rotate:NW", "back_attack<-rotate:N", "attack_NE<-rotate:NE",
+        assert report["rotation_rows"] == ["attack_S<-rotate:S", "attack_SW<-rotate:SW", "attack_W<-rotate:W",
+                                           "attack_NW<-rotate:NW", "attack_N<-rotate:N", "attack_NE<-rotate:NE",
                                            "attack_E<-rotate:E", "attack_SE<-rotate:SE",
-                                           "front_idle<-front_attack", "back_idle<-back_attack"], report["rotation_rows"]
+                                           "front_idle<-attack_S", "back_idle<-attack_N"], report["rotation_rows"]
         assert report["rotation_draw"].startswith("Draw the rotation"), report["rotation_draw"]
         assert not report["under"]["draw_disabled"] and "/ 500" in report["under"]["count"], report["under"]
 
@@ -1434,12 +1434,14 @@ def test_a_unit_is_pushed_to_the_play_repo_as_the_game_reads_it(repo, lab, tmp_p
                 {"name": "victory_dance", "direction": "front", "line": "Dancing."}]})[1])
             check = app.ask("/api/game/check?unit=Krieg")[1]
             assert check["problems"] == [] and check["in_manifest"] is False, check
-            assert [s["filename"] for s in check["sheets"]] == ["front_idle.png", "front_attack.png", "back_idle.png"]
-            assert check["missing"] == ["back_attack", "front_death", "back_death", "front_attack_diag", "back_attack_diag"]
-            assert check["left_out"] == ["'victory_dance' is not one of the six sheets the game reads"]
+            assert [s["filename"] for s in check["sheets"]] == ["front_idle.png", "back_idle.png", "attack_S.png"], \
+                "an old front_attack pushes under its compass name"
+            assert check["missing"] == ["attack_SW", "attack_W", "attack_NW", "attack_N", "attack_NE", "attack_E", "attack_SE",
+                                        "front_death", "back_death"]
+            assert check["left_out"] == ["'victory_dance' is not one of the sheets the game reads"]
 
             done = app.ask("/api/game/push", {"unit": "Krieg"})[1]
-            assert done["pushed"] == ["Krieg/front_idle.png", "Krieg/front_attack.png", "Krieg/back_idle.png"]
+            assert done["pushed"] == ["Krieg/front_idle.png", "Krieg/back_idle.png", "Krieg/attack_S.png"]
             assert done["manifest_added"] is True and done["cell"] == 4
             assert done["folder_url"].endswith("/me/tlo-play/tree/gh-pages/sprites/Krieg")
             assert {r for r, _, _, _ in hub.puts} == {"me/tlo-play"}, "the play repo, not the app's own"
@@ -1873,7 +1875,7 @@ def test_the_first_request_is_one_rotation_and_the_idles_are_merged_from_it(repo
         omen = next(p for p in app.ask("/api/presets")[1]["presets"] if p["slug"] == "omen")
         assert omen["flow"] == "rotate" and omen["anchor_quality"] == "epic"
         assert [s["source"] for s in omen["states"]][:8] == [f"rotate:{d}" for d in ("S", "SW", "W", "NW", "N", "NE", "E", "SE")]
-        assert [s["source"] for s in omen["states"]][8:] == ["front_attack", "back_attack"]
+        assert [s["source"] for s in omen["states"]][8:] == ["attack_S", "attack_N"]
 
         # the built-in as it is: one rotation of eight, then two merges — ten sprites, ten credits at epic
         plan = {"unit": "Soldier", "prompt": "A foot soldier.", "anchor_quality": "epic", "versions": 1,
@@ -1884,7 +1886,7 @@ def test_the_first_request_is_one_rotation_and_the_idles_are_merged_from_it(repo
         assert [s["status"] for s in job["steps"]] == ["drawn"] * 8 + ["waits for Create variants"] * 2, job
         eight = [s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Soldier" and s.get("batch") == started["id"]]
         assert len(eight) == 8 and {s["state"] for s in eight} == {s["name"] for s in omen["states"][:8]}
-        front = next(s for s in eight if s["state"] == "front_attack")
+        front = next(s for s in eight if s["state"] == "attack_S")
         started = app.ask("/api/variants", {"id": front["id"]})[1]
         assert started["cost"] == 4
         finished(app, started)

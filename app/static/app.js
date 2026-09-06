@@ -60,9 +60,12 @@ function say(text, kind) {
 
 // ---------------------------------------------------------------- ribbons
 const POSE_NAMES = ["front_idle", "front_attack", "front_attack_diag", "back_idle", "back_attack", "back_attack_diag", "front_death", "back_death"];
+const COMPASS_POSE = { attack_s: "front_attack", attack_n: "back_attack", attack_sw: "front_attack_diag", attack_se: "front_attack_diag",
+                       attack_nw: "back_attack_diag", attack_ne: "back_attack_diag", attack_e: "front_attack_diag", attack_w: "front_attack_diag" };
 const poseFor = (name) => {
   const low = (name || "").toLowerCase();
   if (POSE_NAMES.includes(low)) return low;
+  if (COMPASS_POSE[low]) return COMPASS_POSE[low];
   const facing = low.includes("back") ? "back" : "front";
   let action = /attack|strike|swing|hit/.test(low) ? "attack" : /death|dead|die|down/.test(low) ? "death" : "idle";
   if (action === "attack" && /diag|side|quarter|angle/.test(low)) action = "attack_diag";
@@ -289,7 +292,12 @@ const savePresetFromTab = (name) => post("/api/presets", presetBody(name));
 // ---------------------------------------------------------------- the paste box
 // A description, then a line per state: `* front_idle — "…"`, `- back_attack: …`. Keyed on the shape, not on
 // any particular names: a new name gets its facing from the name itself, a name the form already has keeps it.
-const facingFrom = (name) => (["front", "back", "left", "right", "top", "angled"].find((w) => name.toLowerCase().includes(w)) || "front");
+const COMPASS_FACING = { s: "front", n: "back", e: "right", w: "left", sw: "angled", se: "angled", nw: "angled", ne: "angled" };
+const facingFrom = (name) => {
+  const compass = (name || "").toLowerCase().match(/^attack_(s|n|e|w|sw|se|nw|ne)$/);
+  if (compass) return COMPASS_FACING[compass[1]];
+  return ["front", "back", "left", "right", "top", "angled"].find((w) => name.toLowerCase().includes(w)) || "front";
+};
 
 function extract(text) {
   // Two shapes are read. With a "Per state:" heading, everything above it is the description and every line
@@ -311,7 +319,8 @@ function extract(text) {
     const m = l.match(stateLine);
     const single = m && /_/.test(m[1]) && !/\s/.test(m[1]);         // front_idle, not a sentence's first word
     if (m && m[1].length <= 40 && (headed ? below : (single || /^[-*•]/.test(l)))) {
-      states.push({ name: m[1].trim().replace(/\s+/g, "_").toLowerCase(), line: m[2].trim() });
+      const rawName = m[1].trim().replace(/\s+/g, "_").toLowerCase();
+      states.push({ name: OLD_NAMES[rawName] || rawName, line: m[2].trim() });
       continue;
     }
     rest.push(l.replace(/^(base description|description)\s*:\s*/i, ""));
@@ -492,7 +501,9 @@ function paintComposer() {
   COST.textContent = each ? `${each} CR${drawn === "pack" ? " / grid" : ""}` : "";
 }
 
-const SHEET_ORDER = ["front_idle", "front_attack", "front_attack_diag", "back_idle", "back_attack", "back_attack_diag", "front_death", "back_death"];
+const SHEET_ORDER = ["front_idle", "back_idle", "attack_S", "attack_SW", "attack_W", "attack_NW", "attack_N", "attack_NE", "attack_E", "attack_SE",
+                     "front_attack", "front_attack_diag", "back_attack", "back_attack_diag", "front_death", "back_death"];
+const OLD_NAMES = { front_attack: "attack_S", back_attack: "attack_N", front_attack_diag: "attack_SW", back_attack_diag: "attack_NW" };
 const stateRank = (st) => { const i = SHEET_ORDER.indexOf(st || ""); return i < 0 ? 99 : i; };
 
 function matches(s, q) {

@@ -78,19 +78,19 @@ OMEN = {
     "anchor_quality": "epic",
     "states": [
         # one /rotate: the attack, drawn once, in all eight facings — every facing is a state of its own
-        {"name": "front_attack", "direction": "front", "source": "rotate:S",
+        {"name": "attack_S", "direction": "front", "source": "rotate:S",
          "line": "Lunging forward mid-thrust, sword arm extended, shield swung wide."},
-        {"name": "front_attack_diag", "direction": "angled", "source": "rotate:SW", "line": ""},
+        {"name": "attack_SW", "direction": "angled", "source": "rotate:SW", "line": ""},
         {"name": "attack_W", "direction": "left", "source": "rotate:W", "line": ""},
-        {"name": "back_attack_diag", "direction": "angled", "source": "rotate:NW", "line": ""},
-        {"name": "back_attack", "direction": "back", "source": "rotate:N", "line": ""},
+        {"name": "attack_NW", "direction": "angled", "source": "rotate:NW", "line": ""},
+        {"name": "attack_N", "direction": "back", "source": "rotate:N", "line": ""},
         {"name": "attack_NE", "direction": "angled", "source": "rotate:NE", "line": ""},
         {"name": "attack_E", "direction": "right", "source": "rotate:E", "line": ""},
         {"name": "attack_SE", "direction": "angled", "source": "rotate:SE", "line": ""},
-        # two /merge: the idles, transformed from the front and the back attack
-        {"name": "front_idle", "direction": "front", "source": "front_attack",
+        # two /merge: the idles, transformed from the front (S) and the back (N) attack
+        {"name": "front_idle", "direction": "front", "source": "attack_S",
          "line": "Standing at the ready, facing the viewer, shield up, sword lowered."},
-        {"name": "back_idle", "direction": "back", "source": "back_attack",
+        {"name": "back_idle", "direction": "back", "source": "attack_N",
          "line": "Seen from directly behind, standing at the ready, shield and sword lowered."},
     ],
 }
@@ -324,8 +324,11 @@ def preset_path(slug: str) -> str:
 
 OMEN_FORGE = {**OMEN, "slug": "omen-forge", "name": "Omen (Forge)", "backend": "forge", "match_anchor": False,
               "anchor_quality": "mythic", "flow": "poses",
-              "states": [{**s, "pose": s["name"], "source": "", "line": s["line"] or f"{s['name'].replace('_', ' ')}."}
-                         for s in OMEN["states"] if not s["name"].startswith("attack_")]}
+              "states": [{**s, "pose": pose, "source": "", "line": s["line"] or f"{s['name'].replace('_', ' ')}."}
+                         for s in OMEN["states"]
+                         for pose in [{"attack_S": "front_attack", "attack_N": "back_attack", "attack_SW": "front_attack_diag",
+                                       "attack_NW": "back_attack_diag", "front_idle": "front_idle", "back_idle": "back_idle"}.get(s["name"])]
+                         if pose]}
 
 
 def presets() -> list:
@@ -607,8 +610,10 @@ def crop_record(record: dict) -> tuple:
 
 # --------------------------------------------------------------------------------- the play repository
 GAME = {"repo": "KMRRingQA/tlo-play", "branch": "gh-pages", "path": "sprites"}   # overridable per device
-GAME_SHEETS = ("front_idle", "front_attack", "back_idle", "back_attack", "front_death", "back_death",
-               "front_attack_diag", "back_attack_diag")      # the last two need the game's loader to learn them
+GAME_SHEETS = ("front_idle", "back_idle", "attack_S", "attack_SW", "attack_W", "attack_NW", "attack_N", "attack_NE",
+               "attack_E", "attack_SE", "front_death", "back_death")
+OLD_SHEET_NAMES = {"front_attack": "attack_S", "back_attack": "attack_N", "front_attack_diag": "attack_SW",
+                   "back_attack_diag": "attack_NW"}           # sprites drawn before the compass names still push
 GAME_FRAMES = (1, 2, 3, 4, 6, 8)
 GAME_TOKEN_FILE = os.path.join(frame.DATA, ".game-token")     # per device, never travels; GH_TOKEN if absent
 
@@ -639,8 +644,9 @@ def set_game_token(value: str) -> None:
 def sheet_of(state: str) -> tuple:
     """(sheet, frames) for a state name the game reads — `front_idle`, or `front_idle@4` — else (None, why)."""
     name, _, count = (state or "").partition("@")
+    name = OLD_SHEET_NAMES.get(name, name)
     if name not in GAME_SHEETS:
-        return None, f"{state!r} is not one of the six sheets the game reads"
+        return None, f"{state!r} is not one of the sheets the game reads"
     frames = int(count) if count.isdigit() else 1
     if frames not in GAME_FRAMES:
         return None, f"{state!r}: a strip can have 2, 3, 4, 6 or 8 frames"
@@ -1240,6 +1246,11 @@ def frame_pose_for(state: str) -> str:
     low = (state or "").lower()
     if low in FORGE_POSES:
         return low
+    compass = {"attack_s": "front_attack", "attack_n": "back_attack", "attack_sw": "front_attack_diag",
+               "attack_se": "front_attack_diag", "attack_nw": "back_attack_diag", "attack_ne": "back_attack_diag",
+               "attack_e": "front_attack_diag", "attack_w": "front_attack_diag"}
+    if low in compass:
+        return compass[low]
     facing = "back" if "back" in low else "front"
     action = "attack" if any(w in low for w in ("attack", "strike", "swing", "hit")) else \
         "death" if any(w in low for w in ("death", "dead", "die", "down")) else "idle"
