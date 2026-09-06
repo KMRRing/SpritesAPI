@@ -6,5 +6,6 @@ if not exist .venv\Scripts\python.exe (
   pause
   exit /b
 )
+set HF_HUB_DISABLE_SYMLINKS_WARNING=1
 .venv\Scripts\python.exe server.py %*
 pause

@@ -107,12 +107,23 @@ class Diffusion:
         self.device = "cuda" if torch.cuda.is_available() else "mps" if getattr(torch.backends, "mps", None) \
             and torch.backends.mps.is_available() else "cpu"
         dtype = torch.float16 if self.device == "cuda" else torch.float32
-        controlnet = ControlNetModel.from_pretrained(cfg["controlnet"], torch_dtype=dtype)
+
+        def fetch(cls, name, **kw):
+            """The half-precision files when the GPU runs half precision — half the download, half the
+            disk — falling back to the full-size ones for a repository that has no fp16 variant."""
+            if dtype == torch.float16:
+                try:
+                    return cls.from_pretrained(name, variant="fp16", torch_dtype=dtype, **kw)
+                except (OSError, ValueError, EnvironmentError):
+                    print(f"  {name}: no fp16 variant, taking the full-size files", flush=True)
+            return cls.from_pretrained(name, torch_dtype=dtype, **kw)
+
+        controlnet = fetch(ControlNetModel, cfg["controlnet"])
         if family == "sdxl":
             from diffusers import StableDiffusionXLControlNetPipeline as Pipe
         else:
             from diffusers import StableDiffusionControlNetPipeline as Pipe
-        self.pipe = Pipe.from_pretrained(cfg["base"], controlnet=controlnet, torch_dtype=dtype)
+        self.pipe = fetch(Pipe, cfg["base"], controlnet=controlnet, use_safetensors=True)
         repo, sub, weight = cfg["ip_adapter"]
         self.pipe.load_ip_adapter(repo, subfolder=sub, weight_name=weight)
         self.lora = lora if lora is not None else cfg["lora"]
