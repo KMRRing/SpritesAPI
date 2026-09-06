@@ -64,6 +64,10 @@ process.on("unhandledRejection", (e) => { console.log(JSON.stringify({ errors: [
       rows: [...window.document.querySelectorAll(".staterow")].map((r) => `${r.querySelector(".sname").value}:${r.querySelector(".sdir").value}`) };
     $("#refid").value = "sl-ref"; $("#refid").dispatchEvent(new window.Event("input")); await settle();
     walk.ref_draw = text("#draw");
+    $("#prompt").value = "x".repeat(495); $("#prompt").dispatchEvent(new window.Event("input")); await settle();
+    walk.over = { count: text("#count"), draw_disabled: $("#draw").disabled };
+    $("#prompt").value = "A huge ogre with a club."; $("#prompt").dispatchEvent(new window.Event("input")); await settle();
+    walk.under = { count: text("#count"), draw_disabled: $("#draw").disabled };
     click(".ribbon[data-ribbon='view']"); await settle();
     $(".tile").click(); await settle(); click("#usepreset"); await settle(); await settle();
     walk.from_sprite = { mode: $(".mode.on").dataset.mode, picked: $("#presetpick").value, says: text("#says") };

@@ -6,7 +6,7 @@ const DRAW = $("#draw"), DRAW_LABEL = $("#drawlabel"), COST = $("#cost");
 
 const SHADING = { 1: "1 · flat", 2: "2 · shaded", 3: "3 · rich" };
 const FACINGS = ["front", "back", "left", "right", "top", "angled", "auto"];
-const state = { ribbon: "create", mode: "sprite", costs: {}, sprites: [], units: [], anchor: null,
+const state = { ribbon: "create", mode: "sprite", costs: {}, sprites: [], units: [], anchor: null, maxPrompt: 500,
                 presets: [], preset: null, transient: null, transport: "", sync: null, lastSync: "",
                 reference: null, open: null, busy: false, poll: 0 };
 
@@ -125,6 +125,7 @@ function addStateRow(seed = { name: "", line: "", direction: "front" }) {
            value="${esc(seed.line)}" aria-label="State line">`;
   row.querySelector(".removestate").onclick = () => { row.remove(); paintComposer(); };
   row.querySelector(".sname").oninput = paintComposer;
+  row.querySelector(".sline").oninput = paintComposer;
   $("#staterows").append(row);
   return row;
 }
@@ -269,6 +270,33 @@ const HINTS = {
   preset: "Everything already set. Pick one, type the words, draw.",
 };
 
+// SpriteLab caps the prompt at 500 characters. For a unit the prompt is the description plus one state
+// line, so the count that matters is the description plus the longest line.
+function promptBudget(drawn) {
+  const base = $("#prompt").value.trim().replace(/\s+/g, " ");
+  if (drawn !== "unit") return { total: base.length, over: Math.max(0, base.length - state.maxPrompt), which: "" };
+  let worst = { name: "", total: base.length };
+  for (const r of stateRows()) {
+    const total = `${base} ${r.line.trim()}`.trim().replace(/\s+/g, " ").length;
+    if (total > worst.total) worst = { name: r.name, total };
+  }
+  return { total: worst.total, over: Math.max(0, worst.total - state.maxPrompt), which: worst.name, base: base.length };
+}
+
+function paintCount(drawn) {
+  const b = promptBudget(drawn);
+  const el = $("#count");
+  if (drawn === "unit") {
+    el.textContent = b.which
+      ? `${b.base} description + longest state (${b.which}) = ${b.total} / ${state.maxPrompt}${b.over ? ` — ${b.over} over; SpriteLab refuses above ${state.maxPrompt}` : ""}`
+      : `${b.base} / ${state.maxPrompt} — the state line counts too`;
+  } else {
+    el.textContent = `${b.total} / ${state.maxPrompt}${b.over ? ` — ${b.over} over; SpriteLab refuses above ${state.maxPrompt}` : ""}`;
+  }
+  el.classList.toggle("over", b.over > 0);
+  return b.over > 0;
+}
+
 function paintComposer() {
   document.querySelectorAll(".mode").forEach((b) => {
     const on = b.dataset.mode === state.mode;
@@ -297,7 +325,8 @@ function paintComposer() {
     $("#savepreset").hidden = !state.preset;
     if (!state.preset) { DRAW_LABEL.textContent = "Draw it"; COST.textContent = ""; DRAW.disabled = true; return; }
   }
-  DRAW.disabled = state.busy;
+  const over = paintCount(drawn);
+  DRAW.disabled = state.busy || over;
   if (drawn === "unit") {
     const rows = stateRows().length;
     const matched = refId() || $("#anchorpick").value;
@@ -355,6 +384,7 @@ async function reload(freshIds) {
   state.transport = body.transport || "";
   state.sync = body.sync || null;
   state.folder = body.folder || "";
+  state.maxPrompt = body.max_prompt || 500;
   state.costs = Object.fromEntries(Object.entries(body.modes || {}).map(([m, d]) => [m, d.cost]));
   $("#keybtn").textContent = body.keyed ? `Key ${body.key}` : "Add key";
   $("#syncsprites").checked = !!(body.settings || {}).sync_sprites;
@@ -419,6 +449,7 @@ async function draw() {
   if (!$("#prompt").value.trim()) return say("Say what to draw first.", "bad");
   if (state.mode === "preset" && !state.preset) return say("No preset to draw with.", "bad");
   const drawn = state.mode === "preset" ? state.preset.mode : state.mode;
+  if (paintCount(drawn)) return say(`Over SpriteLab's ${state.maxPrompt}-character limit — see the count under the description.`, "bad");
   const isUnit = drawn === "unit";
   working(true);
   try {
@@ -627,6 +658,7 @@ $("#addstate").onclick = () => { addStateRow().querySelector(".sname").focus(); 
 DRAW.onclick = draw;
 $("#fillout").onclick = fillOut;
 $("#prompt").onkeydown = (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) draw(); };
+$("#prompt").oninput = paintComposer;
 $("#credits").onclick = credits;
 $("#clearreference").onclick = () => { state.reference = null; paintComposer(); };
 

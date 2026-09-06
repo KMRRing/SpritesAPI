@@ -27,6 +27,12 @@ appended to it (`front_idle`, `front_attack`, `back_idle`, …). The first state
 **anchor** and later units match it instead of starting fresh, which is what keeps ninety units looking like
 one game. A unit downloads as `<Unit>.zip` containing `<Unit>/<state>.png`.
 
+SpriteLab caps a prompt at **500 characters**, and for a unit the prompt is the description plus one
+state's line — so the count under the description shows the description plus the longest state line, turns
+red when over, and Draw waits until it fits. The app refuses before anything is sent, per state, rather than
+after an anchor has been paid for. With state lines of 110–130 characters, a description has about 370 to
+work with.
+
 One thing SpriteLab does that is easy to trip over: `direction` is **ignored** whenever
 `style_reference_id` is set. Every matched state therefore gets its facing from the wording of its line, not
 from the facing field, which is why a back view has to say "seen from directly behind" in the prompt.

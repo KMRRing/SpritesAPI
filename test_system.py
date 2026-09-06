@@ -1181,6 +1181,8 @@ def test_the_page_boots_and_lists_what_is_on_disk(repo, lab, tmp_path):
             report["extracted"]["rows"] == ["front_idle:front", "back_attack:back"], report["extracted"]
         assert report["ref_draw"] == "Draw the unit 2 CR", report
         assert report["from_sprite"]["mode"] == "preset" and report["from_sprite"]["picked"] == "unsaved", report
+        assert report["over"]["draw_disabled"] and "over" in report["over"]["count"], report["over"]
+        assert not report["under"]["draw_disabled"] and "/ 500" in report["under"]["count"], report["under"]
 
 
 # --------------------------------------------------------------------------------- 12. finding what went missing
@@ -1295,3 +1297,23 @@ def test_the_launcher_starts_again_when_the_page_left_the_flag(repo, tmp_path):
         assert not (home / "restart.flag").exists(), "consumed, so a bad run cannot loop"
     finally:
         hub.stop()
+
+
+# --------------------------------------------------------------------------------- 15. SpriteLab's 500 characters
+def test_a_prompt_over_the_cap_is_refused_before_anything_is_spent(repo, lab, tmp_path):
+    """"Prompt too long (606 chars; max 500)" came back after the anchor had been paid for. Now the arithmetic
+    is done here first — for a unit, description plus each state's line — and nothing is sent."""
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        status, body = app.ask("/api/generate", {"prompt": "x" * 501})
+        assert (status, body["code"]) == (400, "prompt_too_long") and "501 characters" in body["error"], body
+        assert app.ask("/api/generate", {"prompt": "x" * 500})[0] == 200, "500 itself is fine"
+
+        base = "A towering champion. " * 22                    # 462 characters after tidying
+        status, body = app.ask("/api/unit", {**SOLDIER, "prompt": base, "states": [
+            {"name": "front_idle", "direction": "front", "line": "short"},
+            {"name": "back_attack", "direction": "back", "line": "Seen from directly behind, a long line " * 2}]})
+        assert (status, body["code"]) == (400, "prompt_too_long"), body
+        assert "back_attack would be" in body["error"] and "front_idle" not in body["error"], body["error"]
+        assert "Cut the description by" in body["error"]
+        assert len(lab.sent("/generate")) == 1, "only the 500-character sprite above was ever sent"

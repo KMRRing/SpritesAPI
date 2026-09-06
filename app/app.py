@@ -48,7 +48,7 @@ KEY_FILE = os.path.join(frame.DATA, ".spritelab-key")          # the dot keeps i
 SETTINGS_FILE = os.path.join(frame.DATA, ".settings.json")     # per-device, so it does not travel either
 CA_FILE = os.path.join(frame.DATA, ".ca-bundle.pem")           # extra roots to trust, if this device needs them
 TIMEOUT = 240                                                   # an 8x8 pack is the slow one
-MAX_PROMPT = 2000
+MAX_PROMPT = 500                                                # SpriteLab's cap: "Prompt too long (606 chars; max 500)"
 MAX_STATES = 16
 
 make_server = frame.make_server                    # the iOS launcher runs the app inside its own process
@@ -756,8 +756,17 @@ def one_of(value, allowed: tuple, fallback: str) -> str:
     return value if value in allowed else fallback
 
 
-def tidy(value, limit: int = MAX_PROMPT) -> str:
+def tidy(value, limit: int = 4000) -> str:
+    """Whitespace collapsed. The cut at `limit` is only a guard against nonsense; SpriteLab's real cap is
+    checked separately, before anything is spent, because cutting silently would take the state line off
+    the end of a unit's prompt — the part that says what the sprite is doing."""
     return " ".join(str(value or "").split())[:limit]
+
+
+def too_long(text: str, what: str = "The prompt") -> str:
+    """Empty when it fits, otherwise the sentence for the page."""
+    over = len(text) - MAX_PROMPT
+    return "" if over <= 0 else f"{what} is {len(text)} characters; SpriteLab allows {MAX_PROMPT}. Cut {over}."
 
 
 def clean_name(value: str, limit: int = 40) -> str:
@@ -768,6 +777,8 @@ def prompt_from(request) -> str:
     text = tidy(request.json.get("prompt"))
     if not text:
         raise Refused(400, "bad_prompt", "A prompt is needed \u2014 say what to draw.")
+    if too_long(text):
+        raise Refused(400, "prompt_too_long", too_long(text))
     return text
 
 
@@ -849,6 +860,13 @@ def plan_from(request) -> dict:
                        "direction": one_of(raw.get("direction"), DIRECTIONS, "front")})
     if not states:
         raise Refused(400, "bad_states", "A unit needs at least one state.")
+    oversize = [(s["name"], len(f"{base} {s['line']}".strip())) for s in states
+                if len(f"{base} {s['line']}".strip()) > MAX_PROMPT]
+    if oversize:                                               # checked here, before the anchor is paid for
+        worst = max(n for _, n in oversize)
+        raise Refused(400, "prompt_too_long",
+                      f"With the description, {', '.join(f'{n} would be {c} characters' for n, c in oversize)}; "
+                      f"SpriteLab allows {MAX_PROMPT}. Cut the description by {worst - MAX_PROMPT}, or the lines.")
     existing = str(request.json.get("anchor_id") or "").strip()
     return {"unit": unit, "prompt": base, "states": states, "anchor_id": existing,
             "anchor_quality": one_of(request.json.get("anchor_quality"), ("epic", "mythic"), "mythic"),
@@ -919,7 +937,7 @@ def list_sprites(request):
     connect_as_configured()                                    # the page loads before any call: a fresh bundle counts
     stored = catalogue()
     return {"sprites": stored, "count": len(stored), "units": units(stored), "anchor": anchor(),
-            "presets": presets(), "sync": sync_view(), "folder": SPRITES,
+            "presets": presets(), "sync": sync_view(), "folder": SPRITES, "max_prompt": MAX_PROMPT,
             "keyed": bool(key()), "key": masked(key()), "api": API, "settings": settings(),
             "exports": EXPORTS, "transport": frame.transport(),
             "modes": {m: {"endpoint": e, "cost": c} for m, (e, c) in MODES.items()}}
