@@ -286,17 +286,18 @@ back_attack — “…”"></textarea>
   </div>
   <div class="ebody">
     <div class="etools">
-      <button type="button" class="etool on" data-tool="draw" title="B">Draw</button>
-      <button type="button" class="etool" data-tool="erase" title="E">Erase</button>
-      <button type="button" class="etool" data-tool="line" title="L">Line</button>
-      <button type="button" class="etool" data-tool="rect" title="R — shift fills">Rect</button>
-      <button type="button" class="etool" data-tool="fill" title="G">Fill</button>
-      <button type="button" class="etool" data-tool="pick" title="I, or right-click">Pick</button>
-      <button type="button" class="etool" data-tool="replace" title="X — click a colour to turn every pixel of it into the current colour">Replace</button>
-      <button type="button" class="etool" data-tool="pan" title="H, or space + drag">Pan</button>
+      <button type="button" class="etool on" data-tool="draw">Draw</button>
+      <button type="button" class="etool" data-tool="erase">Erase</button>
+      <button type="button" class="etool" data-tool="line">Line</button>
+      <button type="button" class="etool" data-tool="rect">Rect</button>
+      <button type="button" class="etool" data-tool="fill">Fill</button>
+      <button type="button" class="etool" data-tool="pick">Pick</button>
+      <button type="button" class="etool" data-tool="replace">Replace</button>
+      <button type="button" class="etool" data-tool="pan">Pan</button>
       <div class="ebrush"><span class="hint">brush</span>
         <button type="button" id="e-brushMinus" class="chip">−</button><span id="e-brushOut">1</span><button type="button" id="e-brushPlus" class="chip">+</button></div>
-      <button type="button" id="e-mirror" class="etool" title="Paint both halves">Mirror</button>
+      <button type="button" id="e-mirror" class="etool" data-tool="mirror" title="Paint both halves">Mirror</button>
+      <p class="hint ekeys">double-click a tool to bind a key</p>
       <p class="hint" id="e-coords">–</p>
       <p class="hint" id="e-info"></p>
     </div>

@@ -327,6 +327,10 @@ button[disabled], .primary[disabled] { opacity: .5; cursor: default; }
 .etools { display: grid; gap: 4px; padding: 8px 6px; border-right: 1px solid var(--edge); align-content: start; overflow-y: auto; }
 .etool { font: 11px/1 var(--mono); padding: 9px 4px; color: var(--muted); background: var(--panel); border: 1px solid var(--edge); cursor: pointer; text-transform: uppercase; letter-spacing: .04em; }
 .etool.on { color: var(--ink); background: var(--gold); border-color: var(--gold); }
+.etool { position: relative; }
+.etool .kbd { position: absolute; top: 2px; right: 4px; font-size: 9px; opacity: .7; }
+.etool.listening { outline: 2px dashed var(--gold); outline-offset: 1px; }
+.ekeys { font-size: 10px; text-align: center; }
 .ebrush { display: flex; align-items: center; gap: 4px; justify-content: center; font-size: 12px; margin-top: 4px; }
 .ebrush .chip { padding: 2px 6px; }
 .escroll { overflow: auto; padding: 24px; }

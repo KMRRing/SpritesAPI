@@ -47,6 +47,7 @@ SPRITES = os.path.join(frame.DATA, "sprites")
 PRESETS = os.path.join(frame.DATA, "presets")                  # one file per preset; they travel
 KEY_FILE = os.path.join(frame.DATA, ".spritelab-key")          # the dot keeps it out of the sync
 SETTINGS_FILE = os.path.join(frame.DATA, ".settings.json")     # per-device, so it does not travel either
+EDITOR_TOOLS = ("draw", "erase", "line", "rect", "fill", "pick", "replace", "pan", "mirror")
 CA_FILE = os.path.join(frame.DATA, ".ca-bundle.pem")           # extra roots to trust, if this device needs them
 TIMEOUT = 240                                                   # an 8x8 pack is the slow one
 MAX_PROMPT = 500                                                # SpriteLab's cap: "Prompt too long (606 chars; max 500)"
@@ -137,7 +138,9 @@ def settings() -> dict:
     return {"sync_sprites": bool(kept.get("sync_sprites", True)),
             "certificates": "trust-network" if kept.get("certificates") == "trust-network" else "verify",
             "game_repo": str(kept.get("game_repo") or ""), "game_branch": str(kept.get("game_branch") or ""),
-            "game_path": str(kept.get("game_path") or "")}
+            "game_path": str(kept.get("game_path") or ""),
+            "editor_keys": {str(k)[:1].lower(): v for k, v in (kept.get("editor_keys") or {}).items()
+                            if isinstance(v, str) and v in EDITOR_TOOLS and str(k)}}
 
 
 def save_settings(changes: dict) -> dict:
@@ -1753,6 +1756,9 @@ def change_settings(request):
     for key_ in ("game_repo", "game_branch", "game_path"):
         if key_ in request.json:
             changes[key_] = tidy(request.json[key_], 120)
+    if isinstance(request.json.get("editor_keys"), dict):
+        changes["editor_keys"] = {str(k)[:1].lower(): v for k, v in request.json["editor_keys"].items()
+                                  if isinstance(v, str) and v in EDITOR_TOOLS and str(k).strip()}
     return save_settings(changes)
 
 

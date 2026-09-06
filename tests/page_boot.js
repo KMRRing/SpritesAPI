@@ -90,6 +90,15 @@ process.on("unhandledRejection", (e) => { console.log(JSON.stringify({ errors: [
     click("#e-undoBtn"); walk.editor_undo = st.doc ? [st.doc.w, st.doc.h] : null;
     click("#e-redoBtn"); click("#e-flipH"); click("#e-saveBtn"); await settle(); await settle();
     walk.editor_saved = text("#e-says");
+    // pick returns to the tool in use; a double-clicked tool takes the next key as its binding
+    const st2 = window.Editor.state;
+    const stage = $("#e-stage"); $("#e-canvas").getBoundingClientRect = () => ({ left: 0, top: 0 });
+    const z = st2.zoom, key = (k) => window.document.dispatchEvent(new window.KeyboardEvent("keydown", { key: k, bubbles: true }));
+    const tap = (x, y) => stage.dispatchEvent(new window.MouseEvent("pointerdown", { clientX: x * z + z / 2, clientY: y * z + z / 2, button: 0, bubbles: true }));
+    $(".etool[data-tool='pick']").dispatchEvent(new window.MouseEvent("dblclick", { bubbles: true })); key("q");
+    const art = window.Pix.placement(st2.doc);
+    key("e"); key("q"); const during = st2.tool; tap(art.ox, art.oy);
+    walk.pick_returns = { bound: st2.keys.q, during, after: st2.tool, colour: st2.colour };
     click("#e-closeBtn"); await settle();
     walk.editor_closed = $("#e-root").hidden;
   }

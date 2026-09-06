@@ -10,7 +10,10 @@ const Editor = (() => {
     open: false, id: "", meta: null, doc: null, undo: [], redo: [], tool: "draw", size: 1, mirror: false,
     colour: [0, 0, 0, 255], zoom: 6, grid: true, dark: true, overlay: null, overlayAlpha: 0.4,
     drag: null, ctx: null, octx: null, pctx: null, dirty: false, onSaved: null,
+    prevTool: "draw", binding: "",
+    keys: { b: "draw", e: "erase", l: "line", r: "rect", g: "fill", i: "pick", x: "replace", h: "pan", m: "mirror" },
   };
+  const TOOLS = ["draw", "erase", "line", "rect", "fill", "pick", "replace", "pan", "mirror"];
   const MAXUNDO = 60;
 
   // ---------------------------------------------------------------- painting
@@ -119,7 +122,11 @@ const Editor = (() => {
     if (!ed.doc) return;
     if (e.button === 1 || ed.tool === "pan" || ed.space) { ed.drag = { pan: true, x: e.clientX, y: e.clientY, sl: el.scroll.scrollLeft, st: el.scroll.scrollTop }; return; }
     const [x, y] = at(e);
-    if (e.button === 2 || ed.tool === "pick") { const c = Pix.get(ed.doc, x, y); if (c[3]) setColour(c); return; }
+    if (e.button === 2 || ed.tool === "pick") {
+      const c = Pix.get(ed.doc, x, y);
+      if (c[3]) { setColour(c); if (ed.tool === "pick") setTool(ed.prevTool || "draw"); }   // one pick, then back
+      return;
+    }
     const c = ed.tool === "erase" ? Pix.TRANSPARENT : ed.colour;
     if (ed.tool === "draw" || ed.tool === "erase") {
       beginStroke(); Pix.stamp(ed.doc, x, y, c, ed.size, ed.mirror); ed.drag = { x, y, c }; paint(); return;
@@ -254,9 +261,42 @@ const Editor = (() => {
 
   // ---------------------------------------------------------------- chrome
   function setTool(t) {
+    if (t === "mirror") { ed.mirror = !ed.mirror; $("#e-mirror").classList.toggle("on", ed.mirror); return; }
+    if (t === "pick" && ed.tool !== "pick") ed.prevTool = ed.tool;
     ed.tool = t;
-    el.root.querySelectorAll(".etool").forEach((b) => b.classList.toggle("on", b.dataset.tool === t));
+    el.root.querySelectorAll(".etool[data-tool]").forEach((b) => { if (b.dataset.tool !== "mirror") b.classList.toggle("on", b.dataset.tool === t); });
     el.stage.style.cursor = t === "pan" ? "grab" : "crosshair";
+  }
+
+  // ---------------------------------------------------------------- keys: double-click a tool, press a key
+  function keyFor(tool) { return Object.keys(ed.keys).find((k) => ed.keys[k] === tool) || ""; }
+  function paintKeys() {
+    el.root.querySelectorAll(".etool[data-tool]").forEach((b) => {
+      const k = keyFor(b.dataset.tool);
+      let tag = b.querySelector(".kbd");
+      if (!tag) { tag = document.createElement("span"); tag.className = "kbd"; b.append(tag); }
+      tag.textContent = k ? k.toUpperCase() : "";
+      b.classList.toggle("listening", ed.binding === b.dataset.tool);
+      b.title = `${b.dataset.tool}${k ? ` — ${k.toUpperCase()}` : ""} · double-click to bind a key`;
+    });
+  }
+  function bind(key, tool) {
+    for (const k of Object.keys(ed.keys)) if (ed.keys[k] === tool || k === key) delete ed.keys[k];
+    ed.keys[key] = tool;
+    ed.binding = "";
+    paintKeys();
+    say(`${key.toUpperCase()} → ${tool}.`, "good");
+    fetch("/api/settings", { method: "POST", headers: { "Content-Type": "application/json" },
+                             body: JSON.stringify({ editor_keys: ed.keys }) }).catch(() => {});
+  }
+  async function loadKeys() {
+    try {
+      const r = await fetch("/api/sprites");
+      const body = await r.json();
+      const kept = (body.settings || {}).editor_keys;
+      if (kept && Object.keys(kept).length) ed.keys = kept;
+    } catch { /* the defaults stand */ }
+    paintKeys();
   }
   function say(text, kind) { el.says.textContent = text || ""; el.says.className = "esays" + (kind ? ` ${kind}` : ""); }
   function setZoom(z) { ed.zoom = Math.max(1, Math.min(40, z | 0)); paint(); }
@@ -268,8 +308,11 @@ const Editor = (() => {
     for (const k of ids) el[k] = $(`#e-${k}`);
     ed.ctx = ctxOf(el.canvas); ed.octx = ctxOf(el.overlay); ed.pctx = ctxOf(el.preview);
 
-    el.root.querySelectorAll(".etool").forEach((b) => { b.onclick = () => setTool(b.dataset.tool); });
-    $("#e-mirror").onclick = () => { ed.mirror = !ed.mirror; $("#e-mirror").classList.toggle("on", ed.mirror); };
+    el.root.querySelectorAll(".etool[data-tool]").forEach((b) => {
+      b.onclick = () => setTool(b.dataset.tool);
+      b.ondblclick = (ev) => { ev.preventDefault(); ed.binding = b.dataset.tool; paintKeys(); say(`Press a key for ${b.dataset.tool} (Esc cancels).`); };
+    });
+    loadKeys();
     $("#e-brushMinus").onclick = () => { ed.size = Math.max(1, ed.size - 1); el.brushOut.textContent = ed.size; };
     $("#e-brushPlus").onclick = () => { ed.size = Math.min(8, ed.size + 1); el.brushOut.textContent = ed.size; };
     el.undoBtn.onclick = undo; el.redoBtn.onclick = redo;
@@ -293,7 +336,11 @@ const Editor = (() => {
     el.overlayPick.onchange = () => pickOverlay(el.overlayPick.value);
     el.overlayAlpha.oninput = () => { ed.overlayAlpha = +el.overlayAlpha.value / 100; paintOverlay(); };
 
-    el.stage.addEventListener("pointerdown", (e) => { e.preventDefault(); el.stage.setPointerCapture && el.stage.setPointerCapture(e.pointerId); down(e); });
+    el.stage.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      try { el.stage.setPointerCapture(e.pointerId); } catch { /* not every environment has pointer ids */ }
+      down(e);
+    });
     el.stage.addEventListener("pointermove", move);
     el.stage.addEventListener("pointerup", up);
     el.stage.addEventListener("pointercancel", () => { ed.drag = null; });
@@ -302,12 +349,17 @@ const Editor = (() => {
     document.addEventListener("keydown", (e) => {
       if (!ed.open) return;
       if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      if (ed.binding) {
+        e.preventDefault();
+        if (e.key === "Escape") { ed.binding = ""; paintKeys(); say("Not bound."); return; }
+        if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && e.key !== " ") bind(e.key.toLowerCase(), ed.binding);
+        return;
+      }
       if (e.key === " ") { ed.space = true; e.preventDefault(); return; }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") { e.preventDefault(); redo(); return; }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); if (ed.dirty) save(false); return; }
-      const tools = { b: "draw", e: "erase", l: "line", r: "rect", g: "fill", i: "pick", x: "replace", h: "pan" };
-      if (tools[e.key.toLowerCase()]) { setTool(tools[e.key.toLowerCase()]); return; }
+      if (!e.ctrlKey && !e.metaKey && ed.keys[e.key.toLowerCase()]) { setTool(ed.keys[e.key.toLowerCase()]); return; }
       if (e.key === "+" || e.key === "=") setZoom(ed.zoom + 1);
       if (e.key === "-") setZoom(ed.zoom - 1);
       if (e.key === "Escape") close();

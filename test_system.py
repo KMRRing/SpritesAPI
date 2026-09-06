@@ -1200,6 +1200,8 @@ def test_the_page_boots_and_lists_what_is_on_disk(repo, lab, tmp_path):
         assert report["rows"] == ["Other"] and report["search_tiles"] == 1, report
         assert report["editor_open"] and report["editor_cell"] == [8, 8] and report["editor_undo"] == [4, 4], report
         assert report["editor_saved"] == "Saved." and report["editor_closed"], report
+        assert report["pick_returns"] == {"bound": "pick", "during": "pick", "after": "erase",
+                                          "colour": [200, 40, 40, 255]}, report["pick_returns"]
         assert not report["under"]["draw_disabled"] and "/ 500" in report["under"]["count"], report["under"]
 
 
