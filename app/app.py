@@ -700,7 +700,14 @@ def game_sheets(unit: str) -> list:
             continue
         sheet, frames = sheet_of(state)
         if frames > 1:
-            left_out.append(f"{state!r}: strips are not made here yet")
+            try:
+                squares = strip_frames(data, frames)
+            except Exception as e:                             # noqa: BLE001
+                left_out.append(f"{state!r}: {e}")
+                continue
+            strip = stitch(squares)
+            cells.append({"sheet": sheet, "frames": frames, "filename": f"{sheet}@{frames}.png", "record": record,
+                          "png": strip, "side": png_size(strip)[1]})
             continue
         made, side = squared(data)
         if made is None:
@@ -711,8 +718,11 @@ def game_sheets(unit: str) -> list:
     cells.sort(key=lambda c: GAME_SHEETS.index(c["sheet"]))   # the game's own order, for the eye
     common = max((c["side"] for c in cells), default=0)
     for cell in cells:
-        if cell["side"] != common:                             # pad the smaller ones up: one cell size per unit
+        if cell["side"] != common and cell["frames"] == 1:      # pad the smaller ones up: one cell size per unit
             cell["png"], cell["side"] = squared(pixels(cell["record"]), at_least=common)
+        elif cell["side"] != common:
+            cell["png"] = stitch([squared(f, at_least=common)[0] for f in strip_frames(pixels(cell["record"]), cell["frames"])])
+            cell["side"] = common
     return cells, left_out
 
 
@@ -1744,6 +1754,163 @@ def export(request):
         why = reveal(EXPORTS)
         result.update(opened=not why, why=why)
     return result
+
+
+# --------------------------------------------------------------------------------- transforms of an anchor
+def strip_frames(data: bytes, frames: int) -> list:
+    """A horizontal strip cut into equal frames, each squared to one common cell with the feet on the
+    floor — the game's rule for every sheet, animated or not."""
+    width, height, rows = png_decode(data)
+    frames = max(1, min(frames, width // max(1, height // 4)))
+    fw = width // frames
+    cells = []
+    for i in range(frames):
+        cell = [bytearray(row[4 * i * fw:4 * (i + 1) * fw]) for row in rows]
+        cells.append(png_encode(fw, height, cell))
+    sides = []
+    for png in cells:
+        made, side = squared(png)
+        sides.append(side if made else 0)
+    common = max(sides) or height
+    out = []
+    for png in cells:
+        made, side = squared(png, at_least=common)
+        out.append(made if made else png)
+    return out
+
+
+def stitch(frames: list) -> bytes:
+    """Square frames side by side into one strip: width = height × frames, the game's animation format."""
+    decoded = [png_decode(f) for f in frames]
+    side = max(h for _, h, _ in decoded)
+    rows = [bytearray() for _ in range(side)]
+    for w, h, frows in decoded:
+        for y in range(side):
+            rows[y] += frows[y] if y < h else bytearray(4 * w)
+    return png_encode(side * len(frames), side, rows)
+
+
+def transform_records(anchor_record: dict, state: str, pngs: list, extra: dict) -> list:
+    made = []
+    for png in pngs:
+        made.append(save(record_for("transform", {"prompt": anchor_record.get("prompt", "")}, png_of(png), {
+            "unit": anchor_record.get("unit", ""), "state": state, "unit_prompt": anchor_record.get("unit_prompt", ""),
+            "transform_of": anchor_record["id"], "cost": extra.pop("cost", None), **extra})))
+    return made
+
+
+def run_transform(job_id: str, plan: dict) -> None:
+    """One instruction against one anchor, through whichever SpriteLab route was chosen. Everything that
+    comes back is saved under the anchor's unit with the state name given."""
+    anchor_record = plan["anchor"]
+    image = base64.b64encode(pixels(anchor_record)).decode("ascii")
+    method, instruction, state = plan["method"], plan["instruction"], plan["state"]
+    with JOBS_LOCK:
+        JOBS[job_id]["steps"][0]["status"] = "sending"
+    try:
+        if method == "animate":
+            answer, _ = call("/animate", {"image_b64": image, "prompt": instruction, "frames": plan["frames"]})
+            job = (answer or {}).get("job_id") if isinstance(answer, dict) else None
+            if not job:
+                raise Refused(502, "bad_response", "SpriteLab did not give an animation job back.")
+            started = time.time()
+            while True:
+                time.sleep(4)
+                with JOBS_LOCK:
+                    JOBS[job_id]["steps"][0]["status"] = f"animating · {int(time.time() - started)}s"
+                view, _ = call(f"/jobs/{job}", method="GET")
+                view = view if isinstance(view, dict) else {}
+                if view.get("status") == "succeeded":
+                    break
+                if view.get("status") == "failed":
+                    raise Refused(502, "pipeline", "SpriteLab's animation failed" + (" and was refunded" if view.get("refunded") else ""))
+                if time.time() - started > 900:
+                    raise Refused(504, "timeout", "SpriteLab's animation took more than fifteen minutes")
+            sheet = base64.b64decode(png_of(view.get("sheet_b64")))
+            count = int(view.get("frame_count") or plan["frames"])
+            frames = strip_frames(sheet, count)
+            made = transform_records(anchor_record, f"{state}@{len(frames)}", [stitch(frames)],
+                                     {"spritelab_id": view.get("id", ""), "cost": 20, "transform": "animate",
+                                      "instruction": instruction, "frames": len(frames), "fps": view.get("fps")})
+            made += transform_records(anchor_record, state, frames[:1], {"spritelab_id": view.get("id", ""),
+                                      "transform": "animate", "instruction": instruction, "frame_of": made[0]["id"]})
+            for i, frame in enumerate(frames[1:], start=2):
+                made += transform_records(anchor_record, f"{state}_f{i}", [frame], {"spritelab_id": view.get("id", ""),
+                                          "transform": "animate", "instruction": instruction, "frame_of": made[0]["id"]})
+        elif method == "merge":
+            answer, _ = call("/merge", {"target_b64": image, "donor_b64": image, "apply_as": "custom",
+                                        "instructions": instruction, "variants": plan["variants"],
+                                        "quality": plan["quality"]})
+            answer = answer if isinstance(answer, dict) else {}
+            pngs = [base64.b64decode(png_of(v.get("image_b64"))) for v in answer.get("variants") or []]
+            if not pngs:
+                raise Refused(502, "bad_response", "SpriteLab returned no variants.")
+            made = transform_records(anchor_record, state, pngs, {"spritelab_id": answer.get("id", ""),
+                                     "cost": answer.get("cost"), "transform": "merge", "instruction": instruction})
+        else:
+            answer, _ = call("/reskin", {"image_b64": image, "themes": [instruction], "variants": plan["variants"],
+                                         "quality": plan["quality"], "match_silhouette": False})
+            answer = answer if isinstance(answer, dict) else {}
+            pngs = [base64.b64decode(png_of(v.get("image_b64"))) for v in answer.get("variants") or []]
+            if not pngs:
+                raise Refused(502, "bad_response", "SpriteLab returned no variants.")
+            made = transform_records(anchor_record, state, pngs, {"spritelab_id": answer.get("id", ""),
+                                     "cost": answer.get("cost"), "transform": "reskin", "instruction": instruction})
+    except Refused as e:
+        with JOBS_LOCK:
+            JOBS[job_id]["steps"][0].update(status="failed", error=e.message, code=e.code)
+            JOBS[job_id].update(done=True, error=e.message, code=e.code)
+        return
+    with JOBS_LOCK:
+        JOBS[job_id]["steps"][0].update(status="drawn", id=made[0]["id"], ids=[m["id"] for m in made])
+        JOBS[job_id].update(done=True, credits_remaining=(answer or {}).get("credits_remaining") if isinstance(answer, dict) else None)
+
+
+@frame.route("POST", "/api/transform")
+def transform(request):
+    """An instruction against a chosen anchor, through /animate, /merge (custom) or /reskin — the three
+    SpriteLab routes that take an image and words. Which of them is 'smart transform' is what these find out."""
+    if a_job_is_running():
+        return 409, {"error": "something is already being drawn", "code": "busy"}
+    anchor_record = load(str(request.json.get("id") or ""))
+    if anchor_record is None or not pixels(anchor_record):
+        return 404, {"error": "no such sprite", "code": "not_found"}
+    instruction = tidy(request.json.get("instruction"), 400)
+    if not instruction:
+        return 400, {"error": "say what to change", "code": "bad_prompt"}
+    method = one_of(request.json.get("method"), ("animate", "merge", "reskin"), "animate")
+    state = clean_name(request.json.get("state")).replace(" ", "_") or f"{anchor_record.get('state') or 'sprite'}_x"
+    plan = {"anchor": anchor_record, "instruction": instruction, "method": method, "state": state,
+            "frames": whole(request.json.get("frames"), 2, 8, 6), "variants": whole(request.json.get("variants"), 1, 6, 2),
+            "quality": one_of(request.json.get("quality"), ("epic", "mythic"), "epic")}
+    cost = {"animate": 20, "merge": (2 if plan["quality"] == "epic" else 6) * plan["variants"],
+            "reskin": (2 if plan["quality"] == "epic" else 6) * plan["variants"]}[method]
+    job_id = new_id("j")
+    with JOBS_LOCK:
+        JOBS.clear()
+        JOBS[job_id] = {"id": job_id, "unit": anchor_record.get("unit") or state, "cost": cost, "done": False,
+                        "error": "", "credits_remaining": None,
+                        "steps": [{"name": f"{method}: {state}", "status": "waiting"}]}
+    threading.Thread(target=run_transform, args=(job_id, plan), daemon=True).start()
+    return job_snapshot(job_id)
+
+
+@frame.route("GET", "/api/spritelab/routes")
+def spritelab_routes(request):
+    """Every route the API actually serves, from its own OpenAPI spec — documented or not."""
+    try:
+        answer, _ = call("/openapi.json", method="GET")
+    except Refused as e:
+        return refusal(e)
+    paths = (answer or {}).get("paths") if isinstance(answer, dict) else None
+    if not isinstance(paths, dict):
+        return 502, {"error": "the spec had no paths in it", "code": "bad_response"}
+    out = []
+    for path, ops in sorted(paths.items()):
+        for verb, op in (ops or {}).items():
+            if isinstance(op, dict):
+                out.append({"method": verb.upper(), "path": path, "summary": op.get("summary") or op.get("description", "")[:120]})
+    return {"routes": out, "count": len(out)}
 
 
 @frame.route("POST", "/api/enhance")

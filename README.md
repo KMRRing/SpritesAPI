@@ -124,6 +124,19 @@ when `node` and `jsdom` are installed and skips it otherwise. It exists because 
 startup threw before it asked for the sprites, and every laptop showed "Nothing drawn yet" over a folder
 full of them.
 
+## Transform: an instruction against an anchor
+
+SpriteLab's public API has no "smart transform" — that is a web-app feature, or a route the docs do not
+show. Three routes do take an image plus words, and **Transform** on any sprite's sheet sends the sprite
+and an instruction ("Change pose: …") through whichever is picked: **animate** (20 CR; frames of *that*
+character doing it, saved as a game-ready `<state>@N` strip plus each frame), **merge** with
+`apply_as: custom` (2 CR a variant), or **reskin** with the instruction as the theme (2 CR a variant).
+Results land under the anchor's unit with the state name given. Keys → SpriteLab → *List every route the
+API serves* pulls the API's own spec, so an undocumented transform route would show up there.
+
+Strips push to the game as strips: each frame squared to the unit's common cell with the feet on the floor,
+then stitched back, width = height × frames, named `front_attack@6.png`.
+
 ## Pushing to the game
 
 The play repository is `KMRRingQA/tlo-play`, branch `gh-pages`, and it reads `sprites/<UnitId>/<sheet>.png`

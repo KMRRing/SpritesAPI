@@ -593,6 +593,7 @@ const FACTS = [
   ["Matched", (s) => (s.settings || {}).style_reference_id],
   ["SpriteLab", (s) => s.spritelab_id],
   ["Forge", (s) => (s.backend === "forge" ? `${s.pose || ""} · seed ${s.seed}${s.sheet_id ? " · drawn on a sheet" : ""}${s.touched_edge ? " · touched its cell's edge" : ""}` : "")],
+  ["Transform", (s) => (s.transform ? `${s.transform}: “${(s.instruction || "").slice(0, 60)}”${s.frames ? ` · ${s.frames} frames` : ""}` : "")],
   ["Synced", (s) => (s.travels ? "" : "this device only")],
 ];
 
@@ -614,6 +615,8 @@ function openSheet(id) {
   $("#makeanchor").hidden = !sprite.spritelab_id;
   $("#makeanchor").textContent = sprite.anchor ? "Clear anchor" : "Make anchor";
   $("#cropone").hidden = !!sprite.cropped;
+  $("#transform").hidden = true;
+  $("#transformbtn").hidden = !sprite.width;
   $("#doretune").disabled = !(sprite.spritelab_id && sprite.width);
   $("#reroll").hidden = sprite.backend !== "forge";
   $("#rerollsheet").hidden = !(sprite.backend === "forge" && sprite.sheet_id);
@@ -995,6 +998,61 @@ $("#editone").onclick = async () => {
   } catch (e) {
     say(e.message, "bad");
   }
+};
+
+// ---------------------------------------------------------------- transform: an instruction against a sprite
+function paintTransformCost() {
+  const m = $("#tmethod").value, n = +$("#tcount").value || 1, q = $("#tquality").value;
+  $("#tcost").textContent = m === "animate" ? "20 CR" : `${(q === "epic" ? 2 : 6) * Math.min(n, 6)} CR`;
+  $("#tcount").title = m === "animate" ? "frames (2–8)" : "variants (1–6)";
+  $("#tquality").hidden = m === "animate";
+}
+$("#transformbtn").onclick = () => {
+  const s = state.open;
+  $("#transform").hidden = false;
+  $("#tstate").value = s.state ? (s.state.includes("idle") ? s.state.replace("idle", "attack") : `${s.state}_x`) : "front_attack";
+  if (!$("#tinstruction").value.trim()) $("#tinstruction").value = "Change pose: ";
+  paintTransformCost();
+  $("#tinstruction").focus();
+};
+["tmethod", "tcount", "tquality"].forEach((id) => { $(`#${id}`).onchange = paintTransformCost; });
+$("#transformcancel").onclick = () => { $("#transform").hidden = true; };
+$("#transformgo").onclick = async () => {
+  const sprite = state.open;
+  const body = { id: sprite.id, instruction: $("#tinstruction").value, method: $("#tmethod").value,
+                 state: $("#tstate").value, frames: +$("#tcount").value, variants: +$("#tcount").value,
+                 quality: $("#tquality").value };
+  $("#transformgo").disabled = true;
+  try {
+    const started = await post("/api/transform", body);
+    closeSheet();
+    showRibbon("spritelab");
+    paintProgress(started);
+    say(`${body.method} on ${sprite.state || "the sprite"} — ${started.cost} CR. Results land under ${sprite.unit || "Other"} as ${body.state}.`);
+    clearInterval(state.poll);
+    state.poll = setInterval(async () => {
+      let job;
+      try { job = await ask(`/api/job?id=${encodeURIComponent(started.id)}`); } catch { return; }
+      paintProgress(job);
+      if (!job.done) return;
+      clearInterval(state.poll);
+      const ids = (job.steps[0] || {}).ids || [];
+      await reload(ids);
+      if (job.error) say(job.error, "bad");
+      else { say(`${ids.length} result${ids.length === 1 ? "" : "s"} under View.${job.credits_remaining != null ? ` ${job.credits_remaining} CR left.` : ""}`, "good"); showRibbon("view"); }
+    }, 2000);
+  } catch (e) {
+    say(e.message, "bad");
+  }
+  $("#transformgo").disabled = false;
+};
+
+$("#listroutes").onclick = async () => {
+  $("#routesout").textContent = " looking…";
+  try {
+    const r = await ask("/api/spritelab/routes");
+    $("#routesout").innerHTML = `<br>${r.count} routes:<br>` + r.routes.map((x) => `<code>${esc(x.method)} ${esc(x.path)}</code> ${esc(x.summary || "")}`).join("<br>");
+  } catch (e) { $("#routesout").textContent = ` ${e.message}`; }
 };
 
 $("#reroll").onclick = async () => {

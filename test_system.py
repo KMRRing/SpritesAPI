@@ -591,6 +591,15 @@ def png_bytes(w: int = 4, h: int = 4) -> bytes:
             + chunk(b"IEND", b""))
 
 
+def _png_strip(rows: list) -> bytes:
+    """Encode RGBA rows with the app's own encoder (imported lazily from app/)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("pngio_app", os.path.join(HERE, "forge", "pngio.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.png_encode(len(rows[0]) // 4, len(rows), rows)
+
+
 class Lab:
     """A SpriteLab in a dict: both response shapes, a wrong key, and a refusal with a stable code."""
 
@@ -598,7 +607,17 @@ class Lab:
         self.calls, self.port, self._srv = [], 0, None
         self.key, self.credits = "sl_live_correct_key_value", 400
         self.refuse_on = "empty the bucket"          # any prompt containing this is answered 402
+        self.polls = 0
         self.png = png_bytes()                        # what every drawing comes back as
+
+    def strip(self) -> bytes:
+        """Three 5x8 frames side by side, the middle one lower: an animation strip as SpriteLab returns one."""
+        rows = [bytearray() for _ in range(8)]
+        for i in range(3):
+            for y in range(8):
+                filled = (2 <= y <= 7) if i == 1 else (1 <= y <= 6)
+                rows[y] += bytes((60 + 60 * i, 40, 40, 255) if filled else (0, 0, 0, 0)) * 5
+        return _png_strip(rows)
 
     def sent(self, endpoint: str) -> list:
         return [body for path, body in self.calls if path.endswith(endpoint)]
@@ -635,6 +654,18 @@ class Lab:
                     return self._send(200, json.dumps({"credits": lab.credits, "tier": "ranger"}).encode())
                 if self.path.endswith("/sprites/sl-one/download"):
                     return self._send(200, png_bytes(), "image/png")
+                if self.path.endswith("/openapi.json"):
+                    return self._send(200, json.dumps({"paths": {
+                        "/generate": {"post": {"summary": "One sprite"}}, "/animate": {"post": {"summary": "Animate"}},
+                        "/transform": {"post": {"summary": "Not in the docs"}}}}).encode())
+                if "/jobs/" in self.path:
+                    lab.polls += 1
+                    if lab.polls < 2:
+                        return self._send(200, b'{"job_id":"anim-1","status":"running"}')
+                    strip = b"".join(row for row in [])  # placeholder, built below
+                    return self._send(200, json.dumps({"job_id": "anim-1", "status": "succeeded", "id": "sl-anim",
+                                                       "sheet_b64": base64.b64encode(lab.strip()).decode(),
+                                                       "frame_count": 3, "fps": 8}).encode())
                 return self._send(404, b'{"error":"no such path","code":"not_found"}')
 
             def do_POST(self):                                 # noqa: N802
@@ -642,6 +673,17 @@ class Lab:
                 lab.calls.append((self.path, body))
                 if not self._authed():
                     return self._send(401, b'{"error":"the key is wrong","code":"auth_invalid"}')
+                if self.path.endswith("/animate"):
+                    lab.credits -= 20
+                    return self._send(202, b'{"job_id":"anim-1","status":"queued"}')
+                if self.path.endswith("/merge") or self.path.endswith("/reskin"):
+                    n = int(body.get("variants") or 2)
+                    lab.credits -= 2 * n
+                    kind = "merge" if self.path.endswith("/merge") else "reskin"
+                    return self._send(200, json.dumps({"id": f"sl-{kind}", "mode": kind, "cost": 2 * n,
+                                                       "credits_remaining": lab.credits,
+                                                       "variants": [{"image_b64": base64.b64encode(png_bytes(4 + i, 6)).decode()}
+                                                                    for i in range(n)]}).encode())
                 if self.path.endswith("/resize"):
                     return self._send(200, lab.png, "image/png",
                                       {"X-SpriteLab-Credits-Remaining": str(lab.credits)})
@@ -1649,3 +1691,45 @@ def test_a_forge_that_moved_ports_on_this_machine_is_found(repo, lab, tmp_path):
             assert app.ask("/api/forge/generate", {"prompt": "a goblin", "height": 24})[0] == 200
     finally:
         proc.terminate()
+
+
+# --------------------------------------------------------------------------------- 20. transforms of an anchor
+def test_an_instruction_against_an_anchor_goes_through_the_route_chosen(repo, lab, tmp_path):
+    """Three SpriteLab routes take an image and words; which one is 'smart transform' is what these find
+    out. Each lands its results under the anchor's unit with the state name given; animate lands a strip
+    the game can read plus its frames."""
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        finished(app, app.ask("/api/unit", {**SOLDIER, "states": SOLDIER["states"][:1]})[1])
+        anchor_sprite = app.ask("/api/sprites")[1]["sprites"][0]
+
+        started = app.ask("/api/transform", {"id": anchor_sprite["id"], "instruction": "Change pose: mid-swing",
+                                             "method": "animate", "state": "front_attack", "frames": 3})[1]
+        assert started["cost"] == 20
+        job = finished(app, started)
+        assert not job["error"], job
+        sent = lab.sent("/animate")[0]
+        assert sent["prompt"] == "Change pose: mid-swing" and sent["frames"] == 3 and sent["image_b64"]
+        made = {s["state"]: s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("transform") == "animate"}
+        assert set(made) == {"front_attack@3", "front_attack", "front_attack_f2", "front_attack_f3"}, set(made)
+        strip = made["front_attack@3"]
+        assert strip["frames"] == 3 and strip["width"] == strip["height"] * 3, "square cells, width = height x frames"
+        assert all(made[k]["transform_of"] == anchor_sprite["id"] for k in made)
+
+        started = app.ask("/api/transform", {"id": anchor_sprite["id"], "instruction": "Change pose: lunging",
+                                             "method": "merge", "state": "front_lunge", "variants": 2})[1]
+        assert started["cost"] == 4
+        finished(app, started)
+        sent = lab.sent("/merge")[0]
+        assert sent["apply_as"] == "custom" and sent["instructions"] == "Change pose: lunging" and sent["target_b64"] == sent["donor_b64"]
+        lunges = [s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("state") == "front_lunge"]
+        assert len(lunges) == 2 and all(s["transform"] == "merge" for s in lunges)
+
+        started = app.ask("/api/transform", {"id": anchor_sprite["id"], "instruction": "same knight, kneeling",
+                                             "method": "reskin", "state": "kneel", "variants": 1})[1]
+        finished(app, started)
+        assert lab.sent("/reskin")[0]["themes"] == ["same knight, kneeling"]
+
+        check = app.ask("/api/game/check?unit=Soldier")
+        routes = app.ask("/api/spritelab/routes")[1]
+        assert routes["count"] == 3 and any(r["path"] == "/transform" for r in routes["routes"]), "undocumented routes show up"

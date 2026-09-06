@@ -262,6 +262,9 @@ button[disabled], .primary[disabled] { opacity: .5; cursor: default; }
 .gamedest .row.wide { grid-template-columns: 68px 1fr; margin-top: 6px; }
 .gamedest .sheetgo { margin-top: 6px; }
 
+.transform { display: grid; gap: 6px; padding: 8px; border: 1px solid var(--gold); background: var(--raised); }
+.transform textarea { min-height: 52px; font-size: 13px; }
+.transform .row > label { width: 60px; }
 .retune { display: grid; gap: 6px; padding: 8px; border: 1px solid var(--edge); background: var(--raised); }
 .retune .row > label { width: 56px; }
 .retune output { min-width: 52px; }

@@ -263,6 +263,30 @@ back_attack — “…”"></textarea>
     <div class="big checker"><img id="sheetimg" alt=""></div>
     <p class="sheetprompt" id="sheetprompt"></p>
     <dl class="facts" id="sheetfacts"></dl>
+    <div class="transform" id="transform" hidden>
+      <span class="hint">This sprite plus an instruction, through the SpriteLab route you pick. Which one is
+        &ldquo;smart transform&rdquo; is what a few credits here find out.</span>
+      <textarea id="tinstruction" rows="2" spellcheck="false" placeholder="Change pose: facing the viewer, mid-swing, greatsword hauled across the body in a wide horizontal cleave, weight thrown forward."></textarea>
+      <div class="row">
+        <label for="tmethod">Route</label>
+        <select id="tmethod">
+          <option value="animate">animate · 20 CR · frames of this character doing it</option>
+          <option value="merge">merge (custom) · 2 CR/variant</option>
+          <option value="reskin">reskin · 2 CR/variant</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="tstate">Save as</label>
+        <input id="tstate" type="text" spellcheck="false" placeholder="front_attack" class="seedin">
+        <label for="tcount" class="tight">count</label>
+        <input id="tcount" type="number" min="1" max="8" value="6" class="seedin">
+        <select id="tquality"><option value="epic">epic</option><option value="mythic">mythic</option></select>
+      </div>
+      <div class="go slim">
+        <button type="button" id="transformgo" class="primary">Transform <span class="cost" id="tcost">20 CR</span></button>
+        <button type="button" id="transformcancel" class="link">cancel</button>
+      </div>
+    </div>
     <div class="retune">
       <span class="hint">Retuning is free &mdash; SpriteLab re-runs its own pipeline, no credit.</span>
       <div class="row">
@@ -283,6 +307,7 @@ back_attack — “…”"></textarea>
       <button type="button" id="rerollsheet" class="ghost" title="Every state drawn together with this one, drawn together again with a new seed. Free.">Reroll the sheet</button>
       <button type="button" id="cropone" class="ghost" title="Square it: feet on the bottom edge, centred">Crop</button>
       <a id="download" class="ghost" download>Download PNG</a>
+      <button type="button" id="transformbtn" class="ghost" title="An instruction against this sprite, through SpriteLab">Transform</button>
       <button type="button" id="usestyle" class="ghost">Match this style</button>
       <button type="button" id="usepreset" class="ghost">Use as preset</button>
       <button type="button" id="makeanchor" class="ghost">Make anchor</button>
@@ -374,6 +399,8 @@ back_attack — “…”"></textarea>
     <section class="keyblock" data-key="spritelab">
       <h3>1 &middot; SpriteLab <span class="hint">draws the sprites</span></h3>
       <p class="keystate" id="ks-spritelab"></p>
+      <p class="hint"><button type="button" id="listroutes" class="link">List every route the API serves</button>
+        <span id="routesout"></span></p>
       <div class="row wide">
         <input id="in-spritelab" type="password" spellcheck="false" autocomplete="off" placeholder="sl_live_… from spritelab.dev/app → Account → API keys">
         <span class="keygo">
