@@ -1,9 +1,9 @@
 {
  "Kirby_PC": {
-  "at": "2026-09-07T01:04:15",
+  "at": "2026-09-07T01:18:51",
   "system": "nt",
   "transport": "github",
-  "version": "v0.27"
+  "version": "v0.28"
  },
  "SurfaceK": {
   "at": "2026-09-06T13:03:49",
