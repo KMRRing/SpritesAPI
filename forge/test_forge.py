@@ -104,15 +104,17 @@ def forge(tmp_path):
                             env={**os.environ, "FORGE_OUT": str(tmp_path / "out")}, stdout=subprocess.PIPE,
                             stderr=subprocess.STDOUT, text=True)
     base = f"http://127.0.0.1:{port}/api/v1"
-    for _ in range(80):
+    for _ in range(120):
         try:
-            urllib.request.urlopen(f"{base}/health", timeout=1)
-            break
+            with urllib.request.urlopen(f"{base}/health", timeout=1) as r:
+                if json.load(r).get("status") == "ready":
+                    break
         except Exception:                                      # noqa: BLE001
-            time.sleep(0.25)
+            pass
+        time.sleep(0.25)
     else:
         proc.terminate()
-        raise AssertionError("Forge never answered")
+        raise AssertionError("Forge never became ready")
     yield base
     proc.terminate()
 
@@ -131,6 +133,8 @@ def call(url: str, body: dict | None = None):
 def test_the_service_answers_the_way_the_app_expects(forge):
     status, _, health = call(f"{forge}/health")
     assert status == 200 and health["ok"] and health["family"] == "fake" and "front_idle" in health["poses"]
+    assert health["status"] == "ready" and health["selftest"]["ok"] is True, "it drew one sprite by itself"
+    assert os.path.isfile(health["selftest"]["file"]) and os.path.isfile(health["log"])
     assert call(f"{forge}/credits")[2] == {"credits": "free", "tier": "forge"}
     assert set(call(f"{forge}/poses")[2]["poses"]) == set(poses.POSES)
     assert call(f"{forge}/poses/back_idle.png")[2][:8] == b"\x89PNG\r\n\x1a\n"
@@ -187,3 +191,32 @@ def test_the_installer_knows_which_pythons_torch_supports_and_what_a_proxy_looks
     assert "3.9" in doctor.python_ok((3, 9))
     reachable, trust, _ = doctor.probe("https://127.0.0.1:9/whl/torch/", timeout=2)
     assert (reachable, trust) == (False, False), "a dead address is not a proxy"
+
+
+
+def test_a_model_that_will_not_load_leaves_the_server_up_and_honest(tmp_path):
+    """The failsafe for a night nobody is watching: the server answers, says what failed, keeps trying."""
+    port = free_port()
+    proc = subprocess.Popen([sys.executable, os.path.join(HERE, "server.py"), "--port", str(port), "--model", "sdxl"],
+                            env={**os.environ, "FORGE_OUT": str(tmp_path / "out"), "FORGE_LOG": str(tmp_path / "forge.log"),
+                                 "HF_HUB_OFFLINE": "1"},
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    base = f"http://127.0.0.1:{port}/api/v1"
+    try:
+        health = None
+        for _ in range(120):
+            try:
+                with urllib.request.urlopen(f"{base}/health", timeout=1) as r:
+                    health = json.load(r)
+                if health["status"] == "retrying":
+                    break
+            except Exception:                                  # noqa: BLE001
+                pass
+            time.sleep(0.25)
+        assert health and health["status"] == "retrying" and health["ok"] is False, health
+        assert health["error"] and "next try" in health["stage"], health
+        status, _, body = call(f"{base}/generate", {"prompt": "a knight"})
+        assert status == 503 and body["code"] == "loading", body
+        assert "load failed" in (tmp_path / "forge.log").read_text(encoding="utf-8")
+    finally:
+        proc.terminate()

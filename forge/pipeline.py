@@ -18,6 +18,7 @@ FAMILIES = {
         "controlnet": "thibaud/controlnet-openpose-sdxl-1.0",
         "ip_adapter": ("h94/IP-Adapter", "sdxl_models", "ip-adapter_sdxl.bin"),
         "lora": "nerijs/pixel-art-xl",                          # a public pixel-art LoRA; trigger word "pixel art"
+        "lora_file": "pixel-art-xl.safetensors",
         "size": 1024,
     },
     "sd15": {
@@ -96,14 +97,19 @@ class Fake:
 
 
 class Diffusion:
-    """Stable Diffusion + ControlNet (OpenPose) + IP-Adapter, via diffusers. Loaded once, kept warm."""
+    """Stable Diffusion + ControlNet (OpenPose) + IP-Adapter, via diffusers. Loaded once, kept warm.
+
+    Each optional piece — the ControlNet, the IP-Adapter, the LoRA — is loaded on its own and, if it will
+    not load, left out and reported in `features`, so Forge comes up drawing *something* rather than not
+    at all. `log` is called with every step, so what happened is in the log when nobody was watching."""
     name = "diffusion"
 
-    def __init__(self, family: str = "sdxl", lora: str | None = None, offload: bool | None = None):
+    def __init__(self, family: str = "sdxl", lora: str | None = None, offload: bool | None = None, log=print):
         import torch
         from diffusers import ControlNetModel
         cfg = FAMILIES[family]
-        self.family, self.size = family, cfg["size"]
+        self.family, self.size, self.log = family, cfg["size"], log
+        self.features = {"controlnet": False, "ip_adapter": False, "lora": ""}
         self.device = "cuda" if torch.cuda.is_available() else "mps" if getattr(torch.backends, "mps", None) \
             and torch.backends.mps.is_available() else "cpu"
         dtype = torch.float16 if self.device == "cuda" else torch.float32
@@ -118,17 +124,41 @@ class Diffusion:
                     print(f"  {name}: no fp16 variant, taking the full-size files", flush=True)
             return cls.from_pretrained(name, torch_dtype=dtype, **kw)
 
-        controlnet = fetch(ControlNetModel, cfg["controlnet"])
-        if family == "sdxl":
-            from diffusers import StableDiffusionXLControlNetPipeline as Pipe
+        log(f"loading the ControlNet {cfg['controlnet']} …")
+        try:
+            controlnet = fetch(ControlNetModel, cfg["controlnet"])
+            self.features["controlnet"] = True
+        except Exception as e:                                 # noqa: BLE001
+            controlnet = None
+            log(f"  the ControlNet did not load ({e}); poses will be ignored until it does")
+        log(f"loading {cfg['base']} …")
+        if controlnet is not None:
+            if family == "sdxl":
+                from diffusers import StableDiffusionXLControlNetPipeline as Pipe
+            else:
+                from diffusers import StableDiffusionControlNetPipeline as Pipe
+            self.pipe = fetch(Pipe, cfg["base"], controlnet=controlnet, use_safetensors=True)
         else:
-            from diffusers import StableDiffusionControlNetPipeline as Pipe
-        self.pipe = fetch(Pipe, cfg["base"], controlnet=controlnet, use_safetensors=True)
+            if family == "sdxl":
+                from diffusers import StableDiffusionXLPipeline as Pipe
+            else:
+                from diffusers import StableDiffusionPipeline as Pipe
+            self.pipe = fetch(Pipe, cfg["base"], use_safetensors=True)
         repo, sub, weight = cfg["ip_adapter"]
-        self.pipe.load_ip_adapter(repo, subfolder=sub, weight_name=weight)
+        log(f"loading the IP-Adapter {repo}/{sub}/{weight} …")
+        try:
+            self.pipe.load_ip_adapter(repo, subfolder=sub, weight_name=weight)
+            self.features["ip_adapter"] = True
+        except Exception as e:                                 # noqa: BLE001
+            log(f"  the IP-Adapter did not load ({e}); references will be ignored until it does")
         self.lora = lora if lora is not None else cfg["lora"]
         if self.lora:
-            self.pipe.load_lora_weights(self.lora)
+            log(f"loading the LoRA {self.lora} …")
+            try:
+                self.pipe.load_lora_weights(self.lora, weight_name=cfg.get("lora_file") or None)
+                self.features["lora"] = self.lora
+            except Exception as e:                             # noqa: BLE001
+                log(f"  the LoRA did not load ({e}); drawing without it")
         vram = torch.cuda.get_device_properties(0).total_memory / 2 ** 30 if self.device == "cuda" else 0
         if offload is None:
             offload = self.device == "cuda" and vram < 14
@@ -143,7 +173,8 @@ class Diffusion:
     def status(self) -> dict:
         name = self.torch.cuda.get_device_name(0) if self.device == "cuda" else self.device
         return {"device": name, "family": self.family, "models": [FAMILIES[self.family]["base"],
-                FAMILIES[self.family]["controlnet"], self.lora or "(no lora)"], "vram_gb": round(self.vram, 1)}
+                FAMILIES[self.family]["controlnet"], self.lora or "(no lora)"], "vram_gb": round(self.vram, 1),
+                "features": dict(self.features)}
 
     def generate(self, prompt: str, pose_rows: list, pose_size: int, reference_png: bytes | None, seed: int,
                  steps: int = 28, guidance: float = 6.5, control: float = 0.8, reference_strength: float = 0.6,
@@ -153,24 +184,41 @@ class Diffusion:
         if pose.size != (self.size, self.size):
             pose = pose.resize((self.size, self.size), Image.NEAREST)
         generator = self.torch.Generator(device="cpu").manual_seed(seed)
-        if reference_png:
-            reference = Image.open(io.BytesIO(reference_png)).convert("RGBA")
-            flat = Image.new("RGB", reference.size, (0, 255, 0))
-            flat.paste(reference, mask=reference.split()[3])
-            self.pipe.set_ip_adapter_scale(reference_strength)
-            ip_image = flat.resize((224, 224), Image.NEAREST)
-        else:
-            self.pipe.set_ip_adapter_scale(0.0)
-            ip_image = Image.new("RGB", (224, 224), (0, 0, 0))
-        out = self.pipe(prompt=prompt, negative_prompt=negative, image=pose, ip_adapter_image=ip_image,
-                        num_inference_steps=steps, guidance_scale=guidance, controlnet_conditioning_scale=control,
-                        generator=generator, width=self.size, height=self.size).images[0].convert("RGBA")
+        kwargs = {"prompt": prompt, "negative_prompt": negative, "num_inference_steps": steps,
+                  "guidance_scale": guidance, "generator": generator}
+        if self.features["controlnet"]:
+            kwargs.update(image=pose, controlnet_conditioning_scale=control)
+        if self.features["ip_adapter"]:
+            if reference_png:
+                reference = Image.open(io.BytesIO(reference_png)).convert("RGBA")
+                flat = Image.new("RGB", reference.size, (0, 255, 0))
+                flat.paste(reference, mask=reference.split()[3])
+                self.pipe.set_ip_adapter_scale(reference_strength)
+                kwargs["ip_adapter_image"] = flat.resize((224, 224), Image.NEAREST)
+            else:
+                self.pipe.set_ip_adapter_scale(0.0)
+                kwargs["ip_adapter_image"] = Image.new("RGB", (224, 224), (0, 0, 0))
+        size = self.size
+        out_of_memory = self.torch.cuda.OutOfMemoryError if self.device == "cuda" else MemoryError
+        for attempt in range(3):                               # out of memory: a smaller canvas, once or twice
+            try:
+                out = self.pipe(width=size, height=size, **kwargs).images[0].convert("RGBA")
+                break
+            except out_of_memory:
+                if self.device == "cuda":
+                    self.torch.cuda.empty_cache()
+                if attempt == 2 or size <= 512:
+                    raise
+                previous, size = size, (768 if size > 768 else 512)
+                self.log(f"  out of memory at {previous}; trying {size}")
+                if "image" in kwargs:
+                    kwargs["image"] = pose.resize((size, size), Image.NEAREST)
         raw = out.tobytes()
         w, h = out.size
         return [bytearray(raw[y * w * 4:(y + 1) * w * 4]) for y in range(h)], w, h
 
 
-def load(kind: str = "", **kwargs):
+def load(kind: str = "", log=print, **kwargs):
     kind = kind or os.environ.get("FORGE_MODEL", "auto")
     if kind == "fake":
         return Fake()
@@ -180,4 +228,4 @@ def load(kind: str = "", **kwargs):
             import diffusers  # noqa: F401
         except ImportError:
             return Fake()
-    return Diffusion(**kwargs)
+    return Diffusion(log=log, **kwargs)

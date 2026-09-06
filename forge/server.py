@@ -36,10 +36,88 @@ import pipeline  # noqa: E402
 import poses  # noqa: E402
 from pngio import png_decode, png_encode  # noqa: E402
 
-VERSION = "0.1.0"
-OUT = os.environ.get("FORGE_OUT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "forge-out")
+VERSION = "0.2.0"
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.environ.get("FORGE_OUT") or os.path.join(HERE, "forge-out")
+LOG_FILE = os.environ.get("FORGE_LOG") or os.path.join(HERE, "forge.log")
 MODEL = None
 LOCK = threading.Lock()                                        # one generation at a time on one GPU
+RETRY = [60, 120, 300, 600, 900]                                # seconds between load attempts, then every 15 min
+
+
+def log(text: str) -> None:
+    """The console scrolls away; the file stays. Both get every line."""
+    line = f"{time.strftime('%Y-%m-%d %H:%M:%S')}  {text}"
+    print(line, flush=True)
+    try:
+        with open(LOG_FILE, "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    except OSError:
+        pass
+
+
+class Loader:
+    """Loads the model in the background and keeps trying. The server answers from the first second:
+    /health says what stage it is at, and /generate says 'still loading' rather than nothing."""
+
+    def __init__(self, kind: str, kwargs: dict):
+        self.kind, self.kwargs = kind, kwargs
+        self.status, self.stage, self.error, self.attempts = "loading", "starting", "", 0
+        self.model = None
+        self.selftest = {}
+        threading.Thread(target=self.run, daemon=True).start()
+
+    def run(self) -> None:
+        while self.model is None:
+            self.attempts += 1
+            self.status, self.stage, self.error = "loading", f"attempt {self.attempts}", ""
+            try:
+                log(f"loading the model ({self.kind}) — attempt {self.attempts}")
+                self.model = pipeline.load(self.kind, log=self.step, **self.kwargs)
+            except Exception as e:                             # noqa: BLE001
+                self.error = f"{type(e).__name__}: {e}"
+                wait = RETRY[min(self.attempts - 1, len(RETRY) - 1)]
+                self.status, self.stage = "retrying", f"failed: {self.error} — next try in {wait // 60} min"
+                log(f"  load failed: {self.error}")
+                log("".join(traceback.format_exception(e)).rstrip())
+                time.sleep(wait)
+        status = self.model.status()
+        log(f"  {status['family']} on {status['device']}" + (f", {status['vram_gb']} GB" if status.get("vram_gb") else "")
+            + (f" — features {status['features']}" if status.get("features") else ""))
+        self.status, self.stage = "testing", "loaded; drawing one sprite to prove the path"
+        self.self_test()
+        self.status, self.stage = "ready", "loaded and self-tested"
+
+    def step(self, text: str) -> None:
+        self.stage = text
+        log("  " + text)
+
+    def self_test(self) -> None:
+        """One small sprite, unprompted, so the log holds proof the whole path works — or the exact error —
+        by the time anyone looks."""
+        started = time.time()
+        try:
+            png, headers = generate({"prompt": "a knight in dented plate armour", "pose": "front_idle", "height": 64,
+                                     "max_colours": 16, "seed": 1, "steps": 12})
+            with open(os.path.join(OUT, "selftest-front_idle.png"), "wb") as f:
+                f.write(png)
+            self.selftest = {"ok": True, "size": headers["X-Forge-Size"], "seconds": round(time.time() - started, 1),
+                             "file": os.path.join(OUT, "selftest-front_idle.png")}
+            log(f"self-test: OK, {headers['X-Forge-Size']} in {self.selftest['seconds']}s → {self.selftest['file']}")
+        except Exception as e:                                 # noqa: BLE001
+            self.selftest = {"ok": False, "error": f"{type(e).__name__}: {e}", "seconds": round(time.time() - started, 1)}
+            log(f"self-test: FAILED after {self.selftest['seconds']}s: {self.selftest['error']}")
+            log("".join(traceback.format_exception(e)).rstrip())
+
+    def health(self) -> dict:
+        base = {"ok": self.status == "ready", "forge": VERSION, "status": self.status, "stage": self.stage,
+                "error": self.error, "attempts": self.attempts, "selftest": self.selftest, "poses": list(poses.POSES),
+                "log": LOG_FILE}
+        if self.model is not None:
+            base.update(self.model.status())
+        else:
+            base.update(device="?", family=self.kind, models=[], vram_gb=0)
+        return base
 
 
 def whole(value, low, high, fallback):
@@ -60,6 +138,10 @@ def new_id() -> str:
     return f"f{time.strftime('%Y%m%d-%H%M%S')}{int(time.time() % 1 * 1000):03d}-{random.randrange(16 ** 6):06x}"
 
 
+class Busy(Exception):
+    pass
+
+
 def generate(body: dict) -> tuple:
     """(png bytes, headers dict) or raises ValueError with the reason."""
     prompt = " ".join(str(body.get("prompt") or "").split())
@@ -69,7 +151,10 @@ def generate(body: dict) -> tuple:
     template = poses.from_json(pose) if isinstance(pose, dict) else poses.pose_for(str(pose))
     if template is None:
         raise ValueError(f"no pose called {pose!r}; one of {', '.join(poses.POSES)}")
-    pose_size = 1024 if getattr(MODEL, "size", 1024) >= 1024 else 512
+    if MODEL.model is None:
+        raise Busy(f"Forge is still loading ({MODEL.stage})")
+    model = MODEL.model
+    pose_size = 1024 if getattr(model, "size", 1024) >= 1024 else 512
     pose_rows = poses.render(template, pose_size, real(body.get("pose_scale"), 0.4, 1.0, 0.92))
     reference = None
     if body.get("reference_image_b64"):
@@ -79,7 +164,7 @@ def generate(body: dict) -> tuple:
             raise ValueError("reference_image_b64 is not a PNG")
     seed = whole(body.get("seed"), 0, 2 ** 31 - 1, random.randrange(2 ** 31))
     with LOCK:
-        rows, w, h = MODEL.generate(pipeline.prompt_for(prompt, str(body.get("style_notes") or "")),
+        rows, w, h = model.generate(pipeline.prompt_for(prompt, str(body.get("style_notes") or "")),
                                     pose_rows, pose_size, reference, seed,
                                     steps=whole(body.get("steps"), 4, 80, 28),
                                     guidance=real(body.get("guidance"), 1.0, 15.0, 6.5),
@@ -123,7 +208,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):                                          # noqa: N802
         path = urllib.parse.urlsplit(self.path).path.rstrip("/")
         if path in ("/api/v1/health", "/health"):
-            return self.json(200, {"ok": True, "forge": VERSION, **MODEL.status(), "poses": list(poses.POSES)})
+            return self.json(200, MODEL.health())
         if path == "/api/v1/credits":
             return self.json(200, {"credits": "free", "tier": "forge"})
         if path == "/api/v1/poses":
@@ -153,11 +238,14 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/v1/generate":
             try:
                 png, headers = generate(body)
+            except Busy as e:
+                return self.json(503, {"error": str(e), "code": "loading"})
             except ValueError as e:
                 return self.json(400, {"error": str(e), "code": "bad_request"})
             except Exception as e:                             # noqa: BLE001  a model failure is reported, not hidden
-                traceback.print_exc()
-                return self.json(500, {"error": f"the model failed: {e}", "code": "pipeline"})
+                log(f"generate failed: {type(e).__name__}: {e}")
+                log("".join(traceback.format_exception(e)).rstrip())
+                return self.json(500, {"error": f"the model failed: {type(e).__name__}: {e}", "code": "pipeline"})
             return self.send(200, png, "image/png", headers)
         if path == "/api/v1/enhance-prompt":                   # kept for the app's Fill out; nothing clever
             return self.json(200, {"enhanced": str(body.get("prompt") or "")})
@@ -179,12 +267,12 @@ def main(argv=None) -> int:
         kind = "diffusion"
     if a.lora is not None:
         kwargs["lora"] = a.lora
-    print(f"Forge {VERSION}: loading the model ({a.model}) …", flush=True)
-    MODEL = pipeline.load(kind, **kwargs)
-    status = MODEL.status()
-    print(f"  {status['family']} on {status['device']}" + (f", {status['vram_gb']} GB" if status["vram_gb"] else ""), flush=True)
+    os.makedirs(OUT, exist_ok=True)
+    log(f"Forge {VERSION} starting; log at {LOG_FILE}")
     server = ThreadingHTTPServer((a.host, a.port), Handler)
-    print(f"Forge is at http://{a.host}:{a.port}/api/v1  — point SpritesAPI's Keys → Forge at it", flush=True)
+    log(f"Forge is at http://{a.host}:{a.port}/api/v1 — point SpritesAPI's Keys → Forge at it. "
+        f"The model loads in the background; /health says how far it is.")
+    MODEL = Loader(kind, kwargs)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

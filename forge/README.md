@@ -32,6 +32,17 @@ that machine's address. There is no authentication; keep it on a network you tru
 `--model sd15` picks the lighter family. `--lora <repo or folder>` swaps the style LoRA; `--lora ""`
 runs without one. `--model fake` is the stand-in the tests use.
 
+## Left to itself
+
+Start-Forge asks nothing. The server is up from the first second and loads the model in the background;
+if a step fails it waits — a minute, then two, five, ten, then every quarter hour — and tries again, so a
+network drop or a rate limit costs time, not the evening. Each optional piece loads on its own: a ControlNet
+that will not load means poses are ignored for now, a missing IP-Adapter means references are, a missing
+LoRA means the style is — and `/health` (Keys → Forge → Test in SpritesAPI) says which. Once loaded it draws
+one small sprite unprompted, so the log carries proof the whole path works, or the exact error, by the time
+anyone looks. Everything is written to `forge.log` beside the server as well as to the window. A generation
+that runs out of memory is retried at a smaller canvas before it is given up.
+
 ## How a sprite is made
 
 The description becomes a prompt asking for pixel art on a flat bright green. The pose template for the

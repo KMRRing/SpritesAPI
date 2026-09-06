@@ -708,7 +708,15 @@ async function testKey(which) {
   if (which === "forge") {
     try {
       const r = await ask("/api/forge/health");
-      keySay(which, `✓ Forge ${r.forge || ""} — ${r.family} on ${r.device}${r.vram_gb ? `, ${r.vram_gb} GB` : ""}; poses: ${(r.poses || []).length}.`, "good");
+      if (r.status && r.status !== "ready") {
+        keySay(which, `… Forge ${r.forge || ""} is up but ${r.status}: ${r.stage}${r.error ? ` (${r.error})` : ""}`, "");
+        return false;
+      }
+      const f = r.features || {};
+      const parts = [`${r.family} on ${r.device}${r.vram_gb ? `, ${r.vram_gb} GB` : ""}`];
+      if (r.features) parts.push(`pose ${f.controlnet ? "✓" : "✗"} · character ${f.ip_adapter ? "✓" : "✗"} · style ${f.lora ? "✓" : "✗"}`);
+      if (r.selftest && r.selftest.ok !== undefined) parts.push(r.selftest.ok ? `self-test ✓ ${r.selftest.size} in ${r.selftest.seconds}s` : `self-test ✗ ${r.selftest.error}`);
+      keySay(which, `✓ Forge ${r.forge || ""} — ${parts.join(" · ")}`, "good");
       return true;
     } catch (e) { keySay(which, `✗ ${e.message}`, "bad"); return false; }
   }

@@ -1526,15 +1526,17 @@ def forge(tmp_path):
                             env={**os.environ, "FORGE_OUT": str(tmp_path / "forge-out")},
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     base = f"http://127.0.0.1:{port}/api/v1"
-    for _ in range(80):
+    for _ in range(120):
         try:
-            urllib.request.urlopen(f"{base}/health", timeout=1)
-            break
+            with urllib.request.urlopen(f"{base}/health", timeout=1) as r:
+                if json.load(r).get("status") == "ready":
+                    break
         except Exception:                                      # noqa: BLE001
-            time.sleep(0.25)
+            pass
+        time.sleep(0.25)
     else:
         proc.terminate()
-        raise AssertionError("Forge never answered")
+        raise AssertionError("Forge never became ready")
     yield base
     proc.terminate()
 
