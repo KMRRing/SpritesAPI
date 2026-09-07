@@ -114,6 +114,12 @@ process.on("unhandledRejection", (e) => { console.log(JSON.stringify({ errors: [
     walk.rotation_rows = [...window.document.querySelectorAll(".staterow")].map((r) => `${r.querySelector(".sname").value}<-${r.querySelector(".ssource").value}`);
     walk.rotation_draw = text("#draw");
     walk.rotation_count = text("#count");
+    // a panel opens under the version it concerns, not at the foot of the page
+    click(".ribbon[data-ribbon='view']"); await settle();
+    const firstRegen = window.document.querySelector(".version .regen");
+    if (firstRegen) { firstRegen.click(); await settle(); await settle(); }
+    walk.panel_docked = !!window.document.querySelector(".version #regen") && !$("#regen").hidden;
+    click(".ribbon[data-ribbon='spritelab']"); await settle();
     click(".mode[data-mode='sprite']"); await settle();
   }
   const report = {

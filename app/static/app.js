@@ -495,6 +495,7 @@ function paintGallery(freshIds = []) {
   const ordered = [...groups.entries()].sort((a, b) => (a[0] === "" ? 1 : b[0] === "" ? -1 : 0)
     || (state.units.findIndex((u) => u.unit === a[0]) - state.units.findIndex((u) => u.unit === b[0])));
   const versionKey = (s) => `${s.batch || ""}:${s.version || ""}`;
+  for (const id of ["gamecheck", "regen", "redo"]) $("#panels").appendChild($(`#${id}`));   // safe from the repaint below
   $("#rows").innerHTML = ordered.map(([unit, list]) => {
     const byState = (a, b) => (stateRank(a.state) - stateRank(b.state)) || (a.id < b.id ? 1 : -1);
     if (!unit) {
@@ -518,7 +519,7 @@ function paintGallery(freshIds = []) {
       const [batch, version] = key.split(":");
       const label = key === ":" ? "earlier" : String(i + 1);
       const q = `unit=${encodeURIComponent(unit)}${batch ? `&batch=${encodeURIComponent(batch)}` : ""}${version ? `&version=${version}` : ""}`;
-      return `<div class="version"><div class="versionhead"><span class="vlabel">${esc(label)}</span>
+      return `<div class="version" data-unit="${esc(unit)}" data-batch="${esc(batch)}" data-version="${esc(version)}"><div class="versionhead"><span class="vlabel">${esc(label)}</span>
           <span class="hint">${sorted.map((s) => s.state).filter(Boolean).join(" · ")}</span>
           <span class="rowgo"><a class="chip" href="/api/unit.zip?${q}" download="${esc(unit)}-${esc(label)}.zip">zip ↓</a>
             <button type="button" class="chip togame" data-unit="${esc(unit)}" data-batch="${esc(batch)}" data-version="${esc(version)}" title="This version, checked against the game and pushed">→ game</button>
@@ -1205,6 +1206,18 @@ $("#dropsprite").onclick = async () => {
 // ---------------------------------------------------------------- the game
 let gameUnit = "", gameBatch = "", gameVersion = "";
 
+// ---------------------------------------------------------------- panels dock under the version they concern
+function dock(id, unit, batch, version) {
+  const panel = $(`#${id}`);
+  for (const other of ["gamecheck", "regen", "redo"]) if (other !== id) $(`#${other}`).hidden = true;
+  const rows = [...document.querySelectorAll(".version")].filter((v) => v.dataset.unit === unit);
+  const target = rows.find((v) => v.dataset.batch === (batch || "") && v.dataset.version === (version || ""))
+    || rows[0] || document.querySelector(`.unitrow h3#row-${CSS.escape(slug(unit))}`)?.parentElement;
+  (target || $("#panels")).appendChild(panel);
+  panel.hidden = false;
+  if (panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
 // ---------------------------------------------------------------- regenerate: edit the words, delete, redraw
 let redoPlan = null;
 
@@ -1220,8 +1233,7 @@ function paintRedoCost() {
 }
 
 async function redoOpen(unit, batch, version) {
-  $("#regen").hidden = true; $("#gamecheck").hidden = true;
-  $("#redo").hidden = false;
+  dock("redo", unit, batch, version);
   $("#redosays").textContent = `Reading what ${unit} was drawn from…`;
   $("#redolines").innerHTML = "";
   try {
@@ -1279,8 +1291,7 @@ function paintRegenCost() {
 
 async function regenOpen(unit, batch, version) {
   regenTarget = { unit, batch, version };
-  $("#gamecheck").hidden = true;
-  $("#regen").hidden = false;
+  dock("regen", unit, batch, version);
   $("#regensays").textContent = `Looking at what ${unit} is missing…`;
   $("#regenitems").innerHTML = "";
   try {
@@ -1334,7 +1345,7 @@ $("#regengo").onclick = async () => {
 
 async function gameCheck(unit, batch = "", version = "") {
   gameUnit = unit; gameBatch = batch; gameVersion = version;
-  $("#gamecheck").hidden = false;
+  dock("gamecheck", unit, batch, version);
   $("#gamesays").textContent = `Checking ${unit}${batch ? " (this version)" : ""} against the game…`;
   $("#gamefacts").innerHTML = "";
   $("#gamepush").disabled = true;

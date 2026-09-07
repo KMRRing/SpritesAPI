@@ -1260,6 +1260,8 @@ def test_the_page_boots_and_lists_what_is_on_disk(repo, lab, tmp_path):
         app.ask("/api/key", {"key": lab.key})
         app.ask("/api/generate", {"prompt": "a soldier"})
         app.ask("/api/generate", {"prompt": "a goblin"})
+        goblin = app.ask("/api/sprites")[1]["sprites"][0]
+        app.ask("/api/sprite/rename", {"id": goblin["id"], "unit": "Goblin", "state": "attack_S"})   # one unit, one version
         run = subprocess.run([NODE, os.path.join(HERE, "tests", "page_boot.js"),
                               f"http://127.0.0.1:{app.port}", "--walk"],
                              text=True, capture_output=True, timeout=120, cwd=HERE)
@@ -1282,7 +1284,7 @@ def test_the_page_boots_and_lists_what_is_on_disk(repo, lab, tmp_path):
         assert report["rotation_no_cap"] == {"count": "495 characters", "draw_disabled": False}, \
             "in the rotation flow the description stands alone: no cap, nothing disabled"
         assert report["over"]["draw_disabled"] and "over" in report["over"]["count"], "a plain sprite still has the cap"
-        assert report["rows"] == ["Other"] and report["search_tiles"] == 1, report
+        assert report["rows"] == ["Goblin", "Other"] and report["search_tiles"] == 1, report
         assert report["editor_open"] and report["editor_cell"] == [8, 8] and report["editor_undo"] == [4, 4], report
         assert report["editor_saved"] == "Saved." and report["editor_closed"], report
         assert report["pick_returns"] == {"bound": "pick", "during": "pick", "after": "erase",
@@ -1293,6 +1295,7 @@ def test_the_page_boots_and_lists_what_is_on_disk(repo, lab, tmp_path):
                                            "front_idle<-attack_S", "back_idle<-attack_N"], report["rotation_rows"]
         assert report["rotation_draw"].startswith("Draw the rotation"), report["rotation_draw"]
         assert report["rotation_count"].endswith(" characters") and "/" not in report["rotation_count"], report["rotation_count"]
+        assert report["panel_docked"] is True, "the panel sits inside the version's row"
         assert len(report["rotation_rows"]) == 10, "a pasted attack_S lands on the attack_S row, not beside it"
         assert not report["under"]["draw_disabled"] and report["under"]["count"] == "24 characters", report["under"]
 
