@@ -1,0 +1,27 @@
+{
+ "app_version": "v0.37",
+ "batch": "j20260907-023013270-ivn3tupc",
+ "cost": 2,
+ "created_at": "2026-09-07T02:45:01",
+ "deleted": true,
+ "deleted_at": "2026-09-07T02:45:21",
+ "deleted_by": "Kirby_PC",
+ "device": "Kirby_PC",
+ "height": 128,
+ "id": "s20260907-024501257-e7lfdzdd",
+ "instruction": "shorten the sword - it should be a long greatsword, but this is too long",
+ "mode": "transform",
+ "prompt": "A towering war-champion of a grim medieval legion, a head above common infantry, mid-swing, the greatsword hauled across the body in a wide horizontal cleave, weight thrown forward. Blackened plate over mail, dented and scarred; a faded crimson tabard in tatters. Closed visored helm with a short crest, no face visible. An enormous notched two-handed greatsword. Broad-shouldered, thick-limbed, heavy-footed. Steel-grey and oxblood; a veteran executioner, not a shining knight.",
+ "replaces": "s20260907-023056224-fug4xewo",
+ "settings": {
+  "prompt": "A towering war-champion of a grim medieval legion, a head above common infantry, mid-swing, the greatsword hauled across the body in a wide horizontal cleave, weight thrown forward. Blackened plate over mail, dented and scarred; a faded crimson tabard in tatters. Closed visored helm with a short crest, no face visible. An enormous notched two-handed greatsword. Broad-shouldered, thick-limbed, heavy-footed. Steel-grey and oxblood; a veteran executioner, not a shining knight."
+ },
+ "spritelab_id": "",
+ "state": "attack_NW",
+ "transform": "merge",
+ "transform_of": "s20260907-023056224-fug4xewo",
+ "unit": "Krieg",
+ "unit_prompt": "A towering war-champion of a grim medieval legion, a head above common infantry, mid-swing, the greatsword hauled across the body in a wide horizontal cleave, weight thrown forward. Blackened plate over mail, dented and scarred; a faded crimson tabard in tatters. Closed visored helm with a short crest, no face visible. An enormous notched two-handed greatsword. Broad-shouldered, thick-limbed, heavy-footed. Steel-grey and oxblood; a veteran executioner, not a shining knight.",
+ "version": 1,
+ "width": 135
+}
