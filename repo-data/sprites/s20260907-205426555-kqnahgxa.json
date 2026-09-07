@@ -1,0 +1,119 @@
+{
+ "app_version": "v0.45",
+ "batch": "j20260907-205401202-wdugh7up",
+ "cost": 0,
+ "created_at": "2026-09-07T20:54:26",
+ "cropped": true,
+ "cropped_at": "2026-09-08T00:15:42",
+ "device": "Kirby_PC",
+ "facing": "NW",
+ "height": 129,
+ "id": "s20260907-205426555-kqnahgxa",
+ "image_b64": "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",
+ "mode": "rotation",
+ "prompt": "A legion battering ram mid-drive, the iron-capped oak log swung forward hard on its chains, four hooded crewmen heaving in unison beneath a peaked timber roof. A low wheeled housing of dark planks studded with iron, wet hides nailed over the roof against fire, the ram's head a blunt iron fist. Soot-black timber, iron-grey, oxblood hides, dull bronze cap. Slow, inevitable, and broad enough to hide a man behind.",
+ "rotation_id": "cc7be5d13b8e4695bf9409e545fd57ab",
+ "settings": {
+  "detail": 2,
+  "directions": 8,
+  "facing": "NW",
+  "height": 128,
+  "max_colours": 24,
+  "outline_thickness": 1,
+  "prompt": "A legion battering ram mid-drive, the iron-capped oak log swung forward hard on its chains, four hooded crewmen heaving in unison beneath a peaked timber roof. A low wheeled housing of dark planks studded with iron, wet hides nailed over the roof against fire, the ram's head a blunt iron fist. Soot-black timber, iron-grey, oxblood hides, dull bronze cap. Slow, inevitable, and broad enough to hide a man behind.",
+  "quality": "epic",
+  "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+ },
+ "spritelab_id": "cc7be5d13b8e4695bf9409e545fd57ab",
+ "state": "attack_NW",
+ "state_direction": "angled",
+ "state_line": "",
+ "unit": "Battering Ram",
+ "unit_prompt": "A legion battering ram mid-drive, the iron-capped oak log swung forward hard on its chains, four hooded crewmen heaving in unison beneath a peaked timber roof. A low wheeled housing of dark planks studded with iron, wet hides nailed over the roof against fire, the ram's head a blunt iron fist. Soot-black timber, iron-grey, oxblood hides, dull bronze cap. Slow, inevitable, and broad enough to hide a man behind.",
+ "variants_plan": {
+  "prompt": "A legion battering ram mid-drive, the iron-capped oak log swung forward hard on its chains, four hooded crewmen heaving in unison beneath a peaked timber roof. A low wheeled housing of dark planks studded with iron, wet hides nailed over the roof against fire, the ram's head a blunt iron fist. Soot-black timber, iron-grey, oxblood hides, dull bronze cap. Slow, inevitable, and broad enough to hide a man behind.",
+  "quality": "epic",
+  "shared": {
+   "detail": 2,
+   "height": 128,
+   "isometric": null,
+   "max_colours": 24,
+   "outline_thickness": 1,
+   "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+  },
+  "states": [
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "",
+    "name": "attack_S",
+    "source": "rotate:S"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SW",
+    "source": "rotate:SW"
+   },
+   {
+    "direction": "left",
+    "instruction": "",
+    "line": "",
+    "name": "attack_W",
+    "source": "rotate:W"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NW",
+    "source": "rotate:NW"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "",
+    "name": "attack_N",
+    "source": "rotate:N"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NE",
+    "source": "rotate:NE"
+   },
+   {
+    "direction": "right",
+    "instruction": "",
+    "line": "",
+    "name": "attack_E",
+    "source": "rotate:E"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SE",
+    "source": "rotate:SE"
+   },
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "Housing facing the viewer, the ram hanging still on its chains, crew crouched at rest beneath the roof, one hand on the log.",
+    "name": "front_idle",
+    "source": "attack_S"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "Seen from directly behind, the rear of the timber housing and its wheels, the crew's backs visible beneath the roof.",
+    "name": "back_idle",
+    "source": "attack_N"
+   }
+  ]
+ },
+ "version": 1,
+ "width": 129
+}
