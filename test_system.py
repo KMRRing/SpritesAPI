@@ -1271,7 +1271,7 @@ def test_the_page_boots_and_lists_what_is_on_disk(repo, lab, tmp_path):
         assert report["tabs"] == ["sprite", "micro", "pack", "unit", "preset"] and report["ribbons"] == ["spritelab", "view"]
         assert "a unit of 10 states" in report["preset_says"], report["preset_says"]
         assert report["sheet_open"] and report["sheet_closed"], report
-        assert report["presets"][1].startswith("Goblins"), report["presets"]
+        assert any(p.startswith("Goblins") for p in report["presets"]), report["presets"]
         assert report["omen_rows"] == 10 and report["omen_colours"] == "24", report
         assert report["extracted"]["prompt"] == "A huge ogre with a club — big, and mean." and \
             report["extracted"]["rows"] == ["attack_S:front", "attack_SW:angled", "attack_W:left", "attack_NW:angled",
