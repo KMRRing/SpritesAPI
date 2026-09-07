@@ -1,0 +1,117 @@
+{
+ "app_version": "v0.44",
+ "batch": "j20260907-040451922-3bsealci",
+ "cost": 0,
+ "created_at": "2026-09-07T04:05:11",
+ "device": "SurfaceK",
+ "facing": "W",
+ "height": 128,
+ "id": "s20260907-040511165-kvgcdawl",
+ "image_b64": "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",
+ "mode": "rotation",
+ "prompt": "Green-grey orc warrior, slab-shouldered, mid-swinging a black iron log maul. Bare, scarred chest, crude half-helm, tusks, mud-brown hide, rust-red war-paint.",
+ "rotation_id": "e5526b8d9f1a460d8ff8944e827730c7",
+ "settings": {
+  "detail": 2,
+  "directions": 8,
+  "facing": "W",
+  "height": 128,
+  "max_colours": 24,
+  "outline_thickness": 1,
+  "prompt": "Green-grey orc warrior, slab-shouldered, mid-swinging a black iron log maul. Bare, scarred chest, crude half-helm, tusks, mud-brown hide, rust-red war-paint.",
+  "quality": "epic",
+  "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+ },
+ "spritelab_id": "e5526b8d9f1a460d8ff8944e827730c7",
+ "state": "attack_W",
+ "state_direction": "left",
+ "state_line": "",
+ "unit": "Orc Brute",
+ "unit_prompt": "Green-grey orc warrior, slab-shouldered, mid-swinging a black iron log maul. Bare, scarred chest, crude half-helm, tusks, mud-brown hide, rust-red war-paint.",
+ "variants_plan": {
+  "prompt": "Green-grey orc warrior, slab-shouldered, mid-swinging a black iron log maul. Bare, scarred chest, crude half-helm, tusks, mud-brown hide, rust-red war-paint.",
+  "quality": "epic",
+  "shared": {
+   "detail": 2,
+   "height": 128,
+   "isometric": null,
+   "max_colours": 24,
+   "outline_thickness": 1,
+   "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+  },
+  "states": [
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "",
+    "name": "attack_S",
+    "source": "rotate:S"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SW",
+    "source": "rotate:SW"
+   },
+   {
+    "direction": "left",
+    "instruction": "",
+    "line": "",
+    "name": "attack_W",
+    "source": "rotate:W"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NW",
+    "source": "rotate:NW"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "",
+    "name": "attack_N",
+    "source": "rotate:N"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NE",
+    "source": "rotate:NE"
+   },
+   {
+    "direction": "right",
+    "instruction": "",
+    "line": "",
+    "name": "attack_E",
+    "source": "rotate:E"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SE",
+    "source": "rotate:SE"
+   },
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "Standing planted toward the viewer, maul head resting on the ground, both hands on the haft, shoulders rounded.",
+    "name": "front_idle",
+    "source": "attack_S"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "Seen from directly behind, scarred back and strap harness, maul head resting on the ground.",
+    "name": "back_idle",
+    "source": "attack_N"
+   }
+  ]
+ },
+ "version": 1,
+ "width": 88
+}
