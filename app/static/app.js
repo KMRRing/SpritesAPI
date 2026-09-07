@@ -709,6 +709,8 @@ function openSheet(id) {
   $("#transformbtn").hidden = !sprite.width;
   const planned = (sprite.variants_plan || {}).states ? sprite.variants_plan.states.filter((x) => x.source && !x.source.startsWith("rotate:")).length : 0;
   $("#variantsbtn").hidden = !planned;
+  $("#variantsinstr").hidden = !planned;
+  $("#variantpanel").hidden = true;
   if (planned) {
     const q = (sprite.settings || {}).quality || sprite.variants_plan.quality || "epic";
     $("#variantscost").textContent = `${planned * (q === "epic" ? 2 : 6)} CR`;
@@ -1074,11 +1076,28 @@ function paintTransformCost() {
   $("#tquality").hidden = m === "animate";
   $("#transformreplace").hidden = m === "animate";           // a strip cannot take a still's place
 }
-$("#variantsbtn").onclick = async () => {
+$("#variantsinstr").onclick = () => {
   const sprite = state.open;
-  $("#variantsbtn").disabled = true;
+  const derived = (sprite.variants_plan || {}).states.filter((x) => x.source && !x.source.startsWith("rotate:"));
+  $("#variantlines").innerHTML = derived.map((st) => `
+    <div class="row variantline" data-name="${esc(st.name)}"><label>${esc(st.name)}</label>
+      <input type="text" spellcheck="false" class="wide" value="${esc(st.line || "")}" placeholder="from ${esc(st.source)}"></div>`).join("");
+  $("#variantgocost").textContent = $("#variantscost").textContent;
+  $("#variantpanel").hidden = false;
+  $("#rename").hidden = true; $("#transform").hidden = true;
+};
+$("#variantcancel").onclick = () => { $("#variantpanel").hidden = true; };
+$("#variantgo").onclick = () => {
+  const lines = Object.fromEntries([...document.querySelectorAll("#variantlines .variantline")].map((d) => [d.dataset.name, d.querySelector("input").value]));
+  createVariants(lines);
+};
+$("#variantsbtn").onclick = () => createVariants(null);
+
+async function createVariants(lines) {
+  const sprite = state.open;
+  $("#variantsbtn").disabled = true; $("#variantgo").disabled = true;
   try {
-    const started = await post("/api/variants", { id: sprite.id });
+    const started = await post("/api/variants", lines ? { id: sprite.id, lines } : { id: sprite.id });
     closeSheet();
     showRibbon("spritelab");
     paintProgress(started);
@@ -1098,8 +1117,8 @@ $("#variantsbtn").onclick = async () => {
   } catch (e) {
     say(e.message, "bad");
   }
-  $("#variantsbtn").disabled = false;
-};
+  $("#variantsbtn").disabled = false; $("#variantgo").disabled = false;
+}
 
 $("#renamebtn").onclick = () => {
   const s = state.open;

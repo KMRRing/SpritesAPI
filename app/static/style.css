@@ -384,3 +384,5 @@ button[disabled], .primary[disabled] { opacity: .5; cursor: default; }
 #redoprompt { min-height: 96px; font-size: 13px; }
 .redoline label { width: 90px; }
 .redoline input.wide { flex: 1; }
+.variantline label { width: 90px; }
+.variantline input.wide { flex: 1; }

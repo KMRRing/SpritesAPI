@@ -2081,3 +2081,19 @@ def test_spritelab_history_pasted_as_html_lists_its_rotations(repo, lab, tmp_pat
         assert got["cards"][1]["kind"] == "animation"
         plain = app.ask("/api/history/parse", {"text": "/sprites/2d7ed0895fc5437cb8aec4f9106e15e1/sheet 626a0c9c72bf4367a12dd8bd6f80f1bf"})[1]
         assert [c["id"] for c in plain["cards"]] == ["2d7ed0895fc5437cb8aec4f9106e15e1", "626a0c9c72bf4367a12dd8bd6f80f1bf"]
+
+
+
+def test_create_variants_takes_instructions_and_a_fetched_rotation_has_neutral_defaults(repo, lab, tmp_path):
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        done = app.ask("/api/fetch-rotation", {"id": "rot-8", "unit": "Archer", "directions": 8})[1]
+        anchor_sprite = done["sprites"][0]
+        lines = {s["name"]: s["line"] for s in anchor_sprite["variants_plan"]["states"] if s["name"].endswith("_idle")}
+        assert lines == {"front_idle": "Standing at the ready, facing the viewer, idle (not attacking).",
+                         "back_idle": "Seen from directly behind, standing at the ready, idle (not attacking)."}
+        finished(app, app.ask("/api/variants", {"id": anchor_sprite["id"]})[1])
+        assert lab.sent("/merge")[0]["instructions"] == "Change pose: Standing at the ready, facing the viewer, idle (not attacking)."
+        finished(app, app.ask("/api/variants", {"id": anchor_sprite["id"], "lines": {"front_idle": "bow slung, arms crossed", "back_idle": ""}})[1])
+        assert lab.sent("/merge")[-2]["instructions"] == "Change pose: bow slung, arms crossed", "the written line"
+        assert lab.sent("/merge")[-1]["instructions"].endswith("idle (not attacking)."), "an empty line keeps the default"

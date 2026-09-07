@@ -88,9 +88,9 @@ OMEN = {
         {"name": "attack_SE", "direction": "angled", "source": "rotate:SE", "line": ""},
         # two /merge: the idles, transformed from the front (S) and the back (N) attack
         {"name": "front_idle", "direction": "front", "source": "attack_S",
-         "line": "Standing at the ready, facing the viewer, shield up, sword lowered."},
+         "line": "Standing at the ready, facing the viewer, idle (not attacking)."},
         {"name": "back_idle", "direction": "back", "source": "attack_N",
-         "line": "Seen from directly behind, standing at the ready, shield and sword lowered."},
+         "line": "Seen from directly behind, standing at the ready, idle (not attacking)."},
     ],
 }
 ID_OK = re.compile(r"[A-Za-z0-9._-]{1,80}")
@@ -1519,7 +1519,10 @@ def create_variants(request):
                      "code": "no_plan"}
     quality = one_of(request.json.get("quality"), ("epic", "mythic"), "") or \
         (anchor_record.get("settings") or {}).get("quality") or plan.get("quality") or "epic"
-    plan = {**plan, "quality": quality}
+    lines = request.json.get("lines") if isinstance(request.json.get("lines"), dict) else {}
+    states = [{**s, "line": tidy(lines[s["name"]], 400)} if s.get("name") in lines and tidy(lines[s["name"]], 400) else s
+              for s in plan["states"]]
+    plan = {**plan, "quality": quality, "states": states}
     per_state = whole(request.json.get("variants"), 1, 3, 1)
     derived = [s for s in plan["states"] if s.get("source") and not s["source"].startswith("rotate:")]
     job_id = new_id("j")
@@ -2452,8 +2455,8 @@ def missing_instruction(state: str, source_state: str, plan: dict | None) -> str
     if state in ("front_idle", "back_idle"):
         if lines.get(state):
             return f"Change pose: {lines[state]}"
-        return ("Change pose: standing at the ready, facing the viewer, weapon lowered." if state == "front_idle"
-                else "Change pose: seen from directly behind, standing at the ready, weapon lowered.")
+        return ("Change pose: standing at the ready, facing the viewer, idle (not attacking)." if state == "front_idle"
+                else "Change pose: seen from directly behind, standing at the ready, idle (not attacking).")
     facing = state[len("attack_"):]
     if source_state in ("front_idle", "back_idle"):
         return f"Change pose: attacking, mid-strike, facing {FACING_WORDS[facing]}."

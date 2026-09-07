@@ -286,6 +286,14 @@ back_attack — “…”"></textarea>
     <div class="big checker"><img id="sheetimg" alt=""></div>
     <p class="sheetprompt" id="sheetprompt"></p>
     <dl class="facts" id="sheetfacts"></dl>
+    <div class="transform" id="variantpanel" hidden>
+      <span class="hint">One line per state to make: what the transform is told, after "Change pose:".</span>
+      <div id="variantlines"></div>
+      <div class="go slim">
+        <button type="button" id="variantgo" class="primary">Create variants <span class="cost" id="variantgocost"></span></button>
+        <button type="button" id="variantcancel" class="link">cancel</button>
+      </div>
+    </div>
     <div class="transform" id="rename" hidden>
       <div class="row">
         <label for="rnstate">State</label>
@@ -341,7 +349,8 @@ back_attack — “…”"></textarea>
       <button type="button" id="editone" class="primary" title="Open the pixel editor">Edit</button>
       <button type="button" id="cropone" class="ghost" title="Square it: feet on the bottom edge, centred">Crop</button>
       <a id="download" class="ghost" download>Download PNG</a>
-      <button type="button" id="variantsbtn" class="primary" title="The rest of this unit, transformed from this sprite">Create variants <span class="cost" id="variantscost"></span></button>
+      <button type="button" id="variantsbtn" class="primary" title="The rest of this unit, transformed from this sprite with the instructions it has">Create variants <span class="cost" id="variantscost"></span></button>
+      <button type="button" id="variantsinstr" class="ghost" title="The same, with instructions you write for each">…with instructions</button>
       <button type="button" id="transformbtn" class="ghost" title="An instruction against this sprite, through SpriteLab">Transform</button>
       <button type="button" id="renamebtn" class="ghost" title="Change this sprite's state name or unit">Rename</button>
       <button type="button" id="usestyle" class="ghost">Match this style</button>
