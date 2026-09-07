@@ -1094,10 +1094,10 @@
    "bytes": 5852
   },
   "sprites/s20260907-025532447-ozw4bopz.json": {
-   "sha256": "07d1529f65266f439ebea5e3a3d8b20f48e88d347b0d6776f86f2ab2cc80aeb3",
-   "updated_at": "2026-09-07T20:23:33",
+   "sha256": "403e934b1b8fe7ff53de5972773e3f682bb3feffc60490754409916fa424c82c",
+   "updated_at": "2026-09-07T20:30:52",
    "device": "Kirby_PC",
-   "bytes": 8664
+   "bytes": 15095
   },
   "sprites/s20260907-025604035-szjpmnxn.json": {
    "sha256": "58b3c25044a3c380229ea53daf8c9db2cb96fb81eb3d24285efdd988f29f2ccc",
@@ -1106,6 +1106,6 @@
    "bytes": 5081
   }
  },
- "generated": "2026-09-07T20:23:34",
+ "generated": "2026-09-07T20:30:52",
  "device": "Kirby_PC"
 }
