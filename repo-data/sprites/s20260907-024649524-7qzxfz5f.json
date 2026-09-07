@@ -1,0 +1,119 @@
+{
+ "app_version": "v0.37",
+ "batch": "j20260907-024608795-5tvaglbj",
+ "cost": 0,
+ "created_at": "2026-09-07T02:46:49",
+ "cropped": true,
+ "cropped_at": "2026-09-07T02:56:01",
+ "device": "Kirby_PC",
+ "facing": "SE",
+ "height": 128,
+ "id": "s20260907-024649524-7qzxfz5f",
+ "image_b64": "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",
+ "mode": "rotation",
+ "prompt": "A towering war-champion of a grim medieval legion, a head above common infantry, mid-swing, the greatsword hauled across the body in a wide horizontal cleave, weight thrown forward. Blackened plate over mail, dented and scarred; a faded crimson tabard in tatters. Closed visored helm with a short crest, no face visible. An enormous notched two-handed greatsword. Broad-shouldered, thick-limbed, heavy-footed. Steel-grey and oxblood; a veteran executioner, not a shining knight.",
+ "rotation_id": "55af87ac86a9443c831c795116392767",
+ "settings": {
+  "detail": 2,
+  "directions": 8,
+  "facing": "SE",
+  "height": 128,
+  "max_colours": 24,
+  "outline_thickness": 1,
+  "prompt": "A towering war-champion of a grim medieval legion, a head above common infantry, mid-swing, the greatsword hauled across the body in a wide horizontal cleave, weight thrown forward. Blackened plate over mail, dented and scarred; a faded crimson tabard in tatters. Closed visored helm with a short crest, no face visible. An enormous notched two-handed greatsword. Broad-shouldered, thick-limbed, heavy-footed. Steel-grey and oxblood; a veteran executioner, not a shining knight.",
+  "quality": "mythic",
+  "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+ },
+ "spritelab_id": "55af87ac86a9443c831c795116392767",
+ "state": "attack_SE",
+ "state_direction": "angled",
+ "state_line": "",
+ "unit": "Krieg",
+ "unit_prompt": "A towering war-champion of a grim medieval legion, a head above common infantry, mid-swing, the greatsword hauled across the body in a wide horizontal cleave, weight thrown forward. Blackened plate over mail, dented and scarred; a faded crimson tabard in tatters. Closed visored helm with a short crest, no face visible. An enormous notched two-handed greatsword. Broad-shouldered, thick-limbed, heavy-footed. Steel-grey and oxblood; a veteran executioner, not a shining knight.",
+ "variants_plan": {
+  "prompt": "A towering war-champion of a grim medieval legion, a head above common infantry, mid-swing, the greatsword hauled across the body in a wide horizontal cleave, weight thrown forward. Blackened plate over mail, dented and scarred; a faded crimson tabard in tatters. Closed visored helm with a short crest, no face visible. An enormous notched two-handed greatsword. Broad-shouldered, thick-limbed, heavy-footed. Steel-grey and oxblood; a veteran executioner, not a shining knight.",
+  "quality": "mythic",
+  "shared": {
+   "detail": 2,
+   "height": 128,
+   "isometric": null,
+   "max_colours": 24,
+   "outline_thickness": 1,
+   "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+  },
+  "states": [
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "",
+    "name": "attack_S",
+    "source": "rotate:S"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SW",
+    "source": "rotate:SW"
+   },
+   {
+    "direction": "left",
+    "instruction": "",
+    "line": "",
+    "name": "attack_W",
+    "source": "rotate:W"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NW",
+    "source": "rotate:NW"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "",
+    "name": "attack_N",
+    "source": "rotate:N"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NE",
+    "source": "rotate:NE"
+   },
+   {
+    "direction": "right",
+    "instruction": "",
+    "line": "",
+    "name": "attack_E",
+    "source": "rotate:E"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SE",
+    "source": "rotate:SE"
+   },
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "Standing square to the viewer, greatsword point on the ground, both hands on the pommel, shoulders hunched.",
+    "name": "front_idle",
+    "source": "attack_S"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "Seen from directly behind, greatsword resting point-down, tattered tabard and scarred backplate visible.",
+    "name": "back_idle",
+    "source": "attack_N"
+   }
+  ]
+ },
+ "version": 1,
+ "width": 128
+}
