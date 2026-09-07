@@ -44,6 +44,11 @@ SLUG, SIGN = INFO["slug"], INFO["name"]          # the tests follow a rename ins
 class Hub:
     """Releases and a contents API. Enough for the launcher and for datasync."""
 
+    conflicts_left = 0
+    conflict_suffix = ""                                       # "" = any write; "manifest.json" = only that one
+    conflicted: list = []
+    other_device_manifest = None
+
     def __init__(self, cert: tuple = ()):
         self.releases, self.contents, self.port, self._srv = [], {}, 0, None
         self.storage_port, self._storage = 0, None
@@ -126,8 +131,15 @@ class Hub:
                 body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
                 if self.headers.get("Authorization") == "Bearer read-only":
                     return self._send(403, b'{"message":"Resource not accessible by personal access token"}')
-                hub.puts.append((m.group(1), urllib.parse.unquote(m.group(2)), body.get("branch"), body.get("message")))
-                hub.contents[urllib.parse.unquote(m.group(2))] = base64.b64decode(body["content"])
+                target = urllib.parse.unquote(m.group(2))
+                if hub.conflicts_left > 0 and (not hub.conflict_suffix or target.endswith(hub.conflict_suffix)):
+                    hub.conflicts_left -= 1
+                    hub.conflicted.append(target)
+                    if hub.other_device_manifest is not None and target.endswith("manifest.json"):
+                        hub.contents[target] = hub.other_device_manifest      # what they wrote in the meantime
+                    return self._send(409, b'{"message":"is at abc but expected def"}')
+                hub.puts.append((m.group(1), target, body.get("branch"), body.get("message")))
+                hub.contents[target] = base64.b64decode(body["content"])
                 self._send(200, b'{"content":{}}')
 
         class Storage(http.server.BaseHTTPRequestHandler):
@@ -1897,3 +1909,39 @@ def test_regenerate_missing_picks_the_best_source_and_merges_the_rest(repo, lab,
         after = app.ask(f"/api/version/missing?unit=Soldier&batch={run['id']}")[1]
         assert {m["state"] for m in after["missing"]} == {"back_idle", "attack_NW", "attack_SE", "attack_SW"}
         assert app.ask("/api/version/regenerate", {"unit": "Soldier", "items": []})[1]["code"] == "empty"
+
+
+
+# --------------------------------------------------------------------------------- 25. two devices pushing at once
+def test_a_push_that_meets_another_device_retries_and_the_manifests_merge(repo, lab, tmp_path):
+    """GitHub answers 409 when the file or the branch moved between the read and the write. The write is
+    tried again on a fresh read — the new sprite wins — and the manifest takes the other device's entries
+    in rather than wiping them out."""
+    hub = Hub()
+    hub.start()
+    try:
+        hub.add_release("v0.1", build(repo, "v0.1"))
+        other = {"version": 1, "files": {"sprites/theirs.json": {"sha256": "x", "updated_at": "2026-09-07T00:00:00Z",
+                                                                  "device": "other", "bytes": 3}}}
+        hub.other_device_manifest = json.dumps(other).encode()
+        hub.conflicts_left, hub.conflict_suffix = 1, "manifest.json"   # the manifest write meets the other device
+        linked = {"GH_API": hub.api, "GH_TOKEN": hub.token, "GH_REPO": "me/store", "APP_TRANSPORT": "github",
+                  f"{SLUG.upper()}_HOME": str(tmp_path / "home")}
+        with Running(repo, tmp_path / "home" / "data", lab.api, linked) as app:
+            app.ask("/api/key", {"key": lab.key})
+            app.ask("/api/generate", {"prompt": "a goblin", "mode": "sprite"})
+            status, body = app.ask("/api/sync/push", {})
+            assert status == 200 and body["pushed"], body
+            assert hub.conflicted, "the hub did refuse"
+            man = json.loads(hub.contents["repo-data/manifest.json"])
+            assert "sprites/theirs.json" in man["files"], "the other device's entry survived the merge"
+            assert any(p.startswith("sprites/") and p != "sprites/theirs.json" for p in man["files"]), "and ours is in"
+        hub.conflicts_left, hub.conflict_suffix = 99, ""        # every write refused: after six tries, said plainly
+        linked2 = {**linked, f"{SLUG.upper()}_HOME": str(tmp_path / "home2")}
+        with Running(repo, tmp_path / "home2" / "data", lab.api, linked2) as app:
+            app.ask("/api/key", {"key": lab.key})
+            app.ask("/api/generate", {"prompt": "a goblin", "mode": "sprite"})
+            status, body = app.ask("/api/sync/push", {})
+            assert status == 502 and "another device is pushing" in body["error"], body
+    finally:
+        hub.stop()

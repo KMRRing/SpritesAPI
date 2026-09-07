@@ -164,12 +164,35 @@ def fetch(tok: str, rp: str, path: str) -> bytes | None:
     return base64.b64decode(doc["content"])
 
 
-def put(tok: str, rp: str, path: str, data: bytes, message: str) -> None:
-    existing = gh("GET", f"/repos/{rp}/contents/{REPO_DIR}/{path}", tok)
-    body = {"message": message, "content": base64.b64encode(data).decode("ascii")}
-    if isinstance(existing, dict) and existing.get("sha"):
-        body["sha"] = existing["sha"]
-    gh("PUT", f"/repos/{rp}/contents/{REPO_DIR}/{path}", tok, body)
+class Contended(Exception):
+    """GitHub kept answering 409 for one path: another device was writing at the same moment, every time."""
+
+
+def put(tok: str, rp: str, path: str, data: bytes, message: str, merge=None) -> None:
+    """Write one file. A 409 means the file or the branch moved under us — another device pushing at the
+    same time — so read it again and write again; the newer write wins. `merge(remote_bytes) -> bytes` lets
+    the manifest fold the other device's entries in instead of overwriting them."""
+    for attempt in range(6):
+        existing = gh("GET", f"/repos/{rp}/contents/{REPO_DIR}/{path}", tok)
+        payload = data
+        if merge is not None and isinstance(existing, dict) and existing.get("content"):
+            try:
+                payload = merge(base64.b64decode(existing["content"]))
+            except Exception:                                  # noqa: BLE001  an unreadable remote: ours stands
+                payload = data
+        body = {"message": message, "content": base64.b64encode(payload).decode("ascii")}
+        if isinstance(existing, dict) and existing.get("sha"):
+            body["sha"] = existing["sha"]
+        try:
+            gh("PUT", f"/repos/{rp}/contents/{REPO_DIR}/{path}", tok, body)
+            return
+        except urllib.error.HTTPError as e:
+            if e.code not in (409, 422) or attempt == 5:
+                if e.code in (409, 422):
+                    raise Contended(f"{path}: GitHub answered {e.code} six times — another device is pushing at the "
+                                    f"same moment; try again in a minute") from None
+                raise
+            time.sleep(0.5 * (attempt + 1))
 
 
 def manifest(tok: str, rp: str) -> dict:
@@ -248,7 +271,21 @@ def push(tok: str = "", rp: str = "", message: str = "") -> dict:
         pushed.append(path)
     if pushed:
         man.update(version=1, generated=now(), device=device())
-        put(tok, rp, "manifest.json", json.dumps(man, indent=1).encode(), f"{device()}: manifest")
+
+        def merged(remote: bytes) -> bytes:
+            """The other device's entries and ours, the newer of any shared path; what we just pushed is ours."""
+            try:
+                theirs = json.loads(remote.decode("utf-8"))
+            except ValueError:
+                theirs = {}
+            files = dict((theirs or {}).get("files") or {})
+            for path, entry in man["files"].items():
+                have = files.get(path) or {}
+                if path in pushed or (entry.get("updated_at") or "") >= (have.get("updated_at") or ""):
+                    files[path] = entry
+            return json.dumps({**(theirs or {}), **man, "files": files}, indent=1).encode()
+
+        put(tok, rp, "manifest.json", json.dumps(man, indent=1).encode(), f"{device()}: manifest", merge=merged)
     save_state(st)
     return {"pushed": pushed, "unchanged": skipped}
 

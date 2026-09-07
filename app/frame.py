@@ -36,6 +36,7 @@ from __future__ import annotations
 import json
 import os
 import threading
+import urllib.error
 import time
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -173,7 +174,12 @@ def _sync_pull(request):
 
 @route("POST", "/api/sync/push")
 def _sync_push(request):
-    return datasync.push()
+    try:
+        return datasync.push()
+    except datasync.Contended as e:                            # said plainly, with the wait it needs
+        return 502, {"error": str(e), "code": "contended"}
+    except urllib.error.HTTPError as e:
+        return 502, {"error": f"GitHub refused while pushing: {e}", "code": "push_failed"}
 
 
 @route("POST", "/api/quit")
