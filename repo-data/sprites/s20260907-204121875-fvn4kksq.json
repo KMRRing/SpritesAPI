@@ -1,0 +1,119 @@
+{
+ "app_version": "v0.45",
+ "batch": "j20260907-204053948-5qf4ubes",
+ "cost": 0,
+ "created_at": "2026-09-07T20:41:21",
+ "cropped": true,
+ "cropped_at": "2026-09-08T00:15:43",
+ "device": "Kirby_PC",
+ "facing": "N",
+ "height": 128,
+ "id": "s20260907-204121875-fvn4kksq",
+ "image_b64": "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",
+ "mode": "rotation",
+ "prompt": "A small sterile fungal husk mid-lunge, clubbed stub-arms swung forward in a clumsy slam, a puff of pale spores from its cap. A slighter, younger offshoot of the Shambler: hunched and narrow-shouldered, body of grey-green rot bound in white mycelium thread, head swallowed by a single soft toadstool cap, no fruiting shelves yet. Dull olive, bone-white, faint bruise-purple. Wet, quick and wrong.",
+ "rotation_id": "684dfe0230254f7dbb47abd87f0a5265",
+ "settings": {
+  "detail": 2,
+  "directions": 8,
+  "facing": "N",
+  "height": 128,
+  "max_colours": 24,
+  "outline_thickness": 1,
+  "prompt": "A small sterile fungal husk mid-lunge, clubbed stub-arms swung forward in a clumsy slam, a puff of pale spores from its cap. A slighter, younger offshoot of the Shambler: hunched and narrow-shouldered, body of grey-green rot bound in white mycelium thread, head swallowed by a single soft toadstool cap, no fruiting shelves yet. Dull olive, bone-white, faint bruise-purple. Wet, quick and wrong.",
+  "quality": "epic",
+  "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+ },
+ "spritelab_id": "684dfe0230254f7dbb47abd87f0a5265",
+ "state": "attack_N",
+ "state_direction": "back",
+ "state_line": "",
+ "unit": "Spore Bud",
+ "unit_prompt": "A small sterile fungal husk mid-lunge, clubbed stub-arms swung forward in a clumsy slam, a puff of pale spores from its cap. A slighter, younger offshoot of the Shambler: hunched and narrow-shouldered, body of grey-green rot bound in white mycelium thread, head swallowed by a single soft toadstool cap, no fruiting shelves yet. Dull olive, bone-white, faint bruise-purple. Wet, quick and wrong.",
+ "variants_plan": {
+  "prompt": "A small sterile fungal husk mid-lunge, clubbed stub-arms swung forward in a clumsy slam, a puff of pale spores from its cap. A slighter, younger offshoot of the Shambler: hunched and narrow-shouldered, body of grey-green rot bound in white mycelium thread, head swallowed by a single soft toadstool cap, no fruiting shelves yet. Dull olive, bone-white, faint bruise-purple. Wet, quick and wrong.",
+  "quality": "epic",
+  "shared": {
+   "detail": 2,
+   "height": 128,
+   "isometric": null,
+   "max_colours": 24,
+   "outline_thickness": 1,
+   "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+  },
+  "states": [
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "",
+    "name": "attack_S",
+    "source": "rotate:S"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SW",
+    "source": "rotate:SW"
+   },
+   {
+    "direction": "left",
+    "instruction": "",
+    "line": "",
+    "name": "attack_W",
+    "source": "rotate:W"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NW",
+    "source": "rotate:NW"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "",
+    "name": "attack_N",
+    "source": "rotate:N"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NE",
+    "source": "rotate:NE"
+   },
+   {
+    "direction": "right",
+    "instruction": "",
+    "line": "",
+    "name": "attack_E",
+    "source": "rotate:E"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SE",
+    "source": "rotate:SE"
+   },
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "Standing hunched toward the viewer, stub-arms dangling, cap bowed forward, a faint drift of spores.",
+    "name": "front_idle",
+    "source": "attack_S"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "Seen from directly behind, narrow spine and mycelium threads visible, stub-arms dangling, cap bowed away.",
+    "name": "back_idle",
+    "source": "attack_N"
+   }
+  ]
+ },
+ "version": 1,
+ "width": 128
+}
