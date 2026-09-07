@@ -1,0 +1,119 @@
+{
+ "app_version": "v0.45",
+ "batch": "j20260907-210300040-pgj4hzyh",
+ "cost": 0,
+ "created_at": "2026-09-07T21:03:25",
+ "cropped": true,
+ "cropped_at": "2026-09-08T00:15:42",
+ "device": "Kirby_PC",
+ "facing": "E",
+ "height": 140,
+ "id": "s20260907-210325295-zu3jporx",
+ "image_b64": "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",
+ "mode": "rotation",
+ "prompt": "Ash-black imp, wiry and hunched, airborne mid-leap. Clawed hands slashing down, jaw open, tail back. Ember-cracked hide, bone horns, ember-orange eyes, oversized claws.",
+ "rotation_id": "65f4be8a46054680baef37925d6973ae",
+ "settings": {
+  "detail": 2,
+  "directions": 8,
+  "facing": "E",
+  "height": 128,
+  "max_colours": 24,
+  "outline_thickness": 1,
+  "prompt": "Ash-black imp, wiry and hunched, airborne mid-leap. Clawed hands slashing down, jaw open, tail back. Ember-cracked hide, bone horns, ember-orange eyes, oversized claws.",
+  "quality": "epic",
+  "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+ },
+ "spritelab_id": "65f4be8a46054680baef37925d6973ae",
+ "state": "attack_E",
+ "state_direction": "right",
+ "state_line": "",
+ "unit": "Battering Ram",
+ "unit_prompt": "Ash-black imp, wiry and hunched, airborne mid-leap. Clawed hands slashing down, jaw open, tail back. Ember-cracked hide, bone horns, ember-orange eyes, oversized claws.",
+ "variants_plan": {
+  "prompt": "Ash-black imp, wiry and hunched, airborne mid-leap. Clawed hands slashing down, jaw open, tail back. Ember-cracked hide, bone horns, ember-orange eyes, oversized claws.",
+  "quality": "epic",
+  "shared": {
+   "detail": 2,
+   "height": 128,
+   "isometric": null,
+   "max_colours": 24,
+   "outline_thickness": 1,
+   "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+  },
+  "states": [
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "",
+    "name": "attack_S",
+    "source": "rotate:S"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SW",
+    "source": "rotate:SW"
+   },
+   {
+    "direction": "left",
+    "instruction": "",
+    "line": "",
+    "name": "attack_W",
+    "source": "rotate:W"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NW",
+    "source": "rotate:NW"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "",
+    "name": "attack_N",
+    "source": "rotate:N"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NE",
+    "source": "rotate:NE"
+   },
+   {
+    "direction": "right",
+    "instruction": "",
+    "line": "",
+    "name": "attack_E",
+    "source": "rotate:E"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SE",
+    "source": "rotate:SE"
+   },
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "Crouched toward the viewer on all fours, claws splayed, head cocked, tail twitching.",
+    "name": "front_idle",
+    "source": "attack_S"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "Seen from directly behind, hunched back and tail, horns and claws visible, crouched low.",
+    "name": "back_idle",
+    "source": "attack_N"
+   }
+  ]
+ },
+ "version": 1,
+ "width": 140
+}
