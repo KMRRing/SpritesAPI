@@ -1,0 +1,117 @@
+{
+ "app_version": "v0.44",
+ "batch": "j20260907-042032532-chxa7uh6",
+ "cost": 0,
+ "created_at": "2026-09-07T04:20:51",
+ "device": "SurfaceK",
+ "facing": "NW",
+ "height": 132,
+ "id": "s20260907-042051844-csz4rvvt",
+ "image_b64": "iVBORw0KGgoAAAANSUhEUgAAAG8AAACECAYAAACeRnUhAAAAiklEQVR4nO3VQQ2FQBQDwAYh3LCAnC8AFJBwwPki4gcWHjMKmjRNEwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgf613gDsMvQNcoO3zmnygwIrl8XLlVweP11J0idU/r23jL8e0JEULrK7s8oAeTlehDR6atjVWAAAAAElFTkSuQmCC",
+ "mode": "rotation",
+ "prompt": "Hunched fungal husk, grey-green rot, bone-white mycelium, soft dull olive toadstool cap. Mid-lunge, clubbed stub-arms forward, puff of faint bruise-purple spores.",
+ "rotation_id": "2e5527a30d3249f8bbd7639696cce4a9",
+ "settings": {
+  "detail": 2,
+  "directions": 8,
+  "facing": "NW",
+  "height": 128,
+  "max_colours": 24,
+  "outline_thickness": 1,
+  "prompt": "Hunched fungal husk, grey-green rot, bone-white mycelium, soft dull olive toadstool cap. Mid-lunge, clubbed stub-arms forward, puff of faint bruise-purple spores.",
+  "quality": "epic",
+  "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+ },
+ "spritelab_id": "2e5527a30d3249f8bbd7639696cce4a9",
+ "state": "attack_NW",
+ "state_direction": "angled",
+ "state_line": "",
+ "unit": "Spore Bud",
+ "unit_prompt": "Hunched fungal husk, grey-green rot, bone-white mycelium, soft dull olive toadstool cap. Mid-lunge, clubbed stub-arms forward, puff of faint bruise-purple spores.",
+ "variants_plan": {
+  "prompt": "Hunched fungal husk, grey-green rot, bone-white mycelium, soft dull olive toadstool cap. Mid-lunge, clubbed stub-arms forward, puff of faint bruise-purple spores.",
+  "quality": "epic",
+  "shared": {
+   "detail": 2,
+   "height": 128,
+   "isometric": null,
+   "max_colours": 24,
+   "outline_thickness": 1,
+   "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+  },
+  "states": [
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "",
+    "name": "attack_S",
+    "source": "rotate:S"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SW",
+    "source": "rotate:SW"
+   },
+   {
+    "direction": "left",
+    "instruction": "",
+    "line": "",
+    "name": "attack_W",
+    "source": "rotate:W"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NW",
+    "source": "rotate:NW"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "",
+    "name": "attack_N",
+    "source": "rotate:N"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NE",
+    "source": "rotate:NE"
+   },
+   {
+    "direction": "right",
+    "instruction": "",
+    "line": "",
+    "name": "attack_E",
+    "source": "rotate:E"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SE",
+    "source": "rotate:SE"
+   },
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "Standing hunched toward the viewer, stub-arms dangling, cap bowed forward, a faint drift of spores.",
+    "name": "front_idle",
+    "source": "attack_S"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "Seen from directly behind, narrow spine and mycelium threads visible, stub-arms dangling, cap bowed away.",
+    "name": "back_idle",
+    "source": "attack_N"
+   }
+  ]
+ },
+ "version": 1,
+ "width": 111
+}
