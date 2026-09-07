@@ -1,0 +1,27 @@
+{
+ "app_version": "v0.39",
+ "batch": "j20260907-022120864-exmhcqqz",
+ "cost": 2,
+ "created_at": "2026-09-07T02:53:26",
+ "deleted": true,
+ "deleted_at": "2026-09-07T02:53:54",
+ "deleted_by": "Kirby_PC",
+ "device": "Kirby_PC",
+ "height": 128,
+ "id": "s20260907-025326377-nx7a6gm6",
+ "instruction": "Change pose: Seen from directly behind, standing at the ready, bow held at the ready across the body, quiver and tabard visible from the rear.",
+ "mode": "transform",
+ "prompt": "A rank-and-file archer of a grim medieval legion at full draw, bow arm extended, string pulled to the cheek, arrow nocked, body turned into the shot. Lean and wiry; a battered kettle helm, a padded gambeson under a faded crimson tabard, a quiver of grey-fletched arrows at the hip, a tall yew longbow, a bracer on the bow arm. Muted steel-grey, oxblood and dusty brown; a weathered common bowman who has marched a long way.",
+ "regenerated": true,
+ "settings": {
+  "prompt": "A rank-and-file archer of a grim medieval legion at full draw, bow arm extended, string pulled to the cheek, arrow nocked, body turned into the shot. Lean and wiry; a battered kettle helm, a padded gambeson under a faded crimson tabard, a quiver of grey-fletched arrows at the hip, a tall yew longbow, a bracer on the bow arm. Muted steel-grey, oxblood and dusty brown; a weathered common bowman who has marched a long way."
+ },
+ "spritelab_id": "",
+ "state": "back_idle",
+ "transform": "merge",
+ "transform_of": "s20260907-022201514-tqce4kkw",
+ "unit": "Archer",
+ "unit_prompt": "A rank-and-file archer of a grim medieval legion at full draw, bow arm extended, string pulled to the cheek, arrow nocked, body turned into the shot. Lean and wiry; a battered kettle helm, a padded gambeson under a faded crimson tabard, a quiver of grey-fletched arrows at the hip, a tall yew longbow, a bracer on the bow arm. Muted steel-grey, oxblood and dusty brown; a weathered common bowman who has marched a long way.",
+ "version": 1,
+ "width": 87
+}
