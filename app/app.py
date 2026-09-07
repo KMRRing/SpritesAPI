@@ -323,9 +323,20 @@ def preset_path(slug: str) -> str:
 
 
 
+OMEN_ROOTED = {
+    **OMEN, "slug": "omen-rooted", "name": "Omen · rooted", "flow": "anchor",
+    "states": [
+        # no facings to rotate: the attack drawn from the words (the description holds the pose), the idle merged
+        {"name": "attack_S", "direction": "front", "source": "", "line": ""},
+        {"name": "front_idle", "direction": "front", "source": "attack_S",
+         "line": "At rest, settled, seams closed, a faint haze of spores."},
+    ],
+}
+
+
 def presets() -> list:
     """Built-ins first, then the saved ones, a saved one replacing a built-in of the same name."""
-    builtins = {OMEN["slug"]: dict(OMEN)}
+    builtins = {OMEN["slug"]: dict(OMEN), OMEN_ROOTED["slug"]: dict(OMEN_ROOTED)}
     found = dict(builtins)
     for name in sorted(os.listdir(PRESETS)) if os.path.isdir(PRESETS) else []:
         if not name.endswith(".json") or name.startswith("."):

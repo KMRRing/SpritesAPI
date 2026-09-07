@@ -1195,7 +1195,7 @@ def test_a_preset_is_everything_but_the_words(repo, lab, tmp_path):
     data = tmp_path / "data"
     with Running(repo, data, lab.api) as app:
         listed = app.ask("/api/presets")[1]["presets"]
-        assert [p["name"] for p in listed] == ["Omen"] and listed[0]["builtin"] and listed[0]["mode"] == "unit"
+        assert [p["name"] for p in listed] == ["Omen", "Omen · rooted"] and listed[0]["builtin"] and listed[0]["mode"] == "unit"
         assert [s["name"] for s in listed[0]["states"]] == ["attack_S", "attack_SW", "attack_W", "attack_NW", "attack_N",
                                                              "attack_NE", "attack_E", "attack_SE", "front_idle", "back_idle"], \
             "ten: eight facings by compass, two idles"
@@ -1205,7 +1205,7 @@ def test_a_preset_is_everything_but_the_words(repo, lab, tmp_path):
                                                              "direction": "front", "bogus": 1}})
         assert status == 200 and body["preset"]["slug"] == "goblins", body
         assert body["preset"]["settings"] == {"height": 64, "max_colours": 16, "quality": "epic", "direction": "front"}
-        assert [p["name"] for p in body["presets"]] == ["Omen", "Goblins"], "built-ins first, then saved"
+        assert [p["name"] for p in body["presets"]] == ["Omen", "Omen · rooted", "Goblins"], "built-ins first, then saved"
         assert (data / "presets" / "goblins.json").exists(), "one file per preset"
 
         assert app.ask("/api/presets", {"name": "Empty unit", "mode": "unit", "states": []})[0] == 400
@@ -1217,7 +1217,7 @@ def test_a_preset_is_everything_but_the_words(repo, lab, tmp_path):
         sent = lab.sent("/generate")[-1]
         assert (sent["height"], sent["max_colours"], sent["direction"]) == (64, 16, "front")
 
-        assert [p["name"] for p in app.ask("/api/presets/delete", {"slug": "goblins"})[1]["presets"]] == ["Omen"]
+        assert [p["name"] for p in app.ask("/api/presets/delete", {"slug": "goblins"})[1]["presets"]] == ["Omen", "Omen · rooted"]
         kept = json.loads((data / "presets" / "goblins.json").read_text())
         assert kept["deleted"] is True, "a tombstone, so the next pull does not bring it back"
 
@@ -1983,3 +1983,21 @@ def test_a_pull_takes_what_the_repository_has_even_when_the_manifest_forgot_it(r
         assert "sprites/s20260907-000000000-archer01.json" in man["files"], "and it is back in the index"
     finally:
         hub.stop()
+
+
+
+def test_the_rooted_preset_draws_one_sprite_and_merges_its_idle(repo, lab, tmp_path):
+    """A unit with no facings: the attack from the words, the idle from it — 1 + 2 CR at epic."""
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        rooted = next(p for p in app.ask("/api/presets")[1]["presets"] if p["slug"] == "omen-rooted")
+        plan = {"unit": "Spore Bloater", "prompt": "A rooted fungal sac, swollen to bursting.", "anchor_quality": "epic",
+                "versions": 1, "height": 128, "states": [{**s} for s in rooted["states"]]}
+        started = app.ask("/api/unit", plan)[1]
+        assert started["cost"] == 1 and finished(app, started)["error"] == ""
+        assert lab.sent("/generate")[-1]["prompt"] == "A rooted fungal sac, swollen to bursting."
+        pulse = next(s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Spore Bloater")
+        assert pulse["state"] == "attack_S"
+        started = app.ask("/api/variants", {"id": pulse["id"]})[1]
+        assert started["cost"] == 2 and finished(app, started)["error"] == ""
+        assert {s["state"] for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Spore Bloater"} == {"attack_S", "front_idle"}
