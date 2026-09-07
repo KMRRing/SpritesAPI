@@ -1,0 +1,21 @@
+{
+ "app_version": "v0.45",
+ "cost": 0,
+ "created_at": "2026-09-08T00:07:07",
+ "cropped": true,
+ "cropped_at": "2026-09-08T00:15:42",
+ "deleted": true,
+ "deleted_at": "2026-09-08T00:22:30",
+ "deleted_by": "Kirby_PC",
+ "device": "Kirby_PC",
+ "height": 132,
+ "id": "s20260908-000707894-nysd6yam",
+ "imported_from": "SW",
+ "mode": "import",
+ "prompt": "SW",
+ "settings": {
+  "prompt": "SW"
+ },
+ "spritelab_id": "",
+ "width": 132
+}
