@@ -1,0 +1,31 @@
+{
+ "app_version": "v0.41",
+ "batch": "j20260907-033821493-npafxepi",
+ "cost": 2,
+ "created_at": "2026-09-07T03:39:34",
+ "cropped": true,
+ "cropped_at": "2026-09-07T03:39:58",
+ "deleted": true,
+ "deleted_at": "2026-09-07T03:40:26",
+ "deleted_by": "SurfaceK",
+ "device": "SurfaceK",
+ "height": 128,
+ "id": "s20260907-033934330-2ngcg65h",
+ "instruction": "Change pose: Rising toward the viewer, root-limbs folded, gills hanging still, a slow shimmer of spores drifting up from her crown.",
+ "mode": "transform",
+ "prompt": "Colossal fungal matriarch, bell-shaped olive body, layered shelves, gills. Luminous toadstool head, root-arms reaching, trailing mycelium. Skirt of rot, cream/violet spore glow. Lumbering advance.",
+ "settings": {
+  "prompt": "Colossal fungal matriarch, bell-shaped olive body, layered shelves, gills. Luminous toadstool head, root-arms reaching, trailing mycelium. Skirt of rot, cream/violet spore glow. Lumbering advance."
+ },
+ "spritelab_id": "",
+ "state": "front_idle",
+ "state_direction": "front",
+ "state_line": "Rising toward the viewer, root-limbs folded, gills hanging still, a slow shimmer of spores drifting up from her crown.",
+ "transform": "merge",
+ "transform_of": "s20260907-033839795-bgfy7nn2",
+ "unit": "The Sporemother",
+ "unit_prompt": "Colossal fungal matriarch, bell-shaped olive body, layered shelves, gills. Luminous toadstool head, root-arms reaching, trailing mycelium. Skirt of rot, cream/violet spore glow. Lumbering advance.",
+ "variant_of": "s20260907-033839795-bgfy7nn2",
+ "version": 1,
+ "width": 128
+}
