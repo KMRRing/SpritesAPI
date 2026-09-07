@@ -1,0 +1,29 @@
+{
+ "app_version": "v0.45",
+ "batch": "j20260907-203146143-ecjtgjai",
+ "cost": 2,
+ "created_at": "2026-09-07T20:32:26",
+ "deleted": true,
+ "deleted_at": "2026-09-07T20:38:56",
+ "deleted_by": "Kirby_PC",
+ "device": "Kirby_PC",
+ "height": 128,
+ "id": "s20260907-203226077-6ld3d4cc",
+ "instruction": "Change pose: Standing hunched toward the viewer, stub-arms dangling, cap bowed forward, a faint drift of spores.",
+ "mode": "transform",
+ "prompt": "Hunched fungal husk, grey-green rot, bone-white mycelium, soft dull olive toadstool cap. Mid-lunge, clubbed stub-arms forward, puff of faint bruise-purple spores.",
+ "settings": {
+  "prompt": "Hunched fungal husk, grey-green rot, bone-white mycelium, soft dull olive toadstool cap. Mid-lunge, clubbed stub-arms forward, puff of faint bruise-purple spores."
+ },
+ "spritelab_id": "",
+ "state": "front_idle",
+ "state_direction": "front",
+ "state_line": "Standing hunched toward the viewer, stub-arms dangling, cap bowed forward, a faint drift of spores.",
+ "transform": "merge",
+ "transform_of": "s20260907-203210156-h3smh2j2",
+ "unit": "Spore Bud",
+ "unit_prompt": "Hunched fungal husk, grey-green rot, bone-white mycelium, soft dull olive toadstool cap. Mid-lunge, clubbed stub-arms forward, puff of faint bruise-purple spores.",
+ "variant_of": "s20260907-203210156-h3smh2j2",
+ "version": 1,
+ "width": 128
+}
