@@ -1,0 +1,29 @@
+{
+ "app_version": "v0.45",
+ "batch": "j20260907-215131217-bgfnmci6",
+ "cost": 6,
+ "created_at": "2026-09-07T21:52:57",
+ "deleted": true,
+ "deleted_at": "2026-09-08T00:04:24",
+ "deleted_by": "Kirby_PC",
+ "device": "Kirby_PC",
+ "height": 128,
+ "id": "s20260907-215257215-zdq6sd2f",
+ "instruction": "Change pose: Idle, facing the viewer: squatting, belly glowing, cheeks puffed, a few sparks drifting from its lips.",
+ "mode": "transform",
+ "prompt": "Squat ash-black imp, mid-attack, spitting cinders. Fat, orange glowing belly through cracked hide. Jaw wide, eyes shut, short curled horns, thick tail braced.",
+ "settings": {
+  "prompt": "Squat ash-black imp, mid-attack, spitting cinders. Fat, orange glowing belly through cracked hide. Jaw wide, eyes shut, short curled horns, thick tail braced."
+ },
+ "spritelab_id": "",
+ "state": "front_idle",
+ "state_direction": "front",
+ "state_line": "Idle, facing the viewer: squatting, belly glowing, cheeks puffed, a few sparks drifting from its lips.",
+ "transform": "merge",
+ "transform_of": "s20260907-215224970-el2wxpe7",
+ "unit": "Ember Imp",
+ "unit_prompt": "Squat ash-black imp, mid-attack, spitting cinders. Fat, orange glowing belly through cracked hide. Jaw wide, eyes shut, short curled horns, thick tail braced.",
+ "variant_of": "s20260907-215224970-el2wxpe7",
+ "version": 1,
+ "width": 149
+}
