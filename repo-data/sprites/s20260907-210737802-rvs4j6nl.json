@@ -1,0 +1,119 @@
+{
+ "app_version": "v0.45",
+ "batch": "j20260907-210718385-eymy747f",
+ "cost": 0,
+ "created_at": "2026-09-07T21:07:37",
+ "deleted": true,
+ "deleted_at": "2026-09-07T21:08:13",
+ "deleted_by": "Kirby_PC",
+ "device": "Kirby_PC",
+ "facing": "NW",
+ "height": 132,
+ "id": "s20260907-210737802-rvs4j6nl",
+ "mode": "rotation",
+ "prompt": "In the middle of its attack: a squat ash-black imp at the instant of its spit, jaw hinged impossibly wide, a thick gout of cinders and sparks blasting from its gullet at full force, eyes squeezed shut with the effort. Fatter than its kin, belly blazing orange through cracked lava hide like a stoked coal, short curled horns, thick tail braced. Ash-black, bone, a hot orange core.",
+ "rotation_id": "409827bb1ef74bd5b7a17f395dcffaa7",
+ "settings": {
+  "detail": 2,
+  "directions": 8,
+  "facing": "NW",
+  "height": 128,
+  "max_colours": 24,
+  "outline_thickness": 1,
+  "prompt": "In the middle of its attack: a squat ash-black imp at the instant of its spit, jaw hinged impossibly wide, a thick gout of cinders and sparks blasting from its gullet at full force, eyes squeezed shut with the effort. Fatter than its kin, belly blazing orange through cracked lava hide like a stoked coal, short curled horns, thick tail braced. Ash-black, bone, a hot orange core.",
+  "quality": "epic",
+  "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+ },
+ "spritelab_id": "409827bb1ef74bd5b7a17f395dcffaa7",
+ "state": "attack_NW",
+ "state_direction": "angled",
+ "state_line": "",
+ "unit": "Ember Imp",
+ "unit_prompt": "In the middle of its attack: a squat ash-black imp at the instant of its spit, jaw hinged impossibly wide, a thick gout of cinders and sparks blasting from its gullet at full force, eyes squeezed shut with the effort. Fatter than its kin, belly blazing orange through cracked lava hide like a stoked coal, short curled horns, thick tail braced. Ash-black, bone, a hot orange core.",
+ "variants_plan": {
+  "prompt": "In the middle of its attack: a squat ash-black imp at the instant of its spit, jaw hinged impossibly wide, a thick gout of cinders and sparks blasting from its gullet at full force, eyes squeezed shut with the effort. Fatter than its kin, belly blazing orange through cracked lava hide like a stoked coal, short curled horns, thick tail braced. Ash-black, bone, a hot orange core.",
+  "quality": "epic",
+  "shared": {
+   "detail": 2,
+   "height": 128,
+   "isometric": null,
+   "max_colours": 24,
+   "outline_thickness": 1,
+   "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+  },
+  "states": [
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "",
+    "name": "attack_S",
+    "source": "rotate:S"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SW",
+    "source": "rotate:SW"
+   },
+   {
+    "direction": "left",
+    "instruction": "",
+    "line": "",
+    "name": "attack_W",
+    "source": "rotate:W"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NW",
+    "source": "rotate:NW"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "",
+    "name": "attack_N",
+    "source": "rotate:N"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NE",
+    "source": "rotate:NE"
+   },
+   {
+    "direction": "right",
+    "instruction": "",
+    "line": "",
+    "name": "attack_E",
+    "source": "rotate:E"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SE",
+    "source": "rotate:SE"
+   },
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "Idle, facing the viewer: squatting, belly glowing, cheeks puffed, a few sparks drifting from its lips.",
+    "name": "front_idle",
+    "source": "attack_S"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "Idle, seen from directly behind: squat back and thick tail, a faint orange glow through the hide.",
+    "name": "back_idle",
+    "source": "attack_N"
+   }
+  ]
+ },
+ "version": 1,
+ "width": 126
+}
