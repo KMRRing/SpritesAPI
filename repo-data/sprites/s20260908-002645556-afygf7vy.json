@@ -1,0 +1,93 @@
+{
+ "app_version": "v0.48",
+ "batch": "j20260908-002645441-vok4jv6l",
+ "cost": 0,
+ "created_at": "2026-09-08T00:26:45",
+ "device": "Kirby_PC",
+ "facing": "SW",
+ "fetched": true,
+ "height": 128,
+ "id": "s20260908-002645556-afygf7vy",
+ "image_b64": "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",
+ "mode": "rotation",
+ "prompt": "",
+ "rotation_id": "2cb8df5386ef48748c812a127bf29a03",
+ "settings": {
+  "facing": "SW",
+  "height": 128
+ },
+ "spritelab_id": "2cb8df5386ef48748c812a127bf29a03",
+ "state": "attack_SW",
+ "unit": "imp",
+ "variants_plan": {
+  "prompt": "",
+  "quality": "epic",
+  "shared": {
+   "height": 128
+  },
+  "states": [
+   {
+    "direction": "front",
+    "line": "",
+    "name": "attack_S",
+    "source": "rotate:S"
+   },
+   {
+    "direction": "angled",
+    "line": "",
+    "name": "attack_SW",
+    "source": "rotate:SW"
+   },
+   {
+    "direction": "left",
+    "line": "",
+    "name": "attack_W",
+    "source": "rotate:W"
+   },
+   {
+    "direction": "angled",
+    "line": "",
+    "name": "attack_NW",
+    "source": "rotate:NW"
+   },
+   {
+    "direction": "back",
+    "line": "",
+    "name": "attack_N",
+    "source": "rotate:N"
+   },
+   {
+    "direction": "angled",
+    "line": "",
+    "name": "attack_NE",
+    "source": "rotate:NE"
+   },
+   {
+    "direction": "right",
+    "line": "",
+    "name": "attack_E",
+    "source": "rotate:E"
+   },
+   {
+    "direction": "angled",
+    "line": "",
+    "name": "attack_SE",
+    "source": "rotate:SE"
+   },
+   {
+    "direction": "front",
+    "line": "Standing at the ready, facing the viewer, shield up, sword lowered.",
+    "name": "front_idle",
+    "source": "attack_S"
+   },
+   {
+    "direction": "back",
+    "line": "Seen from directly behind, standing at the ready, shield and sword lowered.",
+    "name": "back_idle",
+    "source": "attack_N"
+   }
+  ]
+ },
+ "version": 1,
+ "width": 154
+}
