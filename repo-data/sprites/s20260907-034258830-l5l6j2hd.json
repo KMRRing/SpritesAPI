@@ -1,0 +1,119 @@
+{
+ "app_version": "v0.41",
+ "batch": "j20260907-034237424-p46sgfvx",
+ "cost": 0,
+ "created_at": "2026-09-07T03:42:58",
+ "cropped": true,
+ "cropped_at": "2026-09-07T03:58:19",
+ "device": "SurfaceK",
+ "facing": "SW",
+ "height": 128,
+ "id": "s20260907-034258830-l5l6j2hd",
+ "image_b64": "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",
+ "mode": "rotation",
+ "prompt": "Shambling grey-green fungal husk, lurching, clubbed arms swung down mid-slam. Exposed ribs, pale split toadstool head, fungal shelves, white mycelium. Dull olive, bone-white, bruise-purple.",
+ "rotation_id": "a0304a289b0c45189b66e1ba7bb74103",
+ "settings": {
+  "detail": 2,
+  "directions": 8,
+  "facing": "SW",
+  "height": 128,
+  "max_colours": 24,
+  "outline_thickness": 1,
+  "prompt": "Shambling grey-green fungal husk, lurching, clubbed arms swung down mid-slam. Exposed ribs, pale split toadstool head, fungal shelves, white mycelium. Dull olive, bone-white, bruise-purple.",
+  "quality": "epic",
+  "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+ },
+ "spritelab_id": "a0304a289b0c45189b66e1ba7bb74103",
+ "state": "attack_SW",
+ "state_direction": "angled",
+ "state_line": "",
+ "unit": "Spore Shambler",
+ "unit_prompt": "Shambling grey-green fungal husk, lurching, clubbed arms swung down mid-slam. Exposed ribs, pale split toadstool head, fungal shelves, white mycelium. Dull olive, bone-white, bruise-purple.",
+ "variants_plan": {
+  "prompt": "Shambling grey-green fungal husk, lurching, clubbed arms swung down mid-slam. Exposed ribs, pale split toadstool head, fungal shelves, white mycelium. Dull olive, bone-white, bruise-purple.",
+  "quality": "epic",
+  "shared": {
+   "detail": 2,
+   "height": 128,
+   "isometric": null,
+   "max_colours": 24,
+   "outline_thickness": 1,
+   "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+  },
+  "states": [
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "",
+    "name": "attack_S",
+    "source": "rotate:S"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SW",
+    "source": "rotate:SW"
+   },
+   {
+    "direction": "left",
+    "instruction": "",
+    "line": "",
+    "name": "attack_W",
+    "source": "rotate:W"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NW",
+    "source": "rotate:NW"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "",
+    "name": "attack_N",
+    "source": "rotate:N"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NE",
+    "source": "rotate:NE"
+   },
+   {
+    "direction": "right",
+    "instruction": "",
+    "line": "",
+    "name": "attack_E",
+    "source": "rotate:E"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SE",
+    "source": "rotate:SE"
+   },
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "Standing hunched toward the viewer, arms dangling, head lolled forward, a faint drift of spores off the shoulders.",
+    "name": "front_idle",
+    "source": "attack_S"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "Seen from directly behind, spine and fungal shelves visible, arms dangling, head bowed away.",
+    "name": "back_idle",
+    "source": "attack_N"
+   }
+  ]
+ },
+ "version": 1,
+ "width": 128
+}
