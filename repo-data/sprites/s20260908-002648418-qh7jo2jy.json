@@ -1,0 +1,95 @@
+{
+ "app_version": "v0.48",
+ "batch": "j20260908-002648311-ne7bi7np",
+ "cost": 0,
+ "created_at": "2026-09-08T00:26:48",
+ "deleted": true,
+ "deleted_at": "2026-09-08T00:27:39",
+ "deleted_by": "Kirby_PC",
+ "device": "Kirby_PC",
+ "facing": "W",
+ "fetched": true,
+ "height": 132,
+ "id": "s20260908-002648418-qh7jo2jy",
+ "mode": "rotation",
+ "prompt": "",
+ "rotation_id": "72ec110662224d0abe1d7387d9347f48",
+ "settings": {
+  "facing": "W",
+  "height": 132
+ },
+ "spritelab_id": "72ec110662224d0abe1d7387d9347f48",
+ "state": "attack_W",
+ "unit": "imp",
+ "variants_plan": {
+  "prompt": "",
+  "quality": "epic",
+  "shared": {
+   "height": 132
+  },
+  "states": [
+   {
+    "direction": "front",
+    "line": "",
+    "name": "attack_S",
+    "source": "rotate:S"
+   },
+   {
+    "direction": "angled",
+    "line": "",
+    "name": "attack_SW",
+    "source": "rotate:SW"
+   },
+   {
+    "direction": "left",
+    "line": "",
+    "name": "attack_W",
+    "source": "rotate:W"
+   },
+   {
+    "direction": "angled",
+    "line": "",
+    "name": "attack_NW",
+    "source": "rotate:NW"
+   },
+   {
+    "direction": "back",
+    "line": "",
+    "name": "attack_N",
+    "source": "rotate:N"
+   },
+   {
+    "direction": "angled",
+    "line": "",
+    "name": "attack_NE",
+    "source": "rotate:NE"
+   },
+   {
+    "direction": "right",
+    "line": "",
+    "name": "attack_E",
+    "source": "rotate:E"
+   },
+   {
+    "direction": "angled",
+    "line": "",
+    "name": "attack_SE",
+    "source": "rotate:SE"
+   },
+   {
+    "direction": "front",
+    "line": "Standing at the ready, facing the viewer, shield up, sword lowered.",
+    "name": "front_idle",
+    "source": "attack_S"
+   },
+   {
+    "direction": "back",
+    "line": "Seen from directly behind, standing at the ready, shield and sword lowered.",
+    "name": "back_idle",
+    "source": "attack_N"
+   }
+  ]
+ },
+ "version": 1,
+ "width": 144
+}
