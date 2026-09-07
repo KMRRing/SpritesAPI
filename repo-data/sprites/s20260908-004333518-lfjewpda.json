@@ -1,0 +1,29 @@
+{
+ "app_version": "v0.48",
+ "batch": "j20260908-004244671-kmixycix",
+ "cost": 2,
+ "created_at": "2026-09-08T00:43:33",
+ "deleted": true,
+ "deleted_at": "2026-09-08T00:43:39",
+ "deleted_by": "Kirby_PC",
+ "device": "Kirby_PC",
+ "height": 128,
+ "id": "s20260908-004333518-lfjewpda",
+ "instruction": "Change pose: Seen from directly behind, standing at the ready, shield and sword lowered.",
+ "mode": "transform",
+ "prompt": "",
+ "settings": {
+  "prompt": ""
+ },
+ "spritelab_id": "",
+ "state": "back_idle",
+ "state_direction": "back",
+ "state_line": "Seen from directly behind, standing at the ready, shield and sword lowered.",
+ "transform": "merge",
+ "transform_of": "s20260908-004244713-et4g3wv4",
+ "unit": "Mad Escalator",
+ "unit_prompt": "",
+ "variant_of": "s20260908-004244693-g3zseiqt",
+ "version": 1,
+ "width": 121
+}
