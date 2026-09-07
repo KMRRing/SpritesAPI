@@ -1446,6 +1446,20 @@ $("#importfiles").onchange = async () => {
 };
 
 $("#fetchids").onclick = () => { $("#fetchrow").hidden = !$("#fetchrow").hidden; if (!$("#fetchrow").hidden) $("#fetchin").focus(); };
+$("#fetchrot").onclick = () => { $("#fetchrotrow").hidden = !$("#fetchrotrow").hidden; if (!$("#fetchrotrow").hidden) $("#fetchrotid").focus(); };
+$("#fetchrotgo").onclick = async () => {
+  const raw = $("#fetchrotid").value.trim();
+  const id = (raw.match(/sprites\/([A-Za-z0-9_-]{4,80})/) || [])[1] || raw;      // a pasted link is fine too
+  if (!id) return viewSay("Paste the rotation's id or its download link.", "bad");
+  if (!$("#fetchrotunit").value.trim()) return viewSay("Name the unit it belongs to.", "bad");
+  $("#fetchrotgo").disabled = true;
+  try {
+    const done = await post("/api/fetch-rotation", { id, unit: $("#fetchrotunit").value, directions: $("#fetchrotdirs").value });
+    await reload(done.sprites.map((s) => s.id));
+    viewSay(`${done.sprites.length} facings of ${done.unit} fetched as a version. Create variants on its attack_S for the idles.`, "good");
+  } catch (e) { viewSay(e.message, "bad"); }
+  $("#fetchrotgo").disabled = false;
+};
 $("#fetchgo").onclick = async () => {
   const ids = $("#fetchin").value.split(/[\s,]+/).filter(Boolean);
   if (!ids.length) return viewSay("Paste at least one id.", "bad");

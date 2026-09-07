@@ -2187,6 +2187,46 @@ def import_pngs(request):
     return {"sprites": [summary(r) for r in made], "refused": refused}
 
 
+@frame.route("POST", "/api/fetch-rotation")
+def fetch_rotation(request):
+    """A rotation made in SpriteLab's own app, by its id: the stitched sheet is the one download the API
+    offers for it (…/download?kind=sheet), and it comes in rotation order — S,SE,E,NE,N,NW,W,SW for eight,
+    S,E,N,W for four — so it is cut into facings and saved as a version of the unit named, with the plan
+    Omen uses, so Create variants and regenerate missing work on it like any other."""
+    rotation_id = str(request.json.get("id") or "").strip()
+    unit = clean_name(request.json.get("unit"))
+    directions = 4 if str(request.json.get("directions")) == "4" else 8
+    if not re.fullmatch(r"[A-Za-z0-9_-]{4,80}", rotation_id):
+        return 400, {"error": "not a SpriteLab id", "code": "bad_id"}
+    if not unit:
+        return 400, {"error": "which unit?", "code": "bad_unit"}
+    try:
+        answer, _ = call(f"/sprites/{rotation_id}/download?kind=sheet", method="GET")
+    except Refused as e:
+        return refusal(e)
+    sheet = png_of(answer if isinstance(answer, (bytes, bytearray)) else (answer or {}).get("image_b64"))
+    if not sheet:
+        return 502, {"error": "no sheet came back", "code": "bad_response"}
+    width, height, rows = png_decode(base64.b64decode(sheet))
+    if width % directions:
+        return 400, {"error": f"the sheet is {width} wide, not a multiple of {directions}; try the other count",
+                     "code": "bad_sheet"}
+    order = ["S", "SE", "E", "NE", "N", "NW", "W", "SW"] if directions == 8 else ["S", "E", "N", "W"]
+    cell = width // directions
+    batch = new_id("j")
+    plan = {"states": [{**s} for s in OMEN["states"]], "shared": {"height": height}, "quality": "epic", "prompt": ""}
+    made = []
+    for i, facing in enumerate(order):
+        frame_rows = [bytearray(row[4 * i * cell:4 * (i + 1) * cell]) for row in rows]
+        if not any(any(row[3::4]) for row in frame_rows):
+            continue                                           # an empty column: a facing the sheet does not have
+        made.append(save(record_for("rotation", {"facing": facing, "height": height}, png_of(png_encode(cell, height, frame_rows)), {
+            "spritelab_id": rotation_id, "rotation_id": rotation_id, "facing": facing, "cost": 0, "fetched": True,
+            "unit": unit, "state": f"attack_{facing}", "version": 1, "batch": batch, "variants_plan": plan,
+            **({"anchor": True} if facing == "S" and not anchor() else {})})))
+    return {"sprites": [summary(r) for r in made], "unit": unit, "batch": batch}
+
+
 @frame.route("POST", "/api/fetch")
 def fetch_by_id(request):
     """Sprites SpriteLab still holds, by id: the one retrieval the API offers. Free, owner-only."""

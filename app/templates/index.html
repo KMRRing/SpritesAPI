@@ -249,6 +249,7 @@ back_attack — “…”"></textarea>
         <label class="chip filechip" title="PNG files from anywhere — the SpriteLab web app, an old export">Import PNGs
           <input id="importfiles" type="file" accept="image/png" multiple hidden></label>
         <button type="button" id="fetchids" class="chip" title="Sprites SpriteLab still holds, by their ids">Fetch by SpriteLab id</button>
+        <button type="button" id="fetchrot" class="chip" title="A rotation made in SpriteLab's app, by its id: its sheet cut into facings as a version of a unit">Fetch a rotation</button>
       </div>
       <p class="hint" id="folderline"></p>
       <div id="strays"></div>
@@ -256,6 +257,13 @@ back_attack — “…”"></textarea>
         <label for="fetchin">Ids</label>
         <input id="fetchin" type="text" spellcheck="false" placeholder="3f9a…c1, 7c2e…  (comma or space separated)">
         <button type="button" id="fetchgo" class="ghost">Fetch</button>
+      </div>
+      <div class="row wide" id="fetchrotrow" hidden>
+        <label for="fetchrotid">Rotation</label>
+        <input id="fetchrotid" type="text" spellcheck="false" placeholder="the rotation's id — from its download link: /sprites/<id>/download?kind=sheet" class="wide">
+        <input id="fetchrotunit" type="text" spellcheck="false" placeholder="unit" class="seedin">
+        <select id="fetchrotdirs"><option value="8">8 facings</option><option value="4">4 facings</option></select>
+        <button type="button" id="fetchrotgo" class="ghost">Fetch as a version</button>
       </div>
     </div>
   </section>

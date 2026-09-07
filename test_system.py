@@ -682,6 +682,12 @@ class Lab:
                     return self._send(200, json.dumps({"credits": lab.credits, "tier": "ranger"}).encode())
                 if self.path.endswith("/sprites/sl-one/download"):
                     return self._send(200, png_bytes(), "image/png")
+                if "/sprites/rot-8/download" in self.path and "kind=sheet" in self.path:
+                    rows = [bytearray() for _ in range(8)]                   # eight 5x8 cells side by side, each a colour
+                    for i in range(8):
+                        for y in range(8):
+                            rows[y] += bytes((30 * i, 40, 40, 255) if 1 <= y <= 6 else (0, 0, 0, 0)) * 5
+                    return self._send(200, _png_strip(rows), "image/png")
                 if self.path.endswith("/openapi.json"):
                     return self._send(200, json.dumps({"paths": {
                         "/generate": {"post": {"summary": "One sprite"}}, "/animate": {"post": {"summary": "Animate"}},
@@ -2045,3 +2051,19 @@ def test_regenerate_deletes_the_version_and_draws_the_whole_unit_again(repo, lab
         after = [s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Soldier"]
         assert len(after) == 10 and all(s["batch"] == started["id"] for s in after), "one new version, the old one gone"
         assert {s["state"] for s in after} >= {"attack_S", "attack_N", "attack_SW", "attack_NW", "front_idle", "back_idle"}
+
+
+
+def test_a_rotation_made_in_the_app_is_fetched_by_id_and_cut_into_facings(repo, lab, tmp_path):
+    """The API cannot list what the web app made, but a rotation's sheet can be downloaded by id; it comes
+    in rotation order and is cut into the eight facings as a version of the unit named."""
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        done = app.ask("/api/fetch-rotation", {"id": "rot-8", "unit": "Archer", "directions": 8})[1]
+        assert len(done["sprites"]) == 8 and done["unit"] == "Archer"
+        states = [s["state"] for s in done["sprites"]]
+        assert states == ["attack_S", "attack_SE", "attack_E", "attack_NE", "attack_N", "attack_NW", "attack_W", "attack_SW"]
+        assert all(s["batch"] == done["batch"] and s["rotation_id"] == "rot-8" and s["width"] == 5 for s in done["sprites"])
+        assert done["sprites"][0]["anchor"] is True and done["sprites"][0]["variants_plan"]
+        assert app.ask("/api/fetch-rotation", {"id": "rot-8", "unit": "", "directions": 8})[1]["code"] == "bad_unit"
+        assert app.ask("/api/fetch-rotation", {"id": "no", "unit": "Archer"})[1]["code"] == "bad_id"
