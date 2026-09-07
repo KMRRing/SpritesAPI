@@ -177,7 +177,9 @@ function setStateRows(states) {
 
 function paintAnchorPick() {
   const current = $("#anchorpick").value;
-  const usable = state.sprites.filter((s) => s.spritelab_id);
+  // only what SpriteLab can match against: sprites it drew with /generate. A rotation frame carries the
+  // rotation's id, a merge its own — either answers "Reference sprite has no image saved".
+  const usable = state.sprites.filter((s) => s.spritelab_id && s.mode === "sprite" && !s.rotation_id && !s.transform);
   $("#anchorpick").innerHTML = `<option value="">a new anchor from the first state</option>`
     + usable.map((s) => `<option value="${esc(s.spritelab_id)}">`
         + `${esc(s.anchor ? "★ " : "")}${esc(s.unit ? `${s.unit} · ` : "")}${esc((s.state || s.prompt).slice(0, 44))}`

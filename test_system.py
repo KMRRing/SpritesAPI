@@ -2001,3 +2001,17 @@ def test_the_rooted_preset_draws_one_sprite_and_merges_its_idle(repo, lab, tmp_p
         started = app.ask("/api/variants", {"id": pulse["id"]})[1]
         assert started["cost"] == 2 and finished(app, started)["error"] == ""
         assert {s["state"] for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Spore Bloater"} == {"attack_S", "front_idle"}
+
+
+def test_the_match_list_offers_only_what_spritelab_can_match_against(repo, lab, tmp_path):
+    """A rotation frame's SpriteLab id is the rotation's; a merge's is its own. Neither works as a
+    style_reference_id — SpriteLab answers 'Reference sprite has no image saved' — so the Match list
+    carries only sprites drawn with /generate."""
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        app.ask("/api/generate", {"prompt": "a goblin", "mode": "sprite"})
+        finished(app, app.ask("/api/unit", ROTATE_FLOW)[1])
+        sprites = app.ask("/api/sprites")[1]["sprites"]
+        matchable = [s for s in sprites if s.get("spritelab_id") and s.get("mode") == "sprite" and not s.get("rotation_id") and not s.get("transform")]
+        assert len(matchable) == 1 and matchable[0]["prompt"] == "a goblin"
+        assert sum(1 for s in sprites if s.get("rotation_id")) == 8, "the eight frames exist but are not offered"
