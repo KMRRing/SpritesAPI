@@ -2067,3 +2067,17 @@ def test_a_rotation_made_in_the_app_is_fetched_by_id_and_cut_into_facings(repo, 
         assert done["sprites"][0]["anchor"] is True and done["sprites"][0]["variants_plan"]
         assert app.ask("/api/fetch-rotation", {"id": "rot-8", "unit": "", "directions": 8})[1]["code"] == "bad_unit"
         assert app.ask("/api/fetch-rotation", {"id": "no", "unit": "Archer"})[1]["code"] == "bad_id"
+
+
+def test_spritelab_history_pasted_as_html_lists_its_rotations(repo, lab, tmp_path):
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        grid = ('<div class="history-grid"><div class="history-card is-rotation" data-key="1ff65ced070a4c24b2638bf588274f63">'
+                '<div class="history-card-img"><img src="/sprites/1ff65ced070a4c24b2638bf588274f63/sheet"></div>'
+                '<div class="history-card-prompt" data-tooltip="x">Ash-black imp, mid-attack.</div><div class="history-card-time">7 Sept, 22:45</div></div>'
+                '<div class="history-card is-animation" data-key="c159c230d3674ca5ba48c318421d9923"><div class="history-card-prompt">idle</div></div></div>')
+        got = app.ask("/api/history/parse", {"text": grid})[1]
+        assert got["rotations"] == 1 and got["cards"][0] == {"id": "1ff65ced070a4c24b2638bf588274f63", "kind": "rotation",
+                                                             "prompt": "Ash-black imp, mid-attack.", "time": "7 Sept, 22:45"}
+        assert got["cards"][1]["kind"] == "animation"
+        plain = app.ask("/api/history/parse", {"text": "/sprites/2d7ed0895fc5437cb8aec4f9106e15e1/sheet 626a0c9c72bf4367a12dd8bd6f80f1bf"})[1]
+        assert [c["id"] for c in plain["cards"]] == ["2d7ed0895fc5437cb8aec4f9106e15e1", "626a0c9c72bf4367a12dd8bd6f80f1bf"]

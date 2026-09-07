@@ -1446,6 +1446,40 @@ $("#importfiles").onchange = async () => {
 };
 
 $("#fetchids").onclick = () => { $("#fetchrow").hidden = !$("#fetchrow").hidden; if (!$("#fetchrow").hidden) $("#fetchin").focus(); };
+$("#histbtn").onclick = () => { $("#histrow").hidden = !$("#histrow").hidden; if (!$("#histrow").hidden) $("#histin").focus(); };
+$("#histparse").onclick = async () => {
+  try {
+    const got = await post("/api/history/parse", { text: $("#histin").value });
+    const rots = got.cards.filter((c) => c.kind === "rotation");
+    if (!rots.length) { $("#histcards").innerHTML = `<p class="hint">No rotations found in that (${got.cards.length} other card${got.cards.length === 1 ? "" : "s"}).</p>`; $("#histgorow").hidden = true; return; }
+    const guess = (p) => (p.match(/\b(?:imp|ram|knight|soldier|archer|shambler|bloater|mother|golem|plate)\b/i) || [""])[0];
+    $("#histcards").innerHTML = rots.map((c) => `
+      <div class="row histcard" data-id="${esc(c.id)}">
+        <input type="checkbox" class="hpick" checked>
+        <input type="text" class="hunit seedin" spellcheck="false" placeholder="unit" value="${esc(guess(c.prompt))}">
+        <span class="hint">${esc(c.time)} · ${esc(c.prompt.slice(0, 90))}${c.prompt.length > 90 ? "…" : ""}</span>
+      </div>`).join("");
+    $("#histgorow").hidden = false;
+  } catch (e) { viewSay(e.message, "bad"); }
+};
+$("#histgo").onclick = async () => {
+  const picked = [...document.querySelectorAll("#histcards .histcard")].filter((d) => d.querySelector(".hpick").checked)
+    .map((d) => ({ id: d.dataset.id, unit: d.querySelector(".hunit").value.trim() }));
+  const unnamed = picked.filter((p) => !p.unit);
+  if (unnamed.length) return viewSay(`Name the unit for ${unnamed.length} of them (or untick).`, "bad");
+  $("#histgo").disabled = true;
+  let done = 0, ids = [];
+  for (const p of picked) {
+    viewSay(`Fetching ${p.unit} (${done + 1} of ${picked.length})…`);
+    try {
+      const r = await post("/api/fetch-rotation", { id: p.id, unit: p.unit, directions: $("#histdirs").value });
+      ids = ids.concat(r.sprites.map((s) => s.id)); done += 1;
+    } catch (e) { viewSay(`${p.unit}: ${e.message}`, "bad"); }
+  }
+  await reload(ids);
+  viewSay(`${done} rotation${done === 1 ? "" : "s"} fetched as versions. Create variants on each attack_S for the idles.`, done ? "good" : "bad");
+  $("#histgo").disabled = false;
+};
 $("#fetchrot").onclick = () => { $("#fetchrotrow").hidden = !$("#fetchrotrow").hidden; if (!$("#fetchrotrow").hidden) $("#fetchrotid").focus(); };
 $("#fetchrotgo").onclick = async () => {
   const raw = $("#fetchrotid").value.trim();

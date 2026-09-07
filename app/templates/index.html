@@ -250,6 +250,7 @@ back_attack — “…”"></textarea>
           <input id="importfiles" type="file" accept="image/png" multiple hidden></label>
         <button type="button" id="fetchids" class="chip" title="Sprites SpriteLab still holds, by their ids">Fetch by SpriteLab id</button>
         <button type="button" id="fetchrot" class="chip" title="A rotation made in SpriteLab's app, by its id: its sheet cut into facings as a version of a unit">Fetch a rotation</button>
+        <button type="button" id="histbtn" class="chip" title="Paste SpriteLab's history page: every rotation on it, fetched as a version of the unit you name">From SpriteLab history</button>
       </div>
       <p class="hint" id="folderline"></p>
       <div id="strays"></div>
@@ -257,6 +258,16 @@ back_attack — “…”"></textarea>
         <label for="fetchin">Ids</label>
         <input id="fetchin" type="text" spellcheck="false" placeholder="3f9a…c1, 7c2e…  (comma or space separated)">
         <button type="button" id="fetchgo" class="ghost">Fetch</button>
+      </div>
+      <div class="gamecheck" id="histrow" hidden>
+        <p class="hint">In SpriteLab's app open your history, right-click the grid → Inspect → copy the <code>history-grid</code> element's outer HTML, and paste it here. Plain ids or download links work too.</p>
+        <textarea id="histin" rows="3" spellcheck="false" placeholder="&lt;div class=&quot;history-grid&quot;…"></textarea>
+        <div class="go slim"><button type="button" id="histparse" class="ghost">Read it</button></div>
+        <div id="histcards"></div>
+        <div class="go slim" id="histgorow" hidden>
+          <select id="histdirs"><option value="8">8 facings</option><option value="4">4 facings</option></select>
+          <button type="button" id="histgo" class="primary">Fetch the ticked ones</button>
+        </div>
       </div>
       <div class="row wide" id="fetchrotrow" hidden>
         <label for="fetchrotid">Rotation</label>

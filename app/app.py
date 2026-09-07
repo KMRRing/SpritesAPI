@@ -2187,6 +2187,38 @@ def import_pngs(request):
     return {"sprites": [summary(r) for r in made], "refused": refused}
 
 
+def history_cards(text: str) -> list:
+    """SpriteLab's history grid, pasted as HTML: every card's id, kind, prompt and time. Cards look like
+    <div class="history-card is-rotation" data-key="<32 hex>" …> … <div class="history-card-prompt" …>the
+    prompt</div><div class="history-card-time">7 Sept, 22:45</div>. Bare ids and /sprites/<id>/ links in
+    plain text are read too, as rotations of unknown prompt."""
+    import html as html_
+    found, seen = [], set()
+    for card in re.split(r'(?=<div class="history-card[ "])', text)[1:]:      # not -prompt, -time, -img
+        key = re.search(r'data-key="([0-9a-f]{16,64})"', card)
+        if not key or key.group(1) in seen:
+            continue
+        seen.add(key.group(1))
+        kind = "rotation" if "is-rotation" in card[:200] else "animation" if "is-animation" in card[:200] else "sprite"
+        prompt = re.search(r'class="history-card-prompt"[^>]*>(.*?)</div>', card, re.S)
+        when = re.search(r'class="history-card-time"[^>]*>(.*?)</div>', card, re.S)
+        found.append({"id": key.group(1), "kind": kind,
+                      "prompt": html_.unescape(re.sub(r"<[^>]+>", "", prompt.group(1))).strip() if prompt else "",
+                      "time": html_.unescape(when.group(1)).strip() if when else ""})
+    if not found:                                              # not the grid: any ids or links in the text
+        for m in re.finditer(r"(?:/sprites/)?([0-9a-f]{32})\b", text):
+            if m.group(1) not in seen:
+                seen.add(m.group(1))
+                found.append({"id": m.group(1), "kind": "rotation", "prompt": "", "time": ""})
+    return found
+
+
+@frame.route("POST", "/api/history/parse")
+def parse_history(request):
+    cards = history_cards(str(request.json.get("text") or "")[:2_000_000])
+    return {"cards": cards, "rotations": sum(1 for c in cards if c["kind"] == "rotation")}
+
+
 @frame.route("POST", "/api/fetch-rotation")
 def fetch_rotation(request):
     """A rotation made in SpriteLab's own app, by its id: the stitched sheet is the one download the API
