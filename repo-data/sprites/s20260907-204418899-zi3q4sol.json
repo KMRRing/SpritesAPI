@@ -1,0 +1,119 @@
+{
+ "app_version": "v0.45",
+ "batch": "j20260907-204355242-4ftbxnip",
+ "cost": 0,
+ "created_at": "2026-09-07T20:44:18",
+ "cropped": true,
+ "cropped_at": "2026-09-08T00:15:43",
+ "device": "Kirby_PC",
+ "facing": "NW",
+ "height": 128,
+ "id": "s20260907-204418899-zi3q4sol",
+ "image_b64": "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",
+ "mode": "rotation",
+ "prompt": "An empty suit of legion plate mid-swing, a heavy flanged mace hauled across the body in a crushing horizontal blow, dead weight behind it. Full antique plate, rust-streaked and battle-dented, a closed great helm with a black void behind the visor slit, no flesh anywhere \u2014 only shadow and a faint cold ember-glow in the joints. Tattered crimson surcoat, tarnished legion badge on the chest. Iron-grey, rust-brown, oxblood, one dull ember. Relentless, silent, slower than it looks.",
+ "rotation_id": "95670e6dc7dc46b488f4f68951251d24",
+ "settings": {
+  "detail": 2,
+  "directions": 8,
+  "facing": "NW",
+  "height": 128,
+  "max_colours": 24,
+  "outline_thickness": 1,
+  "prompt": "An empty suit of legion plate mid-swing, a heavy flanged mace hauled across the body in a crushing horizontal blow, dead weight behind it. Full antique plate, rust-streaked and battle-dented, a closed great helm with a black void behind the visor slit, no flesh anywhere \u2014 only shadow and a faint cold ember-glow in the joints. Tattered crimson surcoat, tarnished legion badge on the chest. Iron-grey, rust-brown, oxblood, one dull ember. Relentless, silent, slower than it looks.",
+  "quality": "epic",
+  "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+ },
+ "spritelab_id": "95670e6dc7dc46b488f4f68951251d24",
+ "state": "attack_NW",
+ "state_direction": "angled",
+ "state_line": "",
+ "unit": "Iron Revenant",
+ "unit_prompt": "An empty suit of legion plate mid-swing, a heavy flanged mace hauled across the body in a crushing horizontal blow, dead weight behind it. Full antique plate, rust-streaked and battle-dented, a closed great helm with a black void behind the visor slit, no flesh anywhere \u2014 only shadow and a faint cold ember-glow in the joints. Tattered crimson surcoat, tarnished legion badge on the chest. Iron-grey, rust-brown, oxblood, one dull ember. Relentless, silent, slower than it looks.",
+ "variants_plan": {
+  "prompt": "An empty suit of legion plate mid-swing, a heavy flanged mace hauled across the body in a crushing horizontal blow, dead weight behind it. Full antique plate, rust-streaked and battle-dented, a closed great helm with a black void behind the visor slit, no flesh anywhere \u2014 only shadow and a faint cold ember-glow in the joints. Tattered crimson surcoat, tarnished legion badge on the chest. Iron-grey, rust-brown, oxblood, one dull ember. Relentless, silent, slower than it looks.",
+  "quality": "epic",
+  "shared": {
+   "detail": 2,
+   "height": 128,
+   "isometric": null,
+   "max_colours": 24,
+   "outline_thickness": 1,
+   "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+  },
+  "states": [
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "",
+    "name": "attack_S",
+    "source": "rotate:S"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SW",
+    "source": "rotate:SW"
+   },
+   {
+    "direction": "left",
+    "instruction": "",
+    "line": "",
+    "name": "attack_W",
+    "source": "rotate:W"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NW",
+    "source": "rotate:NW"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "",
+    "name": "attack_N",
+    "source": "rotate:N"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NE",
+    "source": "rotate:NE"
+   },
+   {
+    "direction": "right",
+    "instruction": "",
+    "line": "",
+    "name": "attack_E",
+    "source": "rotate:E"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SE",
+    "source": "rotate:SE"
+   },
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "Standing square to the viewer, mace head resting on the ground, gauntlets on the haft, the empty visor slit facing forward.",
+    "name": "front_idle",
+    "source": "attack_S"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "Seen from directly behind, dented backplate and tattered surcoat, mace resting on the ground.",
+    "name": "back_idle",
+    "source": "attack_N"
+   }
+  ]
+ },
+ "version": 1,
+ "width": 128
+}
