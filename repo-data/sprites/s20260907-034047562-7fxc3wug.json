@@ -3,6 +3,8 @@
  "batch": "j20260907-033821493-npafxepi",
  "cost": 0,
  "created_at": "2026-09-07T03:40:47",
+ "cropped": true,
+ "cropped_at": "2026-09-07T03:58:19",
  "device": "SurfaceK",
  "edited": true,
  "edited_at": "2026-09-07T03:40:47",
