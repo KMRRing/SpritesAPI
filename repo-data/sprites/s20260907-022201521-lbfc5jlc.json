@@ -1,0 +1,119 @@
+{
+ "app_version": "v0.34",
+ "batch": "j20260907-022120864-exmhcqqz",
+ "cost": 0,
+ "created_at": "2026-09-07T02:22:01",
+ "cropped": true,
+ "cropped_at": "2026-09-07T02:56:01",
+ "device": "Kirby_PC",
+ "facing": "NW",
+ "height": 128,
+ "id": "s20260907-022201521-lbfc5jlc",
+ "image_b64": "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",
+ "mode": "rotation",
+ "prompt": "A rank-and-file archer of a grim medieval legion at full draw, bow arm extended, string pulled to the cheek, arrow nocked, body turned into the shot. Lean and wiry; a battered kettle helm, a padded gambeson under a faded crimson tabard, a quiver of grey-fletched arrows at the hip, a tall yew longbow, a bracer on the bow arm. Muted steel-grey, oxblood and dusty brown; a weathered common bowman who has marched a long way.",
+ "rotation_id": "013de8501d2844df91c7d4197a7c328f",
+ "settings": {
+  "detail": 2,
+  "directions": 8,
+  "facing": "NW",
+  "height": 128,
+  "max_colours": 24,
+  "outline_thickness": 1,
+  "prompt": "A rank-and-file archer of a grim medieval legion at full draw, bow arm extended, string pulled to the cheek, arrow nocked, body turned into the shot. Lean and wiry; a battered kettle helm, a padded gambeson under a faded crimson tabard, a quiver of grey-fletched arrows at the hip, a tall yew longbow, a bracer on the bow arm. Muted steel-grey, oxblood and dusty brown; a weathered common bowman who has marched a long way.",
+  "quality": "mythic",
+  "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+ },
+ "spritelab_id": "013de8501d2844df91c7d4197a7c328f",
+ "state": "attack_NW",
+ "state_direction": "angled",
+ "state_line": "",
+ "unit": "Archer",
+ "unit_prompt": "A rank-and-file archer of a grim medieval legion at full draw, bow arm extended, string pulled to the cheek, arrow nocked, body turned into the shot. Lean and wiry; a battered kettle helm, a padded gambeson under a faded crimson tabard, a quiver of grey-fletched arrows at the hip, a tall yew longbow, a bracer on the bow arm. Muted steel-grey, oxblood and dusty brown; a weathered common bowman who has marched a long way.",
+ "variants_plan": {
+  "prompt": "A rank-and-file archer of a grim medieval legion at full draw, bow arm extended, string pulled to the cheek, arrow nocked, body turned into the shot. Lean and wiry; a battered kettle helm, a padded gambeson under a faded crimson tabard, a quiver of grey-fletched arrows at the hip, a tall yew longbow, a bracer on the bow arm. Muted steel-grey, oxblood and dusty brown; a weathered common bowman who has marched a long way.",
+  "quality": "mythic",
+  "shared": {
+   "detail": 2,
+   "height": 128,
+   "isometric": null,
+   "max_colours": 24,
+   "outline_thickness": 1,
+   "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+  },
+  "states": [
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "",
+    "name": "attack_S",
+    "source": "rotate:S"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SW",
+    "source": "rotate:SW"
+   },
+   {
+    "direction": "left",
+    "instruction": "",
+    "line": "",
+    "name": "attack_W",
+    "source": "rotate:W"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NW",
+    "source": "rotate:NW"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "",
+    "name": "attack_N",
+    "source": "rotate:N"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NE",
+    "source": "rotate:NE"
+   },
+   {
+    "direction": "right",
+    "instruction": "",
+    "line": "",
+    "name": "attack_E",
+    "source": "rotate:E"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SE",
+    "source": "rotate:SE"
+   },
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "Standing at the ready, facing the viewer, bow held loose at the side, an arrow in the other hand, feet planted.",
+    "name": "front_idle",
+    "source": "attack_S"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "Seen from directly behind, standing at the ready, bow held loose at the side, quiver and tabard visible from the rear.",
+    "name": "back_idle",
+    "source": "attack_N"
+   }
+  ]
+ },
+ "version": 1,
+ "width": 128
+}
