@@ -1,0 +1,119 @@
+{
+ "app_version": "v0.41",
+ "batch": "j20260907-034237424-p46sgfvx",
+ "cost": 0,
+ "created_at": "2026-09-07T03:42:58",
+ "cropped": true,
+ "cropped_at": "2026-09-07T03:58:19",
+ "device": "SurfaceK",
+ "facing": "W",
+ "height": 128,
+ "id": "s20260907-034258826-7oiyb2bp",
+ "image_b64": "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",
+ "mode": "rotation",
+ "prompt": "Shambling grey-green fungal husk, lurching, clubbed arms swung down mid-slam. Exposed ribs, pale split toadstool head, fungal shelves, white mycelium. Dull olive, bone-white, bruise-purple.",
+ "rotation_id": "a0304a289b0c45189b66e1ba7bb74103",
+ "settings": {
+  "detail": 2,
+  "directions": 8,
+  "facing": "W",
+  "height": 128,
+  "max_colours": 24,
+  "outline_thickness": 1,
+  "prompt": "Shambling grey-green fungal husk, lurching, clubbed arms swung down mid-slam. Exposed ribs, pale split toadstool head, fungal shelves, white mycelium. Dull olive, bone-white, bruise-purple.",
+  "quality": "epic",
+  "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+ },
+ "spritelab_id": "a0304a289b0c45189b66e1ba7bb74103",
+ "state": "attack_W",
+ "state_direction": "left",
+ "state_line": "",
+ "unit": "Spore Shambler",
+ "unit_prompt": "Shambling grey-green fungal husk, lurching, clubbed arms swung down mid-slam. Exposed ribs, pale split toadstool head, fungal shelves, white mycelium. Dull olive, bone-white, bruise-purple.",
+ "variants_plan": {
+  "prompt": "Shambling grey-green fungal husk, lurching, clubbed arms swung down mid-slam. Exposed ribs, pale split toadstool head, fungal shelves, white mycelium. Dull olive, bone-white, bruise-purple.",
+  "quality": "epic",
+  "shared": {
+   "detail": 2,
+   "height": 128,
+   "isometric": null,
+   "max_colours": 24,
+   "outline_thickness": 1,
+   "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+  },
+  "states": [
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "",
+    "name": "attack_S",
+    "source": "rotate:S"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SW",
+    "source": "rotate:SW"
+   },
+   {
+    "direction": "left",
+    "instruction": "",
+    "line": "",
+    "name": "attack_W",
+    "source": "rotate:W"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NW",
+    "source": "rotate:NW"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "",
+    "name": "attack_N",
+    "source": "rotate:N"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NE",
+    "source": "rotate:NE"
+   },
+   {
+    "direction": "right",
+    "instruction": "",
+    "line": "",
+    "name": "attack_E",
+    "source": "rotate:E"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SE",
+    "source": "rotate:SE"
+   },
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "Standing hunched toward the viewer, arms dangling, head lolled forward, a faint drift of spores off the shoulders.",
+    "name": "front_idle",
+    "source": "attack_S"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "Seen from directly behind, spine and fungal shelves visible, arms dangling, head bowed away.",
+    "name": "back_idle",
+    "source": "attack_N"
+   }
+  ]
+ },
+ "version": 1,
+ "width": 128
+}
