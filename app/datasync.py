@@ -218,13 +218,38 @@ def reachable(tok: str = "", rp: str = "") -> bool:
 
 
 # --------------------------------------------------------------------------------- pull / push / status
+def listed_in_repo(tok: str, rp: str) -> list:
+    """Every travelling file actually in the repository's data folder, whether or not the manifest knows it
+    — the manifest could be rewritten by a device that had not seen another's files, and for a while it
+    was. One listing per folder; folders of a thousand files and more come back paged, which is beyond a
+    sprite library."""
+    found = []
+    top = gh("GET", f"/repos/{rp}/contents/{REPO_DIR}", tok)
+    for entry in top if isinstance(top, list) else []:
+        if entry.get("type") == "file" and travels(entry["name"]) and entry["name"] != "manifest.json":
+            found.append(entry["name"])
+        elif entry.get("type") == "dir":
+            inner = gh("GET", f"/repos/{rp}/contents/{REPO_DIR}/{entry['name']}", tok)
+            for sub in inner if isinstance(inner, list) else []:
+                if sub.get("type") == "file" and travels(sub["name"]):
+                    found.append(f"{entry['name']}/{sub['name']}")
+    return found
+
+
 def pull(tok: str = "", rp: str = "") -> dict:
     tok, rp = tok or token(), rp or repo()
     if not rp:
         return {"error": "no repository", "applied": [], "kept_local": [], "unchanged": 0}
     man, st = manifest(tok, rp), state()
     applied, kept, unchanged = [], [], 0
-    for path, meta in man["files"].items():
+    wanted = dict(man["files"])
+    try:                                                       # files in the repository the manifest forgot
+        for path in listed_in_repo(tok, rp):
+            if path not in wanted and not os.path.isfile(os.path.join(DATA, path)):
+                wanted[path] = {"sha256": "", "updated_at": "", "unlisted": True}
+    except Exception:                                          # noqa: BLE001  the listing is a safety net, not the sync
+        pass
+    for path, meta in wanted.items():
         if not travels(path):
             continue
         local = os.path.join(DATA, path)
@@ -247,6 +272,8 @@ def pull(tok: str = "", rp: str = "") -> dict:
             f.write(data)
         st["files"][path] = {"sha256": sha(data), "updated_at": meta.get("updated_at") or now()}
         applied.append(path)
+        if meta.get("unlisted"):                               # back into the manifest next push, from this device
+            man["files"][path] = {"sha256": sha(data), "updated_at": now(), "device": device(), "bytes": len(data)}
     save_state(st)
     return {"applied": applied, "kept_local": kept, "unchanged": unchanged}
 

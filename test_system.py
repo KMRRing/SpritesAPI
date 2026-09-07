@@ -105,8 +105,19 @@ class Hub:
                     return self._send(200, body, "application/octet-stream")
                 m = re.match(r"^/repos/[^/]+/[^/]+/contents/([^?]+)", self.path)
                 if m:
-                    if urllib.parse.unquote(m.group(1)) not in hub.contents:
-                        return self._send(404, b'{"message":"Not Found"}')
+                    asked = urllib.parse.unquote(m.group(1)).rstrip("/")
+                    if asked not in hub.contents:              # a folder: list what is under it, as GitHub does
+                        under = sorted({k[len(asked) + 1:] for k in hub.contents if k.startswith(asked + "/")})
+                        if not under:
+                            return self._send(404, b'{"message":"Not Found"}')
+                        entries, seen = [], set()
+                        for rest in under:
+                            head = rest.split("/", 1)[0]
+                            if head in seen:
+                                continue
+                            seen.add(head)
+                            entries.append({"name": head, "type": "dir" if "/" in rest else "file", "path": f"{asked}/{head}"})
+                        return self._send(200, json.dumps(entries).encode())
                     body = hub.contents[urllib.parse.unquote(m.group(1))]
                     return self._send(200, json.dumps({"content": base64.b64encode(body).decode(),
                                                        "sha": f"sha-{len(body)}"}).encode())
@@ -1943,5 +1954,32 @@ def test_a_push_that_meets_another_device_retries_and_the_manifests_merge(repo, 
             app.ask("/api/generate", {"prompt": "a goblin", "mode": "sprite"})
             status, body = app.ask("/api/sync/push", {})
             assert status == 502 and "another device is pushing" in body["error"], body
+    finally:
+        hub.stop()
+
+
+
+# --------------------------------------------------------------------------------- 26. a forgotten manifest
+def test_a_pull_takes_what_the_repository_has_even_when_the_manifest_forgot_it(repo, lab, tmp_path):
+    """The desktop pushed Archer and Krieg, then the laptop's push rewrote the manifest without them; the
+    files sat in the repository, unlisted, and no pull fetched them. Pull now lists the folder itself."""
+    hub = Hub()
+    hub.start()
+    try:
+        hub.add_release("v0.1", build(repo, "v0.1"))
+        record = json.dumps({"id": "s20260907-000000000-archer01", "unit": "Archer", "state": "attack_S",
+                             "prompt": "an archer", "image_b64": base64.b64encode(png_bytes()).decode(),
+                             "width": 4, "height": 4}).encode()
+        hub.contents["repo-data/sprites/s20260907-000000000-archer01.json"] = record          # in the repo…
+        hub.contents["repo-data/manifest.json"] = json.dumps({"version": 1, "files": {}}).encode()   # …not in the index
+        linked = {"GH_API": hub.api, "GH_TOKEN": hub.token, "GH_REPO": "me/store", "APP_TRANSPORT": "github",
+                  f"{SLUG.upper()}_HOME": str(tmp_path / "home")}
+        with Running(repo, tmp_path / "home" / "data", lab.api, linked) as app:
+            body = app.ask("/api/sync/pull", {})[1]
+            assert "sprites/s20260907-000000000-archer01.json" in body["applied"], body
+            assert [s["unit"] for s in app.ask("/api/sprites")[1]["sprites"]] == ["Archer"]
+            app.ask("/api/sync/push", {})
+        man = json.loads(hub.contents["repo-data/manifest.json"])
+        assert "sprites/s20260907-000000000-archer01.json" in man["files"], "and it is back in the index"
     finally:
         hub.stop()
