@@ -1,0 +1,29 @@
+{
+ "app_version": "v0.35",
+ "batch": "j20260907-020032169-e2jjm3yp",
+ "cost": 2,
+ "created_at": "2026-09-07T02:29:35",
+ "deleted": true,
+ "deleted_at": "2026-09-07T02:29:43",
+ "deleted_by": "Kirby_PC",
+ "device": "Kirby_PC",
+ "height": 128,
+ "id": "s20260907-022935711-wrru7tns",
+ "instruction": "Change pose: Seen from directly behind, standing at the ready, shield and sword lowered.",
+ "mode": "transform",
+ "prompt": "A towering war-champion of a grim medieval legion, a head above common infantry. Blackened plate over mail, dented and scarred; a faded crimson tabard in tatters. Closed visored helm with a short crest, no face visible. An enormous notched two-handed greatsword. Broad-shouldered, thick-limbed, heavy-footed. Steel-grey and oxblood; a veteran executioner, not a shining knight. Mid-swing, the greatsword hauled across the body in a wide horizontal cleave, weight thrown forward.",
+ "settings": {
+  "prompt": "A towering war-champion of a grim medieval legion, a head above common infantry. Blackened plate over mail, dented and scarred; a faded crimson tabard in tatters. Closed visored helm with a short crest, no face visible. An enormous notched two-handed greatsword. Broad-shouldered, thick-limbed, heavy-footed. Steel-grey and oxblood; a veteran executioner, not a shining knight. Mid-swing, the greatsword hauled across the body in a wide horizontal cleave, weight thrown forward."
+ },
+ "spritelab_id": "",
+ "state": "back_idle",
+ "state_direction": "back",
+ "state_line": "Seen from directly behind, standing at the ready, shield and sword lowered.",
+ "transform": "merge",
+ "transform_of": "s20260907-020053507-dfrv6ioi",
+ "unit": "Krieg",
+ "unit_prompt": "A towering war-champion of a grim medieval legion, a head above common infantry. Blackened plate over mail, dented and scarred; a faded crimson tabard in tatters. Closed visored helm with a short crest, no face visible. An enormous notched two-handed greatsword. Broad-shouldered, thick-limbed, heavy-footed. Steel-grey and oxblood; a veteran executioner, not a shining knight. Mid-swing, the greatsword hauled across the body in a wide horizontal cleave, weight thrown forward.",
+ "variant_of": "s20260907-020053493-2yujcqsc",
+ "version": 1,
+ "width": 133
+}
