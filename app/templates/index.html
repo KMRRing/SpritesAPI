@@ -204,6 +204,19 @@ back_attack — “…”"></textarea>
       <div class="rows" id="rows"></div>
     </div>
     <div class="unitbar" id="unitbar" hidden></div>
+    <div class="gamecheck" id="redo" hidden>
+      <p id="redosays"></p>
+      <textarea id="redoprompt" rows="5" spellcheck="false" aria-label="Description"></textarea>
+      <div id="redolines"></div>
+      <div class="row">
+        <label for="redoquality">Quality</label>
+        <select id="redoquality"><option value="epic">epic</option><option value="mythic">mythic</option></select>
+      </div>
+      <div class="go slim">
+        <button type="button" id="redogo" class="primary danger">Delete this version and regenerate <span class="cost" id="redocost"></span></button>
+        <button type="button" id="redocancel" class="link">cancel</button>
+      </div>
+    </div>
     <div class="gamecheck" id="regen" hidden>
       <p id="regensays"></p>
       <div id="regenitems"></div>

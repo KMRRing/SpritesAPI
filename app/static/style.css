@@ -380,3 +380,7 @@ button[disabled], .primary[disabled] { opacity: .5; cursor: default; }
 .regenitem { margin: 6px 0; padding: 6px 8px; border-left: 3px solid var(--edge); display: grid; gap: 4px; }
 .regenitem .rstate { min-width: 90px; }
 .regenitem textarea { min-height: 44px; font-size: 12.5px; }
+.primary.danger { background: var(--bad); border-color: var(--bad); }
+#redoprompt { min-height: 96px; font-size: 13px; }
+.redoline label { width: 90px; }
+.redoline input.wide { flex: 1; }

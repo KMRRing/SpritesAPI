@@ -1238,6 +1238,11 @@ def run_unit_anchor(job_id: str, plan: dict) -> None:
     with JOBS_LOCK:
         for s in derived_states(plan):
             JOBS[job_id]["steps"][index_of[s["name"]]].update(status="waits for Create variants")
+    if plan.get("auto_variants") and derived_states(plan) and versions_made:
+        return run_variants(job_id, load(versions_made[0]["id"]) or versions_made[0],
+                            {"states": plan["states"], "shared": plan["shared"], "quality": plan["anchor_quality"],
+                             "prompt": plan["prompt"]}, 1)
+    with JOBS_LOCK:
         JOBS[job_id].update(done=True)
 
 
@@ -1305,6 +1310,10 @@ def run_unit_rotate(job_id: str, plan: dict) -> None:
             JOBS[job_id]["steps"][index_of[s["name"]]].update(status="waits for Create variants (from the words)")
         for s in derived_states(plan):
             JOBS[job_id]["steps"][index_of[s["name"]]].update(status="waits for Create variants")
+    if plan.get("auto_variants") and derived_states(plan) and "S" in made:
+        return run_variants(job_id, load(made["S"]["id"]) or made["S"],
+                            {"states": plan["states"], "shared": plan["shared"], "quality": quality, "prompt": plan["prompt"]}, 1)
+    with JOBS_LOCK:
         JOBS[job_id].update(done=True)
 
 
@@ -2467,6 +2476,65 @@ def version_regenerate(request):
                         "cost": variant_cost(quality, 1) * len(items),
                         "steps": [{"name": it["state"], "status": "waiting"} for it in items]}
     threading.Thread(target=run_regenerate, args=(job_id, items, quality), daemon=True).start()
+    return job_snapshot(job_id)
+
+
+@frame.route("GET", "/api/version/plan")
+def version_plan(request):
+    """What a version was drawn from: the description, the states with their lines and sources, the
+    settings and quality — read off the records it carries — so it can be edited and drawn again."""
+    unit = clean_name(request.query.get("unit", ""))
+    batch = request.query.get("batch", "")
+    version = request.query.get("version")
+    version = int(version) if (version or "").isdigit() else None
+    members = [s for s in catalogue() if s.get("unit") == unit and in_version(s, batch, version)]
+    if not members:
+        return 404, {"error": "no such version", "code": "not_found"}
+    plan = next((s["variants_plan"] for s in members if s.get("variants_plan")), None)
+    if plan:
+        states, shared = plan["states"], plan.get("shared") or {}
+        quality, prompt = plan.get("quality") or "epic", plan.get("prompt") or ""
+    else:                                                      # older records: what they still say about themselves
+        states = [{"name": s["state"], "line": s.get("state_line", ""), "direction": s.get("state_direction") or "front",
+                   "source": ""} for s in sorted(members, key=lambda s: s["id"]) if s.get("state")]
+        first = load(members[0]["id"]) or {}
+        shared, quality = first.get("settings") or {}, (first.get("settings") or {}).get("quality") or "epic"
+        prompt = members[0].get("unit_prompt") or members[0].get("prompt") or ""
+    return {"unit": unit, "batch": batch, "version": version, "prompt": prompt, "states": states,
+            "shared": {k: shared[k] for k in ("height", "detail", "max_colours", "outline_thickness", "style_notes") if k in shared},
+            "quality": quality, "count": len(members)}
+
+
+@frame.route("POST", "/api/version/regenerate-all")
+def version_regenerate_all(request):
+    """Regenerate: the version is deleted whole and drawn again from the (edited) plan, as one job that
+    runs the rotation or anchor and then the merges, so what comes back is a complete new version."""
+    if a_job_is_running():
+        return 409, {"error": "something is already being drawn", "code": "busy"}
+    unit = clean_name(request.json.get("unit"))
+    batch = str(request.json.get("batch") or "")
+    version = request.json.get("version") if isinstance(request.json.get("version"), int) else None
+    if not unit:
+        return 400, {"error": "which unit?", "code": "bad_unit"}
+    try:
+        plan = plan_from(type("R", (), {"json": {**request.json, "unit": unit, "versions": 1}})())
+    except Refused as e:
+        return refusal(e)
+    gone = 0
+    for sprite in catalogue():
+        if sprite.get("unit") == unit and (in_version(sprite, batch, version) if batch else not sprite.get("batch")):
+            record = load(sprite["id"])
+            if record:
+                save({**summary(record), "deleted": True, "deleted_at": frame.datasync.now(), "deleted_by": frame.datasync.device()})
+                gone += 1
+    plan["auto_variants"] = True
+    job_id = new_id("j")
+    with JOBS_LOCK:
+        JOBS.clear()
+        cost = plan_cost(plan) + variant_cost(plan["anchor_quality"], 1) * len(derived_states(plan))
+        JOBS[job_id] = {"id": job_id, "unit": unit, "cost": cost, "done": False, "error": "", "credits_remaining": None,
+                        "replaced": gone, "steps": [{"name": s["name"], "status": "waiting"} for s in plan["states"]]}
+    threading.Thread(target=run_unit, args=(job_id, plan), daemon=True).start()
     return job_snapshot(job_id)
 
 

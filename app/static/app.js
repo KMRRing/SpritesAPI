@@ -523,6 +523,7 @@ function paintGallery(freshIds = []) {
           <span class="rowgo"><a class="chip" href="/api/unit.zip?${q}" download="${esc(unit)}-${esc(label)}.zip">zip ↓</a>
             <button type="button" class="chip togame" data-unit="${esc(unit)}" data-batch="${esc(batch)}" data-version="${esc(version)}" title="This version, checked against the game and pushed">→ game</button>
             <button type="button" class="chip regen" data-unit="${esc(unit)}" data-batch="${esc(batch)}" data-version="${esc(version)}" title="Whatever this version lacks, transformed from the best sprite it has">regenerate missing</button>
+            <button type="button" class="chip redo" data-unit="${esc(unit)}" data-batch="${esc(batch)}" data-version="${esc(version)}" title="Edit the words, delete this version whole, draw it again">regenerate</button>
             <button type="button" class="chip danger delversion" data-unit="${esc(unit)}" data-batch="${esc(batch)}" data-version="${esc(version)}" data-count="${sorted.length}" title="Delete every sprite of this version">delete</button></span></div>
         <div class="tiles">${sorted.map((s) => tileHtml(s, fresh)).join("")}</div></div>`;
     }).join("");
@@ -533,6 +534,7 @@ function paintGallery(freshIds = []) {
     `<a class="unitlink" href="#${unit ? `row-${esc(slug(unit))}` : "row-loose"}">${esc(unit || "Other")} <span class="hint">${list.length}</span></a>`).join("");
   document.querySelectorAll(".togame").forEach((b) => { b.onclick = () => gameCheck(b.dataset.unit, b.dataset.batch || "", b.dataset.version || ""); });
   document.querySelectorAll(".regen").forEach((b) => { b.onclick = () => regenOpen(b.dataset.unit, b.dataset.batch || "", b.dataset.version || ""); });
+  document.querySelectorAll(".redo").forEach((b) => { b.onclick = () => redoOpen(b.dataset.unit, b.dataset.batch || "", b.dataset.version || ""); });
   document.querySelectorAll(".delversion").forEach((b) => {
     b.onclick = async () => {
       const n = +b.dataset.count;
@@ -1202,6 +1204,68 @@ $("#dropsprite").onclick = async () => {
 
 // ---------------------------------------------------------------- the game
 let gameUnit = "", gameBatch = "", gameVersion = "";
+
+// ---------------------------------------------------------------- regenerate: edit the words, delete, redraw
+let redoPlan = null;
+
+function paintRedoCost() {
+  if (!redoPlan) return;
+  const q = $("#redoquality").value;
+  const rotated = redoPlan.states.filter((s) => (s.source || "").startsWith("rotate:"));
+  const eight = rotated.some((s) => s.source.length === 9);
+  const worded = redoPlan.states.filter((s) => !s.source).length;
+  const merged = redoPlan.states.filter((s) => s.source && !s.source.startsWith("rotate:")).length;
+  const first = rotated.length ? (eight ? { epic: 6, mythic: 16 } : { epic: 4, mythic: 12 })[q] : ({ epic: 1, mythic: 6 })[q] * worded;
+  $("#redocost").textContent = `${first + merged * (q === "epic" ? 2 : 6)} CR`;
+}
+
+async function redoOpen(unit, batch, version) {
+  $("#regen").hidden = true; $("#gamecheck").hidden = true;
+  $("#redo").hidden = false;
+  $("#redosays").textContent = `Reading what ${unit} was drawn from…`;
+  $("#redolines").innerHTML = "";
+  try {
+    redoPlan = await ask(`/api/version/plan?unit=${encodeURIComponent(unit)}${batch ? `&batch=${encodeURIComponent(batch)}` : ""}${version ? `&version=${version}` : ""}`);
+    $("#redosays").textContent = `${unit}: the description and the lines it was drawn from. Change what you like; the ${redoPlan.count} sprites of this version are deleted and the whole unit drawn again.`;
+    $("#redoprompt").value = redoPlan.prompt || "";
+    $("#redolines").innerHTML = redoPlan.states.filter((s) => s.source && !s.source.startsWith("rotate:") || (!s.source && s.line)).map((s) => `
+      <div class="row redoline" data-name="${esc(s.name)}"><label>${esc(s.name)}</label>
+        <input type="text" spellcheck="false" value="${esc(s.line || "")}" class="wide"></div>`).join("");
+    $("#redoquality").value = redoPlan.quality || "epic";
+    paintRedoCost();
+  } catch (e) { $("#redosays").textContent = e.message; }
+}
+$("#redoquality").onchange = paintRedoCost;
+$("#redocancel").onclick = () => { $("#redo").hidden = true; };
+$("#redogo").onclick = async () => {
+  if (!redoPlan) return;
+  if (window.confirm && !window.confirm(`Delete the ${redoPlan.count} sprites of this version of ${redoPlan.unit} and draw it again?`)) return;
+  const lines = Object.fromEntries([...document.querySelectorAll("#redolines .redoline")].map((d) => [d.dataset.name, d.querySelector("input").value]));
+  const states = redoPlan.states.map((s) => ({ ...s, line: s.name in lines ? lines[s.name] : s.line }));
+  const body = { unit: redoPlan.unit, batch: redoPlan.batch, version: redoPlan.version, prompt: $("#redoprompt").value, states,
+                 anchor_quality: $("#redoquality").value, ...redoPlan.shared };
+  $("#redogo").disabled = true;
+  try {
+    const started = await post("/api/version/regenerate-all", body);
+    $("#redo").hidden = true;
+    showRibbon("spritelab");
+    paintProgress(started);
+    say(`${redoPlan.unit}: ${started.replaced} deleted, drawing again — ${started.cost} CR.`);
+    clearInterval(state.poll);
+    state.poll = setInterval(async () => {
+      let job;
+      try { job = await ask(`/api/job?id=${encodeURIComponent(started.id)}`); } catch { return; }
+      paintProgress(job);
+      if (job.credits_remaining != null) $("#credits").textContent = `${job.credits_remaining} CR`;
+      if (!job.done) return;
+      clearInterval(state.poll);
+      await reload(job.steps.filter((s) => s.id).map((s) => s.id));
+      if (job.error) say(job.error, "bad");
+      else { say(`${redoPlan.unit} drawn again — under View.`, "good"); showRibbon("view"); }
+    }, 2000);
+  } catch (e) { say(e.message, "bad"); }
+  $("#redogo").disabled = false;
+};
 
 // ---------------------------------------------------------------- regenerate missing
 let regenTarget = { unit: "", batch: "", version: "" };

@@ -2015,3 +2015,30 @@ def test_the_match_list_offers_only_what_spritelab_can_match_against(repo, lab, 
         matchable = [s for s in sprites if s.get("spritelab_id") and s.get("mode") == "sprite" and not s.get("rotation_id") and not s.get("transform")]
         assert len(matchable) == 1 and matchable[0]["prompt"] == "a goblin"
         assert sum(1 for s in sprites if s.get("rotation_id")) == 8, "the eight frames exist but are not offered"
+
+
+def test_regenerate_deletes_the_version_and_draws_the_whole_unit_again(repo, lab, tmp_path):
+    """The version's plan is read back for editing; regenerate deletes its sprites whole and runs the
+    rotation and then the merges as one job, with the edited words — a complete new version."""
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        app.ask("/api/key", {"key": lab.key})
+        run = app.ask("/api/unit", ROTATE_FLOW)[1]; finished(app, run)
+        before = [s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Soldier"]
+        assert len(before) == 8
+
+        plan = app.ask(f"/api/version/plan?unit=Soldier&batch={run['id']}")[1]
+        assert plan["prompt"] == "A rank-and-file foot soldier." and plan["count"] == 8 and plan["quality"] == "epic"
+        assert {s["name"] for s in plan["states"]} >= {"attack_S", "front_idle", "back_idle"}
+        assert plan["shared"]["style_notes"] == "thick outline"
+
+        states = [{**s, "line": "at ease, arms folded"} if s["name"] == "front_idle" else s for s in plan["states"]]
+        started = app.ask("/api/version/regenerate-all", {"unit": "Soldier", "batch": run["id"], "prompt": "A grizzled foot soldier.",
+                                                          "states": states, "anchor_quality": "epic", **plan["shared"]})[1]
+        assert started["replaced"] == 8 and started["cost"] == 6 + 2 * 2 and len(started["steps"]) == 6
+        job = finished(app, started)
+        assert not job["error"] and [s["status"] for s in job["steps"]] == ["drawn"] * 6, job
+        assert lab.sent("/rotate")[-1]["prompt"].startswith("A grizzled foot soldier."), "the edited words"
+        assert lab.sent("/merge")[-2]["instructions"] == "Change pose: at ease, arms folded", "and the edited line"
+        after = [s for s in app.ask("/api/sprites")[1]["sprites"] if s.get("unit") == "Soldier"]
+        assert len(after) == 10 and all(s["batch"] == started["id"] for s in after), "one new version, the old one gone"
+        assert {s["state"] for s in after} >= {"attack_S", "attack_N", "attack_SW", "attack_NW", "front_idle", "back_idle"}
