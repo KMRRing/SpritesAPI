@@ -2084,12 +2084,8 @@ def game_check_route(request):
     return game_check(unit, request.query.get("batch", ""), int(version) if (version or "").isdigit() else None)
 
 
-@frame.route("POST", "/api/game/push")
-def game_push(request):
-    """Validated first, then one file per sheet, then the manifest only if the id is new to it."""
-    unit = clean_name(request.json.get("unit"))
-    batch = str(request.json.get("batch") or "")
-    version = request.json.get("version") if isinstance(request.json.get("version"), int) else None
+def push_unit(unit: str, batch: str = "", version=None) -> tuple:
+    """(status, body): the checks, then one file per sheet, then the manifest only if the id is new to it."""
     check = game_check(unit, batch, version) if unit else {"problems": ["which unit?"]}
     if check["problems"]:
         return 400, {"error": "; ".join(check["problems"]), "code": "not_pushable", "check": check}
@@ -2111,9 +2107,53 @@ def game_push(request):
     except Exception as e:                                     # noqa: BLE001
         return 502, {"error": f"GitHub refused while pushing: {e}", "code": "push_failed", "pushed": pushed}
     g = game()
-    return {"unit": unit, "pushed": pushed, "cell": check["cell"], "manifest_added": added,
-            "folder_url": f"https://github.com/{g['repo']}/tree/{g['branch']}/{g['path']}/"
-                          + urllib.parse.quote(unit)}
+    return 200, {"unit": unit, "pushed": pushed, "cell": check["cell"], "manifest_added": added,
+                 "folder_url": f"https://github.com/{g['repo']}/tree/{g['branch']}/{g['path']}/"
+                               + urllib.parse.quote(unit)}
+
+
+@frame.route("POST", "/api/game/push")
+def game_push(request):
+    """Validated first, then one file per sheet, then the manifest only if the id is new to it."""
+    unit = clean_name(request.json.get("unit"))
+    batch = str(request.json.get("batch") or "")
+    version = request.json.get("version") if isinstance(request.json.get("version"), int) else None
+    status, body = push_unit(unit, batch, version)
+    return (status, body) if status != 200 else body
+
+
+def run_push_all(job_id: str, units: list) -> None:
+    """Every unit in turn: checked, pushed if it can be, the reason kept if it cannot. One refusal does not
+    stop the rest; a GitHub failure on one unit does not either."""
+    for i, unit in enumerate(units):
+        with JOBS_LOCK:
+            JOBS[job_id]["steps"][i]["status"] = "checking"
+        status, body = push_unit(unit)
+        with JOBS_LOCK:
+            if status == 200:
+                JOBS[job_id]["steps"][i].update(status=f"pushed {len(body['pushed'])}", pushed=body["pushed"])
+            else:
+                JOBS[job_id]["steps"][i].update(status="skipped" if status == 400 else "failed", error=body.get("error", ""))
+    with JOBS_LOCK:
+        JOBS[job_id].update(done=True)
+
+
+@frame.route("POST", "/api/game/push-all")
+def game_push_all(request):
+    """Push all: every unit in the library, newest of each state, checked against the game and pushed when
+    it passes. Answers at once with a job; the steps say which went and why the others did not."""
+    if a_job_is_running():
+        return 409, {"error": "something is already being drawn", "code": "busy"}
+    units = sorted({s["unit"] for s in catalogue() if s.get("unit") and s.get("state")})
+    if not units:
+        return 400, {"error": "no units to push", "code": "empty"}
+    job_id = new_id("j")
+    with JOBS_LOCK:
+        JOBS.clear()
+        JOBS[job_id] = {"id": job_id, "unit": "everything", "cost": 0, "done": False, "error": "", "credits_remaining": None,
+                        "steps": [{"name": u, "status": "waiting"} for u in units]}
+    threading.Thread(target=run_push_all, args=(job_id, units), daemon=True).start()
+    return job_snapshot(job_id)
 
 
 @frame.route("GET", "/api/update-check")

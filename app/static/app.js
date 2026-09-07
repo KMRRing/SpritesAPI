@@ -1526,6 +1526,28 @@ $("#fetchgo").onclick = async () => {
   $("#fetchgo").disabled = false;
 };
 
+$("#pushall").onclick = async () => {
+  if (window.confirm && !window.confirm("Push every unit to the game? Each is checked first; the ones that cannot go are listed with the reason.")) return;
+  $("#pushall").disabled = true;
+  try {
+    const started = await post("/api/game/push-all", {});
+    showRibbon("spritelab");
+    paintProgress(started);
+    say(`Pushing ${started.steps.length} units…`);
+    clearInterval(state.poll);
+    state.poll = setInterval(async () => {
+      let job;
+      try { job = await ask(`/api/job?id=${encodeURIComponent(started.id)}`); } catch { return; }
+      paintProgress(job);
+      if (!job.done) return;
+      clearInterval(state.poll);
+      const went = job.steps.filter((s) => s.status.startsWith("pushed")), not = job.steps.filter((s) => !s.status.startsWith("pushed"));
+      say(`${went.length} pushed${not.length ? `; ${not.length} not: ${not.map((s) => `${s.name} (${(s.error || "").slice(0, 60)})`).join("; ")}` : "."}`, not.length ? "bad" : "good");
+      showRibbon("view");
+    }, 2000);
+  } catch (e) { say(e.message, "bad"); }
+  $("#pushall").disabled = false;
+};
 $("#cropall").onclick = cropAll;
 $("#exportfolder").onclick = () => exportAll("folder");
 $("#zipall").onclick = () => exportAll("zip");

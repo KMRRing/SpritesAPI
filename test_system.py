@@ -1482,6 +1482,14 @@ def test_a_unit_is_pushed_to_the_play_repo_as_the_game_reads_it(repo, lab, tmp_p
 
             done = app.ask("/api/game/push", {"unit": "Krieg"})[1]
             assert done["pushed"] == ["Krieg/front_idle.png", "Krieg/back_idle.png", "Krieg/attack_S.png"]
+
+            # push all: Krieg goes again, a unit the game does not know is skipped with the reason, nothing stops
+            app.ask("/api/sprite/rename", {"id": app.ask("/api/sprites")[1]["sprites"][-1]["id"], "unit": "Nobody", "state": "attack_S"})
+            started = app.ask("/api/game/push-all", {})[1]
+            job = finished(app, started)
+            by = {s["name"]: s for s in job["steps"]}
+            assert by["Krieg"]["status"] == "pushed 3", by
+            assert by["Nobody"]["status"] == "skipped" and "UNIT_IDS.txt" in by["Nobody"]["error"], by
             assert done["manifest_added"] is True and done["cell"] == 4
             assert done["folder_url"].endswith("/me/tlo-play/tree/gh-pages/sprites/Krieg")
             assert {r for r, _, _, _ in hub.puts} == {"me/tlo-play"}, "the play repo, not the app's own"
