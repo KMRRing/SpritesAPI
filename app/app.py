@@ -763,8 +763,12 @@ def game_check(unit: str, batch: str = "", version=None) -> dict:
         out["problems"].append(f"{g['path']}/UNIT_IDS.txt is missing or empty on {g['branch']}")
     elif unit not in ids:
         near = [i for i in ids if i.lower().replace(" ", "") == unit.lower().replace(" ", "")]
-        near = near or [i for i in ids if unit.lower() in i.lower() or i.lower() in unit.lower()][:5]
-        out["problems"].append(f"{unit!r} is not a blueprint id" + (f" \u2014 did you mean {near}?" if near else ""))
+        words = [w for w in unit.lower().split() if len(w) > 3 and w != "the"]
+        near = near or [i for i in ids if any(w in i.lower() for w in words)][:5]
+        out["problems"].append(
+            f"{unit!r} is not in {g['path']}/UNIT_IDS.txt on {g['branch']} of {g['repo']} ({len(ids)} ids)"
+            + (f" \u2014 did you mean {near}? Rename the unit to match." if near
+               else " \u2014 the game has to add it there before its sheets can be read."))
     cells, left_out = game_sheets(unit, batch, version)
     out["sheets"] = [{"filename": c["filename"], "side": c["side"], "id": c["record"]["id"]} for c in cells]
     out["missing"] = [s for s in GAME_SHEETS if s not in {c["sheet"] for c in cells}]
