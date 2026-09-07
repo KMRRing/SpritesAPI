@@ -1,0 +1,119 @@
+{
+ "app_version": "v0.41",
+ "batch": "j20260907-033821493-npafxepi",
+ "cost": 0,
+ "created_at": "2026-09-07T03:38:39",
+ "cropped": true,
+ "cropped_at": "2026-09-07T03:39:58",
+ "device": "SurfaceK",
+ "facing": "W",
+ "height": 133,
+ "id": "s20260907-033839814-vekpakcz",
+ "image_b64": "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",
+ "mode": "rotation",
+ "prompt": "Colossal fungal matriarch, bell-shaped olive body, layered shelves, gills. Luminous toadstool head, root-arms reaching, trailing mycelium. Skirt of rot, cream/violet spore glow. Lumbering advance.",
+ "rotation_id": "1cadcdd66cae43d58afc3720b493398e",
+ "settings": {
+  "detail": 2,
+  "directions": 8,
+  "facing": "W",
+  "height": 128,
+  "max_colours": 24,
+  "outline_thickness": 1,
+  "prompt": "Colossal fungal matriarch, bell-shaped olive body, layered shelves, gills. Luminous toadstool head, root-arms reaching, trailing mycelium. Skirt of rot, cream/violet spore glow. Lumbering advance.",
+  "quality": "epic",
+  "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+ },
+ "spritelab_id": "1cadcdd66cae43d58afc3720b493398e",
+ "state": "attack_W",
+ "state_direction": "left",
+ "state_line": "",
+ "unit": "The Sporemother",
+ "unit_prompt": "Colossal fungal matriarch, bell-shaped olive body, layered shelves, gills. Luminous toadstool head, root-arms reaching, trailing mycelium. Skirt of rot, cream/violet spore glow. Lumbering advance.",
+ "variants_plan": {
+  "prompt": "Colossal fungal matriarch, bell-shaped olive body, layered shelves, gills. Luminous toadstool head, root-arms reaching, trailing mycelium. Skirt of rot, cream/violet spore glow. Lumbering advance.",
+  "quality": "epic",
+  "shared": {
+   "detail": 2,
+   "height": 128,
+   "isometric": null,
+   "max_colours": 24,
+   "outline_thickness": 1,
+   "style_notes": "muted earthy palette, thick dark outline, flat shading, grim low-fantasy, readable at small size"
+  },
+  "states": [
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "",
+    "name": "attack_S",
+    "source": "rotate:S"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SW",
+    "source": "rotate:SW"
+   },
+   {
+    "direction": "left",
+    "instruction": "",
+    "line": "",
+    "name": "attack_W",
+    "source": "rotate:W"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NW",
+    "source": "rotate:NW"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "",
+    "name": "attack_N",
+    "source": "rotate:N"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_NE",
+    "source": "rotate:NE"
+   },
+   {
+    "direction": "right",
+    "instruction": "",
+    "line": "",
+    "name": "attack_E",
+    "source": "rotate:E"
+   },
+   {
+    "direction": "angled",
+    "instruction": "",
+    "line": "",
+    "name": "attack_SE",
+    "source": "rotate:SE"
+   },
+   {
+    "direction": "front",
+    "instruction": "",
+    "line": "Rising toward the viewer, root-limbs folded, gills hanging still, a slow shimmer of spores drifting up from her crown.",
+    "name": "front_idle",
+    "source": "attack_S"
+   },
+   {
+    "direction": "back",
+    "instruction": "",
+    "line": "Seen from directly behind, back view, layered shelves and hanging gills down her back, root-limbs folded.",
+    "name": "back_idle",
+    "source": "attack_N"
+   }
+  ]
+ },
+ "version": 1,
+ "width": 133
+}
