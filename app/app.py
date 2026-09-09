@@ -46,6 +46,14 @@ API = (os.environ.get("SPRITELAB_API") or "https://spritelab.dev/api/v1").rstrip
 SPRITES = os.path.join(frame.DATA, "sprites")
 PRESETS = os.path.join(frame.DATA, "presets")                  # one file per preset; they travel
 KEY_FILE = os.path.join(frame.DATA, ".spritelab-key")          # the dot keeps it out of the sync
+RENAMED_OWNERS = {"KMRRingQA": "KMRRing"}                    # a GitHub account renamed: what devices remembered
+
+
+def fix_owner(repo: str) -> str:
+    owner, _, name = (repo or "").partition("/")
+    return f"{RENAMED_OWNERS[owner]}/{name}" if owner in RENAMED_OWNERS and name else (repo or "")
+
+
 SETTINGS_FILE = os.path.join(frame.DATA, ".settings.json")     # per-device, so it does not travel either
 EDITOR_TOOLS = ("draw", "erase", "line", "rect", "fill", "pick", "replace", "pan", "mirror")
 CA_FILE = os.path.join(frame.DATA, ".ca-bundle.pem")           # extra roots to trust, if this device needs them
@@ -145,7 +153,7 @@ def settings() -> dict:
         kept = {}
     return {"sync_sprites": bool(kept.get("sync_sprites", True)),
             "certificates": "trust-network" if kept.get("certificates") == "trust-network" else "verify",
-            "game_repo": str(kept.get("game_repo") or ""), "game_branch": str(kept.get("game_branch") or ""),
+            "game_repo": fix_owner(str(kept.get("game_repo") or "")), "game_branch": str(kept.get("game_branch") or ""),
             "game_path": str(kept.get("game_path") or ""),
             "editor_keys": {str(k)[:1].lower(): v for k, v in (kept.get("editor_keys") or {}).items()
                             if isinstance(v, str) and v in EDITOR_TOOLS and str(k)}}
@@ -608,7 +616,7 @@ def crop_record(record: dict) -> tuple:
 
 
 # --------------------------------------------------------------------------------- the play repository
-GAME = {"repo": "KMRRingQA/tlo-play", "branch": "gh-pages", "path": "sprites"}   # overridable per device
+GAME = {"repo": "KMRRing/tlo-play", "branch": "gh-pages", "path": "sprites"}     # overridable per device
 GAME_SHEETS = ("front_idle", "back_idle", "attack_S", "attack_SW", "attack_W", "attack_NW", "attack_N", "attack_NE",
                "attack_E", "attack_SE", "front_death", "back_death")
 OLD_SHEET_NAMES = {"front_attack": "attack_S", "back_attack": "attack_N", "front_attack_diag": "attack_SW",

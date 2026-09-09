@@ -47,12 +47,20 @@ import urllib.request
 import webbrowser
 import zipfile
 
-LAUNCHER_VERSION = "2.2.1"
+LAUNCHER_VERSION = "2.2.2"
 
 # --- identity: publish.py writes this block from app/appinfo.json --------------------------
 APP_NAME = "SpritesAPI"
 APP_SLUG = "spritesapi"
-DEFAULT_REPO = "KMRRingQA/SpritesAPI"
+DEFAULT_REPO = "KMRRing/SpritesAPI"
+RENAMED_OWNERS = {"KMRRingQA": "KMRRing"}                    # a GitHub account renamed: what devices remembered
+
+
+def fix_owner(repo: str) -> str:
+    """'OldOwner/Repo' -> 'NewOwner/Repo'. GitHub redirects reads under the old name for a while, but not
+    the writes the sync makes, so a remembered name is mended the moment it is read."""
+    owner, _, name = (repo or "").partition("/")
+    return f"{RENAMED_OWNERS[owner]}/{name}" if owner in RENAMED_OWNERS and name else (repo or "")
 DEFAULT_PORT = 5031
 ENTRY = "app.py"
 # --- end identity ------------------------------------------------------------------------------------------
@@ -473,7 +481,7 @@ def app_info(code_dir: str) -> dict:
     d = read_json(os.path.join(code_dir, "appinfo.json"), {})
     return {"name": d.get("name") or APP_NAME, "slug": d.get("slug") or APP_SLUG,
             "port": int(d.get("port") or DEFAULT_PORT), "entry": d.get("entry") or ENTRY,
-            "repo": d.get("repo") or DEFAULT_REPO}
+            "repo": fix_owner(d.get("repo")) or DEFAULT_REPO}
 
 
 def python_for(code_dir: str, paths: Paths) -> str:
@@ -632,7 +640,10 @@ def configure(args, paths: Paths) -> tuple:
         for p in (paths.conf, paths.token_file):
             if os.path.exists(p):
                 os.remove(p)
-    repo = conf.get("repo") or DEFAULT_REPO
+    repo = fix_owner(conf.get("repo")) or DEFAULT_REPO
+    if conf.get("repo") and conf["repo"] != repo:              # remembered under the old name: written back mended
+        conf["repo"] = repo
+        write_json(paths.conf, conf)
     token = os.environ.get("GH_TOKEN", "")
     if os.path.isfile(paths.token_file):
         with open(paths.token_file, encoding="utf-8") as f:

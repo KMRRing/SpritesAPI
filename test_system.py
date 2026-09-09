@@ -2105,3 +2105,17 @@ def test_create_variants_takes_instructions_and_a_fetched_rotation_has_neutral_d
         finished(app, app.ask("/api/variants", {"id": anchor_sprite["id"], "lines": {"front_idle": "bow slung, arms crossed", "back_idle": ""}})[1])
         assert lab.sent("/merge")[-2]["instructions"] == "Change pose: bow slung, arms crossed", "the written line"
         assert lab.sent("/merge")[-1]["instructions"].endswith("idle (not attacking)."), "an empty line keeps the default"
+
+
+def test_a_renamed_github_owner_is_mended_wherever_a_device_remembered_it(repo, lab, tmp_path):
+    """The account was renamed. GitHub redirects reads under the old name, not the sync's writes, so the
+    old owner is mended the moment it is read: the game repo setting, the sync repo, the launcher's conf."""
+    with Running(repo, tmp_path / "data", lab.api) as app:
+        app.ask("/api/settings", {"game_repo": "KMRRingQA/tlo-play"})
+        assert app.ask("/api/keys")[1]["game"]["repo"] == "KMRRing/tlo-play"
+    seen = subprocess.run([PY, "-c", "import datasync; print(datasync.repo())"], cwd=str(repo / "app"), text=True,
+                          capture_output=True, timeout=60,
+                          env={**os.environ, "GH_REPO": "KMRRingQA/SpritesAPI", "APP_DATA_DIR": str(tmp_path / "d2")})
+    assert seen.stdout.strip() == "KMRRing/SpritesAPI", seen.stdout + seen.stderr
+    launcher = (repo / "launcher.py").read_text(encoding="utf-8")
+    assert 'DEFAULT_REPO = "KMRRing/SpritesAPI"' in launcher and "KMRRingQA" in launcher, "mended, and remembered as old"

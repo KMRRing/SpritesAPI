@@ -1,7 +1,7 @@
 {
   "name": "SpritesAPI",
   "slug": "spritesapi",
-  "repo": "KMRRingQA/SpritesAPI",
+  "repo": "KMRRing/SpritesAPI",
   "port": 5031,
   "entry": "app.py"
 }

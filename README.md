@@ -142,7 +142,7 @@ then stitched back, width = height × frames, named `front_attack@6.png`.
 
 ## Pushing to the game
 
-The play repository is `KMRRingQA/tlo-play`, branch `gh-pages`, and it reads `sprites/<UnitId>/<sheet>.png`
+The play repository is `KMRRing/tlo-play`, branch `gh-pages`, and it reads `sprites/<UnitId>/<sheet>.png`
 for exactly six sheet names — `front_idle`, `front_attack`, `back_idle`, `back_attack`, `front_death`,
 `back_death` — plus `sprites/manifest.json`, a flat list of unit ids. A SpritesAPI unit is that folder and
 its states are those sheets. **→ game** next to a unit under View checks everything first and says what it

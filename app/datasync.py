@@ -59,12 +59,20 @@ def token() -> str:
     return ""
 
 
+RENAMED_OWNERS = {"KMRRingQA": "KMRRing"}                    # a GitHub account renamed
+
+
+def fix_owner(name: str) -> str:
+    owner, _, rest = (name or "").partition("/")
+    return f"{RENAMED_OWNERS[owner]}/{rest}" if owner in RENAMED_OWNERS and rest else (name or "")
+
+
 def repo() -> str:
     if os.environ.get("GH_REPO"):
-        return os.environ["GH_REPO"]
+        return fix_owner(os.environ["GH_REPO"])
     try:
         with open(os.path.join(ROOT, "appinfo.json"), encoding="utf-8") as f:
-            return json.load(f).get("repo", "")
+            return fix_owner(json.load(f).get("repo", ""))
     except (OSError, ValueError):
         return ""
 
