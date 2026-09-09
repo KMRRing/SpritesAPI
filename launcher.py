@@ -53,14 +53,6 @@ LAUNCHER_VERSION = "2.2.2"
 APP_NAME = "SpritesAPI"
 APP_SLUG = "spritesapi"
 DEFAULT_REPO = "KMRRing/SpritesAPI"
-RENAMED_OWNERS = {"KMRRingQA": "KMRRing"}                    # a GitHub account renamed: what devices remembered
-
-
-def fix_owner(repo: str) -> str:
-    """'OldOwner/Repo' -> 'NewOwner/Repo'. GitHub redirects reads under the old name for a while, but not
-    the writes the sync makes, so a remembered name is mended the moment it is read."""
-    owner, _, name = (repo or "").partition("/")
-    return f"{RENAMED_OWNERS[owner]}/{name}" if owner in RENAMED_OWNERS and name else (repo or "")
 DEFAULT_PORT = 5031
 ENTRY = "app.py"
 # --- end identity ------------------------------------------------------------------------------------------
