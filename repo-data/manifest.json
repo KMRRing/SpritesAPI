@@ -2,9 +2,9 @@
  "version": 1,
  "files": {
   "devices.json": {
-   "sha256": "838333441f409973d0fa3abaad0275906601a4adfac089e986296ec555aa408b",
-   "updated_at": "2026-09-08T00:33:25",
-   "device": "Kirby_PC",
+   "sha256": "d2ed9724276c2d344832bedb7896186d822c0f53d091f89b8b7e6815429b074b",
+   "updated_at": "2026-09-12T23:22:42",
+   "device": "SurfaceK",
    "bytes": 230
   },
   "sprites/s20260906-032316586-mddhfhw6.json": {
@@ -1346,28 +1346,28 @@
    "bytes": 9832
   },
   "sprites/s20260907-210325280-fjspobrc.json": {
-   "sha256": "ae8a3ce5c20f6366a17cfc8cfcfe15deb733d98ebd17acd1e637f6e11e3939bb",
-   "updated_at": "2026-09-08T00:28:17",
-   "device": "Kirby_PC",
-   "bytes": 8510
+   "sha256": "a9640db6b02d91eca9e6f1bca3b2c55901748aaa6316fe4c6b6e92fd37373393",
+   "updated_at": "2026-09-12T23:22:43",
+   "device": "SurfaceK",
+   "bytes": 8545
   },
   "sprites/s20260907-210325292-vec5k54o.json": {
-   "sha256": "1875fa77edaeda0611fdc2aeecae67d5dfb25f89b35deb4ce6cc872a20513c64",
-   "updated_at": "2026-09-08T00:28:18",
-   "device": "Kirby_PC",
-   "bytes": 8714
+   "sha256": "43acdf8332f694927e08d77470abcc712d2a9422303dd883080b2af61aae6766",
+   "updated_at": "2026-09-12T23:22:45",
+   "device": "SurfaceK",
+   "bytes": 8749
   },
   "sprites/s20260907-210325295-zu3jporx.json": {
-   "sha256": "6666e6a7770865d6f709b57c83e3b40f68ac11cd4fac41bcdc50f95b287ce05b",
-   "updated_at": "2026-09-08T00:28:20",
-   "device": "Kirby_PC",
-   "bytes": 8434
+   "sha256": "2433418cf9b32ca8a6ec3e348d33f707542aeb15a6a441de1be785df198ad10c",
+   "updated_at": "2026-09-12T23:22:46",
+   "device": "SurfaceK",
+   "bytes": 8469
   },
   "sprites/s20260907-210325298-sadald27.json": {
-   "sha256": "a19ec48464c8e4740b46159fe653abaf13a29046582d3244361c68c7c9dba04e",
-   "updated_at": "2026-09-08T00:28:22",
-   "device": "Kirby_PC",
-   "bytes": 8254
+   "sha256": "a3a724e221f3be114bd9c82ba4d5c46715a651988d9c86ab6b2d17cb21e0898f",
+   "updated_at": "2026-09-12T23:22:48",
+   "device": "SurfaceK",
+   "bytes": 8289
   },
   "sprites/s20260907-210325301-ma57ibfs.json": {
    "sha256": "b291e94dd46dc3c0549ceb91f81e6ecc6d021dd85ad8d7b7910f6dfcd7d77990",
@@ -2462,6 +2462,6 @@
    "bytes": 820
   }
  },
- "generated": "2026-09-08T00:51:50",
- "device": "Kirby_PC"
+ "generated": "2026-09-12T23:22:48",
+ "device": "SurfaceK"
 }
