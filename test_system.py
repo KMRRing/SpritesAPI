@@ -2086,7 +2086,8 @@ def test_spritelab_history_pasted_as_html_lists_its_rotations(repo, lab, tmp_pat
                 '<div class="history-card is-animation" data-key="c159c230d3674ca5ba48c318421d9923"><div class="history-card-prompt">idle</div></div></div>')
         got = app.ask("/api/history/parse", {"text": grid})[1]
         assert got["rotations"] == 1 and got["cards"][0] == {"id": "1ff65ced070a4c24b2638bf588274f63", "kind": "rotation",
-                                                             "prompt": "Ash-black imp, mid-attack.", "time": "7 Sept, 22:45"}
+                                                             "prompt": "Ash-black imp, mid-attack.", "time": "7 Sept, 22:45",
+                                                             "known": False}
         assert got["cards"][1]["kind"] == "animation"
         plain = app.ask("/api/history/parse", {"text": "/sprites/2d7ed0895fc5437cb8aec4f9106e15e1/sheet 626a0c9c72bf4367a12dd8bd6f80f1bf"})[1]
         assert [c["id"] for c in plain["cards"]] == ["2d7ed0895fc5437cb8aec4f9106e15e1", "626a0c9c72bf4367a12dd8bd6f80f1bf"]

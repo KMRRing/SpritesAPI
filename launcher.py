@@ -47,7 +47,7 @@ import urllib.request
 import webbrowser
 import zipfile
 
-LAUNCHER_VERSION = "2.2.2"
+LAUNCHER_VERSION = "2.2.3"
 
 # --- identity: publish.py writes this block from app/appinfo.json --------------------------
 APP_NAME = "SpritesAPI"
@@ -56,6 +56,17 @@ DEFAULT_REPO = "KMRRing/SpritesAPI"
 DEFAULT_PORT = 5031
 ENTRY = "app.py"
 # --- end identity ------------------------------------------------------------------------------------------
+
+RENAMED_OWNERS = {"KMRRingQA": "KMRRing"}                    # a GitHub account renamed: what devices remembered
+
+
+def fix_owner(repo: str) -> str:
+    """'OldOwner/Repo' -> 'NewOwner/Repo'. GitHub redirects reads under the old name for a while, but not
+    the writes the sync makes, so a remembered name is mended the moment it is read."""
+    owner, _, name = (repo or "").partition("/")
+    return f"{RENAMED_OWNERS[owner]}/{name}" if owner in RENAMED_OWNERS and name else (repo or "")
+
+
 
 API = os.environ.get("GH_API") or "https://api.github.com"
 HTTP_TIMEOUT = 90
