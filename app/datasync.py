@@ -249,14 +249,27 @@ def pull(tok: str = "", rp: str = "") -> dict:
     if not rp:
         return {"error": "no repository", "applied": [], "kept_local": [], "unchanged": 0}
     man, st = manifest(tok, rp), state()
-    applied, kept, unchanged = [], [], 0
+    applied, kept, unchanged, replaced = [], [], 0, []
+    # a force push stamps the manifest with an epoch; a device that has not seen it takes the manifest whole:
+    # every listed file, local newness ignored, and every travelling file it has that the manifest lacks
+    # is moved aside into .replaced/<when>/ — kept on disk, out of the library, never pushed
+    forced = int(man.get("epoch") or 0) > int(st.get("epoch") or 0)
     wanted = dict(man["files"])
-    try:                                                       # files in the repository the manifest forgot
-        for path in listed_in_repo(tok, rp):
-            if path not in wanted and not os.path.isfile(os.path.join(DATA, path)):
-                wanted[path] = {"sha256": "", "updated_at": "", "unlisted": True}
-    except Exception:                                          # noqa: BLE001  the listing is a safety net, not the sync
-        pass
+    if not forced:
+        try:                                                   # files in the repository the manifest forgot
+            for path in listed_in_repo(tok, rp):
+                if path not in wanted and not os.path.isfile(os.path.join(DATA, path)):
+                    wanted[path] = {"sha256": "", "updated_at": "", "unlisted": True}
+        except Exception:                                      # noqa: BLE001  the listing is a safety net, not the sync
+            pass
+    else:
+        aside = os.path.join(DATA, ".replaced", now().replace(":", "-"))
+        for path in list(local_files()):
+            if path not in wanted:
+                os.makedirs(os.path.dirname(os.path.join(aside, path)) or aside, exist_ok=True)
+                os.replace(os.path.join(DATA, path), os.path.join(aside, path))
+                st["files"].pop(path, None)
+                replaced.append(path)
     for path, meta in wanted.items():
         if not travels(path):
             continue
@@ -269,7 +282,7 @@ def pull(tok: str = "", rp: str = "") -> dict:
             unchanged += 1
             continue
         mine = (st["files"].get(path) or {}).get("updated_at", "")
-        if have is not None and mine and mine > (meta.get("updated_at") or ""):
+        if not forced and have is not None and mine and mine > (meta.get("updated_at") or ""):
             kept.append(path)                                  # written here later: it wins, and push will say so
             continue
         data = fetch(tok, rp, path)
@@ -282,20 +295,42 @@ def pull(tok: str = "", rp: str = "") -> dict:
         applied.append(path)
         if meta.get("unlisted"):                               # back into the manifest next push, from this device
             man["files"][path] = {"sha256": sha(data), "updated_at": now(), "device": device(), "bytes": len(data)}
+    if forced:
+        st["epoch"] = int(man.get("epoch") or 0)
     save_state(st)
-    return {"applied": applied, "kept_local": kept, "unchanged": unchanged}
+    return {"applied": applied, "kept_local": kept, "unchanged": unchanged, "forced": forced, "replaced": replaced,
+            "forced_by": man.get("forced_by", "") if forced else ""}
 
 
-def push(tok: str = "", rp: str = "", message: str = "") -> dict:
+def delete_remote(tok: str, rp: str, path: str, message: str) -> None:
+    existing = gh("GET", f"/repos/{rp}/contents/{REPO_DIR}/{path}", tok)
+    if isinstance(existing, dict) and existing.get("sha"):
+        gh("DELETE", f"/repos/{rp}/contents/{REPO_DIR}/{path}", tok, {"message": message, "sha": existing["sha"]})
+
+
+def push(tok: str = "", rp: str = "", message: str = "", force: bool = False) -> dict:
+    """Push what differs. `force`: this device's library becomes the library — every file written whether
+    or not it differs, every file in the repository this device lacks deleted there, and the manifest
+    stamped with a new epoch, which makes every other device take it whole on its next pull."""
     tok, rp = tok or token(), rp or repo()
     if not rp:
         return {"error": "no repository", "pushed": [], "unchanged": 0}
     man, st = manifest(tok, rp), state()
-    pushed, skipped = [], 0
-    for path, data in local_files().items():
+    pushed, skipped, removed = [], 0, []
+    mine = local_files()
+    if force:
+        try:
+            for path in listed_in_repo(tok, rp):
+                if path not in mine:
+                    delete_remote(tok, rp, path, f"{device()}: force push removed {path}")
+                    removed.append(path)
+        except Exception as e:                                 # noqa: BLE001  the strays are not worth the push
+            removed.append(f"(could not list or delete strays: {e})")
+        man["files"] = {}
+    for path, data in mine.items():
         digest = sha(data)
         known = man["files"].get(path) or {}
-        if known.get("sha256") == digest:
+        if not force and known.get("sha256") == digest:
             st["files"][path] = {"sha256": digest, "updated_at": known.get("updated_at") or now()}
             skipped += 1
             continue
@@ -304,6 +339,13 @@ def push(tok: str = "", rp: str = "", message: str = "") -> dict:
         man["files"][path] = {"sha256": digest, "updated_at": stamp, "device": device(), "bytes": len(data)}
         st["files"][path] = {"sha256": digest, "updated_at": stamp}
         pushed.append(path)
+    if force:
+        epoch = max(int(man.get("epoch") or 0), int(st.get("epoch") or 0)) + 1
+        man.update(version=1, generated=now(), device=device(), epoch=epoch, forced_by=device(), forced_at=now())
+        put(tok, rp, "manifest.json", json.dumps(man, indent=1).encode(), f"{device()}: force push manifest")
+        st["epoch"] = epoch
+        save_state(st)
+        return {"pushed": pushed, "unchanged": 0, "removed": removed, "forced": True, "epoch": epoch}
     if pushed:
         man.update(version=1, generated=now(), device=device())
 
@@ -318,7 +360,8 @@ def push(tok: str = "", rp: str = "", message: str = "") -> dict:
                 have = files.get(path) or {}
                 if path in pushed or (entry.get("updated_at") or "") >= (have.get("updated_at") or ""):
                     files[path] = entry
-            return json.dumps({**(theirs or {}), **man, "files": files}, indent=1).encode()
+            epoch = max(int((theirs or {}).get("epoch") or 0), int(man.get("epoch") or 0))
+            return json.dumps({**(theirs or {}), **man, "files": files, "epoch": epoch}, indent=1).encode()
 
         put(tok, rp, "manifest.json", json.dumps(man, indent=1).encode(), f"{device()}: manifest", merge=merged)
     save_state(st)

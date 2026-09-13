@@ -175,7 +175,7 @@ def _sync_pull(request):
 @route("POST", "/api/sync/push")
 def _sync_push(request):
     try:
-        return datasync.push()
+        return datasync.push(force=bool(request.json.get("force")))
     except datasync.Contended as e:                            # said plainly, with the wait it needs
         return 502, {"error": str(e), "code": "contended"}
     except urllib.error.HTTPError as e:

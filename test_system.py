@@ -45,6 +45,7 @@ class Hub:
     """Releases and a contents API. Enough for the launcher and for datasync."""
 
     conflicts_left = 0
+    deleted: list = []
     conflict_suffix = ""                                       # "" = any write; "manifest.json" = only that one
     conflicted: list = []
     other_device_manifest = None
@@ -136,6 +137,15 @@ class Hub:
                         return self._send(403, b'{"message":"Resource not accessible by personal access token"}')
                     return self._send(404, b'{"message":"Not Found"}')
                 self._send(404, b'{"message":"?"}')
+
+            def do_DELETE(self):                               # noqa: N802
+                m = re.match(r"^/repos/[^/]+/[^/]+/contents/(.+)$", self.path)
+                target = urllib.parse.unquote(m.group(1)) if m else ""
+                if target in hub.contents:
+                    del hub.contents[target]
+                    hub.deleted.append(target)
+                    return self._send(200, b'{"content":null}')
+                self._send(404, b'{"message":"Not Found"}')
 
             def do_PUT(self):                                  # noqa: N802
                 m = re.match(r"^/repos/([^/]+/[^/]+)/contents/(.+)$", self.path)
@@ -2121,3 +2131,47 @@ def test_a_renamed_github_owner_is_mended_wherever_a_device_remembered_it(repo, 
     assert seen.stdout.strip() == "KMRRing/SpritesAPI", seen.stdout + seen.stderr
     launcher = (repo / "launcher.py").read_text(encoding="utf-8")
     assert 'DEFAULT_REPO = "KMRRing/SpritesAPI"' in launcher and "KMRRingQA" in launcher, "mended, and remembered as old"
+
+
+
+# --------------------------------------------------------------------------------- 27. force push
+def test_force_push_makes_one_laptop_the_library_and_the_other_takes_it_whole(repo, lab, tmp_path):
+    """Two laptops that drifted. Force push on A: every file written, strays deleted on GitHub, an epoch
+    stamped. B's next pull takes the manifest whole — A's sprites in, B's own moved aside, not deleted."""
+    hub = Hub()
+    hub.start()
+    try:
+        hub.add_release("v0.1", build(repo, "v0.1"))
+        env_a = {"GH_API": hub.api, "GH_TOKEN": hub.token, "GH_REPO": "me/store", "APP_TRANSPORT": "github",
+                 f"{SLUG.upper()}_HOME": str(tmp_path / "a"), "DEVICE_NAME": "laptop-a"}
+        env_b = {**env_a, f"{SLUG.upper()}_HOME": str(tmp_path / "b"), "DEVICE_NAME": "laptop-b"}
+        with Running(repo, tmp_path / "a" / "data", lab.api, env_a) as a:
+            a.ask("/api/key", {"key": lab.key})
+            a.ask("/api/generate", {"prompt": "only on a"})
+            a.ask("/api/sync/push", {})
+        with Running(repo, tmp_path / "b" / "data", lab.api, env_b) as b:
+            b.ask("/api/key", {"key": lab.key})
+            b.ask("/api/sync/pull", {})
+            b.ask("/api/generate", {"prompt": "only on b"})
+            b.ask("/api/sync/push", {})                      # both know both, normally
+        hub.contents["repo-data/sprites/stray.json"] = b'{"id":"stray","prompt":"nobody has this"}'
+        with Running(repo, tmp_path / "a" / "data", lab.api, env_a) as a:
+            up = a.ask("/api/sync/push", {"force": True})[1]
+            assert up["forced"] and up["epoch"] == 1 and up["pushed"], up
+            assert "sprites/stray.json" in up["removed"], "a stray on GitHub is removed"
+            names_a = {s["prompt"] for s in a.ask("/api/sprites")[1]["sprites"]}
+        man = json.loads(hub.contents["repo-data/manifest.json"])
+        assert man["epoch"] == 1 and man["forced_by"] == "laptop-a"
+        assert "repo-data/sprites/stray.json" not in hub.contents
+        with Running(repo, tmp_path / "b" / "data", lab.api, env_b) as b:
+            down = b.ask("/api/sync/pull", {})[1]
+            assert down["forced"] and down["forced_by"] == "laptop-a", down
+            names_b = {s["prompt"] for s in b.ask("/api/sprites")[1]["sprites"]}
+            assert names_b == names_a, "B is A now"
+            assert any(p.startswith("sprites/") for p in down["replaced"]), "B's own sprite moved aside"
+            again = b.ask("/api/sync/pull", {})[1]
+            assert again["forced"] is False, "the epoch is remembered: taken once"
+        aside = list((tmp_path / "b" / "data" / ".replaced").rglob("*.json"))
+        assert aside, "moved aside, not deleted"
+    finally:
+        hub.stop()

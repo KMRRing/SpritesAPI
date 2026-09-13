@@ -886,7 +886,9 @@ async function syncNow() {
     if (up.error) throw new Error(up.error);
     const down = await post("/api/sync/pull");
     if (down.error) throw new Error(down.error);
-    state.lastSync = `Last sync: sent ${up.pushed.length}, received ${down.applied.length}.`;
+    state.lastSync = down.forced
+      ? `Took ${down.forced_by || "another laptop"}'s library whole: ${down.applied.length} received, ${down.replaced.length} of this laptop's own moved aside (data/.replaced).`
+      : `Last sync: sent ${up.pushed.length}, received ${down.applied.length}.`;
     say(state.lastSync, "good");
     await reload(down.applied.filter((p) => p.startsWith("sprites/")).map((p) => p.slice(8, -5)));
   } catch (e) {
@@ -1629,6 +1631,20 @@ async function restartForUpdate() {
 
 $("#update").onclick = () => (updateReady ? restartForUpdate() : checkUpdate());
 $("#sync").onclick = syncNow;
+$("#forcepush").onclick = async () => {
+  const n = state.sprites.length;
+  if (window.confirm && !window.confirm(`Force push: this laptop's library (${n} sprites) replaces what is on GitHub, and every other laptop takes it whole the next time it starts — anything only they have is moved aside there. Go on?`)) return;
+  $("#forcepush").disabled = true; $("#sync").disabled = true;
+  say("Force pushing — every file, then the manifest.");
+  try {
+    const up = await post("/api/sync/push", { force: true });
+    if (up.error) throw new Error(up.error);
+    state.lastSync = `Force pushed ${up.pushed.length} files (epoch ${up.epoch}); ${up.removed.length} stray file${up.removed.length === 1 ? "" : "s"} removed from GitHub. Other laptops take it on their next start or Sync.`;
+    say(state.lastSync, "good");
+    paintSyncLine();
+  } catch (e) { say(`Force push failed: ${e.message}`, "bad"); }
+  $("#forcepush").disabled = false; $("#sync").disabled = false;
+};
 $("#stop").onclick = async () => {
   $("#stop").disabled = true;
   await fetch("/api/quit", { method: "POST" }).catch(() => {});

@@ -140,6 +140,15 @@ API serves* pulls the API's own spec, so an undocumented transform route would s
 Strips push to the game as strips: each frame squared to the unit's common cell with the feet on the floor,
 then stitched back, width = height × frames, named `front_attack@6.png`.
 
+## Force push
+
+Two laptops that drifted apart are brought back to one state with **Force push** (beside Sync): this
+laptop's library replaces GitHub's — every file written, every file on GitHub this laptop lacks deleted
+there — and the manifest is stamped with a new epoch. Every other laptop, on its next start or Sync, takes
+that manifest whole: the listed files in, its own newness ignored, and any travelling file it has that the
+manifest lacks moved aside into `data/.replaced/<when>/` — kept on disk, out of the library, never pushed.
+The epoch is remembered, so it is taken once.
+
 ## Pushing to the game
 
 The play repository is `KMRRing/tlo-play`, branch `gh-pages`, and it reads `sprites/<UnitId>/<sheet>.png`
