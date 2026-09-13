@@ -105,6 +105,14 @@ process.on("unhandledRejection", (e) => { console.log(JSON.stringify({ errors: [
     walk.pick_returns = { bound: st2.keys.q, during, after: st2.tool, colour: st2.colour };
     click("#e-closeBtn"); await settle();
     walk.editor_closed = $("#e-root").hidden;
+    // the bookmarklet's hand-off: cards in the URL hash land in the import list
+    const cards = [{ id: "1ff65ced070a4c24b2638bf588274f63", kind: "rotation", prompt: "Ash-black imp", time: "7 Sept" },
+                   { id: "c159c230d3674ca5ba48c318421d9923", kind: "animation", prompt: "idle", time: "24 Jul" }];
+    window.location.hash = "#import=" + encodeURIComponent(Buffer.from(JSON.stringify(cards), "utf8").toString("base64"));
+    await settle(); await settle(); await settle();
+    walk.hash_import = { rows: window.document.querySelectorAll("#histcards .histcard").length,
+                         view_open: !$("#view").hidden, box_open: !$("#histrow").hidden,
+                         ticked: [...window.document.querySelectorAll("#histcards .hpick")].map((c) => c.checked) };
     // the rotation flow: pick built-in Omen, paste a soldier, the rows carry rotation sources
     click(".ribbon[data-ribbon='spritelab']"); await settle();
     click(".mode[data-mode='preset']"); await settle();

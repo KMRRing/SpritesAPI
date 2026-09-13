@@ -2245,6 +2245,18 @@ def history_cards(text: str) -> list:
     plain text are read too, as rotations of unknown prompt."""
     import html as html_
     found, seen = [], set()
+    try:                                                       # the bookmarklet sends the cards as JSON already
+        given = json.loads(text)
+        if isinstance(given, list):
+            for c in given:
+                cid = str((c or {}).get("id") or "")
+                if re.fullmatch(r"[0-9a-f]{16,64}", cid) and cid not in seen:
+                    seen.add(cid)
+                    found.append({"id": cid, "kind": str(c.get("kind") or "rotation"), "prompt": str(c.get("prompt") or "").strip()[:400],
+                                  "time": str(c.get("time") or "").strip()[:40]})
+            return found
+    except ValueError:
+        pass
     for card in re.split(r'(?=<div class="history-card[ "])', text)[1:]:      # not -prompt, -time, -img
         key = re.search(r'data-key="([0-9a-f]{16,64})"', card)
         if not key or key.group(1) in seen:
@@ -2267,6 +2279,9 @@ def history_cards(text: str) -> list:
 @frame.route("POST", "/api/history/parse")
 def parse_history(request):
     cards = history_cards(str(request.json.get("text") or "")[:2_000_000])
+    known = {s.get("rotation_id") or s.get("spritelab_id") for s in catalogue()}
+    for c in cards:
+        c["known"] = c["id"] in known                         # already in the library: unticked by default
     return {"cards": cards, "rotations": sum(1 for c in cards if c["kind"] == "rotation")}
 
 

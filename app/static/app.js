@@ -1465,6 +1465,32 @@ $("#importfiles").onchange = async () => {
 };
 
 $("#fetchids").onclick = () => { $("#fetchrow").hidden = !$("#fetchrow").hidden; if (!$("#fetchrow").hidden) $("#fetchin").focus(); };
+// the bookmarklet: run on SpriteLab's history page, it opens this app with the cards in the URL
+function bookmarkletHref() {
+  const code = `(()=>{const c=[...document.querySelectorAll('.history-card')].map(d=>({id:d.dataset.key,`
+    + `kind:d.classList.contains('is-rotation')?'rotation':d.classList.contains('is-animation')?'animation':'sprite',`
+    + `prompt:((d.querySelector('.history-card-prompt')||{}).textContent||'').trim(),`
+    + `time:((d.querySelector('.history-card-time')||{}).textContent||'').trim()})).filter(x=>x.id);`
+    + `if(!c.length){alert('No SpriteLab history cards on this page — open your history first.');return;}`
+    + `window.open(${JSON.stringify(location.origin)}+'/#import='+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(c))))),'_blank');})();`;
+  return "javascript:" + code;
+}
+$("#bookmarklet").href = bookmarkletHref();
+$("#bookmarklet").onclick = (e) => { e.preventDefault(); say("Drag it to the bookmarks bar rather than clicking it here; it runs on SpriteLab's page."); };
+
+async function importFromHash() {
+  const m = /[#&]import=([^&]+)/.exec(location.hash || "");
+  if (!m) return false;
+  history.replaceState(null, "", location.pathname);
+  let text = "";
+  try { text = decodeURIComponent(escape(atob(decodeURIComponent(m[1])))); } catch { return false; }
+  showRibbon("view");
+  $("#histrow").hidden = false;
+  $("#histin").value = text;
+  $("#histparse").click();
+  return true;
+}
+
 $("#histbtn").onclick = () => { $("#histrow").hidden = !$("#histrow").hidden; if (!$("#histrow").hidden) $("#histin").focus(); };
 $("#histparse").onclick = async () => {
   try {
@@ -1474,9 +1500,9 @@ $("#histparse").onclick = async () => {
     const guess = (p) => (p.match(/\b(?:imp|ram|knight|soldier|archer|shambler|bloater|mother|golem|plate)\b/i) || [""])[0];
     $("#histcards").innerHTML = rots.map((c) => `
       <div class="row histcard" data-id="${esc(c.id)}">
-        <input type="checkbox" class="hpick" checked>
+        <input type="checkbox" class="hpick"${c.known ? "" : " checked"}>
         <input type="text" class="hunit seedin" spellcheck="false" placeholder="unit" value="${esc(guess(c.prompt))}">
-        <span class="hint">${esc(c.time)} · ${esc(c.prompt.slice(0, 90))}${c.prompt.length > 90 ? "…" : ""}</span>
+        <span class="hint">${c.known ? "<b>already here</b> · " : ""}${esc(c.time)} · ${esc(c.prompt.slice(0, 90))}${c.prompt.length > 90 ? "…" : ""}</span>
       </div>`).join("");
     $("#histgorow").hidden = false;
   } catch (e) { viewSay(e.message, "bad"); }
@@ -1648,9 +1674,11 @@ Editor.wire();
 
 (async () => {
   showRibbon("spritelab");
+  window.addEventListener("hashchange", importFromHash);
   const body = await reload().catch((e) => { say(`The page could not load its sprites: ${e.message}`, "bad"); return {}; });
   state.preset = currentPreset();
   await where();
   if (body.keyed) credits(); else $("#credits").textContent = "no key";
   if (state.sprites.length && !body.keyed) showRibbon("view");
+  await importFromHash();                                     // opened by the bookmarklet: the cards are in the URL
 })();

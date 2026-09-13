@@ -1302,6 +1302,7 @@ def test_the_page_boots_and_lists_what_is_on_disk(repo, lab, tmp_path):
         assert report["rotation_draw"].startswith("Draw the rotation"), report["rotation_draw"]
         assert report["rotation_count"].endswith(" characters") and "/" not in report["rotation_count"], report["rotation_count"]
         assert report["panel_docked"] is True, "the panel sits inside the version's row"
+        assert report["hash_import"] == {"rows": 1, "view_open": True, "box_open": True, "ticked": [True]}, report["hash_import"]
         assert len(report["rotation_rows"]) == 10, "a pasted attack_S lands on the attack_S row, not beside it"
         assert not report["under"]["draw_disabled"] and report["under"]["count"] == "24 characters", report["under"]
 
