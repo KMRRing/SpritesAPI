@@ -12,6 +12,7 @@
  "instruction": "Change pose: Crouched toward the viewer on all fours, claws splayed, head cocked, tail twitching.",
  "mode": "transform",
  "prompt": "Ash-black imp, wiry and hunched, airborne mid-leap. Clawed hands slashing down, jaw open, tail back. Ember-cracked hide, bone horns, ember-orange eyes, oversized claws.",
+ "renamed_at": "2026-09-18T12:07:12",
  "settings": {
   "prompt": "Ash-black imp, wiry and hunched, airborne mid-leap. Clawed hands slashing down, jaw open, tail back. Ember-cracked hide, bone horns, ember-orange eyes, oversized claws."
  },
@@ -21,7 +22,7 @@
  "state_line": "Crouched toward the viewer on all fours, claws splayed, head cocked, tail twitching.",
  "transform": "merge",
  "transform_of": "s20260907-210325280-fjspobrc",
- "unit": "Battering Ram",
+ "unit": "Lesser Imp",
  "unit_prompt": "Ash-black imp, wiry and hunched, airborne mid-leap. Clawed hands slashing down, jaw open, tail back. Ember-cracked hide, bone horns, ember-orange eyes, oversized claws.",
  "variant_of": "s20260907-210325280-fjspobrc",
  "version": 1,
