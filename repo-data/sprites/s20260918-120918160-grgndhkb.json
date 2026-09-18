@@ -1,0 +1,30 @@
+{
+ "app_version": "v0.54",
+ "batch": "j20260908-002635492-a3yfm7zw",
+ "cost": 2,
+ "created_at": "2026-09-18T12:09:18",
+ "deleted": true,
+ "deleted_at": "2026-09-18T12:10:20",
+ "deleted_by": "Kirby_PC",
+ "device": "Kirby_PC",
+ "height": 128,
+ "id": "s20260918-120918160-grgndhkb",
+ "instruction": "Change pose: Standing at the ready, facing the viewer, shield up, sword lowered.",
+ "mode": "transform",
+ "prompt": "",
+ "renamed_at": "2026-09-18T12:09:35",
+ "settings": {
+  "prompt": ""
+ },
+ "spritelab_id": "",
+ "state": "front_idle",
+ "state_direction": "front",
+ "state_line": "Standing at the ready, facing the viewer, shield up, sword lowered.",
+ "transform": "merge",
+ "transform_of": "s20260908-002635507-mvlgabjt",
+ "unit": "Winged Imp",
+ "unit_prompt": "",
+ "variant_of": "s20260908-002635533-vk2mw3y6",
+ "version": 1,
+ "width": 162
+}
