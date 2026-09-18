@@ -2175,3 +2175,32 @@ def test_force_push_makes_one_laptop_the_library_and_the_other_takes_it_whole(re
         assert aside, "moved aside, not deleted"
     finally:
         hub.stop()
+
+
+
+def test_a_unit_without_idles_pushes_its_attacks_as_its_idles(repo, lab, tmp_path):
+    """The Toll-Keeper went to the game with eight attacks and no idle, and a unit with no idle sheet is
+    invisible there. attack_S stands in for front_idle, attack_N for back_idle, and the check says so."""
+    hub = Hub()
+    hub.start()
+    try:
+        hub.add_release("v0.1", build(repo, "v0.1"))
+        hub.contents["sprites/UNIT_IDS.txt"] = b"Soldier\n"
+        hub.contents["sprites/manifest.json"] = b"[]"
+        linked = {"GH_API": hub.api, "GH_TOKEN": hub.token, "GH_REPO": "me/app", "APP_TRANSPORT": "github",
+                  f"{SLUG.upper()}_HOME": str(tmp_path / "home")}
+        with Running(repo, tmp_path / "home" / "data", lab.api, linked) as app:
+            app.ask("/api/key", {"key": lab.key})
+            app.ask("/api/settings", {"game_repo": "me/tlo-play"})
+            finished(app, app.ask("/api/unit", ROTATE_FLOW)[1])           # attacks only, no Create variants
+            check = app.ask("/api/game/check?unit=Soldier")[1]
+            names = {s["filename"]: s for s in check["sheets"]}
+            assert names["front_idle.png"]["stand_in"] == "attack_S" and names["back_idle.png"]["stand_in"] == "attack_N"
+            assert "front_idle" not in check["missing"] and "back_idle" not in check["missing"]
+            done = app.ask("/api/game/push", {"unit": "Soldier"})[1]
+            assert "Soldier/front_idle.png" in done["pushed"] and "Soldier/back_idle.png" in done["pushed"]
+            assert hub.contents["sprites/Soldier/front_idle.png"] == hub.contents["sprites/Soldier/attack_S.png"]
+            assert hub.contents["sprites/Soldier/back_idle.png"] == hub.contents["sprites/Soldier/attack_N.png"]
+            assert len(done["pushed"]) == 10
+    finally:
+        hub.stop()

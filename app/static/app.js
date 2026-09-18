@@ -1375,7 +1375,7 @@ async function gameCheck(unit, batch = "", version = "") {
     const facts = [];
     facts.push(`destination: ${c.repo} · ${c.branch} · ${c.path}/${unit}/`);
     if (c.ids_known) facts.push(`${c.ids_known} blueprint ids known`);
-    if (c.sheets && c.sheets.length) facts.push(`sheets: ${c.sheets.map((sh) => sh.filename).join(", ")} — cell ${c.cell}×${c.cell}`);
+    if (c.sheets && c.sheets.length) facts.push(`sheets: ${c.sheets.map((sh) => sh.stand_in ? `${sh.filename} (${sh.stand_in} standing in)` : sh.filename).join(", ")} — cell ${c.cell}×${c.cell}`);
     if (c.missing && c.missing.length) facts.push(`not drawn yet: ${c.missing.join(", ")} (the game shows what it has)`);
     if (c.left_out && c.left_out.length) facts.push(`left out: ${c.left_out.join("; ")}`);
     if (c.in_manifest !== undefined) facts.push(c.in_manifest ? "already in manifest.json" : "new to manifest.json — it will be added");

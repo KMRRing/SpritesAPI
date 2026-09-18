@@ -719,6 +719,10 @@ def game_sheets(unit: str, batch: str = "", version=None) -> list:
             left_out.append(frames)
             continue
         chosen.setdefault(sprite["state"], sprite)
+    # a unit with no idle is invisible in the game: the attack on that facing stands in, and the check says so
+    for idle, attack in (("front_idle", "attack_S"), ("back_idle", "attack_N")):
+        if not any(sheet_of(s)[0] == idle for s in chosen) and attack in chosen:
+            chosen[idle] = {**chosen[attack], "state": idle, "stand_in": attack}
     cells = []
     for state, sprite in chosen.items():
         record = load(sprite["id"])
@@ -740,7 +744,7 @@ def game_sheets(unit: str, batch: str = "", version=None) -> list:
         if made is None:
             left_out.append(f"{state!r}: {side}")
             continue
-        cells.append({"sheet": sheet, "frames": frames, "filename": f"{sheet}.png", "record": record,
+        cells.append({"sheet": sheet, "frames": frames, "filename": f"{sheet}.png", "record": record, "stand_in": sprite.get("stand_in", ""),
                       "png": made, "side": side})
     cells.sort(key=lambda c: GAME_SHEETS.index(c["sheet"]))   # the game's own order, for the eye
     common = max((c["side"] for c in cells), default=0)
@@ -778,7 +782,8 @@ def game_check(unit: str, batch: str = "", version=None) -> dict:
             + (f" \u2014 did you mean {near}? Rename the unit to match." if near
                else " \u2014 the game has to add it there before its sheets can be read."))
     cells, left_out = game_sheets(unit, batch, version)
-    out["sheets"] = [{"filename": c["filename"], "side": c["side"], "id": c["record"]["id"]} for c in cells]
+    out["sheets"] = [{"filename": c["filename"], "side": c["side"], "id": c["record"]["id"],
+                      **({"stand_in": c["stand_in"]} if c.get("stand_in") else {})} for c in cells]
     out["missing"] = [s for s in GAME_SHEETS if s not in {c["sheet"] for c in cells}]
     out["left_out"] = left_out
     out["cell"] = max((c["side"] for c in cells), default=0)
