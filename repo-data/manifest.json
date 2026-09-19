@@ -2,9 +2,9 @@
  "version": 1,
  "files": {
   "devices.json": {
-   "sha256": "cad83e7af9f9fdf5c6bb4713d01f1ed6d7865de9d7e96c56e01ee511f2cb4e52",
-   "updated_at": "2026-09-18T12:05:21",
-   "device": "Kirby_PC",
+   "sha256": "94cb4b77b5066005e8047464d9f74d8a9dd19d23de4c0525ccf5e53b012099a2",
+   "updated_at": "2026-09-19T22:41:06",
+   "device": "SurfaceK",
    "bytes": 230
   },
   "presets/omen.json": {
@@ -2882,8 +2882,8 @@
    "bytes": 855
   }
  },
- "generated": "2026-09-18T12:27:57",
- "device": "Kirby_PC",
+ "generated": "2026-09-19T22:41:06",
+ "device": "SurfaceK",
  "epoch": 1,
  "forced_by": "Kirby_PC",
  "forced_at": "2026-09-18T12:18:00"
