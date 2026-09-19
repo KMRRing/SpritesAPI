@@ -1,0 +1,93 @@
+{
+ "app_version": "v0.55",
+ "batch": "j20260918-191221470-wft5skgi",
+ "cost": 0,
+ "created_at": "2026-09-18T19:12:21",
+ "device": "Kirby_PC",
+ "facing": "NE",
+ "fetched": true,
+ "height": 128,
+ "id": "s20260918-191221564-hhzk3zzq",
+ "image_b64": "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",
+ "mode": "rotation",
+ "prompt": "",
+ "rotation_id": "87ed522725c945309e5b4d963930f13c",
+ "settings": {
+  "facing": "NE",
+  "height": 128
+ },
+ "spritelab_id": "87ed522725c945309e5b4d963930f13c",
+ "state": "attack_NE",
+ "unit": "Embalmed Noble",
+ "variants_plan": {
+  "prompt": "",
+  "quality": "epic",
+  "shared": {
+   "height": 128
+  },
+  "states": [
+   {
+    "direction": "front",
+    "line": "",
+    "name": "attack_S",
+    "source": "rotate:S"
+   },
+   {
+    "direction": "angled",
+    "line": "",
+    "name": "attack_SW",
+    "source": "rotate:SW"
+   },
+   {
+    "direction": "left",
+    "line": "",
+    "name": "attack_W",
+    "source": "rotate:W"
+   },
+   {
+    "direction": "angled",
+    "line": "",
+    "name": "attack_NW",
+    "source": "rotate:NW"
+   },
+   {
+    "direction": "back",
+    "line": "",
+    "name": "attack_N",
+    "source": "rotate:N"
+   },
+   {
+    "direction": "angled",
+    "line": "",
+    "name": "attack_NE",
+    "source": "rotate:NE"
+   },
+   {
+    "direction": "right",
+    "line": "",
+    "name": "attack_E",
+    "source": "rotate:E"
+   },
+   {
+    "direction": "angled",
+    "line": "",
+    "name": "attack_SE",
+    "source": "rotate:SE"
+   },
+   {
+    "direction": "front",
+    "line": "Standing at the ready, facing the viewer, idle (not attacking).",
+    "name": "front_idle",
+    "source": "attack_S"
+   },
+   {
+    "direction": "back",
+    "line": "Seen from directly behind, standing at the ready, idle (not attacking).",
+    "name": "back_idle",
+    "source": "attack_N"
+   }
+  ]
+ },
+ "version": 1,
+ "width": 96
+}
