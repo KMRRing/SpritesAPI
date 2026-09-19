@@ -1,0 +1,93 @@
+{
+ "app_version": "v0.55",
+ "batch": "j20260918-190101574-fk2go3cx",
+ "cost": 0,
+ "created_at": "2026-09-18T19:01:01",
+ "device": "Kirby_PC",
+ "facing": "S",
+ "fetched": true,
+ "height": 128,
+ "id": "s20260918-190101593-3qzv34zo",
+ "image_b64": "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",
+ "mode": "rotation",
+ "prompt": "",
+ "rotation_id": "3401bf29098e4b7d95241c0d0f4985c3",
+ "settings": {
+  "facing": "S",
+  "height": 128
+ },
+ "spritelab_id": "3401bf29098e4b7d95241c0d0f4985c3",
+ "state": "attack_S",
+ "unit": "Tactician",
+ "variants_plan": {
+  "prompt": "",
+  "quality": "epic",
+  "shared": {
+   "height": 128
+  },
+  "states": [
+   {
+    "direction": "front",
+    "line": "",
+    "name": "attack_S",
+    "source": "rotate:S"
+   },
+   {
+    "direction": "angled",
+    "line": "",
+    "name": "attack_SW",
+    "source": "rotate:SW"
+   },
+   {
+    "direction": "left",
+    "line": "",
+    "name": "attack_W",
+    "source": "rotate:W"
+   },
+   {
+    "direction": "angled",
+    "line": "",
+    "name": "attack_NW",
+    "source": "rotate:NW"
+   },
+   {
+    "direction": "back",
+    "line": "",
+    "name": "attack_N",
+    "source": "rotate:N"
+   },
+   {
+    "direction": "angled",
+    "line": "",
+    "name": "attack_NE",
+    "source": "rotate:NE"
+   },
+   {
+    "direction": "right",
+    "line": "",
+    "name": "attack_E",
+    "source": "rotate:E"
+   },
+   {
+    "direction": "angled",
+    "line": "",
+    "name": "attack_SE",
+    "source": "rotate:SE"
+   },
+   {
+    "direction": "front",
+    "line": "Standing at the ready, facing the viewer, idle (not attacking).",
+    "name": "front_idle",
+    "source": "attack_S"
+   },
+   {
+    "direction": "back",
+    "line": "Seen from directly behind, standing at the ready, idle (not attacking).",
+    "name": "back_idle",
+    "source": "attack_N"
+   }
+  ]
+ },
+ "version": 1,
+ "width": 115
+}
