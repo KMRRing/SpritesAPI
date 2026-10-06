@@ -1,0 +1,93 @@
+{
+ "app_version": "v0.55",
+ "batch": "j20260919-215704765-2levpsfh",
+ "cost": 0,
+ "created_at": "2026-09-19T21:57:04",
+ "device": "Kirby_PC",
+ "facing": "NW",
+ "fetched": true,
+ "height": 128,
+ "id": "s20260919-215704826-kvk2olut",
+ "image_b64": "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",
+ "mode": "rotation",
+ "prompt": "",
+ "rotation_id": "123df80e6cc8407ebc4306f51be011af",
+ "settings": {
+  "facing": "NW",
+  "height": 128
+ },
+ "spritelab_id": "123df80e6cc8407ebc4306f51be011af",
+ "state": "attack_NW",
+ "unit": "Axe Warrior",
+ "variants_plan": {
+  "prompt": "",
+  "quality": "epic",
+  "shared": {
+   "height": 128
+  },
+  "states": [
+   {
+    "direction": "front",
+    "line": "",
+    "name": "attack_S",
+    "source": "rotate:S"
+   },
+   {
+    "direction": "angled",
+    "line": "",
+    "name": "attack_SW",
+    "source": "rotate:SW"
+   },
+   {
+    "direction": "left",
+    "line": "",
+    "name": "attack_W",
+    "source": "rotate:W"
+   },
+   {
+    "direction": "angled",
+    "line": "",
+    "name": "attack_NW",
+    "source": "rotate:NW"
+   },
+   {
+    "direction": "back",
+    "line": "",
+    "name": "attack_N",
+    "source": "rotate:N"
+   },
+   {
+    "direction": "angled",
+    "line": "",
+    "name": "attack_NE",
+    "source": "rotate:NE"
+   },
+   {
+    "direction": "right",
+    "line": "",
+    "name": "attack_E",
+    "source": "rotate:E"
+   },
+   {
+    "direction": "angled",
+    "line": "",
+    "name": "attack_SE",
+    "source": "rotate:SE"
+   },
+   {
+    "direction": "front",
+    "line": "Standing at the ready, facing the viewer, idle (not attacking).",
+    "name": "front_idle",
+    "source": "attack_S"
+   },
+   {
+    "direction": "back",
+    "line": "Seen from directly behind, standing at the ready, idle (not attacking).",
+    "name": "back_idle",
+    "source": "attack_N"
+   }
+  ]
+ },
+ "version": 1,
+ "width": 142
+}
