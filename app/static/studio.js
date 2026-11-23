@@ -18,6 +18,7 @@ const TILT = 30 * Math.PI / 180;                                    // the tacti
 const CELL = 128;                                                   // the game's square cell
 const FRAMES = 6;
 const UNIT_HEIGHT = 1.7;
+const EXPOSURE = 1.8;                                               // Meshy's textures come in dark; lift the light
 const PROP_HEIGHT = { "bake-rock": 0.6, "bake-ruin": 1.7, "bake-banner": 2.3, "bake-tree": 2.6, "bake-brazier": 0.9 };
 
 // ---------------------------------------------------------------- the eight looks (spec stage 3)
@@ -198,9 +199,10 @@ function dress(root, look) {
 }
 function lights(scene, look) {
   scene.children.filter((c) => c.isLight).forEach((c) => scene.remove(c));
-  const sun = new THREE.DirectionalLight(look.sun.colour, look.sun.intensity);
+  const sun = new THREE.DirectionalLight(look.sun.colour, look.sun.intensity * EXPOSURE);
   sun.position.set(...look.sun.dir).multiplyScalar(10);
-  scene.add(sun, new THREE.AmbientLight(look.ambient.colour, look.ambient.intensity * 2.2));
+  const fill = new THREE.HemisphereLight(look.ambient.colour, "#202020", look.ambient.intensity * EXPOSURE * 1.6);
+  scene.add(sun, fill, new THREE.AmbientLight(look.ambient.colour, look.ambient.intensity * EXPOSURE));
 }
 
 // ---------------------------------------------------------------- the camera and one render
@@ -311,9 +313,9 @@ async function buildStage(items) {
 
 const lookCache = new Map();                                        // look name -> {palette, lut}
 function renderLook(look, facing, t, canvas) {
-  const width = Math.max(64, Math.round(6.8 / (UNIT_HEIGHT * Math.cos(TILT) / look.px)));
-  const height = Math.round(width * 0.72);
-  const cam = camera(width, height, look, height * 0.42);
+  const width = Math.max(64, Math.round(5.6 / (UNIT_HEIGHT * Math.cos(TILT) / look.px)));   // the board, tight
+  const height = Math.round(width * 0.68);
+  const cam = camera(width, height, look, height * 0.36);
   for (const fig of stage.figs) {
     if (fig.item.kind === "unit") fig.holder.rotation.y = FACING_ANGLE[facing] * Math.PI / 180;
     setTime(fig, t);
@@ -328,13 +330,14 @@ function renderLook(look, facing, t, canvas) {
   const thingImg = shoot(thingScene, cam, width, height);
   thingScene.remove(stage.things);
   let cached = lookCache.get(look.name);
-  if (!cached) {
-    const palette = kmeans([...gradeSamples(groundImg.data, look), ...gradeSamples(thingImg.data, look)], look.colours);
-    cached = { palette, lut: makeLut(palette) };
+  if (!cached) {                                                    // figures get the full palette; the ground fewer
+    const things = kmeans(gradeSamples(thingImg.data, look), look.colours);
+    const ground = kmeans(gradeSamples(groundImg.data, look), Math.max(4, Math.round(look.colours / 3)));
+    cached = { things, thingsLut: makeLut(things), ground, groundLut: makeLut(ground) };
     lookCache.set(look.name, cached);
   }
-  pixelPass(groundImg.data, width, height, look, cached.palette, cached.lut, false);
-  pixelPass(thingImg.data, width, height, look, cached.palette, cached.lut, true);
+  pixelPass(groundImg.data, width, height, look, cached.ground, cached.groundLut, false);
+  pixelPass(thingImg.data, width, height, look, cached.things, cached.thingsLut, true);
   for (let i = 0; i < thingImg.data.length; i += 4) {               // things over the ground
     if (thingImg.data[i + 3]) {
       groundImg.data[i] = thingImg.data[i]; groundImg.data[i + 1] = thingImg.data[i + 1];
