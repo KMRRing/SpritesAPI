@@ -1,0 +1,42 @@
+# Cuts a GitHub release whenever app/VERSION changes on main — the release is what every device's launcher
+# and the page's Update button read. Builds the same zip publish.py would (make_zip.py), attaches it, and does
+# nothing if a release for that version already exists, so re-runs are harmless.
+name: release
+
+on:
+  push:
+    branches: [main]
+    paths: ["app/VERSION", ".github/workflows/release.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Read the version
+        id: v
+        run: echo "tag=$(tr -d '[:space:]' < app/VERSION)" >> "$GITHUB_OUTPUT"
+
+      - name: Release it, unless it already is
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.v.outputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "$TAG is already released — nothing to do."
+            exit 0
+          fi
+          mkdir -p dist
+          python -c "import make_zip; make_zip.build('dist/spritesapi-$TAG.zip')"
+          git log -1 --format=%B > notes.txt
+          gh release create "$TAG" "dist/spritesapi-$TAG.zip" \
+            --target "$GITHUB_SHA" --title "SpritesAPI $TAG" --notes-file notes.txt
