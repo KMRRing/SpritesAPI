@@ -1,0 +1,12 @@
+{
+ "slug": "bake-tree",
+ "name": "Bake Tree",
+ "kind": "prop",
+ "description": "A small gnarled leafless dead tree.",
+ "body": "biped",
+ "anims": [],
+ "tasks": {},
+ "steps": {},
+ "spent": 0,
+ "created": 1795463675
+}
