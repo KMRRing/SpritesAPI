@@ -2,8 +2,8 @@
  "version": 1,
  "files": {
   "devices.json": {
-   "sha256": "fa527d7c6055784bcb12310ae113e32250f0eb368e412007aceea39e09d8f6f4",
-   "updated_at": "2026-11-23T21:52:59",
+   "sha256": "c11163639359737f5f61a62953aa0ce51181da9aaa6040521939c1d933b177a9",
+   "updated_at": "2026-11-23T21:55:32",
    "device": "Kirby_PC",
    "bytes": 230
   },
@@ -4470,9 +4470,57 @@
    "updated_at": "2026-11-23T21:53:01",
    "device": "Kirby_PC",
    "bytes": 47
+  },
+  ".3d/bake-aeon/item.json": {
+   "sha256": "7acebd911b386f2c0eb38097ce99ff2424e7867870f4f22cd26f0888180969f8",
+   "updated_at": "2026-11-23T21:55:34",
+   "device": "Kirby_PC",
+   "bytes": 395
+  },
+  ".3d/bake-banner/item.json": {
+   "sha256": "cb42c7131eab8b3d6b164a549513dcf9dfdd164dfcc63dda4d59841e6a1ad648",
+   "updated_at": "2026-11-23T21:55:36",
+   "device": "Kirby_PC",
+   "bytes": 243
+  },
+  ".3d/bake-brazier/item.json": {
+   "sha256": "aa5722d6397eac42eca9cbd3c90e68822c7145ee2e612dea9377be629dcf36ce",
+   "updated_at": "2026-11-23T21:55:38",
+   "device": "Kirby_PC",
+   "bytes": 235
+  },
+  ".3d/bake-mage/item.json": {
+   "sha256": "b558513ea1fc1bf1ae96dda9a20cc1325020f2f7a4b1e15cc3a98c361580d537",
+   "updated_at": "2026-11-23T21:55:40",
+   "device": "Kirby_PC",
+   "bytes": 400
+  },
+  ".3d/bake-rock/item.json": {
+   "sha256": "c5facfc9371a475094d5010b273f94bfa7721bec28d7415568bfe3182590e618",
+   "updated_at": "2026-11-23T21:55:42",
+   "device": "Kirby_PC",
+   "bytes": 217
+  },
+  ".3d/bake-ruin/item.json": {
+   "sha256": "426f0e17b54545f588008aff903b134f570c6e5f6f7dd39d3576d89de21e93bc",
+   "updated_at": "2026-11-23T21:55:44",
+   "device": "Kirby_PC",
+   "bytes": 241
+  },
+  ".3d/bake-soldier/item.json": {
+   "sha256": "89a41cb248e385337f0e6d509e829dcef54cdc7c5d6261a9023dbf47f6cdad96",
+   "updated_at": "2026-11-23T21:55:46",
+   "device": "Kirby_PC",
+   "bytes": 391
+  },
+  ".3d/bake-tree/item.json": {
+   "sha256": "476924c271e9f1910124bc582877f229cf5cecead4ee46ac6e18d4089eea54a5",
+   "updated_at": "2026-11-23T21:55:47",
+   "device": "Kirby_PC",
+   "bytes": 215
   }
  },
- "generated": "2026-11-23T21:53:01",
+ "generated": "2026-11-23T21:55:47",
  "device": "Kirby_PC",
  "epoch": 1,
  "forced_by": "Kirby_PC",
