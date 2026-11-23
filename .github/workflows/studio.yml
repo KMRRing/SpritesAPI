@@ -65,7 +65,7 @@ jobs:
           MESHY_POLL: "5"
         run: |
           set +e
-          cd app && python meshy_cli.py "${{ inputs.slugs }}" --budget "${{ inputs.budget }}" | tee ../studio/meshy-${{ github.run_number }}.log
+          cd app && python meshy_cli.py "${{ inputs.slugs }}" --budget "${{ inputs.budget }}" 2>&1 | tee ../studio/meshy-${{ github.run_number }}.log
           echo "${PIPESTATUS[0]}" > ../studio/.meshy-exit
 
       - name: Render
@@ -79,7 +79,7 @@ jobs:
           (cd app && python app.py > ../studio/app.log 2>&1 &)
           for i in $(seq 30); do curl -sf http://127.0.0.1:5099/api/ping >/dev/null && break; sleep 1; done
           node tools/render.mjs http://127.0.0.1:5099 "studio/renders/${{ github.run_number }}" \
-            --facings "${{ inputs.facings }}" --sheets "${{ inputs.sheets }}" --look "${{ inputs.look }}" \
+            --facings "${{ inputs.facings }}" --sheets "${{ inputs.sheets }}" --look "${{ inputs.look }}" 2>&1 \
             | tee studio/render-${{ github.run_number }}.log
           echo "${PIPESTATUS[0]}" > studio/.render-exit
 
