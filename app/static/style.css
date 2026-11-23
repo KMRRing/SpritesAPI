@@ -386,3 +386,22 @@ button[disabled], .primary[disabled] { opacity: .5; cursor: default; }
 .redoline input.wide { flex: 1; }
 .variantline label { width: 90px; }
 .variantline input.wide { flex: 1; }
+
+/* ---- 3D ribbon (v0.57: tidy layout) */
+.studio .studiobar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.studio .studiobar > label { width: auto; }
+.studio .studiobar input { width: 90px; }
+.studio .row > button, .studio .row > .primary { width: auto; flex: none; }
+.studio details > summary { cursor: pointer; list-style: none; }
+.studio details > summary::-webkit-details-marker { display: none; }
+.studio details > summary h3 { display: inline; margin: 14px 0 6px; }
+.studio .s3block { margin-top: 14px; }
+.s3items { display: grid; gap: 10px; margin: 8px 0; }
+.s3item { display: grid; grid-template-columns: 72px 1fr; gap: 10px; align-items: start; border: 1px solid var(--line, #333); padding: 8px; }
+.s3thumb { width: 72px; height: 72px; object-fit: contain; background: #0003; display: block; }
+.s3step { font-size: 11px; padding: 2px 6px; margin: 2px 4px 2px 0; display: inline-block; }
+.s3step.done { color: #7fd17f; } .s3step.running { color: var(--gold); } .s3step.failed { color: #e36b6b; }
+.s3compare { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 12px; margin-top: 10px; }
+.s3look canvas { width: 100%; image-rendering: pixelated; background: #10131a; display: block; }
+.s3look figcaption { font-size: 13px; margin-top: 4px; }
+.s3mixform .row > label { width: 120px; }
