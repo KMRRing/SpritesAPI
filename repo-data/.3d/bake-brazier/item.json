@@ -1,0 +1,12 @@
+{
+ "slug": "bake-brazier",
+ "name": "Bake Brazier",
+ "kind": "prop",
+ "description": "An iron brazier on three legs with burning coals.",
+ "body": "biped",
+ "anims": [],
+ "tasks": {},
+ "steps": {},
+ "spent": 0,
+ "created": 1795463675
+}
