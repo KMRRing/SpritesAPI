@@ -1,0 +1,16 @@
+[
+ {
+  "name": "backdrop_courtyard",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "reference": "art/concept_courtyard.png",
+  "prompt": "Paint ONLY the distant background of the reference as a wide seamless panorama: hazy blue-violet mountains, rolling hills, tall dark cypress trees and a warm golden-hour sky with soft clouds. No walls, no ruins, no tiles, no characters, nothing in the foreground; the bottom fifth fades into a warm sandy haze. Same soft hand-painted art style and palette as the reference."
+ },
+ {
+  "name": "backdrop_courtyard_b",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "reference": "art/concept_courtyard.png",
+  "prompt": "A wide painted matte-painting backdrop in the exact style of the reference: distant mountains in atmospheric haze, a few cypress and pine trees on low hills in the middle distance, golden late-afternoon light, soft warm sky. Empty of buildings and people. Bottom edge fades to warm haze."
+ }
+]

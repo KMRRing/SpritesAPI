@@ -28,10 +28,15 @@ def main() -> int:
         if spent + COST.get(model, 9) > cap:
             print(f"stop: cap {cap} reached"); break
         body = {"ai_model": model, "prompt": job["prompt"], "aspect_ratio": job.get("aspect", "9:16")}
+        kind = "text-to-image"
+        if job.get("reference"):                                      # image-to-image against a repo image
+            import base64
+            body["reference_image_urls"] = ["data:image/png;base64," + base64.b64encode(open(job["reference"], "rb").read()).decode()]
+            kind = "image-to-image"
         try:
-            task_id = meshy.call("/text-to-image", body)["result"]
+            task_id = meshy.call(f"/{kind}", body)["result"]
             while True:
-                task = meshy.call(f"/text-to-image/{task_id}", method="GET")
+                task = meshy.call(f"/{kind}/{task_id}", method="GET")
                 if task.get("status") in ("SUCCEEDED", "FAILED", "CANCELED"):
                     break
                 time.sleep(4)
