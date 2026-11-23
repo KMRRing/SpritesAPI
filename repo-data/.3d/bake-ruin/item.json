@@ -1,0 +1,12 @@
+{
+ "slug": "bake-ruin",
+ "name": "Bake Ruin",
+ "kind": "prop",
+ "description": "A broken fragment of an old stone wall with a crumbling arch.",
+ "body": "biped",
+ "anims": [],
+ "tasks": {},
+ "steps": {},
+ "spent": 0,
+ "created": 1795463675
+}
