@@ -1,0 +1,18 @@
+{
+ "slug": "bake-soldier",
+ "name": "Bake Soldier",
+ "kind": "unit",
+ "description": "A grim low-fantasy foot soldier in dented iron cap, padded gambeson and a battered round shield, holding a short spear. Weathered, muted earthy colours.",
+ "body": "biped",
+ "anims": [
+  "idle",
+  "walk",
+  "attack",
+  "hit",
+  "death"
+ ],
+ "tasks": {},
+ "steps": {},
+ "spent": 0,
+ "created": 1795463675
+}
