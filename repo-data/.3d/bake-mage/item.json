@@ -1,0 +1,19 @@
+{
+ "slug": "bake-mage",
+ "name": "Bake Mage",
+ "kind": "unit",
+ "description": "A hooded hedge mage in a long patched robe with a rope belt, carrying a gnarled staff topped with a faint ember crystal. Thin, stooped, muted earthy colours.",
+ "body": "biped",
+ "anims": [
+  "idle",
+  "walk",
+  "attack",
+  "hit",
+  "death",
+  "cast"
+ ],
+ "tasks": {},
+ "steps": {},
+ "spent": 0,
+ "created": 1795463675
+}
