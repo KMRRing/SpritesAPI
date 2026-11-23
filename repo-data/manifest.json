@@ -2,8 +2,8 @@
  "version": 1,
  "files": {
   "devices.json": {
-   "sha256": "bb8f5bfc7579f08dd806d70635c0383fdc9f451404a81268363bb1f466e834a3",
-   "updated_at": "2026-10-06T19:44:09",
+   "sha256": "b837eb54c4cb9857fb08dca279bcd586df4af63522b3252708082183ea0b098a",
+   "updated_at": "2026-11-23T21:49:22",
    "device": "Kirby_PC",
    "bytes": 230
   },
@@ -4466,7 +4466,7 @@
    "bytes": 8714
   }
  },
- "generated": "2026-10-06T19:49:32",
+ "generated": "2026-11-23T21:49:22",
  "device": "Kirby_PC",
  "epoch": 1,
  "forced_by": "Kirby_PC",
