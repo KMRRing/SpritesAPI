@@ -1,0 +1,18 @@
+{
+ "slug": "bake-aeon",
+ "name": "Bake Aeon",
+ "kind": "unit",
+ "description": "An ancient humanoid aeon-sentinel carved from weathered sandstone, broad shouldered, faint glowing glyphs along its arms, a heavy stone blade. Monumental, eroded.",
+ "body": "biped",
+ "anims": [
+  "idle",
+  "walk",
+  "attack",
+  "hit",
+  "death"
+ ],
+ "tasks": {},
+ "steps": {},
+ "spent": 0,
+ "created": 1795463675
+}
