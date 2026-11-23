@@ -1,0 +1,50 @@
+[
+ {
+  "name": "lowpoly_courtyard",
+  "model": "gpt-image-2",
+  "aspect": "9:16",
+  "prompt": "Gameplay screenshot of a premium turn-based tactics game, portrait phone composition, camera looking down at the battlefield from a high three-quarter angle. The battlefield is a board of flat-top hexagonal tiles, 8 columns by 6 rows, each tile a crafted 3D block with bevelled edges and visible sides, slightly varied heights. On it: four armoured foot soldiers with spears and round shields (the player's side, near the camera) facing two towering ancient sandstone sentinels with faint glowing glyphs (the enemy, far side). One tile glows to show the selected unit and a few tiles show the movement range. The board sits inside a hand-built arena: ruined stone castle courtyard, broken walls and an arch on the sides and back, ivy. Art style: clean low-poly faceted geometry with flat-shaded colour facets, crisp silhouettes, cohesive limited palette, polished indie 3D. Lighting: warm late-afternoon sun, soft long shadows, slight tilt-shift blur at top and bottom. No user interface, no text, no logos."
+ },
+ {
+  "name": "lowpoly_floating",
+  "model": "gpt-image-2",
+  "aspect": "9:16",
+  "prompt": "Gameplay screenshot of a premium turn-based tactics game, portrait phone composition, camera looking down at the battlefield from a high three-quarter angle. The battlefield is a board of flat-top hexagonal tiles, 8 columns by 6 rows, each tile a crafted 3D block with bevelled edges and visible sides, slightly varied heights. On it: four armoured foot soldiers with spears and round shields (the player's side, near the camera) facing two towering ancient sandstone sentinels with faint glowing glyphs (the enemy, far side). One tile glows to show the selected unit and a few tiles show the movement range. The board sits inside a hand-built arena: a floating island drifting above clouds, roots and rock hanging beneath, small waterfalls spilling off the edges. Art style: clean low-poly faceted geometry with flat-shaded colour facets, crisp silhouettes, cohesive limited palette, polished indie 3D. Lighting: bright morning light, soft clouds, gentle bloom. No user interface, no text, no logos."
+ },
+ {
+  "name": "lowpoly_desert_night",
+  "model": "gpt-image-2",
+  "aspect": "9:16",
+  "prompt": "Gameplay screenshot of a premium turn-based tactics game, portrait phone composition, camera looking down at the battlefield from a high three-quarter angle. The battlefield is a board of flat-top hexagonal tiles, 8 columns by 6 rows, each tile a crafted 3D block with bevelled edges and visible sides, slightly varied heights. On it: four armoured foot soldiers with spears and round shields (the player's side, near the camera) facing two towering ancient sandstone sentinels with faint glowing glyphs (the enemy, far side). One tile glows to show the selected unit and a few tiles show the movement range. The board sits inside a hand-built arena: desert ruins of a sandstone temple, broken columns and dunes around the board. Art style: clean low-poly faceted geometry with flat-shaded colour facets, crisp silhouettes, cohesive limited palette, polished indie 3D. Lighting: moonlit night, warm torches and braziers casting orange pools of light. No user interface, no text, no logos."
+ },
+ {
+  "name": "painted_courtyard",
+  "model": "gpt-image-2",
+  "aspect": "9:16",
+  "prompt": "Gameplay screenshot of a premium turn-based tactics game, portrait phone composition, camera looking down at the battlefield from a high three-quarter angle. The battlefield is a board of flat-top hexagonal tiles, 8 columns by 6 rows, each tile a crafted 3D block with bevelled edges and visible sides, slightly varied heights. On it: four armoured foot soldiers with spears and round shields (the player's side, near the camera) facing two towering ancient sandstone sentinels with faint glowing glyphs (the enemy, far side). One tile glows to show the selected unit and a few tiles show the movement range. The board sits inside a hand-built arena: ruined stone castle courtyard, broken walls and an arch on the sides and back, ivy. Art style: stylised 3D with hand-painted textures, slightly chunky proportions, rich diorama feel like a premium HD-2D tactics game. Lighting: warm late-afternoon sun, soft long shadows, tilt-shift depth of field, gentle bloom. No user interface, no text, no logos."
+ },
+ {
+  "name": "painted_forest",
+  "model": "gpt-image-2",
+  "aspect": "9:16",
+  "prompt": "Gameplay screenshot of a premium turn-based tactics game, portrait phone composition, camera looking down at the battlefield from a high three-quarter angle. The battlefield is a board of flat-top hexagonal tiles, 8 columns by 6 rows, each tile a crafted 3D block with bevelled edges and visible sides, slightly varied heights. On it: four armoured foot soldiers with spears and round shields (the player's side, near the camera) facing two towering ancient sandstone sentinels with faint glowing glyphs (the enemy, far side). One tile glows to show the selected unit and a few tiles show the movement range. The board sits inside a hand-built arena: a clearing walled in by enormous ancient trees, mossy roots and hanging vines, fireflies. Art style: stylised 3D with hand-painted textures, slightly chunky proportions, rich diorama feel like a premium HD-2D tactics game. Lighting: god rays through the canopy, soft green ambient light, tilt-shift depth of field. No user interface, no text, no logos."
+ },
+ {
+  "name": "painted_desert",
+  "model": "gpt-image-2",
+  "aspect": "9:16",
+  "prompt": "Gameplay screenshot of a premium turn-based tactics game, portrait phone composition, camera looking down at the battlefield from a high three-quarter angle. The battlefield is a board of flat-top hexagonal tiles, 8 columns by 6 rows, each tile a crafted 3D block with bevelled edges and visible sides, slightly varied heights. On it: four armoured foot soldiers with spears and round shields (the player's side, near the camera) facing two towering ancient sandstone sentinels with faint glowing glyphs (the enemy, far side). One tile glows to show the selected unit and a few tiles show the movement range. The board sits inside a hand-built arena: a sunken sandstone temple courtyard with carved pillars and statues of sentinels around the board. Art style: stylised 3D with hand-painted textures, slightly chunky proportions, rich diorama feel like a premium HD-2D tactics game. Lighting: golden sunset, warm haze, long shadows, tilt-shift depth of field. No user interface, no text, no logos."
+ },
+ {
+  "name": "grim_courtyard",
+  "model": "gpt-image-2",
+  "aspect": "9:16",
+  "prompt": "Gameplay screenshot of a premium turn-based tactics game, portrait phone composition, camera looking down at the battlefield from a high three-quarter angle. The battlefield is a board of flat-top hexagonal tiles, 8 columns by 6 rows, each tile a crafted 3D block with bevelled edges and visible sides, slightly varied heights. On it: four armoured foot soldiers with spears and round shields (the player's side, near the camera) facing two towering ancient sandstone sentinels with faint glowing glyphs (the enemy, far side). One tile glows to show the selected unit and a few tiles show the movement range. The board sits inside a hand-built arena: ruined stone castle courtyard, broken walls, mud, banners torn. Art style: grounded realistic dark fantasy, detailed physically based materials, muted earthy colours. Lighting: overcast cold light, drizzle, fog in the distance. No user interface, no text, no logos."
+ },
+ {
+  "name": "grim_coast",
+  "model": "gpt-image-2",
+  "aspect": "9:16",
+  "prompt": "Gameplay screenshot of a premium turn-based tactics game, portrait phone composition, camera looking down at the battlefield from a high three-quarter angle. The battlefield is a board of flat-top hexagonal tiles, 8 columns by 6 rows, each tile a crafted 3D block with bevelled edges and visible sides, slightly varied heights. On it: four armoured foot soldiers with spears and round shields (the player's side, near the camera) facing two towering ancient sandstone sentinels with faint glowing glyphs (the enemy, far side). One tile glows to show the selected unit and a few tiles show the movement range. The board sits inside a hand-built arena: a sea-cliff headland with crashing waves on two sides and a ruined watchtower behind the board. Art style: grounded realistic dark fantasy, detailed physically based materials, muted earthy colours. Lighting: stormy dusk, dramatic clouds, rim light from a break in the clouds. No user interface, no text, no logos."
+ }
+]
