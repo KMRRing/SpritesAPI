@@ -581,3 +581,51 @@ function wire() {
 }
 
 if (typeof document !== "undefined") wire();
+
+// ---------------------------------------------------------------- headless hooks (GitHub Actions renders)
+// tools/render.mjs drives these in headless Chrome: the same renderer as the page, no clicking.
+async function contactSheet(images, cols = 2, width = 480) {
+  const loaded = await Promise.all(images.map(([name, url]) => new Promise((ok) => {
+    const img = new Image(); img.onload = () => ok([name, img]); img.src = url;
+  })));
+  const cellH = Math.max(...loaded.map(([, i]) => Math.round(i.height * width / i.width))) + 22;
+  const c = document.createElement("canvas");
+  c.width = cols * width; c.height = Math.ceil(loaded.length / cols) * cellH;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#10131a"; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.imageSmoothingEnabled = false;
+  loaded.forEach(([name, img], i) => {
+    const x = (i % cols) * width, y = Math.floor(i / cols) * cellH;
+    ctx.drawImage(img, x, y + 20, width, Math.round(img.height * width / img.width));
+    ctx.fillStyle = "#e6b84a"; ctx.font = "14px monospace"; ctx.fillText(`${i + 1} · ${name}`, x + 6, y + 15);
+  });
+  return c.toDataURL("image/png");
+}
+
+if (typeof window !== "undefined") {
+  window.__s3 = {
+    async compare(facing = "s", t = 0.2) {
+      await refresh();
+      const cast = view.items.filter((i) => SPOTS[i.slug] && (i.files || []).some((f) => f.endsWith(".glb")));
+      if (!cast.length) throw new Error("no models on disk");
+      stage = await buildStage(cast);
+      lookCache.clear();
+      const out = {};
+      for (const look of [...PRESETS, ...view.looks.filter((l) => !PRESETS.some((p) => p.name === l.name))]) {
+        const c = document.createElement("canvas");
+        renderLook(look, facing, t, c);
+        out[look.name] = c.toDataURL("image/png");
+      }
+      out.__contact = await contactSheet(Object.entries(out));
+      return out;
+    },
+    async sheets(slug, lookName) {
+      await refresh();
+      const item = view.items.find((i) => i.slug === slug);
+      const look = view.looks.find((l) => l.name === lookName) || PRESETS.find((l) => l.name === lookName) || lockedLook();
+      const sheets = await sheetsFor(item, look);
+      await post("/api/3d/sheets", { slug, look: look.name, sheets });
+      return Object.keys(sheets);
+    },
+  };
+}

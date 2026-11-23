@@ -159,3 +159,13 @@ def test_one_locked_look(meshy):
 def test_files_cannot_escape_the_folder(meshy):
     status, _ = route(meshy, "GET", "/api/3d/file", query="slug=bake-soldier&name=../../.meshy-key")
     assert status == 404
+
+
+def test_the_headless_runner_prices_refuses_and_runs(meshy, capsys):
+    import meshy_cli
+    meshy.set_budget(500, reset_spent=True)
+    assert meshy_cli.main(["bake-brazier", "--budget", "10"]) == 1          # 36 > 10: refused, nothing made
+    assert not meshy.load("bake-brazier")["tasks"]
+    assert meshy_cli.main(["bake-brazier", "--budget", "100"]) == 0
+    assert meshy.load("bake-brazier")["steps"] == {"concept": "done", "model": "done"}
+    assert "price: 36 credits" in capsys.readouterr().out

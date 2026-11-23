@@ -1,0 +1,98 @@
+# The 3D pipeline, run by Claude from chat: Meshy models made headlessly (app/meshy_cli.py), then rendered
+# through the 3D ribbon's own renderer in headless Chrome (tools/render.mjs). Everything it makes — the model
+# folders (with their Meshy task ids, so nothing is ever paid twice) and the renders — lives on the `studio`
+# branch, which each run picks up and pushes back. Needs the repository secret MESHY_KEY.
+name: studio
+
+on:
+  workflow_dispatch:
+    inputs:
+      slugs:
+        description: models to make (bake-off names)
+        default: bake-aeon,bake-soldier,bake-rock
+      budget:
+        description: hard cap on credits spent in total on the studio branch
+        default: "200"
+      generate:
+        description: call Meshy (off = render only)
+        type: boolean
+        default: true
+      facings:
+        default: s,se,n
+      sheets:
+        description: models to render sprite sheets for (comma-separated, optional)
+        default: ""
+      look:
+        description: look to render the sheets in
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency: studio
+
+jobs:
+  studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: The studio branch
+        run: |
+          git config --global user.name "studio-bot"
+          git config --global user.email "studio-bot@users.noreply.github.com"
+          if git fetch -q origin studio; then
+            git worktree add -B studio studio origin/studio
+          else
+            git worktree add --orphan -b studio studio
+          fi
+          mkdir -p studio/data
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Meshy
+        if: ${{ inputs.generate }}
+        env:
+          APP_DATA_DIR: ${{ github.workspace }}/studio/data
+          MESHY_KEY: ${{ secrets.MESHY_KEY }}
+          MESHY_POLL: "5"
+        run: |
+          set +e
+          cd app && python meshy_cli.py "${{ inputs.slugs }}" --budget "${{ inputs.budget }}" | tee ../studio/meshy-${{ github.run_number }}.log
+          echo "${PIPESTATUS[0]}" > ../studio/.meshy-exit
+
+      - name: Render
+        env:
+          APP_DATA_DIR: ${{ github.workspace }}/studio/data
+          APP_PORT: "5099"
+          APP_IDLE_SECONDS: "0"
+        run: |
+          set +e
+          (cd tools && npm i --no-save --silent puppeteer)
+          (cd app && python app.py > ../studio/app.log 2>&1 &)
+          for i in $(seq 30); do curl -sf http://127.0.0.1:5099/api/ping >/dev/null && break; sleep 1; done
+          node tools/render.mjs http://127.0.0.1:5099 "studio/renders/${{ github.run_number }}" \
+            --facings "${{ inputs.facings }}" --sheets "${{ inputs.sheets }}" --look "${{ inputs.look }}" \
+            | tee studio/render-${{ github.run_number }}.log
+          echo "${PIPESTATUS[0]}" > studio/.render-exit
+
+      - name: Keep what was made
+        run: |
+          cd studio
+          git add -A
+          git commit -q -m "studio run ${{ github.run_number }}" || echo "nothing new"
+          git push -q origin studio
+
+      - name: Fail loudly if a step did
+        run: |
+          for f in studio/.meshy-exit studio/.render-exit; do
+            [ -f "$f" ] && [ "$(cat $f)" != "0" ] && { echo "$f says $(cat $f)"; exit 1; }
+          done
+          exit 0
