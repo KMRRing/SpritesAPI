@@ -67,6 +67,11 @@ func run(parent: Node3D, model: String, label: String, a: Vector3, b: Vector3, r
 		var p := a + span * ((i + 0.5) / n)
 		put(parent, model, "%s%d" % [label, i + 1], p, length, yaw, base)
 
+## The front wall: a diagonal across the hex rows, as in the concept, clear of every tile.
+const FRONT_A := Vector3(3.2, 0, 11.9)
+const FRONT_B := Vector3(11.8, 0, 8.0)
+const FRONT_MID := (FRONT_A + FRONT_B) / 2
+const FRONT_YAW := 24.4      # degrees; atan of the wall's run, so the floors meet under it
 const LOW := 3.0      # how far the forecourt sits below the courtyard floor
 
 func build_walls(walls: Node3D, cam: Camera3D, W: float, tops: Dictionary) -> void:
@@ -81,11 +86,10 @@ func build_walls(walls: Node3D, cam: Camera3D, W: float, tops: Dictionary) -> vo
 	# the way in: stairs off the front-left edge, low walls either side; the low front wall with its banner
 	var low := floor_y - LOW
 	var lip := 1.8                        # how far the front wall stands proud of the paving
-	var edge_z := 9.7                    # the board's front edge
-	var stair := Vector3(hexp(1, 5).x, 0, edge_z + 0.9)
-	run(walls, "stairs", "Stairs", stair + Vector3(-0.1, 0, 0), stair + Vector3(0.1, 0, 0), -(LOW - floor_y), cam, W, stair + Vector3(0, 0, 5), low)      # the model's +z is its foot
-	run(walls, "wall_banner", "StairWallL", Vector3(-0.4, 0, edge_z - 1.0), Vector3(-0.3, 0, edge_z + 2.4), -(LOW - floor_y + lip), cam, W, stair, low)
-	run(walls, "wall_banner", "WallFront", Vector3(3.0, 0, edge_z), Vector3(11.6, 0, edge_z - 0.3), -(LOW - floor_y + lip), cam, W, inside, low)
+	var stair := FRONT_A + Vector3(-1.5, 0, 0.7)                   # stairs climb in at the wall's near end
+	run(walls, "stairs", "Stairs", stair + Vector3(-0.1, 0, 0), stair + Vector3(0.1, 0, 0), -(LOW - floor_y), cam, W, stair + Vector3(0, 0, 5), low)
+	run(walls, "wall_banner", "StairWallL", stair + Vector3(-1.5, 0, -1.8), stair + Vector3(-1.6, 0, 1.8), -(LOW - floor_y + lip), cam, W, stair, low)
+	run(walls, "wall_banner", "WallFront", FRONT_A, FRONT_B, -(LOW - floor_y + lip), cam, W, inside, low)
 
 func spawn(parent: Node3D, label: String, q: int, r: int, top: float, yaw: float) -> void:
 	var m := Marker3D.new(); m.name = "%s_%d_%d" % [label, q, r]
@@ -122,11 +126,16 @@ func _process(_d: float) -> bool:
 	var pm := PlaneMesh.new(); pm.size = Vector2(30, 17); ground.mesh = pm
 	var gm := StandardMaterial3D.new(); gm.albedo_color = Color("8d7b62"); gm.roughness = 1.0
 	ground.material_override = gm; scene.add_child(ground); ground.owner = scene
-	ground.position = Vector3(4.5, floor_y, 1.8)
+	# the courtyard floor and the low forecourt meet under the diagonal front wall
+	var out := Vector3(sin(deg_to_rad(FRONT_YAW)), 0, cos(deg_to_rad(FRONT_YAW)))   # the wall's outward normal
+	pm.size = Vector2(40, 26)
+	ground.rotation_degrees.y = FRONT_YAW
+	ground.position = FRONT_MID + Vector3(0, floor_y, 0) - out * 13.0
 	var fore := ground.duplicate() as MeshInstance3D; fore.name = "Forecourt"     # the low yard the stairs come up from
 	scene.add_child(fore); fore.owner = scene
-	fore.mesh = PlaneMesh.new(); (fore.mesh as PlaneMesh).size = Vector2(30, 10)
-	fore.position = Vector3(4.5, floor_y - LOW, 14.8)
+	fore.mesh = PlaneMesh.new(); (fore.mesh as PlaneMesh).size = Vector2(40, 12)
+	fore.rotation_degrees.y = FRONT_YAW
+	fore.position = FRONT_MID + Vector3(0, floor_y - LOW, 0) + out * 6.0
 	# ---------------------------------------------------------------- walls hugging the board
 	# Laid as RUNS after the camera exists (see build_walls), so every piece is sized against the concept.
 	var walls := group("Walls")
@@ -140,7 +149,9 @@ func _process(_d: float) -> bool:
 	for key in tops.keys():
 		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(1, -1), Vector2i(-1, 1)]:
 			var nb: Vector2i = key + d
-			if tops.has(nb) or nb.y >= 5 or rng.randf() > 0.55: continue      # the front edge is the stair wall
+			if tops.has(nb) or rng.randf() > 0.7: continue
+			var off := hexp(nb.x, nb.y) - FRONT_MID
+			if off.dot(Vector3(sin(deg_to_rad(FRONT_YAW)), 0, cos(deg_to_rad(FRONT_YAW)))) > -0.9: continue   # keep rubble inside the front wall
 			n += 1
 			put(props, "rubble", "Rubble%d" % n, hexp(nb.x, nb.y) + Vector3(rng.randf_range(-0.3, 0.3), 0, rng.randf_range(-0.3, 0.3)),
 					rng.randf_range(1.3, 2.0), rng.randf_range(0, 360), floor_y)
@@ -148,7 +159,7 @@ func _process(_d: float) -> bool:
 		put(props, "cypress", "Cypress%d" % i, Vector3(-1.5 + i * 3.4, 0, back_z - 3.0 - rng.randf() * 1.5),
 				rng.randf_range(1.1, 1.5), 0.0, floor_y)
 	# the blurred foreground: bushes and tumbled blocks on the forecourt, right under the camera
-	put(props, "bush", "BushFrontL", Vector3(0.4, 0, 13.4), 3.4, 30.0, floor_y - LOW)
+	put(props, "bush", "BushFrontL", Vector3(0.2, 0, 14.4), 3.4, 30.0, floor_y - LOW)
 	put(props, "bush", "BushFrontR", Vector3(9.6, 0, 12.8), 3.6, 120.0, floor_y - LOW)
 	put(props, "rubble", "RubbleFrontA", Vector3(4.2, 0, 13.8), 2.6, 15.0, floor_y - LOW)
 	put(props, "rubble", "RubbleFrontB", Vector3(7.4, 0, 13.6), 2.8, 200.0, floor_y - LOW)
@@ -167,19 +178,19 @@ func _process(_d: float) -> bool:
 	# ---------------------------------------------------------------- light, backdrop, camera
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR; env.background_color = Color("c9b8c8")
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; env.ambient_light_color = Color("b4b0cc"); env.ambient_light_energy = 0.55
-	env.tonemap_mode = Environment.TONE_MAPPER_AGX; env.tonemap_exposure = 0.9
-	env.ssao_enabled = true; env.ssao_radius = 0.8; env.ssao_intensity = 2.6
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; env.ambient_light_color = Color("d9b494"); env.ambient_light_energy = 0.6
+	env.tonemap_mode = Environment.TONE_MAPPER_AGX; env.tonemap_exposure = 1.0
+	env.ssao_enabled = true; env.ssao_radius = 0.8; env.ssao_intensity = 1.6
 	env.glow_enabled = true; env.glow_intensity = 0.5; env.glow_bloom = 0.05
-	env.fog_enabled = true; env.fog_light_color = Color("f0d2aa"); env.fog_density = 0.004
-	env.adjustment_enabled = true; env.adjustment_saturation = 1.15; env.adjustment_contrast = 1.12
+	env.fog_enabled = true; env.fog_light_color = Color("f0d2aa"); env.fog_density = 0.002
+	env.adjustment_enabled = true; env.adjustment_saturation = 1.2; env.adjustment_contrast = 1.08
 	var we := WorldEnvironment.new(); we.name = "Environment"; we.environment = env
 	scene.add_child(we); we.owner = scene
 	var sun := DirectionalLight3D.new(); sun.name = "Sun"
-	sun.light_color = Color("ffcf96"); sun.light_energy = 2.8
-	sun.shadow_enabled = true; sun.shadow_blur = 2.0; sun.directional_shadow_max_distance = 45
+	sun.light_color = Color("ffbf7f"); sun.light_energy = 3.0
+	sun.shadow_enabled = true; sun.shadow_blur = 3.0; sun.shadow_opacity = 0.75; sun.directional_shadow_max_distance = 45
 	scene.add_child(sun); sun.owner = scene
-	sun.look_at_from_position(Vector3(13, 18, -7), Vector3(4.5, 0, 4.5), Vector3.UP)
+	sun.look_at_from_position(Vector3(19, 12, 9), Vector3(4.5, 0, 4.5), Vector3.UP)
 	var card := MeshInstance3D.new(); card.name = "Backdrop"
 	var qm := QuadMesh.new(); qm.size = Vector2(44, 24.75); card.mesh = qm
 	var cm := StandardMaterial3D.new(); cm.albedo_texture = load("res://arenas/rictus_borderlands/backdrop.png")
