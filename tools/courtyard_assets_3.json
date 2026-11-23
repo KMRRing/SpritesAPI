@@ -1,0 +1,15 @@
+{
+ "style": "Isolate it on a plain flat light-grey background, the whole object fully in view and centred, three-quarter front view, nothing else in the picture, no cast shadow. Keep the EXACT art style of the reference: chunky stylised low-poly shapes with clean bevelled edges and soft hand-painted textures, warm sandstone palette.",
+ "assets": [
+  {
+   "name": "golem_blade",
+   "polycount": 3000,
+   "isolate": "From the reference image, show ONLY the large crude stone blade / slab-sword the golem sentinels hold, standing upright, whole blade in view."
+  },
+  {
+   "name": "grass_tuft",
+   "polycount": 1500,
+   "isolate": "From the reference image, show ONLY one small clump of grass tufts and tiny weeds like those growing between the floor tiles."
+  }
+ ]
+}
