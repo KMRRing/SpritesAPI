@@ -1,0 +1,35 @@
+{
+ "style": "Isolate it on a plain flat light-grey background, the whole object fully in view and centred, three-quarter front view, nothing else in the picture, no cast shadow. Keep the EXACT art style of the reference: chunky stylised low-poly shapes with clean bevelled edges and soft hand-painted textures, warm sandstone palette.",
+ "assets": [
+  {
+   "name": "rubble",
+   "polycount": 4000,
+   "isolate": "From the reference image, show ONLY a low pile of fallen sandstone blocks and broken rubble with a few grass tufts, as one standalone piece about two blocks high."
+  },
+  {
+   "name": "bush",
+   "polycount": 4000,
+   "isolate": "From the reference image, show ONLY one of the round leafy green bushes from the foreground, as one standalone shrub."
+  },
+  {
+   "name": "cypress",
+   "polycount": 4000,
+   "isolate": "From the reference image, show ONLY one tall slim dark-green cypress tree, whole tree including its base, standalone."
+  },
+  {
+   "name": "barrels",
+   "polycount": 5000,
+   "isolate": "From the reference image, show ONLY a small group of two wooden barrels and one wooden crate as they stand at the foot of the wall."
+  },
+  {
+   "name": "column",
+   "polycount": 4000,
+   "isolate": "From the reference image, show ONLY one standing ruined stone column with ivy, on its square base, standalone."
+  },
+  {
+   "name": "wall_corner",
+   "polycount": 6000,
+   "isolate": "From the reference image, show ONLY a square corner tower piece of the ruined castle wall where two wall runs meet at a right angle, with crenellations and ivy."
+  }
+ ]
+}
