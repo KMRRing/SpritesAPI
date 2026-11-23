@@ -1,0 +1,43 @@
+{
+ "slug": "bake-aeon",
+ "name": "Bake Aeon",
+ "kind": "unit",
+ "description": "An ancient humanoid aeon-sentinel carved from weathered sandstone, broad shouldered, faint glowing glyphs along its arms, a heavy stone blade. Monumental, eroded.",
+ "body": "biped",
+ "anims": [
+  "idle",
+  "walk",
+  "attack",
+  "hit",
+  "death"
+ ],
+ "tasks": {
+  "concept": "01a20a01-76d3-7715-8768-7d15ef755c9c",
+  "model": "01a20a02-5a4a-7326-81d2-66f275d7d495",
+  "rig": "01a20a03-cc1d-7287-b509-ca7be18ac978",
+  "anim:idle": "01a20a04-05e6-7780-b0ac-e421d12483bd",
+  "anim:walk": "01a20a04-1c38-70ae-9516-b65f2a20c38d",
+  "anim:attack": "01a20a04-3355-724c-9a95-532876122b15",
+  "anim:hit": "01a20a04-4aaa-704c-ad8d-ccd9db80e99b",
+  "anim:death": "01a20a04-613a-724e-a415-0a260ad2d691"
+ },
+ "steps": {
+  "concept": "done",
+  "model": "done",
+  "rig": "done",
+  "anim:idle": "done",
+  "anim:walk": "done",
+  "anim:attack": "done",
+  "anim:hit": "done",
+  "anim:death": "done"
+ },
+ "spent": 56,
+ "created": 1795464197,
+ "actions": {
+  "idle": 0,
+  "walk": 1,
+  "attack": 4,
+  "hit": 7,
+  "death": 189
+ }
+}

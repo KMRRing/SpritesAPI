@@ -1,0 +1,43 @@
+{
+ "slug": "bake-soldier",
+ "name": "Bake Soldier",
+ "kind": "unit",
+ "description": "A grim low-fantasy foot soldier in dented iron cap, padded gambeson and a battered round shield, holding a short spear. Weathered, muted earthy colours.",
+ "body": "biped",
+ "anims": [
+  "idle",
+  "walk",
+  "attack",
+  "hit",
+  "death"
+ ],
+ "tasks": {
+  "concept": "01a20a04-77c8-740d-921d-9b5326471daa",
+  "model": "01a20a04-f80f-7137-bb1a-1b55d0eaddad",
+  "rig": "01a20a06-84bc-768c-b57e-eff2302fb9c6",
+  "anim:idle": "01a20a06-d56c-7050-82b7-55ed67ad71eb",
+  "anim:walk": "01a20a06-ebe6-7038-9c31-717a9afd6fa3",
+  "anim:attack": "01a20a07-0260-755a-b8e0-cf1b37406d9e",
+  "anim:hit": "01a20a07-1903-7595-8826-4690c1261ec3",
+  "anim:death": "01a20a07-2fff-7118-8fce-71b5de4287e4"
+ },
+ "steps": {
+  "concept": "done",
+  "model": "done",
+  "rig": "done",
+  "anim:idle": "done",
+  "anim:walk": "done",
+  "anim:attack": "done",
+  "anim:hit": "done",
+  "anim:death": "done"
+ },
+ "spent": 56,
+ "created": 1795464197,
+ "actions": {
+  "idle": 0,
+  "walk": 1,
+  "attack": 4,
+  "hit": 7,
+  "death": 189
+ }
+}

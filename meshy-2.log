@@ -1,0 +1,5 @@
+price: 148 credits (spent so far 0, budget 200)
+{"slug": "bake-aeon", "steps": {"concept": "done", "model": "done", "rig": "done", "anim:idle": "done", "anim:walk": "done", "anim:attack": "done", "anim:hit": "done", "anim:death": "done"}, "spent": 56, "error": null}
+{"slug": "bake-soldier", "steps": {"concept": "done", "model": "done", "rig": "done", "anim:idle": "done", "anim:walk": "done", "anim:attack": "done", "anim:hit": "done", "anim:death": "done"}, "spent": 56, "error": null}
+{"slug": "bake-rock", "steps": {"concept": "done", "model": "done"}, "spent": 36, "error": null}
+spent total: 148

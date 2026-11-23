@@ -1,0 +1,114 @@
+{
+ "budget": 200,
+ "spent": 148,
+ "entries": [
+  {
+   "at": 1795464256,
+   "slug": "bake-aeon",
+   "step": "concept",
+   "credits": 6
+  },
+  {
+   "at": 1795464350,
+   "slug": "bake-aeon",
+   "step": "model",
+   "credits": 30
+  },
+  {
+   "at": 1795464365,
+   "slug": "bake-aeon",
+   "step": "rig",
+   "credits": 5
+  },
+  {
+   "at": 1795464371,
+   "slug": "bake-aeon",
+   "step": "anim:idle",
+   "credits": 3
+  },
+  {
+   "at": 1795464377,
+   "slug": "bake-aeon",
+   "step": "anim:walk",
+   "credits": 3
+  },
+  {
+   "at": 1795464383,
+   "slug": "bake-aeon",
+   "step": "anim:attack",
+   "credits": 3
+  },
+  {
+   "at": 1795464388,
+   "slug": "bake-aeon",
+   "step": "anim:hit",
+   "credits": 3
+  },
+  {
+   "at": 1795464394,
+   "slug": "bake-aeon",
+   "step": "anim:death",
+   "credits": 3
+  },
+  {
+   "at": 1795464427,
+   "slug": "bake-soldier",
+   "step": "concept",
+   "credits": 6
+  },
+  {
+   "at": 1795464528,
+   "slug": "bake-soldier",
+   "step": "model",
+   "credits": 30
+  },
+  {
+   "at": 1795464549,
+   "slug": "bake-soldier",
+   "step": "rig",
+   "credits": 5
+  },
+  {
+   "at": 1795464555,
+   "slug": "bake-soldier",
+   "step": "anim:idle",
+   "credits": 3
+  },
+  {
+   "at": 1795464561,
+   "slug": "bake-soldier",
+   "step": "anim:walk",
+   "credits": 3
+  },
+  {
+   "at": 1795464566,
+   "slug": "bake-soldier",
+   "step": "anim:attack",
+   "credits": 3
+  },
+  {
+   "at": 1795464572,
+   "slug": "bake-soldier",
+   "step": "anim:hit",
+   "credits": 3
+  },
+  {
+   "at": 1795464578,
+   "slug": "bake-soldier",
+   "step": "anim:death",
+   "credits": 3
+  },
+  {
+   "at": 1795464595,
+   "slug": "bake-rock",
+   "step": "concept",
+   "credits": 6
+  },
+  {
+   "at": 1795464679,
+   "slug": "bake-rock",
+   "step": "model",
+   "credits": 30
+  }
+ ]
+}
