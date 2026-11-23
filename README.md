@@ -306,3 +306,12 @@ has no subprocesses — and presents the page as a web view. Closing the view pu
 For a home-screen tap, a Shortcut with one **Open URL** action:
 
     pythonista3://launcher.py?action=run
+
+## 3D ribbon (v0.56)
+
+Meshy makes rigged, animated 3D models; the page renders them into pixel sprite sheets in all six hex facings
+(`n ne se s sw nw`) through a chosen look. Keys → 4 takes the Meshy key. Every spend is priced first and capped
+by the budget on the ribbon. Models live per device under `<data>/.3d/`; looks travel in `<data>/looks/`.
+"Last Omen zip" gives `sprite_assets/<Unit>/` with the compass names plus `front_*`/`back_*` for today's game.
+Spec: SPEC-3D-pipeline.md.
+

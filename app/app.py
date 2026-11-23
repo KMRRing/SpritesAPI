@@ -227,6 +227,10 @@ def connect_as_configured() -> None:
 
 connect_as_configured()
 
+import meshy  # noqa: E402  the 3D ribbon's routes; it goes out over the same HTTPS setup as SpriteLab
+
+meshy.before_call = connect_as_configured
+
 
 # --------------------------------------------------------------------------------- files
 def write_atomic(path: str, data: bytes) -> None:

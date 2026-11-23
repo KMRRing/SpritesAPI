@@ -1286,7 +1286,7 @@ def test_the_page_boots_and_lists_what_is_on_disk(repo, lab, tmp_path):
         assert report["errors"] == [], report
         assert report["tiles"] == 2 and report["empty_shown"] is False, report
         assert report["draw_label"] == "Draw it 1 CR" and report["unit_draw"] == "Draw the unit 9 CR", report
-        assert report["tabs"] == ["sprite", "micro", "pack", "unit", "preset"] and report["ribbons"] == ["spritelab", "view"]
+        assert report["tabs"] == ["sprite", "micro", "pack", "unit", "preset"] and report["ribbons"] == ["spritelab", "studio", "view"]
         assert "a unit of 10 states" in report["preset_says"], report["preset_says"]
         assert report["sheet_open"] and report["sheet_closed"], report
         assert any(p.startswith("Goblins") for p in report["presets"]), report["presets"]

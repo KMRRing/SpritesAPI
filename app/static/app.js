@@ -69,6 +69,8 @@ function showRibbon(name) {
   });
   $("#create").hidden = name !== "spritelab";
   $("#view").hidden = name !== "view";
+  if ($("#studio")) $("#studio").hidden = name !== "studio";
+  window.dispatchEvent(new CustomEvent("ribbon", { detail: name }));   // the 3D ribbon (studio.js) listens
   if (name === "spritelab") {
     if (state.mode === "preset") { paintPresetPick(); state.preset = currentPreset(); }
     paintComposer();

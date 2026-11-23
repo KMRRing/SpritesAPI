@@ -17,6 +17,7 @@
 
 <nav class="ribbons" aria-label="Sections">
   <button type="button" class="ribbon on" data-ribbon="spritelab" aria-pressed="true">SpriteLab</button>
+  <button type="button" class="ribbon" data-ribbon="studio" aria-pressed="false">3D</button>
   <button type="button" class="ribbon" data-ribbon="view" aria-pressed="false">View <span id="viewcount"></span></button>
 </nav>
 
@@ -280,6 +281,63 @@ back_attack — “…”"></textarea>
     </div>
   </section>
 
+  <section class="panel studio" id="studio" aria-label="3D" hidden>
+    <div class="row wide studiobar">
+      <span class="chip" id="s3-key">Meshy: &mdash;</span>
+      <span class="chip" id="s3-balance" title="Credits left at Meshy">&mdash;</span>
+      <label for="s3-budget">Budget</label>
+      <input id="s3-budget" type="number" min="0" step="50" class="seedin">
+      <span id="s3-spent" class="hint"></span>
+      <button type="button" id="s3-budgetsave" class="ghost">Set</button>
+      <button type="button" id="s3-budgetreset" class="link">reset spent</button>
+    </div>
+
+    <details class="s3block" open>
+      <summary><h3>1 &middot; Bake-off cast</h3></summary>
+      <p class="hint">Three units (soldier, mage, aeon) and five props, generated once. Every look below renders
+        these same models, so comparing looks costs nothing.</p>
+      <div class="row"><button type="button" id="s3-bake" class="primary">Price the bake-off</button>
+        <span id="s3-bakeprice" class="hint"></span>
+        <button type="button" id="s3-bakego" class="primary" hidden>Spend</button></div>
+    </details>
+
+    <details class="s3block" open>
+      <summary><h3>2 &middot; Models</h3></summary>
+      <div id="s3-items" class="s3items"></div>
+      <details class="s3new">
+        <summary class="hint">New model</summary>
+        <div class="row wide"><label for="s3-name">Name</label><input id="s3-name" type="text" maxlength="40"></div>
+        <div class="row"><label for="s3-kind">Kind</label>
+          <select id="s3-kind"><option value="unit">unit (rigged, animated)</option><option value="prop">prop (still)</option></select>
+          <label for="s3-body">Body</label>
+          <select id="s3-body"><option value="biped">biped</option><option value="quadruped">quadruped</option></select></div>
+        <div class="row wide"><textarea id="s3-desc" rows="3" placeholder="What it looks like. Meshy draws these words."></textarea></div>
+        <div class="row" id="s3-anims"></div>
+        <div class="row"><button type="button" id="s3-create" class="ghost">Add model</button></div>
+      </details>
+    </details>
+
+    <details class="s3block" open>
+      <summary><h3>3 &middot; Looks</h3></summary>
+      <div class="row">
+        <label for="s3-facing">Facing</label>
+        <select id="s3-facing"><option>s</option><option>se</option><option>ne</option><option>n</option><option>nw</option><option>sw</option></select>
+        <label class="tick"><input id="s3-animate" type="checkbox" checked> animate</label>
+        <button type="button" id="s3-render" class="ghost">Render looks</button>
+        <span id="s3-lookstate" class="hint"></span>
+      </div>
+      <div id="s3-compare" class="s3compare"></div>
+      <details class="s3mix" id="s3-mix">
+        <summary class="hint">Mix / edit the chosen look</summary>
+        <div id="s3-mixform" class="s3mixform"></div>
+        <div class="row"><button type="button" id="s3-mixpreview" class="ghost">Preview</button>
+          <button type="button" id="s3-mixlock" class="primary">Lock this look</button></div>
+      </details>
+    </details>
+
+    <p class="says" id="s3-says" role="status" aria-live="polite"></p>
+  </section>
+
 </main>
 
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetprompt">
@@ -498,6 +556,20 @@ back_attack — “…”"></textarea>
     </section>
 
 
+    <section class="keyblock" data-key="meshy">
+      <h3>4 &middot; Meshy <span class="hint">makes the 3D models (3D ribbon)</span></h3>
+      <p class="keystate" id="ks-meshy"></p>
+      <div class="row wide">
+        <input id="in-meshy" type="password" spellcheck="false" autocomplete="off" placeholder="msy_… from meshy.ai → Settings → API">
+        <span class="keygo">
+          <button type="button" class="ghost" id="meshysave">Save</button>
+          <button type="button" class="ghost" id="meshytest">Test</button>
+          <button type="button" class="link" id="meshyforget">forget</button>
+        </span>
+      </div>
+      <p class="says" id="kr-meshy" role="status" aria-live="polite"></p>
+    </section>
+
     <section class="keyblock">
       <h3>This device</h3>
       <label class="tick"><input id="trustnet" type="checkbox"> Trust this network&rsquo;s certificates</label>
@@ -521,5 +593,6 @@ back_attack — “…”"></textarea>
 <script src="/static/pixels.js"></script>
 <script src="/static/editor.js"></script>
 <script src="/static/app.js"></script>
+<script type="module" src="/static/studio.js"></script>
 </body>
 </html>
