@@ -19,7 +19,8 @@ COST = {"isolate": 9, "model": 15, "rig": 5, "anim": 3}
 spent = 0
 
 
-def wait(kind: str, task_id: str) -> dict:
+def wait(kind: str, task_id) -> dict:
+    task_id = task_id["result"] if isinstance(task_id, dict) else task_id
     while True:
         task = meshy.call(f"/{kind}/{task_id}", method="GET")
         if task.get("status") in ("SUCCEEDED", "FAILED", "CANCELED"):
