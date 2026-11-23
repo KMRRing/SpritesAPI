@@ -46,6 +46,47 @@ func put(parent: Node3D, model: String, name: String, pos: Vector3, width: float
 	n.position = pos + Vector3(0, base, 0) - off
 	return n
 
+## One wall run from a to b, built of `model` pieces sized so they stand `ratio` hex-widths tall on screen
+## (or, with a negative ratio, that many world units tall),
+## turned so their face looks toward `inside`.
+func run(parent: Node3D, model: String, label: String, a: Vector3, b: Vector3, ratio: float, cam: Camera3D,
+		W: float, inside: Vector3, base: float) -> void:
+	var probe: Node3D = (load("res://models/%s.glb" % model) as PackedScene).instantiate(); root.add_child(probe)
+	var pb := aabb(probe)
+	var mid := (a + b) / 2 + Vector3(0, base, 0)
+	var ph := cam.unproject_position(mid).distance_to(cam.unproject_position(mid + Vector3(0, pb.size.y, 0)))
+	var k: float = ratio * W / maxf(ph, 1.0) if ratio > 0 else -ratio / pb.size.y   # ratio < 0: a world height
+	probe.queue_free()
+	var length := pb.size.x * k
+	var span := b - a; span.y = 0
+	var n := maxi(1, int(round(span.length() / (length * 0.97))))
+	var yaw := rad_to_deg(-atan2(span.z, span.x))
+	var face := Vector3(sin(deg_to_rad(yaw)), 0, cos(deg_to_rad(yaw)))      # the piece's +z after turning
+	if face.dot(inside - mid) < 0: yaw += 180.0
+	for i in n:
+		var p := a + span * ((i + 0.5) / n)
+		put(parent, model, "%s%d" % [label, i + 1], p, length, yaw, base)
+
+const LOW := 3.0      # how far the forecourt sits below the courtyard floor
+
+func build_walls(walls: Node3D, cam: Camera3D, W: float, tops: Dictionary) -> void:
+	var inside := hexp(3, 2)
+	var back_z := hexp(0, 0).z - 1.7
+	run(walls, "wall_banner", "WallBack", Vector3(-1.4, 0, back_z - 0.2), Vector3(6.6, 0, back_z - 1.0), 2.0, cam, W, inside, floor_y)
+	put(walls, "wall_corner", "CornerBackLeft", Vector3(-2.4, 0, back_z - 0.1), 3.0, 0.0, floor_y)
+	run(walls, "wall_banner", "WallLeft", Vector3(-1.9, 0, back_z + 1.0), Vector3(-1.6, 0, 9.4), 2.6, cam, W, inside, floor_y)
+	run(walls, "arch", "Arch", Vector3(7.0, 0, back_z - 0.6), Vector3(10.6, 0, back_z + 1.4), 2.6, cam, W, inside, floor_y)
+	run(walls, "column", "Column", Vector3(11.0, 0, back_z + 2.4), Vector3(11.4, 0, back_z + 2.6), 1.55, cam, W, inside, floor_y)
+	run(walls, "wall_banner", "WallRight", Vector3(12.0, 0, back_z + 3.4), Vector3(12.6, 0, 8.8), 1.6, cam, W, inside, floor_y)
+	# the way in: stairs off the front-left edge, low walls either side; the low front wall with its banner
+	var low := floor_y - LOW
+	var lip := 1.8                        # how far the front wall stands proud of the paving
+	var edge_z := 9.7                    # the board's front edge
+	var stair := Vector3(hexp(1, 5).x, 0, edge_z + 0.9)
+	run(walls, "stairs", "Stairs", stair + Vector3(-0.1, 0, 0), stair + Vector3(0.1, 0, 0), -(LOW - floor_y), cam, W, stair + Vector3(0, 0, 5), low)      # the model's +z is its foot
+	run(walls, "wall_banner", "StairWallL", Vector3(-0.4, 0, edge_z - 1.0), Vector3(-0.3, 0, edge_z + 2.4), -(LOW - floor_y + lip), cam, W, stair, low)
+	run(walls, "wall_banner", "WallFront", Vector3(3.0, 0, edge_z), Vector3(11.6, 0, edge_z - 0.3), -(LOW - floor_y + lip), cam, W, inside, low)
+
 func spawn(parent: Node3D, label: String, q: int, r: int, top: float, yaw: float) -> void:
 	var m := Marker3D.new(); m.name = "%s_%d_%d" % [label, q, r]
 	parent.add_child(m); m.owner = scene
@@ -78,49 +119,41 @@ func _process(_d: float) -> bool:
 					[0.0, 60.0, 120.0][(q * 7 + r * 3) % 3], floor_y, span / tile_h)
 	# ---------------------------------------------------------------- the floor beneath it
 	var ground := MeshInstance3D.new(); ground.name = "Ground"
-	var pm := PlaneMesh.new(); pm.size = Vector2(30, 24); ground.mesh = pm
+	var pm := PlaneMesh.new(); pm.size = Vector2(30, 17); ground.mesh = pm
 	var gm := StandardMaterial3D.new(); gm.albedo_color = Color("8d7b62"); gm.roughness = 1.0
 	ground.material_override = gm; scene.add_child(ground); ground.owner = scene
-	ground.position = Vector3(4.5, floor_y, 5.0)
+	ground.position = Vector3(4.5, floor_y, 1.8)
+	var fore := ground.duplicate() as MeshInstance3D; fore.name = "Forecourt"     # the low yard the stairs come up from
+	scene.add_child(fore); fore.owner = scene
+	fore.mesh = PlaneMesh.new(); (fore.mesh as PlaneMesh).size = Vector2(30, 10)
+	fore.position = Vector3(4.5, floor_y - LOW, 14.8)
 	# ---------------------------------------------------------------- walls hugging the board
+	# Laid as RUNS after the camera exists (see build_walls), so every piece is sized against the concept.
 	var walls := group("Walls")
-	var back_z := hexp(0, 0).z - 1.45
-	put(walls, "wall_corner", "CornerBackLeft", Vector3(-2.0, 0, back_z - 0.3), 2.8, 0.0, floor_y)
-	put(walls, "wall_banner", "WallBack1", Vector3(0.9, 0, back_z - 0.1), 4.4, 6.0, floor_y)
-	put(walls, "wall_banner", "WallBack2", Vector3(5.0, 0, back_z - 0.55), 4.4, 6.0, floor_y)
-	put(walls, "arch", "Arch", Vector3(9.0, 0, back_z + 0.1), 4.6, -28.0, floor_y)
-	put(walls, "column", "Column", Vector3(10.8, 0, back_z + 1.6), 1.1, 0.0, floor_y)
-	put(walls, "wall_banner", "WallLeft1", Vector3(-2.2, 0, 2.0), 4.4, 76.0, floor_y)
-	put(walls, "wall_banner", "WallLeft2", Vector3(-2.6, 0, 6.2), 4.4, 76.0, floor_y)
-	put(walls, "wall_banner", "WallRight1", Vector3(11.1, 0, 2.6), 4.4, -72.0, floor_y)
-	put(walls, "wall_corner", "CornerRight", Vector3(11.6, 0, 6.8), 2.6, -90.0, floor_y)
-	# the way in: stairs down off the front-left edge, walls either side, low wall with banner to the right
-	var stair_top := hexp(1, 5) + Vector3(0.0, 0, 0.2)
-	put(walls, "stairs", "Stairs", stair_top + Vector3(0, 0, 0.1), 2.4, 0.0, floor_y - 0.6 * tile_h)
-	put(walls, "wall_banner", "StairWallL", stair_top + Vector3(-1.75, 0, 0.5), 2.4, 90.0, floor_y - 0.6 * tile_h, 0.9)
-	put(walls, "wall_banner", "StairWallR", stair_top + Vector3(1.75, 0, 0.5), 2.4, -90.0, floor_y - 0.6 * tile_h, 0.9)
-	put(walls, "wall_banner", "WallFront", hexp(4, 5) + Vector3(0.6, 0, 1.15), 4.4, 172.0, floor_y - 0.6 * tile_h, 0.9)
 	# ---------------------------------------------------------------- props
 	var props := group("Props")
-	put(props, "barrels", "Barrels1", Vector3(-0.4, 0, back_z + 1.0), 1.4, 25.0, floor_y)
-	put(props, "barrels", "Barrels2", Vector3(10.2, 0, back_z + 2.2), 1.3, -40.0, floor_y)
+	var back_z := hexp(0, 0).z - 1.6
+	put(props, "barrels", "Barrels1", Vector3(-0.6, 0, back_z + 1.2), 1.4, 25.0, floor_y)
+	put(props, "barrels", "Barrels2", Vector3(10.4, 0, back_z + 2.0), 1.3, -40.0, floor_y)
 	var rng := RandomNumberGenerator.new(); rng.seed = 7
 	var n := 0
 	for key in tops.keys():
 		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(1, -1), Vector2i(-1, 1)]:
 			var nb: Vector2i = key + d
-			if tops.has(nb) or rng.randf() > 0.55: continue
+			if tops.has(nb) or nb.y >= 5 or rng.randf() > 0.55: continue      # the front edge is the stair wall
 			n += 1
 			put(props, "rubble", "Rubble%d" % n, hexp(nb.x, nb.y) + Vector3(rng.randf_range(-0.3, 0.3), 0, rng.randf_range(-0.3, 0.3)),
 					rng.randf_range(1.3, 2.0), rng.randf_range(0, 360), floor_y)
 	for i in 5:
 		put(props, "cypress", "Cypress%d" % i, Vector3(-1.5 + i * 3.4, 0, back_z - 3.0 - rng.randf() * 1.5),
 				rng.randf_range(1.1, 1.5), 0.0, floor_y)
-	put(props, "bush", "BushFrontL", Vector3(-1.8, 0, hexp(0, 6).z + 2.2), 3.0, 30.0, floor_y - 0.9 * tile_h)
-	put(props, "bush", "BushFrontR", Vector3(10.6, 0, hexp(0, 6).z + 2.0), 3.2, 120.0, floor_y - 0.9 * tile_h)
-	put(props, "rubble", "RubbleFront", Vector3(4.0, 0, hexp(0, 6).z + 2.6), 2.4, 15.0, floor_y - 0.9 * tile_h)
+	# the blurred foreground: bushes and tumbled blocks on the forecourt, right under the camera
+	put(props, "bush", "BushFrontL", Vector3(0.4, 0, 13.4), 3.4, 30.0, floor_y - LOW)
+	put(props, "bush", "BushFrontR", Vector3(9.6, 0, 12.8), 3.6, 120.0, floor_y - LOW)
+	put(props, "rubble", "RubbleFrontA", Vector3(4.2, 0, 13.8), 2.6, 15.0, floor_y - LOW)
+	put(props, "rubble", "RubbleFrontB", Vector3(7.4, 0, 13.6), 2.8, 200.0, floor_y - LOW)
 	# grass in the joints of the paving
-	for i in 34:
+	for i in 18:
 		var keys := tops.keys(); var k: Vector2i = keys[rng.randi() % keys.size()]
 		var ang := deg_to_rad(60.0 * rng.randi_range(0, 5))
 		var p := hexp(k.x, k.y) + Vector3(cos(ang), 0, sin(ang)) * R * 0.86
@@ -146,7 +179,7 @@ func _process(_d: float) -> bool:
 	sun.light_color = Color("ffcf96"); sun.light_energy = 2.8
 	sun.shadow_enabled = true; sun.shadow_blur = 2.0; sun.directional_shadow_max_distance = 45
 	scene.add_child(sun); sun.owner = scene
-	sun.look_at_from_position(Vector3(15, 11, -9), Vector3(4.5, 0, 4.5), Vector3.UP)
+	sun.look_at_from_position(Vector3(13, 18, -7), Vector3(4.5, 0, 4.5), Vector3.UP)
 	var card := MeshInstance3D.new(); card.name = "Backdrop"
 	var qm := QuadMesh.new(); qm.size = Vector2(44, 24.75); card.mesh = qm
 	var cm := StandardMaterial3D.new(); cm.albedo_texture = load("res://arenas/rictus_borderlands/backdrop.png")
@@ -154,17 +187,46 @@ func _process(_d: float) -> bool:
 	card.material_override = cm; card.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	scene.add_child(card); card.owner = scene; card.position = Vector3(4.6, 3.0, -12.5)
 	var pivot := Node3D.new(); pivot.name = "CameraPivot"; scene.add_child(pivot); pivot.owner = scene
-	pivot.position = Vector3(4.4, 0.6, 3.4)
-	var cam := Camera3D.new(); cam.name = "Camera"; cam.keep_aspect = Camera3D.KEEP_WIDTH; cam.fov = 30
+	pivot.position = Vector3(4.3, 0.4, 5.0)
+	var cam := Camera3D.new(); cam.name = "Camera"; cam.keep_aspect = Camera3D.KEEP_WIDTH; cam.fov = 26.5
 	pivot.add_child(cam); cam.owner = scene
-	cam.position = Vector3(0, 12.6, 16.8)
+	cam.position = Vector3(0, 25.0 * sin(deg_to_rad(50.0)), 25.0 * cos(deg_to_rad(50.0)))
 	cam.look_at_from_position(pivot.position + cam.position, pivot.position, Vector3.UP)
-	cam.position = Vector3(0, 12.6, 16.8)
 	var at := CameraAttributesPractical.new()
-	at.dof_blur_far_enabled = true; at.dof_blur_far_distance = 23.5; at.dof_blur_far_transition = 5.0
-	at.dof_blur_near_enabled = true; at.dof_blur_near_distance = 18.5; at.dof_blur_near_transition = 3.0
+	at.dof_blur_far_enabled = true; at.dof_blur_far_distance = 28.0; at.dof_blur_far_transition = 5.0
+	at.dof_blur_near_enabled = true; at.dof_blur_near_distance = 21.5; at.dof_blur_near_transition = 3.0
 	at.dof_blur_amount = 0.09
 	cam.attributes = at
+	# ---------------------------------------------------------------- calibrate against the concept
+	# Measured on art/concept_courtyard.png: on-screen height of each kind of object, in on-screen hex widths.
+	var target := {"wall_banner": 1.5, "wall_corner": 2.6, "arch": 1.95, "column": 1.2, "barrels": 0.45,
+			"stairs": 0.75, "cypress": 1.6, "bush": 0.6, "rubble": 0.3, "grass_tuft": 0.12}
+	root.size = Vector2i(1080, 1920)
+	var ref := hexp(3, 3) + Vector3(0, tops.get(Vector2i(3, 3), 0.0), 0)
+	var W := cam.unproject_position(ref + Vector3(-R * 1.03, 0, 0)).distance_to(cam.unproject_position(ref + Vector3(R * 1.03, 0, 0)))
+	print("hex on screen: ", W, " px wide")
+	build_walls(walls, cam, W, tops)
+	for holder in [props]:
+		for piece in holder.get_children():
+			var model := String((piece as Node).scene_file_path).get_file().get_basename()
+			if not target.has(model) or String(piece.name).contains("Front"): continue
+			var b := aabb(piece)
+			var foot := Vector3(b.position.x + b.size.x / 2, b.position.y, b.position.z + b.size.z / 2)
+			var h := cam.unproject_position(foot).distance_to(cam.unproject_position(foot + Vector3(0, b.size.y, 0)))
+			var k: float = target[model] * W / maxf(h, 1.0)
+			piece.scale *= k
+			var b2 := aabb(piece)
+			piece.position += foot - Vector3(b2.position.x + b2.size.x / 2, b2.position.y, b2.position.z + b2.size.z / 2)
+	# units: their on-screen height in hex widths — soldier 0.85, golem 1.21 (body, blade excluded)
+	var unit_target := {"soldier": 0.88, "golem": 1.3}
+	var native := {"soldier": 1.6, "golem": 2.4}
+	for kind in unit_target:
+		var nh: float = native[kind]
+		var h := cam.unproject_position(ref).distance_to(cam.unproject_position(ref + Vector3(0, nh, 0)))
+		var size: float = nh * float(unit_target[kind]) * W / maxf(h, 1.0)
+		for m in spawns.get_children():
+			if String(m.name).contains(kind): m.set_meta("height", size)
+		print(kind, " height ", size)
 	# ---------------------------------------------------------------- save
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://arenas/rictus_borderlands"))
 	var packed := PackedScene.new()

@@ -75,23 +75,36 @@ func prop(name: String, pos: Vector3, width: float, yaw_deg: float = 0.0, base: 
 	holder.rotation_degrees.y = yaw_deg
 	return holder
 
-func attach(skel: Skeleton3D, bone: String, item: String, length: float, rot: Vector3, offset: Vector3) -> void:
+## Hang a prop on a bone. `rot` = null stands the prop's long axis upright in the world (spears, blades held
+## vertically, as in the concept); otherwise it is a fixed rotation in bone space.
+func attach(skel: Skeleton3D, bone: String, item: String, length: float, rot: Variant, offset: Vector3) -> void:
 	var probe := glb(item); add_child(probe)
 	var b := aabb(probe)
-	var k: float = length / maxf(maxf(b.size.x, b.size.y), 0.001)
+	var k: float = length / maxf(b.get_longest_axis_size(), 0.001)
+	var long := Vector3.ZERO; long[b.get_longest_axis_index()] = 1.0
 	probe.queue_free()
 	var ba := BoneAttachment3D.new(); ba.bone_name = bone
 	skel.add_child(ba)
 	var n := glb(item); ba.add_child(n)
-	n.scale = Vector3.ONE * k / maxf(ba.global_transform.basis.get_scale().x, 0.0001)
-	n.rotation_degrees = rot
-	n.position = offset
+	if rot == null:
+		n.visible = false
+		await get_tree().process_frame                    # let the bone take its pose first
+		n.visible = true
+		var gb := Basis(Quaternion(long, Vector3.UP)).scaled(Vector3.ONE * k)
+		n.global_transform = Transform3D(gb, ba.global_position)
+		n.global_position -= gb * b.get_center()           # centre the prop on the grip
+	else:
+		n.scale = Vector3.ONE * k / maxf(ba.global_transform.basis.get_scale().x, 0.0001)
+		n.rotation_degrees = rot
+		n.position = offset
+
+const NATIVE_H := {"soldier": 1.93, "golem": 3.8}      # height of each rigged model at scale 1, measured on screen
 
 ## A unit = the idle model, with the walk and attack clips borrowed from their own files (same rig).
 func unit(kind: String, c: Vector2i, height: float, yaw_deg: float, team: int) -> void:
 	var holder := Node3D.new(); add_child(holder)
 	var n := glb(kind + "_idle"); holder.add_child(n)
-	n.scale = Vector3.ONE * (height / (1.6 if kind == "soldier" else 2.4))
+	n.scale = Vector3.ONE * (height / NATIVE_H[kind])      # skinned AABBs lie; the rig's own height doesn't
 	if not FileAccess.file_exists(M + kind + "_idle.glb"): return
 	holder.position = hexp(c) + Vector3(0, top(c), 0)
 	holder.rotation_degrees.y = yaw_deg
@@ -110,11 +123,19 @@ func unit(kind: String, c: Vector2i, height: float, yaw_deg: float, team: int) -
 	ap.play("u/idle"); ap.seek(randf() * 2.0, true)
 	if kind == "golem" and FileAccess.file_exists(M + "golem_blade.glb"):
 		var gsk: Skeleton3D = n.find_children("*", "Skeleton3D", true, false)[0]
-		attach(gsk, "RightHand", "golem_blade", 1.5, Vector3(0, 0, 90), Vector3.ZERO)
+		attach(gsk, "RightHand", "golem_blade", height * 0.95, null, Vector3.ZERO)   # concept: blade ≈ golem
+		for mi in n.find_children("*", "MeshInstance3D", true, false):    # the concept's golems are the walls' warm stone
+			var mat := (mi as MeshInstance3D).get_active_material(0)
+			if mat is BaseMaterial3D:
+				var warm := (mat as BaseMaterial3D).duplicate() as BaseMaterial3D
+				warm.albedo_color = Color(0.86, 0.66, 0.46)
+				warm.metallic = 0.0; warm.roughness = 1.0           # Meshy bakes stone as metal; it reads chrome
+				if mi.name == "Mesh": warm.albedo_color = Color(0.8, 0.78, 0.76)   # the blade: grey stone, not wood
+				(mi as MeshInstance3D).material_override = warm
 	if kind == "soldier":
 		var sk: Skeleton3D = n.find_children("*", "Skeleton3D", true, false)[0]
-		attach(sk, "RightHand", "spear", 2.4, Vector3(0, 0, 90), Vector3.ZERO)
-		attach(sk, "LeftForeArm", "shield", 0.75, Vector3(0, 90, 0), Vector3(0, 0.12, 0.08))
+		attach(sk, "RightHand", "spear", height * 1.1, null, Vector3.ZERO)          # concept: spear just tops the helmet
+		attach(sk, "LeftForeArm", "shield", height * 0.33, Vector3(0, 90, 0), Vector3(0, 0.12, 0.08))
 	units[c] = {"node": holder, "ap": ap, "team": team}
 
 # ------------------------------------------------------------------- overlays
@@ -213,6 +234,12 @@ func _ready() -> void:
 	var arena: Node3D = (load(ARENA) as PackedScene).instantiate()
 	add_child(arena)
 	# the board is read from the scene: every Board/Tile_q_r, its height = the top of its block
+	for mi in arena.find_children("*", "MeshInstance3D", true, false):   # Meshy bakes stone as metal; it reads chrome
+		var am := (mi as MeshInstance3D).get_active_material(0)
+		if am is BaseMaterial3D and (am as BaseMaterial3D).metallic > 0.0:
+			var matte := (am as BaseMaterial3D).duplicate() as BaseMaterial3D
+			matte.metallic = 0.0; matte.roughness = 1.0
+			(mi as MeshInstance3D).material_override = matte
 	for t in arena.get_node("Board").get_children():
 		var parts := String(t.name).split("_")
 		var c := Vector2i(int(parts[1]), int(parts[2]))
@@ -221,13 +248,14 @@ func _ready() -> void:
 			var mat := (mi as MeshInstance3D).get_active_material(0)
 			if mat is BaseMaterial3D:
 				var grey := (mat as BaseMaterial3D).duplicate() as BaseMaterial3D
-				grey.albedo_color = Color(0.82, 0.8, 0.78)
+				grey.metallic = 0.0; grey.roughness = 1.0
+				grey.albedo_color = Color(0.68, 0.74, 0.9)   # cool tint cancels the texture's orange
 				(mi as MeshInstance3D).material_override = grey
 	tile_h = 1.0
 	for m in arena.get_node("Spawns").get_children():
 		var parts := String(m.name).split("_")             # team_kind_q_r
 		var c := Vector2i(int(parts[2]), int(parts[3]))
-		unit(parts[1], c, 2.5 if parts[1] == "golem" else 1.55, (m as Node3D).rotation_degrees.y, 0 if parts[0] == "player" else 1)
+		unit(parts[1], c, float(m.get_meta("height", 2.5 if parts[1] == "golem" else 1.55)), (m as Node3D).rotation_degrees.y, 0 if parts[0] == "player" else 1)
 	pivot = arena.get_node("CameraPivot")
 	cam = pivot.get_node("Camera")
 	base_cam = cam.position
