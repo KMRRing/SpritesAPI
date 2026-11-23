@@ -405,3 +405,4 @@ button[disabled], .primary[disabled] { opacity: .5; cursor: default; }
 .s3look canvas { width: 100%; image-rendering: pixelated; background: #10131a; display: block; }
 .s3look figcaption { font-size: 13px; margin-top: 4px; }
 .s3mixform .row > label { width: 120px; }
+.studio .row > label.tick { width: auto; }

@@ -356,6 +356,10 @@ async function refresh() {
   if (document.activeElement !== $("#s3-budget")) $("#s3-budget").value = st.budget;
   $("#s3-spent").textContent = `${st.spent} spent`;
   paintItems();
+  if (st.key && !view.balanceAsked) {                                // free call: show what is left at Meshy
+    view.balanceAsked = true;
+    post("/api/3d/key/test").then((r) => { if (!r.error) $("#s3-balance").textContent = `${r.balance} cr at Meshy`; });
+  }
   const locked = view.looks.find((l) => l.locked);
   $("#s3-lookstate").textContent = locked ? `Locked look: ${locked.name}` : "No look locked yet.";
   return st;
