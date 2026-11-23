@@ -1,0 +1,12 @@
+{
+ "slug": "bake-rock",
+ "name": "Bake Rock",
+ "kind": "prop",
+ "description": "A mossy weathered boulder, knee high.",
+ "body": "biped",
+ "anims": [],
+ "tasks": {},
+ "steps": {},
+ "spent": 0,
+ "created": 1795463675
+}
