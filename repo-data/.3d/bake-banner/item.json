@@ -1,0 +1,12 @@
+{
+ "slug": "bake-banner",
+ "name": "Bake Banner",
+ "kind": "prop",
+ "description": "A tattered war banner on a wooden pole stuck in the ground.",
+ "body": "biped",
+ "anims": [],
+ "tasks": {},
+ "steps": {},
+ "spent": 0,
+ "created": 1795463675
+}
