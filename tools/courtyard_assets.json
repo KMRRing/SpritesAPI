@@ -1,0 +1,56 @@
+{
+ "style": "Isolate it on a plain flat light-grey background, the whole object fully in view and centred, three-quarter front view, nothing else in the picture, no cast shadow. Keep the EXACT art style of the reference: chunky stylised low-poly shapes with clean bevelled edges and soft hand-painted textures, warm sandstone palette.",
+ "assets": [
+  {
+   "name": "soldier",
+   "rig": true,
+   "height": 1.6,
+   "anims": [
+    "idle",
+    "attack",
+    "walk"
+   ],
+   "polycount": 8000,
+   "isolate": "From the reference image, recreate ONE of the blue-caped spearmen as a single character: full body, standing in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY HANDS (no spear, no shield), same crested bronze helmet, navy cape with the gold emblem, same armour and chunky proportions."
+  },
+  {
+   "name": "golem",
+   "rig": true,
+   "height": 2.4,
+   "anims": [
+    "idle",
+    "attack"
+   ],
+   "polycount": 8000,
+   "isolate": "From the reference image, recreate ONE of the sandstone golem sentinels as a single character: full body, standing in an A-pose facing the viewer, arms held away from the body, legs apart, EMPTY HANDS (no stone weapon), same blocky carved-sandstone build and the glowing gold rune on its chest and shoulders."
+  },
+  {
+   "name": "spear",
+   "isolate": "From the reference image, show ONLY the spear the soldiers carry, lying horizontally, whole spear in view."
+  },
+  {
+   "name": "shield",
+   "isolate": "From the reference image, show ONLY the round shield the soldiers carry, front view, with its gold emblem."
+  },
+  {
+   "name": "arch",
+   "polycount": 8000,
+   "isolate": "From the reference image, show ONLY the ruined stone arch with its two columns and ivy, as one standalone ruin piece standing on a small stone base."
+  },
+  {
+   "name": "wall_banner",
+   "polycount": 8000,
+   "isolate": "From the reference image, show ONLY one straight section of the ruined castle wall, about three blocks deep, with its crenellations, ivy, and the navy banner with the gold emblem hanging from it."
+  },
+  {
+   "name": "hex_tile",
+   "polycount": 3000,
+   "isolate": "From the reference image, show ONLY ONE of the raised hexagonal floor tiles as a single block: a flat-top hexagonal prism about one third as tall as it is wide, bevelled edges, worn pale stone top, slightly weathered sides, a few tufts of grass at the base."
+  },
+  {
+   "name": "stairs",
+   "polycount": 6000,
+   "isolate": "From the reference image, show ONLY the short stone staircase with its low side walls, as one standalone piece."
+  }
+ ]
+}
