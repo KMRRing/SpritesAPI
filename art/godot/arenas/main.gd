@@ -1,7 +1,7 @@
 extends Node3D
-## Last Omen — courtyard preview. A playable look at the art direction, not the game:
+## Last Omen — arena preview. A playable look at the art direction, not the game:
 ##   left-click a soldier to select it, left-click a lit tile to walk there (A = attack pose)
-##   right-drag to turn the camera, mouse wheel to zoom, D toggles depth of field.
+##   right-drag to turn the camera, mouse wheel to zoom, D toggles depth of field, N = next board.
 
 const R := 1.0
 const M := "res://models/"
@@ -38,8 +38,7 @@ func reach(from: Vector2i, steps: int) -> Array:
 		var next := []
 		for c in frontier:
 			for n in neighbours(c):
-				if board.has(n) and not seen.has(n) and not units.has(n) \
-						and absf(float(board[n]) - float(board[c])) <= 0.65:
+				if board.has(n) and not seen.has(n) and not units.has(n):   # height is visual only
 					seen[n] = s + 1; next.append(n)
 		frontier = next
 	seen.erase(from)
@@ -204,6 +203,8 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e is InputEventMouseMotion and dragging:
 		yaw = clampf(yaw - (e as InputEventMouseMotion).relative.x * 0.006, -1.2, 1.2)
 	elif e is InputEventKey and e.pressed:
+		if e.keycode == KEY_N:                                    # next board
+			board_index = (board_index + 1) % BOARDS.size(); get_tree().reload_current_scene(); return
 		if e.keycode == KEY_D:
 			var at := cam.attributes as CameraAttributesPractical
 			at.dof_blur_far_enabled = not at.dof_blur_far_enabled; at.dof_blur_near_enabled = at.dof_blur_far_enabled
@@ -228,10 +229,25 @@ func walk(from: Vector2i, to: Vector2i) -> void:
 		ap.play("u/idle"); busy = false; select(to))
 
 # ------------------------------------------------------------------- the arena
-const ARENA := "res://arenas/rictus_borderlands/courtyard.tscn"
+## A start-zone tile: a thin coloured rim inset on the stone (the live control overlay will reuse this).
+func rim(at: Vector3, colour: Color) -> void:
+	var mesh := TorusMesh.new(); mesh.inner_radius = R * 0.80; mesh.outer_radius = R * 0.88; mesh.rings = 6; mesh.ring_segments = 4
+	var m := StandardMaterial3D.new(); m.albedo_color = Color(colour, 0.55)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var mi := MeshInstance3D.new(); mi.mesh = mesh; mi.material_override = m
+	mi.scale = Vector3(1, 0.05, 1); mi.rotation_degrees.y = 30.0; mi.position = at
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mi)
+
+## Every act-1 board, generated (tools/build_arenas.gd). N cycles through them; PREVIEW_BOARD=<file stem> picks one.
+const BIOME := "res://arenas/rictus_borderlands/"
+const BOARDS := ["TheVale", "OpenField", "TheWaist", "BroadFront", "TheCorridor", "SteppedHeights", "TheBluff"]
+static var board_index := 0
+const RIM := {"friendly": Color(0.25, 0.75, 0.70), "enemy": Color(0.85, 0.25, 0.25)}
 
 func _ready() -> void:
-	var arena: Node3D = (load(ARENA) as PackedScene).instantiate()
+	if OS.has_environment("PREVIEW_BOARD"): board_index = BOARDS.find(OS.get_environment("PREVIEW_BOARD"))
+	var arena: Node3D = (load(BIOME + BOARDS[board_index] + ".tscn") as PackedScene).instantiate()
 	add_child(arena)
 	# the board is read from the scene: every Board/Tile_q_r, its height = the top of its block
 	for mi in arena.find_children("*", "MeshInstance3D", true, false):   # Meshy bakes stone as metal; it reads chrome
@@ -241,16 +257,21 @@ func _ready() -> void:
 			matte.metallic = 0.0; matte.roughness = 1.0
 			(mi as MeshInstance3D).material_override = matte
 	for t in arena.get_node("Board").get_children():
+		if not String(t.name).begins_with("Tile_"): continue
 		var parts := String(t.name).split("_")
 		var c := Vector2i(int(parts[1]), int(parts[2]))
-		board[c] = aabb(t).end.y / 1.0
-		for mi in t.find_children("*", "MeshInstance3D", true, false):    # the concept's greyer paving
+		var kind := String(t.get_meta("terrain", "open"))
+		var tint: Color = t.get_meta("tint", Color.WHITE)
+		for mi in t.find_children("*", "MeshInstance3D", true, false):    # each stone its own shade
 			var mat := (mi as MeshInstance3D).get_active_material(0)
 			if mat is BaseMaterial3D:
-				var grey := (mat as BaseMaterial3D).duplicate() as BaseMaterial3D
-				grey.metallic = 0.0; grey.roughness = 1.0
-				grey.albedo_color = Color(0.68, 0.74, 0.9)   # cool tint cancels the texture's orange
-				(mi as MeshInstance3D).material_override = grey
+				var own := (mat as BaseMaterial3D).duplicate() as BaseMaterial3D
+				own.metallic = 0.0; own.roughness = 1.0
+				own.albedo_color = tint
+				(mi as MeshInstance3D).material_override = own
+		if kind == "mountain": continue                         # blocked: drawn, never walkable
+		board[c] = aabb(t).end.y
+		if RIM.has(kind): rim(hexp(c) + Vector3(0, board[c] + 0.02, 0), RIM[kind])   # start zones
 	tile_h = 1.0
 	for m in arena.get_node("Spawns").get_children():
 		var parts := String(m.name).split("_")             # team_kind_q_r
@@ -260,7 +281,8 @@ func _ready() -> void:
 	cam = pivot.get_node("Camera")
 	base_cam = cam.position
 	yaw = pivot.rotation.y
-	select(units.keys()[2] if units.size() > 2 else Vector2i.ZERO)
+	for c in units:
+		if units[c]["team"] == 0: select(c); break
 
 var base_cam := Vector3.ZERO
 

@@ -1,0 +1,146 @@
+{
+	"name": "Rictus · Borderlands",
+	"comment": "Act-1 Rictus biome. Sizes are on-screen heights in hex widths, measured on art/concept_courtyard.png.",
+	"tile": "hex_tile",
+	"tile_tints": [
+		[
+			0.9,
+			0.9,
+			0.92
+		],
+		[
+			0.84,
+			0.85,
+			0.88
+		],
+		[
+			0.92,
+			0.89,
+			0.87
+		],
+		[
+			0.78,
+			0.78,
+			0.8
+		],
+		[
+			0.87,
+			0.9,
+			0.85
+		],
+		[
+			0.83,
+			0.81,
+			0.8
+		]
+	],
+	"mountain_cap": [
+		"rubble",
+		"column"
+	],
+	"wall": "wall_banner",
+	"corner": "wall_corner",
+	"gate": "arch",
+	"gate_side": "column",
+	"stairs": "stairs",
+	"heights": {
+		"back_wall": 1.5,
+		"side_wall_back": 1.5,
+		"side_wall_front": 0.45,
+		"side_ruin": 0.25,
+		"front_lip": 0.5,
+		"gate": 2.3,
+		"gate_side": 1.4,
+		"corner": 1.15
+	},
+	"inner_debris": [
+		"rubble"
+	],
+	"outer_props": [
+		{
+			"model": "bush",
+			"size": 0.55,
+			"count": 16
+		},
+		{
+			"model": "rubble",
+			"size": 0.4,
+			"count": 16
+		},
+		{
+			"model": "barrels",
+			"size": 0.45,
+			"count": 3
+		},
+		{
+			"model": "grass_tuft",
+			"size": 0.18,
+			"count": 70
+		}
+	],
+	"skyline": {
+		"model": "cypress",
+		"size": 1.6,
+		"count": 7
+	},
+	"grass_on_board": 0.35,
+	"ground": {
+		"base": [
+			0.5,
+			0.42,
+			0.32
+		],
+		"mix": [
+			[
+				0.3,
+				0.34,
+				0.17
+			],
+			[
+				0.62,
+				0.52,
+				0.4
+			],
+			[
+				0.24,
+				0.28,
+				0.15
+			],
+			[
+				0.42,
+				0.34,
+				0.26
+			],
+			[
+				0.55,
+				0.5,
+				0.36
+			]
+		]
+	},
+	"backdrop": "res://arenas/rictus_borderlands/backdrop.png",
+	"light": {
+		"sun_color": "ffd8b4",
+		"sun_energy": 2.3,
+		"sun_from": [
+			16,
+			14,
+			10
+		],
+		"shadow_opacity": 0.8,
+		"ambient_color": "9a93a8",
+		"ambient_energy": 0.75,
+		"fog_color": "c9aea4",
+		"fog_density": 0.0008,
+		"exposure": 0.76,
+		"saturation": 1.0,
+		"contrast": 1.2,
+		"background": "b8a1a0"
+	},
+	"tiles": [
+		"hex_tile_a",
+		"hex_tile_b",
+		"hex_tile_c",
+		"hex_tile_d"
+	]
+}
