@@ -1,0 +1,38 @@
+[
+ {
+  "name": "carto_engraved",
+  "model": "gpt-image-2",
+  "aspect": "9:16",
+  "prompt": "An antique copperplate-engraved map, sepia and brown ink on aged vellum: a tall vertical fantasy campaign map of a mountainous borderland of ancient ruins: ranges and ridges, terraced slopes, passes and valleys, dotted with ruined towers, broken colonnades, fallen walls and arches. Foothills at the bottom edge, rising to one great ruined mountain fortress at the very top centre. NO roads or route lines, NO lettering or labels of any kind, NO characters. The centre band of the map is kept calmer and less busy than the sides. Mountains drawn with fine hachure lines, ruins as small engraved pictograms, a faint grid of rhumb lines, a compass rose in one lower corner, subtle foxing and worn edges."
+ },
+ {
+  "name": "carto_inked",
+  "model": "gpt-image-2",
+  "aspect": "9:16",
+  "prompt": "A hand-drawn pen-and-ink adventure map on warm parchment in the classic fantasy-novel endpaper style: a tall vertical fantasy campaign map of a mountainous borderland of ancient ruins: ranges and ridges, terraced slopes, passes and valleys, dotted with ruined towers, broken colonnades, fallen walls and arches. Foothills at the bottom edge, rising to one great ruined mountain fortress at the very top centre. NO roads or route lines, NO lettering or labels of any kind, NO characters. The centre band of the map is kept calmer and less busy than the sides. Mountains drawn as rows of small side-view peaks with ink shading, ruins as little drawn icons, sparse stippled scrub, a decorated border line and a compass rose."
+ },
+ {
+  "name": "carto_relief",
+  "model": "gpt-image-2",
+  "aspect": "9:16",
+  "prompt": "A painted shaded-relief map seen straight down from above, like a hand-painted terrain atlas plate in muted ochre, umber and dusty violet: a tall vertical fantasy campaign map of a mountainous borderland of ancient ruins: ranges and ridges, terraced slopes, passes and valleys, dotted with ruined towers, broken colonnades, fallen walls and arches. Foothills at the bottom edge, rising to one great ruined mountain fortress at the very top centre. NO roads or route lines, NO lettering or labels of any kind, NO characters. The centre band of the map is kept calmer and less busy than the sides. Ridges modelled with soft light from the upper left, ruins shown as plan-view footprints of walls and towers, thin contour lines, a narrow neat margin."
+ },
+ {
+  "name": "carto_dark",
+  "model": "gpt-image-2",
+  "aspect": "9:16",
+  "prompt": "A dark gothic atlas plate: fine brass-gold and bone-white ink line work on blue-black vellum, art-deco meets gothic: a tall vertical fantasy campaign map of a mountainous borderland of ancient ruins: ranges and ridges, terraced slopes, passes and valleys, dotted with ruined towers, broken colonnades, fallen walls and arches. Foothills at the bottom edge, rising to one great ruined mountain fortress at the very top centre. NO roads or route lines, NO lettering or labels of any kind, NO characters. The centre band of the map is kept calmer and less busy than the sides. Mountains as elegant gold hachures, ruins as small gilt pictograms, thin gilt rhumb lines and a gilt compass rose, a slim ornamental metal border. Dark overall, low contrast in the centre."
+ },
+ {
+  "name": "icons_brass",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "prompt": "A sheet of eight round map-marker medallions in a neat 4 by 2 grid on a flat pure black background, evenly spaced, each the same size, each an engraved antique brass roundel with a dark enamel field and a raised rim, gothic art-deco style, one clear symbol each, no lettering: 1 two crossed swords; 2 a skull above crossed swords; 3 a crowned horned skull; 4 an open eye with rays; 5 a walled city gate with towers; 6 a tent beside a campfire; 7 an iron-bound treasure chest; 8 a serpent coiled round a chalice."
+ },
+ {
+  "name": "icons_ink",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "prompt": "A sheet of eight round map-marker symbols in a neat 4 by 2 grid on a flat pure black background, evenly spaced, each the same size, each a hand-inked cartographic roundel: sepia ink on a disc of aged parchment with a double ink ring, like symbols from the legend of an antique map, one clear symbol each, no lettering: 1 two crossed swords; 2 a skull above crossed swords; 3 a crowned horned skull; 4 an open eye with rays; 5 a walled city gate with towers; 6 a tent beside a campfire; 7 an iron-bound treasure chest; 8 a serpent coiled round a chalice."
+ }
+]
