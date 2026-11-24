@@ -1,0 +1,1255 @@
+{
+ "style": "Render it in the EXACT art style of the first reference image (the courtyard scene and its soldiers): a 3D game miniature with chunky stylised low-poly shapes, clean bevelled edges and soft hand-painted textures. Plain flat light-grey background, the whole subject fully in view and centred, nothing else in the picture, no cast shadow, no text.",
+ "assets": [
+  {
+   "name": "spore_shambler",
+   "rig": true,
+   "height": 1.5,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a shambling fungus-man: a stooped body of pale grey-violet mushroom flesh, a wide spotted toadstool cap for a head with no face but two dim glowing pits, bracket fungi growing from the shoulders, root-like fingers and feet, small puffballs budding on its back.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "spore_bloater",
+   "polycount": 5000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a rooted fungal growth as tall as a man: a fat, swollen pale-violet puffball sac on a thick stalk, veined and taut, a ring of gills at its crown leaking a thin haze of spores, roots gripping the flagstones. No arms, no legs, no face."
+  },
+  {
+   "name": "spore_bud",
+   "polycount": 3000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a knee-high cluster of three small closed violet mushroom buds on a root clump, the largest just starting to split open."
+  },
+  {
+   "name": "the_sporemother",
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a towering ancient fungal colony twice the height of a man: a massive layered bracket-fungus trunk with a cavernous gilled hood, dozens of puffballs and hanging mycelium strands, a faint inner glow in the hood, broad roots spreading over broken stone. No limbs, no face."
+  },
+  {
+   "name": "the_toll_keeper",
+   "rig": true,
+   "height": 2.0,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a heavyset bandit captain: a broad man in a patched leather coat over a mail shirt, a wide-brimmed weathered hat, grey stubble and an eyepatch, a heavy chain of stolen coins and keys round his neck, a strongbox key-ring on his belt, tall boots.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "axe chop",
+      "slash"
+     ]
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "footpad",
+   "rig": true,
+   "height": 1.6,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a wiry road thief: a lean hooded figure in a short dark cloak and soft leather jerkin, a cloth mask over nose and mouth, bandoleer of small pouches, light shoes, quick and hunched.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "right-hand sword",
+      "slash"
+     ]
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "road_bruiser",
+   "rig": true,
+   "height": 1.95,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a huge bandit enforcer: a bald, thick-necked brute with a broken nose, bare arms wrapped in leather strips, a studded leather vest too small for him, a sack-cloth kilt and heavy boots.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "hammer swing",
+      "slash"
+     ]
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "toll_crossbowman",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a bandit marksman: a narrow-faced man in a quilted gambeson and a kettle helmet, a quiver of bolts at his hip, fingerless gloves, a scarf round his neck.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "archery",
+      "slash"
+     ]
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_vizier",
+   "rig": true,
+   "height": 2.0,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: an undead court vizier of a desert kingdom: a tall gaunt mummy wrapped in clean linen bandages under rich dark-teal and gold robes, a tall cylindrical headdress with a gold band, a braided false beard, a broad jewelled collar, sunken glowing eyes.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "embalmed_noble",
+   "rig": true,
+   "height": 1.8,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a mummified nobleman warrior: a linen-wrapped corpse in a gilded scale cuirass and a striped head-cloth, a broad collar of gold and lapis, bronze greaves, frayed bandage ends trailing from the arms.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "right-hand sword",
+      "slash"
+     ]
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_ritualist",
+   "rig": true,
+   "height": 1.75,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: an embalmer-priest: a shaven-headed living man with ash-painted skin, wearing a jackal-headed mask pushed up on his brow, a white pleated kilt and leopard-skin sash, bandage rolls and small canopic jars hanging from his belt.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "tomb_chanter",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a tomb chantress: a slender bandaged figure in a long narrow white dress, a tall cone of perfumed wax on a black wig, a wide beaded collar, hands raised palms-up as if singing, a cloth veil over the lower face.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "tomb_servant",
+   "rig": true,
+   "height": 1.6,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a mummified tomb servant: a small hunched figure crudely wrapped in dirty yellowed bandages, bare of ornament, one loose bandage trailing, hollow dark eye sockets.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "curse_ward",
+   "polycount": 3000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a waist-high stone canopic jar with a carved jackal-head lid, painted bands of teal and gold, a faint green glow leaking from under the lid, standing on a small square plinth."
+  },
+  {
+   "name": "the_fog_herald",
+   "rig": true,
+   "height": 2.0,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a spectral herald: a tall thin figure in a long pale grey hooded shroud that hangs to the ground, the face inside the hood a featureless dark void with two faint white lights, a cracked brass horn slung on a cord, tatters at the hem dissolving into wisps.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "fog_shade",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a shade of mist: a slim humanoid silhouette of pale blue-grey vapour wearing only a ragged hooded mantle, long thin arms and fingers, no face, the legs fading to torn wisps at the ankles.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "mist_stalker",
+   "rig": true,
+   "height": 1.8,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a hunting wraith: a lean crouched spectre in a tight dark-grey hooded cloak, long clawed hands, a narrow bone-white mask with slit eyes, wisps of fog trailing from shoulders and elbows.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "wailing_shade",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a wailing ghost: a pale grey-white spectral woman in a long torn burial gown, long hair floating upward, mouth stretched wide open in a scream, hollow black eyes, hands clawed at her sides.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "chokewraith",
+   "rig": true,
+   "height": 1.9,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a strangling wraith: a broad-shouldered spectre in a heavy grey cowl, no visible face, oversized long-fingered hands of darker smoke, a noose of knotted rope hanging round its neck.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "harpy",
+   "rig": true,
+   "height": 1.6,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a harpy: a wiry woman-bird with a human torso and fierce sharp-featured face, wild feathered hair, arms that are large dusky-brown feathered wings held half-open at her sides, scaled bird legs with big talons, a ragged cloth wrap.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "siren_harpy",
+   "rig": true,
+   "height": 1.6,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a siren harpy: a graceful woman-bird with pale skin, long sea-green and white feathered wings for arms held half-open, a crest of long plumes, a necklace of shells and small bones, scaled bird legs with talons, mouth open in song.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_matriarch",
+   "rig": true,
+   "height": 2.1,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a harpy matriarch: a large old harpy queen with huge grey-black feathered wings for arms held half-open, a crown of long quills and small skulls, a heavy necklace of trophies, a scarred hawk-like face, massive taloned bird legs.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_thornspeaker",
+   "rig": true,
+   "height": 1.9,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a forest druid-warden: a tall figure in a robe of layered leaves and bark, antlers of living thornwood growing from a wooden mask, a mantle of moss on the shoulders, vines wound round the forearms, bare feet.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "warden_bow",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a forest warden archer: a lithe hooded ranger in a mottled green and brown leaf-cloak, a wooden half-mask over the eyes, leather bracers, a quiver of green-fletched arrows on the back, soft boots.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "archery",
+      "slash"
+     ]
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "warden_ballista",
+   "polycount": 5000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a wooden siege ballista on a low wheeled frame, built of living wood bound with vines, a large bolt loaded, leaves still growing from its arms."
+  },
+  {
+   "name": "barricade",
+   "polycount": 3000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a chest-high defensive barricade of sharpened wooden stakes lashed with vines, angled forward, woven with thorny branches."
+  },
+  {
+   "name": "the_lesser_gate",
+   "polycount": 7000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a small infernal gate: a man-high arch of black jagged stone with glowing orange cracks, a swirling ember-red portal filling the arch, chains and small horned skulls hanging from it, on a scorched round base."
+  },
+  {
+   "name": "lesser_imp",
+   "rig": true,
+   "height": 1.1,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a small red imp: a pot-bellied goblin-sized demon with brick-red skin, stubby horns, big pointed ears, a wide toothy grin, tiny bat wings on its back and a thin barbed tail.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "ember_imp",
+   "rig": true,
+   "height": 1.1,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: an ember imp: a small charcoal-black demon whose skin is cracked with glowing orange embers, a mane of small flames on its head, stubby horns, a thin tail ending in a coal.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "spined_imp",
+   "rig": true,
+   "height": 1.15,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a spined imp: a small hunched purple-red demon covered along its back, arms and tail in long bone-white spines like a porcupine, narrow yellow eyes, clawed hands.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "winged_imp",
+   "rig": true,
+   "height": 1.1,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a winged imp: a small lean crimson demon with large leathery bat wings spread from its back, long thin limbs, small curled horns and a whip-like tail.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "steppe_horse",
+   "rig": "quadruped",
+   "height": 1.6,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a stocky steppe war-horse standing side-on in profile, facing right, all four legs visible and apart: dun coat, short black mane and tail, a felt saddle blanket with a simple leather saddle and stirrups, a bridle with red tassels. No rider.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 1251
+    },
+    {
+     "as": "walk",
+     "id": 1257
+    },
+    {
+     "as": "attack",
+     "id": 1256
+    },
+    {
+     "as": "death",
+     "id": 1250
+    }
+   ]
+  },
+  {
+   "name": "the_khan_rider",
+   "polycount": 7000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a steppe warlord seated as if riding, legs apart and bent as on a saddle, NO horse: a powerful man in gilded lamellar armour and a fur-trimmed helmet with a horsehair plume, a long moustache, a curved sabre raised in his right hand, a fur cloak."
+  },
+  {
+   "name": "horse_archer_rider",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a steppe horse-archer seated as if riding, legs apart and bent as on a saddle, NO horse: a lean rider in a quilted blue coat and fur cap, drawing a short recurve bow, a quiver at the hip."
+  },
+  {
+   "name": "kheshig_rider",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: an elite steppe guard seated as if riding, legs apart and bent as on a saddle, NO horse: a heavy rider in dark lamellar armour and a face-mask helmet, a long lance held upright in the right hand, a round shield on the left arm."
+  },
+  {
+   "name": "steppe_rider",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a light steppe raider seated as if riding, legs apart and bent as on a saddle, NO horse: a young rider in a leather coat and felt cap, a curved sabre in the right hand held low, a lasso at the belt."
+  },
+  {
+   "name": "spear",
+   "polycount": 2000,
+   "concept": true,
+   "isolate": "A single weapon on its own, lying diagonally across the picture, the whole object in view, no hand, no character: a long war spear: a straight wooden shaft with a leaf-shaped iron head and a small red tassel below it."
+  },
+  {
+   "name": "staff",
+   "polycount": 2000,
+   "concept": true,
+   "isolate": "A single weapon on its own, lying diagonally across the picture, the whole object in view, no hand, no character: a tall gnarled wooden staff, its head a twisted knot holding a dull crystal."
+  },
+  {
+   "name": "crossbow",
+   "polycount": 2000,
+   "concept": true,
+   "isolate": "A single weapon on its own, lying diagonally across the picture, the whole object in view, no hand, no character: a wooden crossbow with a steel prod and a loaded bolt, seen from above."
+  },
+  {
+   "name": "dagger",
+   "polycount": 2000,
+   "concept": true,
+   "isolate": "A single weapon on its own, lying diagonally across the picture, the whole object in view, no hand, no character: a short straight dagger with a leather-wrapped grip and a small crossguard."
+  },
+  {
+   "name": "khopesh",
+   "polycount": 2000,
+   "concept": true,
+   "isolate": "A single weapon on its own, lying diagonally across the picture, the whole object in view, no hand, no character: a bronze khopesh: an Egyptian sickle-sword with a straight grip and a curved hooked blade."
+  },
+  {
+   "name": "club",
+   "polycount": 2000,
+   "concept": true,
+   "isolate": "A single weapon on its own, lying diagonally across the picture, the whole object in view, no hand, no character: a heavy wooden club studded with iron nails, thicker at the head, leather-wrapped grip."
+  },
+  {
+   "name": "battle_axe",
+   "polycount": 2000,
+   "concept": true,
+   "isolate": "A single weapon on its own, lying diagonally across the picture, the whole object in view, no hand, no character: a one-handed bandit's axe: a wooden haft with a single broad bearded iron blade."
+  }
+ ]
+}
