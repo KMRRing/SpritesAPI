@@ -134,6 +134,21 @@ def main() -> int:
     cap = int(sys.argv[sys.argv.index("--cap") + 1]) if "--cap" in sys.argv else 260
     jobs = json.load(open(jobs_file, encoding="utf-8"))
     os.makedirs(out, exist_ok=True)
+    if jobs.get("list"):                        # free: what tasks does the account still hold?
+        for kind in jobs["list"]:
+            for query in ("?page_size=50&sort_by=-created_at", ""):
+                try:
+                    rows = meshy.call(f"/{kind}{query}", method="GET")
+                except meshy.Refused as e:
+                    print(f"{kind}{query}: {e.message}", flush=True); continue
+                rows = rows if isinstance(rows, list) else (rows.get("result") or rows.get("data") or [rows])
+                print(f"{kind}: {len(rows)} tasks", flush=True)
+                for row in rows:
+                    print("  ", json.dumps({k: row.get(k) for k in ("id", "status", "created_at", "expires_at",
+                                                                      "name", "prompt", "type")})[:300], flush=True)
+                json.dump(rows, open(os.path.join(out, f"tasks_{kind.replace('/', '_')}.json"), "w"), indent=1)
+                break
+        return 0
     json.dump(library(), open(os.path.join(out, "library.json"), "w", encoding="utf-8"), indent=1)
     planned, todo = 0, []
     for job in jobs.get("assets", []):       # the cap is checked on the plan, before anything is spent
