@@ -1,0 +1,249 @@
+{
+ "style": "Render it in the EXACT art style of the first reference image (the courtyard scene and its soldiers): a 3D game miniature with chunky stylised low-poly shapes, clean bevelled edges and soft hand-painted textures. Plain flat light-grey background, the whole subject fully in view and centred, nothing else in the picture, no cast shadow, no text.",
+ "assets": [
+  {
+   "name": "krieg",
+   "rig": true,
+   "height": 1.9,
+   "polycount": 8000,
+   "refs": [
+    "art/units_ref/krieg.png"
+   ],
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 242
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ],
+   "isolate": "The second reference image shows a pixel-art character from the front (left half) and from behind (right half). Recreate THIS character as a single full-body figure, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the first reference. Keep its design exactly: a towering knight in blackened full plate armour, closed great helm with a red crest plume, a tattered blood-red tabard hanging front and back, heavy pauldrons and gauntlets."
+  },
+  {
+   "name": "soldier",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "refs": [
+    "art/units_ref/soldier.png"
+   ],
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 219
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ],
+   "isolate": "The second reference image shows a pixel-art character from the front (left half) and from behind (right half). Recreate THIS character as a single full-body figure, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the first reference. Keep its design exactly: a stocky bearded foot soldier in a steel nasal helmet, chainmail shirt over a red tunic, leather belt and bracers, brown boots."
+  },
+  {
+   "name": "archer",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "refs": [
+    "art/units_ref/archer.png"
+   ],
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 224
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ],
+   "isolate": "The second reference image shows a pixel-art character from the front (left half) and from behind (right half). Recreate THIS character as a single full-body figure, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the first reference. Keep its design exactly: a lean archer in a small steel helmet, brown leather jerkin with a hood collar, a tattered red waist cloth, wrapped leggings, a leather quiver of arrows strapped on the back."
+  },
+  {
+   "name": "marauder_chief",
+   "rig": true,
+   "height": 2.3,
+   "polycount": 8000,
+   "refs": [
+    "art/units_ref/marauder_chief.png"
+   ],
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 119
+    },
+    {
+     "as": "attack",
+     "id": 237
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ],
+   "isolate": "The second reference image shows a pixel-art character from the front (left half) and from behind (right half). Recreate THIS character as a single full-body figure, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the first reference. Keep its design exactly: a massive brown-skinned orc warlord with big lower tusks, a spiked iron crown-helmet, a huge horned skull pauldron on one shoulder, crude iron and leather armour with bone trophies and chains, a ragged red cape down the back."
+  },
+  {
+   "name": "orc_raider",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "refs": [
+    "art/units_ref/orc_raider.png"
+   ],
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 119
+    },
+    {
+     "as": "attack",
+     "id": 219
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ],
+   "isolate": "The second reference image shows a pixel-art character from the front (left half) and from behind (right half). Recreate THIS character as a single full-body figure, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the first reference. Keep its design exactly: a muscular green-skinned orc with tusks and a black topknot, bare chest crossed by leather straps, iron shoulder guard, red loincloth, iron shin guards."
+  },
+  {
+   "name": "orc_brute",
+   "rig": true,
+   "height": 2.1,
+   "polycount": 8000,
+   "refs": [
+    "art/units_ref/orc_brute.png"
+   ],
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 119
+    },
+    {
+     "as": "attack",
+     "id": 128
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ],
+   "isolate": "The second reference image shows a pixel-art character from the front (left half) and from behind (right half). Recreate THIS character as a single full-body figure, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the first reference. Keep its design exactly: a hulking pale-olive orc brute with a small iron skull-cap helmet, bare torso with red war-paint stripes, leather harness, a bone-and-skull belt, ragged hide kilt."
+  },
+  {
+   "name": "wolf",
+   "rig": "quadruped",
+   "height": 1.3,
+   "polycount": 8000,
+   "refs": [
+    "art/units_ref/orc_wolf_runner.png"
+   ],
+   "anims": [
+    {
+     "as": "idle",
+     "id": 1251
+    },
+    {
+     "as": "walk",
+     "id": 1257
+    },
+    {
+     "as": "attack",
+     "id": 1256
+    },
+    {
+     "as": "death",
+     "id": 1250
+    }
+   ],
+   "isolate": "The second reference image shows a pixel-art character from the front (left half) and from behind (right half). Recreate ONLY the dire wolf mount, WITHOUT any rider: a big shaggy grey-brown dire wolf with a leather saddle and harness straps on its back, standing on all four legs in a neutral standing pose, legs straight and apart, tail down, head forward, mouth closed. Seen from the side in a three-quarter view."
+  },
+  {
+   "name": "wolf_rider",
+   "polycount": 6000,
+   "refs": [
+    "art/units_ref/orc_wolf_runner.png"
+   ],
+   "isolate": "The second reference image shows a pixel-art character from the front (left half) and from behind (right half). Recreate ONLY the orc rider, WITHOUT the wolf: a lean green-skinned orc with a black topknot, leather armour and straps, sitting upright in a riding pose as if astride a saddle, knees bent and legs wide apart with nothing beneath him, right hand holding a spear upright with a red tassel below the blade, left hand forward as if gripping reins. Three-quarter front view."
+  },
+  {
+   "name": "sword",
+   "polycount": 2000,
+   "refs": [
+    "art/units_ref/soldier.png"
+   ],
+   "isolate": "The second reference image shows a pixel-art character from the front (left half) and from behind (right half). Show ONLY the soldier's short arming sword: a straight steel blade, simple crossguard, leather-wrapped grip and round pommel. On its own, lying diagonally across the picture, the whole object in view, no hand, no character."
+  },
+  {
+   "name": "greatsword",
+   "polycount": 2000,
+   "refs": [
+    "art/units_ref/krieg.png"
+   ],
+   "isolate": "The second reference image shows a pixel-art character from the front (left half) and from behind (right half). Show ONLY the knight's huge two-handed greatsword: a long dark-steel blade with a notched, battle-worn edge, wide crossguard and a long wrapped grip. On its own, lying diagonally across the picture, the whole object in view, no hand, no character."
+  },
+  {
+   "name": "bow",
+   "polycount": 1500,
+   "refs": [
+    "art/units_ref/archer.png"
+   ],
+   "isolate": "The second reference image shows a pixel-art character from the front (left half) and from behind (right half). Show ONLY the archer's wooden longbow, strung, with leather wrapping at the grip. On its own, lying diagonally across the picture, the whole object in view, no hand, no character."
+  },
+  {
+   "name": "cleaver",
+   "polycount": 2000,
+   "refs": [
+    "art/units_ref/orc_raider.png"
+   ],
+   "isolate": "The second reference image shows a pixel-art character from the front (left half) and from behind (right half). Show ONLY the orc's crude cleaver: a heavy, broad iron chopping blade with a jagged notched edge and a cord-wrapped handle. On its own, lying diagonally across the picture, the whole object in view, no hand, no character."
+  },
+  {
+   "name": "mace",
+   "polycount": 2000,
+   "refs": [
+    "art/units_ref/orc_brute.png"
+   ],
+   "isolate": "The second reference image shows a pixel-art character from the front (left half) and from behind (right half). Show ONLY the orc brute's weapon as a great mace: a thick wooden shaft bound with iron bands, topped by a heavy spiked iron ball. On its own, lying diagonally across the picture, the whole object in view, no hand, no character."
+  }
+ ]
+}
