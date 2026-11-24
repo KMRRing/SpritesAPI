@@ -1,6 +1,11 @@
 """Concept art -> game assets. For each asset in a job file: isolate it from the concept image (image-to-image,
-reference = the concept), build a low-poly textured model from that (image-to-3d, Smart Topology), and for units rig
-and animate it. Run by .github/workflows/assets.yml; everything lands in OUT/<name>/.
+reference = the concept, plus the job's own "refs" images), build a low-poly textured model from that
+(image-to-3d, Smart Topology), and for units rig and animate it. Jobs run a few at a time.
+Run by .github/workflows/assets.yml; everything lands in OUT/<name>/, the animation library in OUT/library.json.
+
+A job: name, isolate (prompt), polycount, refs [paths], concept (false = leave the concept image out),
+rig (true = biped, or "quadruped"), height, anims: words, or {"as": "attack", "id": 123}, or
+{"as": "attack", "match": ["slash", "attack"]} (first library action whose name holds one of the words).
 
     MESHY_KEY=... python tools/concept_assets.py JOBS.json CONCEPT.png OUT --cap 260
 """
@@ -10,13 +15,18 @@ import base64
 import json
 import os
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "app"))
 import meshy  # noqa: E402
 
 COST = {"isolate": 9, "model": 15, "rig": 5, "anim": 3}
+WORKERS = 4
 spent = 0
+lock = threading.Lock()
+_library: list = []
 
 
 def wait(kind: str, task_id) -> dict:
@@ -30,9 +40,10 @@ def wait(kind: str, task_id) -> dict:
         time.sleep(5)
 
 
-def charge(task: dict, step: str, cap: int) -> None:
+def charge(task: dict, step: str) -> None:
     global spent
-    spent += int(task.get("consumed_credits") or COST[step])
+    with lock:
+        spent += int(task.get("consumed_credits") or COST[step])
 
 
 def save(url: str, path: str) -> None:
@@ -40,61 +51,88 @@ def save(url: str, path: str) -> None:
         f.write(meshy.download(url))
 
 
-def library_id(word: str) -> int:
-    rows = meshy.call("/animations/library", method="GET")
-    rows = rows if isinstance(rows, list) else (rows.get("result") or rows.get("data") or [])
-    for row in rows:
-        if word in str(row.get("name", "")).lower() and str(row.get("rig_type", "biped")).lower() == "biped":
-            return int(row.get("action_id", row.get("id")))
-    raise meshy.Refused(404, "no_action", word)
+def library() -> list:
+    if not _library:
+        rows = meshy.call("/animations/library", method="GET")
+        _library.extend(rows if isinstance(rows, list) else (rows.get("result") or rows.get("data") or []))
+    return _library
+
+
+def action(anim, rig_type: str) -> tuple[str, int]:
+    """(file label, library action id) for one requested animation."""
+    if isinstance(anim, dict) and "id" in anim:
+        return anim["as"], int(anim["id"])
+    label = anim["as"] if isinstance(anim, dict) else anim
+    words = anim["match"] if isinstance(anim, dict) else [anim]
+    for word in words:
+        for row in library():
+            if word in str(row.get("name", "")).lower() and str(row.get("rig_type", "biped")).lower() == rig_type:
+                return label, int(row.get("action_id", row.get("id")))
+    raise meshy.Refused(404, "no_action", f"{label}: nothing in the {rig_type} library matches {words}")
+
+
+def data_uri(path: str) -> str:
+    return "data:image/png;base64," + base64.b64encode(open(path, "rb").read()).decode()
+
+
+def make(job: dict, style: str, concept: str, out: str) -> bool:
+    here = os.path.join(out, job["name"])
+    os.makedirs(here, exist_ok=True)
+    rig_type = "quadruped" if job.get("rig") == "quadruped" else "biped"
+    try:
+        refs = ([concept] if job.get("concept", True) else []) + [data_uri(r) for r in job.get("refs", [])]
+        t = wait("image-to-image", meshy.call("/image-to-image", {
+            "ai_model": "gpt-image-2", "reference_image_urls": refs, "aspect_ratio": "1:1",
+            "prompt": job["isolate"] + " " + style}))
+        charge(t, "isolate")
+        save(t["image_urls"][0], os.path.join(here, "isolated.png"))
+        body = {"input_task_id": t["id"], "model_type": "smart-topology", "ai_model": "meshy-t2.5",
+                "target_polycount": job.get("polycount", 6000), "should_texture": True,
+                "target_formats": ["glb"], "multi_view_thumbnails": True}
+        if job.get("rig") and rig_type == "biped":
+            body["pose_mode"] = "a-pose"
+        m = wait("image-to-3d", meshy.call("/image-to-3d", body))
+        charge(m, "model")
+        save(m["model_urls"]["glb"], os.path.join(here, "model.glb"))
+        for side, url in (m.get("thumbnail_urls") or {}).items():
+            save(url, os.path.join(here, f"view_{side}.png"))
+        if job.get("rig"):
+            r = wait("rigging", meshy.call("/rigging", {"input_task_id": m["id"], "animation_type": rig_type,
+                                                        "height_meters": job.get("height", 1.7)}))
+            charge(r, "rig")
+            save(r["result"]["rigged_character_glb_url"], os.path.join(here, "rigged.glb"))
+            for anim in job.get("anims", []):
+                label, action_id = action(anim, rig_type)
+                a = wait("animations", meshy.call("/animations", {"rig_task_id": r["id"], "action_id": action_id}))
+                charge(a, "anim")
+                res = a.get("result") if isinstance(a.get("result"), dict) else a
+                save(res["animation_glb_url"], os.path.join(here, f"anim_{label}.glb"))
+        print(f"{job['name']}: ok ({spent} spent)", flush=True)
+        return True
+    except meshy.Refused as e:
+        print(f"{job['name']}: FAILED {e.message} ({spent} spent)", flush=True)
+        return False
 
 
 def main() -> int:
-    jobs_file, concept, out = sys.argv[1], sys.argv[2], sys.argv[3]
+    jobs_file, concept_path, out = sys.argv[1], sys.argv[2], sys.argv[3]
     cap = int(sys.argv[sys.argv.index("--cap") + 1]) if "--cap" in sys.argv else 260
     jobs = json.load(open(jobs_file, encoding="utf-8"))
-    ref = "data:image/png;base64," + base64.b64encode(open(concept, "rb").read()).decode()
-    style = jobs["style"]
-    failed = 0
-    for job in jobs["assets"]:
+    os.makedirs(out, exist_ok=True)
+    json.dump(library(), open(os.path.join(out, "library.json"), "w", encoding="utf-8"), indent=1)
+    planned, todo = 0, []
+    for job in jobs.get("assets", []):       # the cap is checked on the plan, before anything is spent
         need = COST["isolate"] + COST["model"] + (COST["rig"] + COST["anim"] * len(job.get("anims", []))
                                                   if job.get("rig") else 0)
-        if spent + need > cap:
+        if planned + need > cap:
             print(f"stop before {job['name']}: cap {cap}"); break
-        here = os.path.join(out, job["name"])
-        os.makedirs(here, exist_ok=True)
-        try:
-            t = wait("image-to-image", meshy.call("/image-to-image", {
-                "ai_model": "gpt-image-2", "reference_image_urls": [ref], "aspect_ratio": "1:1",
-                "prompt": job["isolate"] + " " + style}))
-            charge(t, "isolate", cap)
-            save(t["image_urls"][0], os.path.join(here, "isolated.png"))
-            body = {"input_task_id": t["id"], "model_type": "smart-topology", "ai_model": "meshy-t2.5",
-                    "target_polycount": job.get("polycount", 6000), "should_texture": True,
-                    "target_formats": ["glb"], "multi_view_thumbnails": True}
-            if job.get("rig"):
-                body["pose_mode"] = "a-pose"
-            m = wait("image-to-3d", meshy.call("/image-to-3d", body))
-            charge(m, "model", cap)
-            save(m["model_urls"]["glb"], os.path.join(here, "model.glb"))
-            for side, url in (m.get("thumbnail_urls") or {}).items():
-                save(url, os.path.join(here, f"view_{side}.png"))
-            if job.get("rig"):
-                r = wait("rigging", meshy.call("/rigging", {"input_task_id": m["id"], "animation_type": "biped",
-                                                            "height_meters": job.get("height", 1.7)}))
-                charge(r, "rig", cap)
-                save(r["result"]["rigged_character_glb_url"], os.path.join(here, "rigged.glb"))
-                for anim in job.get("anims", []):
-                    a = wait("animations", meshy.call("/animations", {"rig_task_id": r["id"],
-                                                                      "action_id": library_id(anim)}))
-                    charge(a, "anim", cap)
-                    res = a.get("result") if isinstance(a.get("result"), dict) else a
-                    save(res["animation_glb_url"], os.path.join(here, f"anim_{anim}.glb"))
-            print(f"{job['name']}: ok ({spent} spent)")
-        except meshy.Refused as e:
-            print(f"{job['name']}: FAILED {e.message} ({spent} spent)"); failed += 1
+        planned += need
+        todo.append(job)
+    concept = data_uri(concept_path)
+    with ThreadPoolExecutor(WORKERS) as pool:
+        results = list(pool.map(lambda job: make(job, jobs["style"], concept, out), todo))
     print(f"spent {spent}")
-    return 1 if failed else 0
+    return 0 if all(results) else 1
 
 
 if __name__ == "__main__":
