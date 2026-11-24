@@ -229,6 +229,15 @@ func walk(from: Vector2i, to: Vector2i) -> void:
 		ap.play("u/idle"); busy = false; select(to))
 
 # ------------------------------------------------------------------- the arena
+## Give one placed stone its own matte, tinted material.
+func _shade(piece: Node, tint: Color) -> void:
+	for mi in piece.find_children("*", "MeshInstance3D", true, false):
+		var mat := (mi as MeshInstance3D).get_active_material(0)
+		if mat is BaseMaterial3D:
+			var own := (mat as BaseMaterial3D).duplicate() as BaseMaterial3D
+			own.metallic = 0.0; own.roughness = 1.0; own.albedo_color = tint
+			(mi as MeshInstance3D).material_override = own
+
 ## A start-zone tile: a thin coloured rim inset on the stone (the live control overlay will reuse this).
 func rim(at: Vector3, colour: Color) -> void:
 	var mesh := TorusMesh.new(); mesh.inner_radius = R * 0.80; mesh.outer_radius = R * 0.88; mesh.rings = 6; mesh.ring_segments = 4
@@ -256,19 +265,14 @@ func _ready() -> void:
 			var matte := (am as BaseMaterial3D).duplicate() as BaseMaterial3D
 			matte.metallic = 0.0; matte.roughness = 1.0
 			(mi as MeshInstance3D).material_override = matte
+	for st in arena.get_node("Apron").get_children():          # the courtyard's loose stones: darker, worn
+		_shade(st, st.get_meta("tint", Color.WHITE))
 	for t in arena.get_node("Board").get_children():
 		if not String(t.name).begins_with("Tile_"): continue
 		var parts := String(t.name).split("_")
 		var c := Vector2i(int(parts[1]), int(parts[2]))
 		var kind := String(t.get_meta("terrain", "open"))
-		var tint: Color = t.get_meta("tint", Color.WHITE)
-		for mi in t.find_children("*", "MeshInstance3D", true, false):    # each stone its own shade
-			var mat := (mi as MeshInstance3D).get_active_material(0)
-			if mat is BaseMaterial3D:
-				var own := (mat as BaseMaterial3D).duplicate() as BaseMaterial3D
-				own.metallic = 0.0; own.roughness = 1.0
-				own.albedo_color = tint
-				(mi as MeshInstance3D).material_override = own
+		_shade(t, t.get_meta("tint", Color.WHITE))               # each stone its own shade
 		if kind == "mountain": continue                         # blocked: drawn, never walkable
 		board[c] = aabb(t).end.y
 		if RIM.has(kind): rim(hexp(c) + Vector3(0, board[c] + 0.02, 0), RIM[kind])   # start zones

@@ -85,6 +85,9 @@ func run(parent: Node3D, model: String, label: String, a: Vector3, b: Vector3, h
 	var span := b - a; span.y = 0
 	if span.length() < 0.3: return
 	var piece := measure(model, height_at.call(0.5)).x
+	if span.length() < piece * 0.35:                              # too short for a wall piece: a heap of fallen stone
+		put(parent, "rubble", label + "Stub", a + span * 0.5, 0.35 * K, rng.randf_range(0, 360), floor_y)
+		return
 	var n := maxi(1, int(round(span.length() / maxf(piece * 0.96, 0.3))))
 	var yaw := rad_to_deg(atan2(face.x, face.z))
 	var first_banner := rng.randi_range(0, maxi(banner_every - 1, 0))
@@ -121,6 +124,7 @@ func build(map_name: String, rows: Array, rec: Dictionary) -> Node3D:
 	_grounds()
 	_walls()
 	_debris()
+	_border_stones()
 	_props()
 	_spawns()
 	_light()
@@ -243,8 +247,8 @@ func bounds() -> Rect2:
 	return r
 
 # ---------------------------------------------------------------- ground
-func ground_material(scale: float, darken: float) -> StandardMaterial3D:
-	var g: Dictionary = recipe["ground"]
+func ground_material(scale: float, darken: float, palette: String = "ground") -> StandardMaterial3D:
+	var g: Dictionary = recipe[palette]
 	var grad := Gradient.new()
 	var base: Array = g["base"]
 	grad.set_color(0, Color(base[0], base[1], base[2]) * darken)
@@ -272,15 +276,34 @@ func _grounds() -> void:
 		for p in [c, b, a]:
 			st.set_normal(Vector3.UP); st.add_vertex(Vector3(p.x, floor_y, p.y))
 	var floor_mi := MeshInstance3D.new(); floor_mi.name = "CourtyardFloor"; floor_mi.mesh = st.commit()
-	floor_mi.material_override = ground_material(0.18, 0.92)
+	floor_mi.material_override = ground_material(0.35, 1.0, "courtyard_floor")   # stone setts between board and walls
 	scene.add_child(floor_mi); floor_mi.owner = scene
-	# the land around and below it
-	var land := MeshInstance3D.new(); land.name = "Land"
+	# the land around and below it: rolling, rising into mounds away from the walls
 	var bb := bounds()
-	var pm := PlaneMesh.new(); pm.size = Vector2(bb.size.x + 50, bb.size.y + 40); land.mesh = pm
+	var land_st := SurfaceTool.new(); land_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var x0 := bb.position.x - 26.0; var z0 := bb.position.y - 22.0
+	var nx := int(bb.size.x + 52.0); var nz := int(bb.size.y + 44.0)
+	for i in nx:
+		for j in nz:
+			var q := [Vector2(x0 + i, z0 + j), Vector2(x0 + i + 1, z0 + j), Vector2(x0 + i + 1, z0 + j + 1), Vector2(x0 + i, z0 + j + 1)]
+			for k in [0, 1, 2, 0, 2, 3]:
+				var v: Vector2 = q[k]
+				land_st.set_uv(v * 0.1); land_st.add_vertex(Vector3(v.x, land_h(Vector3(v.x, 0, v.y)), v.y))
+	land_st.generate_normals()
+	var land := MeshInstance3D.new(); land.name = "Land"; land.mesh = land_st.commit()
 	land.material_override = ground_material(0.12, 1.0)
 	scene.add_child(land); land.owner = scene
-	land.position = Vector3(bb.get_center().x, low, bb.get_center().y + 6.0)
+
+## Height of the land outside the courtyard: flat at the foot of the walls, then mounds up to about floor level.
+var _land_noise: FastNoiseLite
+func land_h(p: Vector3) -> float:
+	if _land_noise == null:
+		_land_noise = FastNoiseLite.new(); _land_noise.seed = rng.randi(); _land_noise.frequency = 0.09
+	var d := dist_outside(p)
+	var ramp := smoothstep(1.2, 5.0, d)
+	if _blocked(p): ramp = 0.0
+	var n := clampf(_land_noise.get_noise_2d(p.x, p.z) * 0.5 + 0.5, 0.0, 1.0)
+	return low + ramp * (0.6 + n * n * (LOW + 1.4))
 
 # ---------------------------------------------------------------- walls, gate, stairs
 func _walls() -> void:
@@ -351,7 +374,8 @@ func _walls() -> void:
 		run(walls, recipe["wall"], label, a, e, hfun, low, inward, 4, float(hs["side_ruin"]))
 	if not scene.has_node("Walls/Gate"):                       # board too narrow at the back for the gate in the wall:
 		var gh := drop + float(hs["gate"]) * K                    # it stands as a ruin on the land behind instead
-		put(walls, recipe["gate"], "Gate", Vector3(centroid().x + 1.5, 0, b.position.y - 3.5), gh, 0.0, low)
+		var gp := Vector3(centroid().x + 1.5, 0, b.position.y - 3.5)
+		put(walls, recipe["gate"], "Gate", gp, gh, 0.0, minf(land_h(gp), floor_y) - 0.2)
 	# towers only where the back wall turns into the sides — the two back corners
 	var back_pts: Array = hull.duplicate()
 	back_pts.sort_custom(func(p, q): return p.y < q.y)
@@ -377,8 +401,12 @@ func _landing(at: Vector3, out: Vector3, width: float) -> void:
 		put(props, pick, "Landing%d" % i, p, size * K, rng.randf_range(0, 360), floor_y)
 
 # ---------------------------------------------------------------- debris in the courtyard's empty corners
+## The courtyard around the board: worn flagstones laid lower than the board, loosely and at odd angles so
+## they never read as playable hexes; some missing, some under rubble.
 func _debris() -> void:
 	var props := group("Props") if not scene.has_node("Props") else scene.get_node("Props") as Node3D
+	var apron := group("Apron")
+	var kinds: Array = recipe.get("tiles", [recipe["tile"]])
 	var b := bounds()
 	var n := 0
 	for q in range(int(b.position.x / 1.5) - 2, int(b.end.x / 1.5) + 3):
@@ -386,14 +414,46 @@ func _debris() -> void:
 			var c := Vector2i(q, r)
 			if cells.has(c): continue
 			var w := hexp(c)
-			if not inside_hull(w, 0.9): continue
-			if _blocked(w): continue
-			for k in rng.randi_range(1, 2):
+			if not inside_hull(w, 0.3): continue                     # (the stairs' clear zone is outside the walls)
+			if rng.randf() > 0.12:                                   # 1 in 8 is missing: bare earth shows
+				var st := put(apron, kinds[rng.randi() % kinds.size()], "Apron_%d_%d" % [q, r],
+						w + Vector3(rng.randf_range(-0.15, 0.15), 0, rng.randf_range(-0.15, 0.15)), 0.0,
+						rng.randf_range(0, 360), floor_y, STONE_W * rng.randf_range(0.78, 0.92))
+				st.scale.y *= (0.32 * tile_h) / maxf(aabb(st).size.y, 0.01)
+				st.position.y += floor_y - aabb(st).position.y
+				st.rotation_degrees.x = rng.randf_range(-3, 3); st.rotation_degrees.z = rng.randf_range(-3, 3)
+				st.set_meta("tint", Color(0.72, 0.70, 0.70))
+			if rng.randf() < 0.30 and inside_hull(w, 0.9):
 				n += 1
 				var debris: Array = recipe["inner_debris"]
 				put(props, debris[rng.randi() % debris.size()], "Debris%d" % n,
-						w + Vector3(rng.randf_range(-0.4, 0.4), 0, rng.randf_range(-0.4, 0.4)),
-						rng.randf_range(0.22, 0.34) * K, rng.randf_range(0, 360), floor_y)
+						w + Vector3(rng.randf_range(-0.5, 0.5), 0, rng.randf_range(-0.5, 0.5)),
+						rng.randf_range(0.18, 0.34) * K, rng.randf_range(0, 360), floor_y)
+
+## Stone setts along the inside of the walls: the strip between the board's edge and the wall is paved too.
+func _border_stones() -> void:
+	var apron := scene.get_node("Apron") as Node3D
+	var kinds: Array = recipe.get("tiles", [recipe["tile"]])
+	var n := 0
+	for i in hull.size():
+		var a: Vector2 = hull[i]; var e: Vector2 = hull[(i + 1) % hull.size()]
+		var out := outward(a, e)
+		var steps := int(a.distance_to(e) / 1.05)
+		for k in steps:
+			var p2 := a.lerp(e, (k + 0.5) / steps)
+			var p := Vector3(p2.x, 0, p2.y) - out * rng.randf_range(0.35, 0.6)
+			if _near_tile(p, 1.15) or rng.randf() < 0.1: continue
+			n += 1
+			var st := put(apron, kinds[rng.randi() % kinds.size()], "Sett%d" % n, p, 0.0, rng.randf_range(0, 360),
+					floor_y, STONE_W * rng.randf_range(0.42, 0.55))
+			st.scale.y *= (0.22 * tile_h) / maxf(aabb(st).size.y, 0.01)
+			st.position.y += floor_y - aabb(st).position.y
+			st.set_meta("tint", Color(0.74, 0.72, 0.72))
+
+func _near_tile(p: Vector3, r: float) -> bool:
+	for c in cells:
+		if Vector2(p.x, p.z).distance_to(Vector2(hexp(c).x, hexp(c).z)) < r: return true
+	return false
 
 func _blocked(p: Vector3) -> bool:
 	for kc in keep_clear:
@@ -403,23 +463,68 @@ func _blocked(p: Vector3) -> bool:
 # ---------------------------------------------------------------- props on the low land around the courtyard
 func _props() -> void:
 	var props := group("Props") if not scene.has_node("Props") else scene.get_node("Props") as Node3D
+	var ruins := group("Ruins")
 	var b := bounds()
 	var n := 0
+	var spots: Array = []                                        # ruin sites, kept apart
+	var tries := 0
+	while spots.size() < int(recipe["ruin_sites"]) and tries < 600:
+		tries += 1
+		var p := Vector3(rng.randf_range(b.position.x - 7, b.end.x + 7), 0, rng.randf_range(b.position.y - 5, b.end.y + 8))
+		var d := dist_outside(p)
+		if d < 2.0 or d > 8.0 or _blocked(p): continue
+		if spots.any(func(o): return (o as Vector3).distance_to(p) < 3.4): continue
+		spots.append(p)
+	for i in spots.size():
+		_ruin(ruins, "Ruin%d" % i, spots[i])
+	for i in int(recipe["outcrops"]):                             # heaped stone on the high ground
+		tries = 0
+		while tries < 200:
+			tries += 1
+			var p := Vector3(rng.randf_range(b.position.x - 8, b.end.x + 8), 0, rng.randf_range(b.position.y - 5, b.end.y + 9))
+			if dist_outside(p) < 2.0 or _blocked(p) or land_h(p) < low + 1.2: continue
+			for k in rng.randi_range(2, 4):
+				var q := p + Vector3(rng.randf_range(-1.2, 1.2), 0, rng.randf_range(-1.2, 1.2))
+				put(ruins, "rubble", "Outcrop%d_%d" % [i, k], q, rng.randf_range(0.45, 0.8) * K, rng.randf_range(0, 360), land_h(q) - 0.3)
+			break
 	for spec in recipe["outer_props"]:
-		var placed := 0; var tries := 0
+		var placed := 0; tries = 0
 		while placed < int(spec["count"]) and tries < 400:
 			tries += 1
-			var p := Vector3(rng.randf_range(b.position.x - 7, b.end.x + 7), 0, rng.randf_range(b.position.y - 3, b.end.y + 8))
+			var p := Vector3(rng.randf_range(b.position.x - 9, b.end.x + 9), 0, rng.randf_range(b.position.y - 4, b.end.y + 9))
 			var d := dist_outside(p)
-			if d < 1.3 or d > 8.0 or _blocked(p): continue
+			if d < 1.3 or d > 10.0 or _blocked(p): continue
 			n += 1; placed += 1
 			put(props, spec["model"], "Out%d" % n, p, float(spec["size"]) * K * rng.randf_range(0.8, 1.25),
-					rng.randf_range(0, 360), low)
+					rng.randf_range(0, 360), land_h(p) - 0.1)
 	var sky: Dictionary = recipe["skyline"]
 	for i in int(sky["count"]):
 		var x := lerpf(b.position.x - 6, b.end.x + 6, (i + rng.randf_range(0.1, 0.9)) / int(sky["count"]))
-		put(props, sky["model"], "Skyline%d" % i, Vector3(x, 0, b.position.y - rng.randf_range(4.0, 9.0)),
-				float(sky["size"]) * K * rng.randf_range(0.85, 1.2), 0.0, low)
+		var tp := Vector3(x, 0, b.position.y - rng.randf_range(4.0, 9.0))
+		put(props, sky["model"], "Skyline%d" % i, tp, float(sky["size"]) * K * rng.randf_range(0.85, 1.2), 0.0, land_h(tp) - 0.2)
+
+## One ruin on the land: a broken run of wall, a stub of tower or a column (some toppled), rubble at its feet.
+func _ruin(parent: Node3D, label: String, at: Vector3) -> void:
+	var g := group(label, parent)
+	var base := land_h(at) - 0.3
+	var yaw := rng.randf_range(0, 360)
+	var dir := Vector3(cos(deg_to_rad(yaw)), 0, -sin(deg_to_rad(yaw)))
+	match rng.randi() % 4:
+		0, 1:                                                    # a broken stretch of wall, stepping down
+			for k in rng.randi_range(2, 3):
+				var p := at + dir * (k - 1) * 2.2
+				var w := put(g, recipe["wall"], "Wall%d" % k, p, rng.randf_range(0.5, 1.3) * K, yaw + 180.0 * (k % 2), land_h(p) - 0.4)
+				w.scale.x *= rng.randf_range(0.6, 0.9)
+		2:                                                       # a tower stub
+			put(g, recipe["corner"], "Tower", at, rng.randf_range(0.8, 1.4) * K, yaw, base)
+		3:                                                       # columns, one fallen
+			put(g, recipe["gate_side"], "Column", at, rng.randf_range(0.9, 1.3) * K, yaw, base)
+			var fallen := put(g, recipe["gate_side"], "Fallen", at + dir * 2.0, 1.1 * K, yaw, land_h(at + dir * 2.0) + 0.5)
+			fallen.rotation_degrees.z = 88.0
+	for k in rng.randi_range(2, 4):
+		var p := at + Vector3(rng.randf_range(-2.2, 2.2), 0, rng.randf_range(-2.2, 2.2))
+		put(g, "rubble", "Rubble%d" % k, p, rng.randf_range(0.25, 0.45) * K, rng.randf_range(0, 360), land_h(p) - 0.1)
+
 
 # ---------------------------------------------------------------- preview spawns (the real fight places its own)
 func _spawns() -> void:
