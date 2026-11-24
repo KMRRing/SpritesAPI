@@ -1,0 +1,23 @@
+[
+ {
+  "name": "road_borderlands_a",
+  "model": "gpt-image-2",
+  "aspect": "9:16",
+  "reference": "art/concept_courtyard.png",
+  "prompt": "A tall vertical painted map background for a fantasy game, seen from high above at a steep angle like an illustrated journey map: rugged sandstone mountains and terraced slopes scattered with crumbling ruins - broken columns, toppled walls, roofless towers, overgrown arches, dry grass and scrub. The journey climbs from gentle foothills at the bottom edge to a great ruined mountain fortress at the very top. NO road, NO path, NO text, NO icons, NO characters, NO frame: only terrain and ruins. Muted, slightly desaturated and low in contrast so that bright markers placed on top will read clearly; soft dawn light at the bottom deepening to dusk violet at the top. Same soft hand-painted art style, palette and warm light as the reference."
+ },
+ {
+  "name": "road_borderlands_b",
+  "model": "gpt-image-2",
+  "aspect": "9:16",
+  "reference": "art/concept_courtyard.png",
+  "prompt": "A tall vertical painted map background for a fantasy game, seen from high above at a steep angle like an illustrated journey map: rugged sandstone mountains and terraced slopes scattered with crumbling ruins - broken columns, toppled walls, roofless towers, overgrown arches, dry grass and scrub. The journey climbs from gentle foothills at the bottom edge to a great ruined mountain fortress at the very top. NO road, NO path, NO text, NO icons, NO characters, NO frame: only terrain and ruins. Painted as an aged parchment campaign map in warm umber and ochre washes with soft ink shading, mountains drawn as relief, the middle of the image calmer and emptier than the edges. Same soft hand-painted art style, palette and warm light as the reference."
+ },
+ {
+  "name": "road_borderlands_c",
+  "model": "gpt-image-2",
+  "aspect": "9:16",
+  "reference": "art/concept_courtyard.png",
+  "prompt": "A tall vertical painted map background for a fantasy game, seen from high above at a steep angle like an illustrated journey map: rugged sandstone mountains and terraced slopes scattered with crumbling ruins - broken columns, toppled walls, roofless towers, overgrown arches, dry grass and scrub. The journey climbs from gentle foothills at the bottom edge to a great ruined mountain fortress at the very top. NO road, NO path, NO text, NO icons, NO characters, NO frame: only terrain and ruins. Dark and moody: deep shadowed valleys, mist pooling between the ridges, ruins catching rim light, the whole image dark enough to sit behind glowing markers. Same soft hand-painted art style, palette and warm light as the reference."
+ }
+]
