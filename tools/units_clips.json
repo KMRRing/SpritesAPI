@@ -1,75 +1,10 @@
 {
- "style": "Render it in the EXACT art style of the first reference image (the courtyard scene and its soldiers): a 3D game miniature with chunky stylised low-poly shapes, clean bevelled edges and soft hand-painted textures. Plain flat light-grey background, the whole subject fully in view and centred, nothing else in the picture, no cast shadow, no text.",
+ "style": "",
  "assets": [
   {
-   "name": "krieg",
-   "model": "studio/assets/7/krieg/model.glb",
+   "name": "orc_raider",
+   "rig_task": "01a20c72-59c3-709b-95f0-62bc9001c81d",
    "rig": true,
-   "height": 1.9,
-   "anims": [
-    {
-     "as": "idle2",
-     "id": 11
-    },
-    {
-     "as": "idle3",
-     "id": 336
-    },
-    {
-     "as": "idle4",
-     "id": 334
-    },
-    {
-     "as": "hit",
-     "id": 178
-    },
-    {
-     "as": "arrive",
-     "id": 3
-    },
-    {
-     "as": "block",
-     "id": 138
-    }
-   ]
-  },
-  {
-   "name": "soldier",
-   "model": "studio/assets/7/soldier/model.glb",
-   "rig": true,
-   "height": 1.7,
-   "anims": [
-    {
-     "as": "idle2",
-     "id": 11
-    },
-    {
-     "as": "idle3",
-     "id": 336
-    },
-    {
-     "as": "idle4",
-     "id": 334
-    },
-    {
-     "as": "hit",
-     "id": 178
-    },
-    {
-     "as": "arrive",
-     "id": 3
-    },
-    {
-     "as": "block",
-     "id": 138
-    }
-   ]
-  },
-  {
-   "name": "archer",
-   "model": "studio/assets/7/archer/model.glb",
-   "rig": true,
-   "height": 1.7,
    "anims": [
     {
      "as": "idle2",
@@ -99,9 +34,8 @@
   },
   {
    "name": "marauder_chief",
-   "model": "studio/assets/7/marauder_chief/model.glb",
+   "rig_task": "01a20c70-d25a-7015-b16e-6e07da0ff854",
    "rig": true,
-   "height": 2.3,
    "anims": [
     {
      "as": "idle2",
@@ -130,10 +64,9 @@
    ]
   },
   {
-   "name": "orc_raider",
-   "model": "studio/assets/7/orc_raider/model.glb",
+   "name": "archer",
+   "rig_task": "01a20c70-96e8-75c6-b897-7edcab85e9c5",
    "rig": true,
-   "height": 1.7,
    "anims": [
     {
      "as": "idle2",
@@ -163,9 +96,70 @@
   },
   {
    "name": "orc_brute",
-   "model": "studio/assets/7/orc_brute/model.glb",
+   "rig_task": "01a20c72-61fe-74cd-9631-2baa51a46e44",
    "rig": true,
-   "height": 2.1,
+   "anims": [
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "idle4",
+     "id": 334
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "block",
+     "id": 138
+    }
+   ]
+  },
+  {
+   "name": "krieg",
+   "rig_task": "01a20c70-a8ef-7515-8081-8d066bb2d7ca",
+   "rig": true,
+   "anims": [
+    {
+     "as": "idle2",
+     "id": 11
+    },
+    {
+     "as": "idle3",
+     "id": 336
+    },
+    {
+     "as": "idle4",
+     "id": 334
+    },
+    {
+     "as": "hit",
+     "id": 178
+    },
+    {
+     "as": "arrive",
+     "id": 3
+    },
+    {
+     "as": "block",
+     "id": 138
+    }
+   ]
+  },
+  {
+   "name": "soldier",
+   "rig_task": "01a20c70-c022-7169-9be0-11892ff9ab26",
+   "rig": true,
    "anims": [
     {
      "as": "idle2",
