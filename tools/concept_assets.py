@@ -80,6 +80,10 @@ def make(job: dict, style: str, concept: str, out: str) -> bool:
     os.makedirs(here, exist_ok=True)
     rig_type = "quadruped" if job.get("rig") == "quadruped" else "biped"
     try:
+        if job.get("rig_task"):                 # a rig Meshy still holds (they last ~3 days): clips only
+            r = meshy.call(f"/rigging/{job['rig_task']}", method="GET")
+            save(r["result"]["rigged_character_glb_url"], os.path.join(here, "rigged.glb"))
+            return fetch_clips(job, here, rig_type, r["id"])
         if job.get("model"):                    # a model made in an earlier run: rig it again and add clips
             return clips(job, here, rig_type, {"model_url": model_uri(job["model"])})
         refs = ([concept] if job.get("concept", True) else []) + [data_uri(r) for r in job.get("refs", [])]
@@ -119,9 +123,13 @@ def clips(job: dict, here: str, rig_type: str, source: dict) -> bool:
     charge(r, "rig")
     save(r["result"]["rigged_character_glb_url"], os.path.join(here, "rigged.glb"))
     json.dump({"rig_task": r["id"]}, open(os.path.join(here, "rig.json"), "w"))
+    return fetch_clips(job, here, rig_type, r["id"])
+
+
+def fetch_clips(job: dict, here: str, rig_type: str, rig_task: str) -> bool:
     for anim in job.get("anims", []):
         label, action_id = action(anim, rig_type)
-        a = wait("animations", meshy.call("/animations", {"rig_task_id": r["id"], "action_id": action_id}))
+        a = wait("animations", meshy.call("/animations", {"rig_task_id": rig_task, "action_id": action_id}))
         charge(a, "anim")
         res = a.get("result") if isinstance(a.get("result"), dict) else a
         save(res["animation_glb_url"], os.path.join(here, f"anim_{label}.glb"))
@@ -152,6 +160,11 @@ def main() -> int:
     json.dump(library(), open(os.path.join(out, "library.json"), "w", encoding="utf-8"), indent=1)
     planned, todo = 0, []
     for job in jobs.get("assets", []):       # the cap is checked on the plan, before anything is spent
+        if job.get("rig_task"):
+            need = COST["anim"] * len(job.get("anims", []))
+            if planned + need > cap:
+                print(f"stop before {job['name']}: cap {cap}"); break
+            planned += need; todo.append(job); continue
         need = (0 if job.get("model") else COST["isolate"] + COST["model"]) + (COST["rig"] + COST["anim"] * len(job.get("anims", []))
                                                   if job.get("rig") else 0)
         if planned + need > cap:
