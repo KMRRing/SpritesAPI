@@ -1,0 +1,137 @@
+{
+ "style": "Render it in the EXACT art style of the first reference image (the courtyard scene and its soldiers): a 3D game miniature with chunky stylised low-poly shapes, clean bevelled edges and soft hand-painted textures. Plain flat light-grey background, the whole subject fully in view and centred, nothing else in the picture, no cast shadow, no text.",
+ "assets": [
+  {
+   "name": "caravan",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own, standing on a small patch of bare ground, built by the same imperial army as the reference soldiers (weathered timber, grey stone, iron fittings, red cloth with a gold laurel sprig): a covered two-wheeled supply cart with a patched canvas tilt, crates, sacks and a barrel lashed on, shafts resting on the ground. No animal, no people."
+  },
+  {
+   "name": "battering_ram",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own, standing on a small patch of bare ground, built by the same imperial army as the reference soldiers (weathered timber, grey stone, iron fittings, red cloth with a gold laurel sprig): a wheeled siege battering ram: a heavy iron-capped log slung on chains under a steep timber roof covered in wet hides, four solid wooden wheels. No people."
+  },
+  {
+   "name": "springald",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own, standing on a small patch of bare ground, built by the same imperial army as the reference soldiers (weathered timber, grey stone, iron fittings, red cloth with a gold laurel sprig): a springald bolt-thrower: a compact timber frame on a wheeled carriage with two torsion arms, a winch and one huge iron-tipped bolt loaded. No people."
+  },
+  {
+   "name": "trebuchet",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own, standing on a small patch of bare ground, built by the same imperial army as the reference soldiers (weathered timber, grey stone, iron fittings, red cloth with a gold laurel sprig): a counterweight trebuchet: a tall A-frame of heavy timbers, a long throwing arm with a sling, a great box of stones as counterweight, a stone in the sling. No people."
+  },
+  {
+   "name": "mangonel",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own, standing on a small patch of bare ground, built by the same imperial army as the reference soldiers (weathered timber, grey stone, iron fittings, red cloth with a gold laurel sprig): a mangonel catapult: a low sturdy timber frame on four small wheels, a single throwing arm with a spoon-shaped cup holding a round stone, a twisted rope skein. No people."
+  },
+  {
+   "name": "wall",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own, standing on a small patch of bare ground, built by the same imperial army as the reference soldiers (weathered timber, grey stone, iron fittings, red cloth with a gold laurel sprig): a short straight section of defensive wall: grey stone blocks with crenellated battlements, a small arched gateway with an iron-bound door in the middle, a red banner above the gate."
+  },
+  {
+   "name": "supply_chain",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own, standing on a small patch of bare ground, built by the same imperial army as the reference soldiers (weathered timber, grey stone, iron fittings, red cloth with a gold laurel sprig): an army supply depot: stacked crates and barrels under a red canvas awning on poles, sacks of grain, a small hand cart, a signal flag on a mast."
+  },
+  {
+   "name": "conscription_camp",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own, standing on a small patch of bare ground, built by the same imperial army as the reference soldiers (weathered timber, grey stone, iron fittings, red cloth with a gold laurel sprig): a recruiting camp: a round canvas tent with a red pennant, a trestle table with a ledger and a strongbox, a rack of spears and kettle helmets beside it."
+  },
+  {
+   "name": "training_camp",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own, standing on a small patch of bare ground, built by the same imperial army as the reference soldiers (weathered timber, grey stone, iron fittings, red cloth with a gold laurel sprig): a drill yard: a straw archery butt with arrows in it, a wooden pell practice post hacked by swords, a weapon rack with bows and a quiver stand."
+  },
+  {
+   "name": "veteran_casern",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own, standing on a small patch of bare ground, built by the same imperial army as the reference soldiers (weathered timber, grey stone, iron fittings, red cloth with a gold laurel sprig): a small stone barracks house with a steep slate roof and a stout door, veterans' shields hung along the wall, a tall red banner beside the entrance."
+  },
+  {
+   "name": "outpost",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own, standing on a small patch of bare ground, built by the same imperial army as the reference soldiers (weathered timber, grey stone, iron fittings, red cloth with a gold laurel sprig): a frontier outpost: a square timber watchtower on a stone base with a roofed lookout platform, a ladder, a signal brazier and a red flag on top."
+  },
+  {
+   "name": "imperial_standard",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own, standing on a small patch of bare ground, built by the same imperial army as the reference soldiers (weathered timber, grey stone, iron fittings, red cloth with a gold laurel sprig): a great army standard planted in a cairn of stones: a tall gilded pole topped with a laurel wreath and an eagle, a long red banner with a gold laurel sprig and gold tassels."
+  },
+  {
+   "name": "ballista",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own, standing on a small patch of bare ground, built by the same imperial army as the reference soldiers (weathered timber, grey stone, iron fittings, red cloth with a gold laurel sprig): a large ballista on a fixed timber platform: a giant crossbow with torsion springs in iron frames, a winch, and a heavy iron-headed bolt loaded, sandbags round the base. No people."
+  },
+  {
+   "name": "intelligence_post",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own, standing on a small patch of bare ground, built by the same imperial army as the reference soldiers (weathered timber, grey stone, iron fittings, red cloth with a gold laurel sprig): a scouts' signal post: a slim timber tower with a dovecote of messenger pigeons on top, a brass spyglass on a stand, a small desk with maps under a lean-to roof."
+  },
+  {
+   "name": "siege_workshop",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own, standing on a small patch of bare ground, built by the same imperial army as the reference soldiers (weathered timber, grey stone, iron fittings, red cloth with a gold laurel sprig): an open-sided siege workshop: a timber shed roof on posts over a carpenter's bench, a half-built catapult frame, stacked beams, a grindstone, hanging saws and augers."
+  },
+  {
+   "name": "citadel",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own, standing on a small patch of bare ground, built by the same imperial army as the reference soldiers (weathered timber, grey stone, iron fittings, red cloth with a gold laurel sprig): a compact stone fortress keep: a square central tower with four round corner turrets, crenellated battlements, arrow slits, a great gate with a portcullis and red banners on the towers."
+  },
+  {
+   "name": "defensive_emplacement",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own, standing on a small patch of bare ground, built by the same imperial army as the reference soldiers (weathered timber, grey stone, iron fittings, red cloth with a gold laurel sprig): a fortified firing position: an earth rampart faced with wicker gabions, a row of sharpened stakes in front, a wooden mantlet shield with a firing slit on top."
+  },
+  {
+   "name": "calibrated_marking",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own, standing on a small patch of bare ground, built by the same imperial army as the reference soldiers (weathered timber, grey stone, iron fittings, red cloth with a gold laurel sprig): a surveyor's ranging mark on bare ground: a ring of white-painted stones around a tall striped red-and-white range pole with a small flag, measuring cords staked out."
+  },
+  {
+   "name": "caltrops",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own, standing on a small patch of bare ground, built by the same imperial army as the reference soldiers (weathered timber, grey stone, iron fittings, red cloth with a gold laurel sprig): a scatter of iron caltrops on bare ground: about fifteen grey four-pointed iron spikes strewn in a rough circle, a few glinting. Nothing else."
+  },
+  {
+   "name": "spinning_blade",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own, standing on a small patch of bare ground, built by the same imperial army as the reference soldiers (weathered timber, grey stone, iron fittings, red cloth with a gold laurel sprig): a ground trap: a round iron housing set in the earth with a horizontal wheel of four curved steel blades above it, a spring and chain mechanism showing at the side."
+  },
+  {
+   "name": "sabotage",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own, standing on a small patch of bare ground, built by the same imperial army as the reference soldiers (weathered timber, grey stone, iron fittings, red cloth with a gold laurel sprig): a saboteur's charge: a small powder keg with a coiled slow-match fuse, tucked against a cut and splintered timber beam, a crowbar and a hand saw left beside it."
+  },
+  {
+   "name": "poison_water_supply",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own, standing on a small patch of bare ground, built by the same imperial army as the reference soldiers (weathered timber, grey stone, iron fittings, red cloth with a gold laurel sprig): a stone-rimmed well with a wooden windlass and bucket, the water in it and in the bucket a sickly luminous green, a dropped empty vial on the rim."
+  }
+ ]
+}
