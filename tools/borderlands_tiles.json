@@ -1,0 +1,25 @@
+{
+ "style": "Isolate it on a plain flat light-grey background, the whole object fully in view and centred, three-quarter view from above, nothing else in the picture, no cast shadow. Keep the EXACT art style of the reference: chunky stylised low-poly shapes with clean bevelled edges and soft hand-painted textures, warm sandstone palette.",
+ "assets": [
+  {
+   "name": "hex_tile_a",
+   "polycount": 1500,
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal paving stone block: a thick hexagonal slab of weathered grey-beige flagstone, smooth worn top with one or two fine cracks, bevelled chipped edges, exactly like the floor tiles of the reference. Seen from above at an angle, the whole hexagon in view, its flat top facing up."
+  },
+  {
+   "name": "hex_tile_b",
+   "polycount": 1500,
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal paving stone block: a thick hexagonal slab of grey-beige flagstone, its top split into two worn stones by a crack, a little moss in the crack, bevelled chipped edges, like the floor tiles of the reference. Seen from above at an angle, the whole hexagon in view, its flat top facing up."
+  },
+  {
+   "name": "hex_tile_c",
+   "polycount": 1500,
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal paving stone block: a thick hexagonal slab of slightly darker cool-grey flagstone, pitted and weathered top, one corner chipped away, like the floor tiles of the reference. Seen from above at an angle, the whole hexagon in view, its flat top facing up."
+  },
+  {
+   "name": "hex_tile_d",
+   "polycount": 1500,
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal paving stone block: a thick hexagonal slab of pale sandy flagstone, smooth top with faint chisel marks and a few small grass sprigs at one edge, like the floor tiles of the reference. Seen from above at an angle, the whole hexagon in view, its flat top facing up."
+  }
+ ]
+}
