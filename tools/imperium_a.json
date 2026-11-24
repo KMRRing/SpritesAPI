@@ -1,0 +1,789 @@
+{
+ "style": "Render it in the EXACT art style of the first reference image (the courtyard scene and its soldiers): a 3D game miniature with chunky stylised low-poly shapes, clean bevelled edges and soft hand-painted textures. Plain flat light-grey background, the whole subject fully in view and centred, nothing else in the picture, no cast shadow, no text.",
+ "assets": [
+  {
+   "name": "spearman",
+   "rig": true,
+   "height": 1.75,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: a lean line infantryman: an open kettle helmet over a mail coif, a quilted red gambeson with a mail collar, leather bracers and tall boots, a short dagger at the belt.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 240
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "knight",
+   "rig": true,
+   "height": 1.9,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: a heavy knight in full articulated plate armour: a closed great helm with a tall red plume, a red surcoat belted over the breastplate bearing a gold laurel sprig, broad pauldrons, plate gauntlets and sabatons.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 242
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "vanguard",
+   "rig": true,
+   "height": 1.85,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: a grizzled veteran who marches at the head of the column: a mail hauberk under a grey wolf-pelt mantle, an open-faced helmet with cheek guards, a red sash across the chest hung with campaign tokens, a scarred bearded face.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 242
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "centurion",
+   "rig": true,
+   "height": 1.85,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: a legion officer: a bronze-trimmed steel cuirass over a red tunic, a helmet with a wide transverse red horsehair crest, a red cape pinned at one shoulder, steel greaves, a stern clean-shaven face.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 242
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "axe_warrior",
+   "rig": true,
+   "height": 1.95,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: a huge bearded shock trooper: a steel half-breastplate and one massive pauldron, bare muscular arms wrapped in leather straps, a fur collar, a red kilt-like skirt of pteruges, heavy boots, no helmet, a shaved head.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 128
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "crossbowman",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: a siege marksman: a visored sallet helmet pushed up on the brow, a studded brigandine over red sleeves, a case of bolts and a winding crank hanging at the belt, a large rectangular pavise shield strapped to his back.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 224
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "displaced_citizens",
+   "rig": true,
+   "height": 1.65,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: a ragged refugee townsman: a patched hooded cloak, a threadbare tunic with a faded red scrap tied on one arm, a heavy bundle of belongings roped to his back, wrapped feet, a gaunt worried face.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 4
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "field_medic",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: a battlefield surgeon: a linen coif cap, a stained leather apron over a red tunic, rolled-up sleeves, a big satchel of bandage rolls and corked vials across the chest, a bone saw and tools at the belt.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 97
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "muster_sergeant",
+   "rig": true,
+   "height": 1.75,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: a stout drill sergeant: a broad-brimmed kettle hat, a thick moustache, a padded jack with a wide red sash, a signal horn slung at the hip, big gloved fists, a barrel chest.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 242
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "chaplain",
+   "rig": true,
+   "height": 1.75,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: a war priest: white and red vestments worn over a mail shirt, a tonsured head, a heavy iron-bound holy book chained at the belt, a reliquary box on the chest, prayer cords at the wrists.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 128
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "scout",
+   "rig": true,
+   "height": 1.65,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: a light pathfinder: no helmet, a hooded moss-brown cloak over a short red tunic and a leather jerkin, soft boots, a map tube and a spyglass at the belt, a wiry sunburnt face.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 97
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "sapper",
+   "rig": true,
+   "height": 1.65,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: a siege tunneller: a hardened leather cap with a small candle lamp, a soot-stained padded jack, knee pads, a coil of slow-match fuse over one shoulder, pouches of powder, a grimy grin.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 128
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "pioneer",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: an army labourer who prepares the ground: a wide straw hat, a sleeveless leather jerkin over a red shirt, a heavy sack of iron caltrops at the hip with spikes poking out, rope and stakes on his back, mud to the knees.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 128
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "quartermaster",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: a portly supply officer: a soft red cap, a ledger and a ring of keys hanging from a wide belt, an ink-stained apron over a quilted doublet, spectacles on the nose, a tally stick tucked behind one ear.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 4
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "adjutant",
+   "rig": true,
+   "height": 1.75,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: a young staff officer: a neat brigandine with brass studs, a red half-cape over one shoulder, a plumed cap, a leather despatch case across the chest, polished boots, an eager clean face.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 242
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "bandit",
+   "rig": true,
+   "height": 1.75,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: an irregular raider in the army's pay: mismatched looted mail under a torn red cloak, a hood and a cloth mask over the lower face, fingerless gloves, a belt of stolen purses and trinkets, a predatory stoop.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 97
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "tactician",
+   "rig": true,
+   "height": 1.75,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: an old strategist: a long red coat with gold frogging and a high collar, a grey pointed beard, a scholar's cap, a map case on the back and a brass compass on a chain, thin gloved hands.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 4
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "conscript",
+   "rig": true,
+   "height": 1.6,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: a scrawny peasant levy: a dented kettle helmet far too big for his head, a plain undyed smock with a red armband, a rope belt, worn-out shoes, a frightened young face.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 240
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "mad_escalator",
+   "rig": true,
+   "height": 1.75,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: a wild-eyed army zealot who whips recruits forward: a shaved head with a red painted stripe, a tattered red robe hung with strips of old banners, a war drum strapped to his belly, bare arms covered in tally scars.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 128
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "guard",
+   "rig": true,
+   "height": 1.85,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: a heavy gate guard: a full kettle helmet with a mail aventail hiding the neck, a long red tabard over a thick mail hauberk, a broad belt with a ring of gate keys, plate knees, a solid immovable stance.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 240
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "ruthless_imperialist",
+   "rig": true,
+   "height": 1.9,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: a cruel conquering lord: black lacquered plate edged in red, a fur-lined crimson cloak, an open helmet shaped like a spiked iron crown, a pale hawk face with a thin smile, a chain of captured seals across the chest.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 128
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "engineer",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: a master siege engineer: a leather apron with rows of pockets, a tool belt of chisels and callipers, rolled plans tucked under the belt, a soft cap with a magnifying lens on a wire, burn-scarred forearms.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 128
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "infiltrator",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: a covert agent: a close dark-grey hooded cloak with a hidden red lining, a blank half-mask over the eyes, soft-soled boots, a bandolier of lockpicks, wires and small vials, a slim crouched build.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 97
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "iron_revenant",
+   "rig": true,
+   "height": 1.95,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: an ancient suit of blackened iron armour that walks by itself: a tall closed helm with a faint ember glow in the visor slit, rusted pitted plates with old imperial engravings, a tattered burnt-red cloak, no skin visible anywhere.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 242
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "longbowman",
+   "rig": true,
+   "height": 1.8,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: a tall yeoman archer: a feathered hunting cap, a padded green-and-red jack, a leather bracer on the left forearm and a shooting glove on the right hand, a long quiver of arrows at the hip, a weathered face.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 224
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "imperial_horse",
+   "rig": "quadruped",
+   "height": 1.65,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a heavy armoured war-horse standing side-on in profile, facing right, all four legs visible and apart: a bay coat, a red caparison cloth edged in gold over the body, a steel chanfron on the face, a high war saddle with stirrups. No rider.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 1251
+    },
+    {
+     "as": "walk",
+     "id": 1257
+    },
+    {
+     "as": "attack",
+     "id": 1256
+    },
+    {
+     "as": "death",
+     "id": 1250
+    }
+   ]
+  },
+  {
+   "name": "cavalry_rider",
+   "polycount": 7000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a light imperial cavalryman seated as if riding, legs apart and bent as on a saddle, NO horse: an open helmet with a red horsehair tail, a mail shirt under a short red cloak, a curved cavalry sabre raised in his right hand, the left hand forward as if holding reins."
+  },
+  {
+   "name": "lancer_rider",
+   "polycount": 7000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a heavy imperial lancer seated as if riding, legs apart and bent as on a saddle, NO horse: full plate armour and a closed helm with a red plume, a long lance with a red pennon held upright in the right hand, a heater shield with a gold laurel sprig on the left arm."
+  },
+  {
+   "name": "oval_shield",
+   "polycount": 2000,
+   "concept": true,
+   "isolate": "A single weapon or tool on its own, lying diagonally across the picture, the whole object in view, no hand, no character: a tall oval infantry shield, blue with a gold laurel sprig and a steel boss and rim, seen face-on."
+  },
+  {
+   "name": "knight_sword",
+   "polycount": 2000,
+   "concept": true,
+   "isolate": "A single weapon or tool on its own, lying diagonally across the picture, the whole object in view, no hand, no character: a knightly arming sword with a straight double-edged blade, a wide steel crossguard, a leather grip and a round pommel."
+  },
+  {
+   "name": "heater_shield",
+   "polycount": 2000,
+   "concept": true,
+   "isolate": "A single weapon or tool on its own, lying diagonally across the picture, the whole object in view, no hand, no character: a heater shield, red with a gold laurel sprig and a steel rim, seen face-on."
+  },
+  {
+   "name": "standard",
+   "polycount": 2000,
+   "concept": true,
+   "isolate": "A single weapon or tool on its own, lying diagonally across the picture, the whole object in view, no hand, no character: a military standard: a long pole topped with a gilded laurel wreath, a square red banner with gold fringe hanging from a crossbar."
+  },
+  {
+   "name": "gladius",
+   "polycount": 2000,
+   "concept": true,
+   "isolate": "A single weapon or tool on its own, lying diagonally across the picture, the whole object in view, no hand, no character: a short broad legion sword with a leaf-shaped blade, a brass guard and a carved bone grip."
+  },
+  {
+   "name": "great_axe",
+   "polycount": 2000,
+   "concept": true,
+   "isolate": "A single weapon or tool on its own, lying diagonally across the picture, the whole object in view, no hand, no character: a huge two-handed battle axe with a broad bearded steel head, a long ash haft bound in leather, a spike on the butt."
+  },
+  {
+   "name": "censer_mace",
+   "polycount": 2000,
+   "concept": true,
+   "isolate": "A single weapon or tool on its own, lying diagonally across the picture, the whole object in view, no hand, no character: a priest's mace: a heavy flanged iron head shaped like a pierced incense burner on a dark wooden haft, a short chain at the base."
+  },
+  {
+   "name": "pickaxe",
+   "polycount": 2000,
+   "concept": true,
+   "isolate": "A single weapon or tool on its own, lying diagonally across the picture, the whole object in view, no hand, no character: a miner's pickaxe with a curved iron head and a worn wooden handle."
+  },
+  {
+   "name": "shovel",
+   "polycount": 2000,
+   "concept": true,
+   "isolate": "A single weapon or tool on its own, lying diagonally across the picture, the whole object in view, no hand, no character: a soldier's entrenching spade with a pointed iron blade and a T-shaped wooden handle."
+  },
+  {
+   "name": "officer_sword",
+   "polycount": 2000,
+   "concept": true,
+   "isolate": "A single weapon or tool on its own, lying diagonally across the picture, the whole object in view, no hand, no character: a slender officer's sword with a straight narrow blade and an ornate swept brass hilt."
+  },
+  {
+   "name": "falchion",
+   "polycount": 2000,
+   "concept": true,
+   "isolate": "A single weapon or tool on its own, lying diagonally across the picture, the whole object in view, no hand, no character: a broad single-edged falchion with a clipped point, a plain iron guard and a wrapped grip, notched from use."
+  },
+  {
+   "name": "pitchfork",
+   "polycount": 2000,
+   "concept": true,
+   "isolate": "A single weapon or tool on its own, lying diagonally across the picture, the whole object in view, no hand, no character: a farm pitchfork with three iron tines on a long rough wooden shaft."
+  },
+  {
+   "name": "halberd",
+   "polycount": 2000,
+   "concept": true,
+   "isolate": "A single weapon or tool on its own, lying diagonally across the picture, the whole object in view, no hand, no character: a halberd: a long shaft with an axe blade, a back hook and a top spike in steel."
+  },
+  {
+   "name": "flanged_mace",
+   "polycount": 2000,
+   "concept": true,
+   "isolate": "A single weapon or tool on its own, lying diagonally across the picture, the whole object in view, no hand, no character: a nobleman's flanged war mace in blackened steel with gilded flanges and a red leather grip."
+  },
+  {
+   "name": "mallet",
+   "polycount": 2000,
+   "concept": true,
+   "isolate": "A single weapon or tool on its own, lying diagonally across the picture, the whole object in view, no hand, no character: a heavy wooden engineer's mallet banded with iron on a stout handle."
+  },
+  {
+   "name": "great_sword",
+   "polycount": 2000,
+   "concept": true,
+   "isolate": "A single weapon or tool on its own, lying diagonally across the picture, the whole object in view, no hand, no character: a rusted two-handed great sword of blackened iron with a long fullered blade and a wide crossguard."
+  }
+ ]
+}
