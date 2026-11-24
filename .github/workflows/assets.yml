@@ -19,7 +19,7 @@ concurrency: studio
 jobs:
   assets:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
       - name: The studio branch
@@ -39,5 +39,6 @@ jobs:
           python tools/concept_assets.py "${{ inputs.jobs }}" "${{ inputs.concept }}" "studio/assets/${{ github.run_number }}" --cap "${{ inputs.cap }}" 2>&1 | tee "studio/assets-${{ github.run_number }}.log"
           echo "${PIPESTATUS[0]}" > exit_code
       - name: Keep
+        if: always()
         run: |
           cd studio && git add -A && (git commit -q -m "assets ${{ github.run_number }}" || true) && git push -q origin studio
