@@ -80,6 +80,8 @@ def make(job: dict, style: str, concept: str, out: str) -> bool:
     os.makedirs(here, exist_ok=True)
     rig_type = "quadruped" if job.get("rig") == "quadruped" else "biped"
     try:
+        if job.get("model"):                    # a model made in an earlier run: rig it again and add clips
+            return clips(job, here, rig_type, {"model_url": model_uri(job["model"])})
         refs = ([concept] if job.get("concept", True) else []) + [data_uri(r) for r in job.get("refs", [])]
         t = wait("image-to-image", meshy.call("/image-to-image", {
             "ai_model": "gpt-image-2", "reference_image_urls": refs, "aspect_ratio": "1:1",
@@ -96,22 +98,35 @@ def make(job: dict, style: str, concept: str, out: str) -> bool:
         save(m["model_urls"]["glb"], os.path.join(here, "model.glb"))
         for side, url in (m.get("thumbnail_urls") or {}).items():
             save(url, os.path.join(here, f"view_{side}.png"))
+        json.dump({"model_task": m["id"]}, open(os.path.join(here, "ids.json"), "w"))
         if job.get("rig"):
-            r = wait("rigging", meshy.call("/rigging", {"input_task_id": m["id"], "animation_type": rig_type,
-                                                        "height_meters": job.get("height", 1.7)}))
-            charge(r, "rig")
-            save(r["result"]["rigged_character_glb_url"], os.path.join(here, "rigged.glb"))
-            for anim in job.get("anims", []):
-                label, action_id = action(anim, rig_type)
-                a = wait("animations", meshy.call("/animations", {"rig_task_id": r["id"], "action_id": action_id}))
-                charge(a, "anim")
-                res = a.get("result") if isinstance(a.get("result"), dict) else a
-                save(res["animation_glb_url"], os.path.join(here, f"anim_{label}.glb"))
+            return clips(job, here, rig_type, {"input_task_id": m["id"]})
         print(f"{job['name']}: ok ({spent} spent)", flush=True)
         return True
     except meshy.Refused as e:
         print(f"{job['name']}: FAILED {e.message} ({spent} spent)", flush=True)
         return False
+
+
+def model_uri(path: str) -> str:
+    return "data:model/gltf-binary;base64," + base64.b64encode(open(path, "rb").read()).decode()
+
+
+def clips(job: dict, here: str, rig_type: str, source: dict) -> bool:
+    """Rig a model (a task of this run, or a file from an earlier one) and fetch its animation clips."""
+    r = wait("rigging", meshy.call("/rigging", {**source, "animation_type": rig_type,
+                                                "height_meters": job.get("height", 1.7)}))
+    charge(r, "rig")
+    save(r["result"]["rigged_character_glb_url"], os.path.join(here, "rigged.glb"))
+    json.dump({"rig_task": r["id"]}, open(os.path.join(here, "rig.json"), "w"))
+    for anim in job.get("anims", []):
+        label, action_id = action(anim, rig_type)
+        a = wait("animations", meshy.call("/animations", {"rig_task_id": r["id"], "action_id": action_id}))
+        charge(a, "anim")
+        res = a.get("result") if isinstance(a.get("result"), dict) else a
+        save(res["animation_glb_url"], os.path.join(here, f"anim_{label}.glb"))
+    print(f"{job['name']}: ok ({spent} spent)", flush=True)
+    return True
 
 
 def main() -> int:
@@ -122,7 +137,7 @@ def main() -> int:
     json.dump(library(), open(os.path.join(out, "library.json"), "w", encoding="utf-8"), indent=1)
     planned, todo = 0, []
     for job in jobs.get("assets", []):       # the cap is checked on the plan, before anything is spent
-        need = COST["isolate"] + COST["model"] + (COST["rig"] + COST["anim"] * len(job.get("anims", []))
+        need = (0 if job.get("model") else COST["isolate"] + COST["model"]) + (COST["rig"] + COST["anim"] * len(job.get("anims", []))
                                                   if job.get("rig") else 0)
         if planned + need > cap:
             print(f"stop before {job['name']}: cap {cap}"); break
