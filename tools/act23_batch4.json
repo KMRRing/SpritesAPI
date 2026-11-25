@@ -1,0 +1,464 @@
+{
+ "style": "Render it in the EXACT art style of the first reference image (the courtyard scene and its soldiers): a 3D game miniature with chunky stylised low-poly shapes, clean bevelled edges and soft hand-painted textures. Plain flat light-grey background, the whole subject fully in view and centred, nothing else in the picture, no cast shadow, no text.",
+ "assets": [
+  {
+   "name": "the_bone_king",
+   "rig": true,
+   "height": 2.4,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a king of the dead: a towering skeleton in a crown of fused finger bones and a mantle of grave-black fur, a breastplate made of ribs bound with gold wire, long bony hands, a faint green fire burning in the eye sockets and the open jaw.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "great sword",
+      "heavy",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "lord_marshal_krun",
+   "rig": true,
+   "height": 2.2,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a siege-lord: a broad old general in heavy blackened plate hung with trophies of broken gate-chains, a spiked great helmet with the visor raised over a white beard, a furred war-cloak, one armoured fist larger than the other.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "hammer",
+      "heavy",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "storm_tyrant_zael",
+   "rig": true,
+   "height": 2.1,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a storm tyrant: a tall thin sorcerer in layered indigo and silver robes that lift as if in wind, a crown of jagged silver lightning rods, white hair standing on end, skin marked with branching pale scars, arcs of light between the fingers.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "revenant",
+   "rig": true,
+   "height": 1.9,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a revenant knight: an armoured corpse in rusted full plate split open at the chest, a tattered black surcoat, a cracked helm with green light in the slit, grave moss on the shoulders.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "slash",
+      "attack"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "plaguebearer",
+   "rig": true,
+   "height": 1.8,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a plague-bearer: a bloated robed figure in rotten yellow-green sackcloth, a beaked leather mask, a censer chain round the neck, pustuled grey hands, a belt of small jars.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "bonecaller",
+   "rig": true,
+   "height": 1.8,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a bone-caller: a stooped necromancer in a black hooded robe sewn with vertebrae, a skull-faced mask, a rattle of finger bones at the belt, long pale hands.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "rotbeast",
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a rot-beast: a bull-sized heap of rotting muscle on four thick legs, ribs showing through torn hide, a heavy eyeless head with a wide fanged jaw, fungus and flies along its back."
+  },
+  {
+   "name": "charnel_pit",
+   "polycount": 5000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a charnel pit: a low ring of piled stones round a dark hole heaped with bones and skulls, a clawed grey hand reaching up over the rim, a green glow from below."
+  },
+  {
+   "name": "aegis_pylon",
+   "polycount": 4000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a warding pylon: a man-high tapering pillar of pale stone bound in iron bands, a hovering ring of blue light round its tip, runes glowing down one face."
+  },
+  {
+   "name": "stormcaller",
+   "rig": true,
+   "height": 1.8,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a storm-caller: a robed acolyte in indigo with a tall copper rod strapped upright on the back, copper bands on the forearms, a cloth mask, hair lifted by static.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "galecaller",
+   "rig": true,
+   "height": 1.75,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a gale-caller: a slight figure in pale grey wind-torn wrappings and a wide feathered collar, a bird-skull mask, long streamers tied to the wrists.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "dread_sovereign",
+   "rig": true,
+   "height": 2.4,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a dread sovereign: a towering king in black-and-crimson plate chased with gold, a tall crown fused to a faceless helm, a heavy ermine-trimmed cloak, a long sceptre-less armoured hand raised in command.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "great sword",
+      "heavy",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_unmade",
+   "rig": true,
+   "height": 2.6,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: the Unmade: a giant figure of cracked obsidian whose body is coming apart into floating shards held together by white light, no face but a vertical glowing fissure, one arm ending in jagged crystal.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "heavy",
+      "punch",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "dread_knight",
+   "rig": true,
+   "height": 2.0,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a dread knight: a tall knight in fluted black plate with crimson trim, a closed helm with a crest of black feathers, a tattered crimson cape.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "slash",
+      "attack"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "dread_marshal",
+   "rig": true,
+   "height": 2.0,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a dread marshal: a commander in black half-plate and a long crimson officer's coat, an open-faced helm showing a grey scarred face, a baton of office at the belt.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "slash",
+      "attack"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "doom_herald",
+   "rig": true,
+   "height": 1.9,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a doom herald: a gaunt robed figure in black with a great bronze bell hung on the chest, a tall hood with no face inside, long sleeves hiding the hands.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "executioner_lord",
+   "rig": true,
+   "height": 2.2,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: an executioner lord: a giant in a black iron mask and a mantle of chains, bare ash-grey arms corded with muscle, a studded kilt, heavy iron boots.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "axe chop",
+      "heavy",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "colossus",
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a stone colossus: a hulking statue-like giant of grey granite blocks bound with iron bands, a small featureless head sunk between vast shoulders, huge fists, moss in the joints."
+  },
+  {
+   "name": "thunder_colossus",
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a thunder colossus: a hulking giant of dark slate blocks bound with copper bands, a copper spike on each shoulder with lightning arcing between them, glowing blue cracks across the chest, huge fists."
+  },
+  {
+   "name": "storm_spire",
+   "polycount": 4000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a storm spire: a tall thin twisted spike of dark stone crowned with copper rods, lightning crawling up it, a ring of scorched earth at its base."
+  }
+ ]
+}

@@ -1,0 +1,509 @@
+{
+ "style": "Render it in the EXACT art style of the first reference image (the courtyard scene and its soldiers): a 3D game miniature with chunky stylised low-poly shapes, clean bevelled edges and soft hand-painted textures. Plain flat light-grey background, the whole subject fully in view and centred, nothing else in the picture, no cast shadow, no text.",
+ "assets": [
+  {
+   "name": "grunt",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a conscript foot soldier of a dead empire's legion: a gaunt hollow-eyed man in a dented open-faced iron helmet and a rust-stained quilted jack under a faded grey tabard, one mismatched iron plate strapped to a shoulder, wrapped shins and worn boots.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "slash",
+      "attack"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "reaver",
+   "rig": true,
+   "height": 1.9,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a legion shock trooper: a big scarred brute in blackened half-plate over mail, a horned visored helmet, a rust-red sash at the waist, heavy spiked pauldrons, a length of chain wrapped round one forearm.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "axe chop",
+      "heavy",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "marksman",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a legion marksman: a lean soldier in a grey leather jerkin with a mail collar, a wide kettle helmet, a quiver of bolts at the hip, a strip of cloth bound over one eye, fingerless gloves.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "shoot",
+      "crossbow",
+      "aim",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "executioner",
+   "rig": true,
+   "height": 2.0,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a legion executioner: a tall heavy man in a black leather hood with two eye holes, bare scarred arms, a studded harness over a long leather apron, iron bracers, a belt hung with manacles.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "axe chop",
+      "heavy",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "ironclad",
+   "rig": true,
+   "height": 2.0,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a legion heavy infantryman: a hulking soldier entirely encased in thick riveted iron plate, a barrel helmet with a narrow cross-shaped slit, a tall gorget, a short rust-red cape.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "heavy",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "bulwark",
+   "rig": true,
+   "height": 2.1,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a walking wall: a huge soldier in massive slab-like iron armour whose forearms are built into two wide pavise shields, a flat-topped great helmet, bent forward behind his own armour.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "punch",
+      "shield",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "zealot",
+   "rig": true,
+   "height": 1.75,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a fire-cult zealot: a wiry fanatic stripped to the waist, skin smeared with grey ash and painted with red flame sigils, a red cloth mask over the lower face, prayer chains wrapped round both arms, a ragged red kilt, bare feet.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "slash",
+      "attack"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "warcaster",
+   "rig": true,
+   "height": 1.75,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a battle-priest of a fire cult: a robed figure in red and black with a bronze breastplate over the robes, a tall narrow hood, a brazier-shaped amulet on the chest, scorch-marked sleeves.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "flamecaller",
+   "rig": true,
+   "height": 1.8,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a pyromancer of a fire cult: a gaunt robed figure in charred orange and black, a bronze half-mask shaped like a snarling face, glowing embers set into the shoulders of the robe, blackened hands.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "pyre",
+   "polycount": 5000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a tall execution pyre: an iron-banded stake rising from a heaped pile of logs and brushwood, burning with high orange flames, chains hanging from the stake."
+  },
+  {
+   "name": "obelisk",
+   "polycount": 5000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a black stone obelisk taller than a man, its faces carved with glowing red runes, a small brazier burning on its tip, heavy chains coiled round its base."
+  },
+  {
+   "name": "ghoul",
+   "rig": true,
+   "height": 1.6,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a ghoul: a hunched hairless corpse-eater with grey-green skin stretched over its ribs, long arms ending in black claws, a lipless mouth of jagged teeth, sunken white eyes, scraps of burial shroud at the waist.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "ballista_turret",
+   "polycount": 5000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a fixed siege ballista on a squat round turret of stone and iron-bound timber, a heavy iron bolt loaded, a small crank wheel at the side."
+  },
+  {
+   "name": "rampart",
+   "polycount": 4000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a short section of legion field rampart: a chest-high bank of packed earth faced with timber, sharpened stakes angled outward along its top, two wicker gabions at the ends."
+  },
+  {
+   "name": "bone_wall",
+   "polycount": 4000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a wall of fused bones as tall as a man: skulls, ribs and long bones mortared together, a faint sickly green glow in the gaps."
+  },
+  {
+   "name": "condensate",
+   "rig": true,
+   "height": 1.6,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a fog condensate: a hunched humanoid shape of dense grey mist that has half hardened into a body, a featureless face with two pale lights for eyes, long dripping arms, wisps of fog trailing from its back.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "fog_knot",
+   "polycount": 3000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a knot of fog: a tight swirling ball of dense grey mist as tall as a man's chest, a darker core with two pale lights inside it, thin tendrils anchoring it to the ground."
+  },
+  {
+   "name": "snake_carcass",
+   "polycount": 3000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a dead giant pit viper lying in loose slack coils, pale belly turned up, head lolling to one side with the mouth open, mottled dark-green and black scales."
+  },
+  {
+   "name": "fiend",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a lesser fiend: a lean red-skinned demon with backswept black horns, yellow eyes, long clawed hands, a spiked tail, hooved feet, a ragged loincloth of chain.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_perfected_one",
+   "rig": true,
+   "height": 2.0,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a demon called the Perfected One: a tall androgynous figure of flawless polished ivory skin veined with gold seams, a serene mask-like face with closed eyes, a halo of thin golden spikes fixed behind the head, long elegant clawed fingers, a draped white-gold loincloth.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "maw_amalgam",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a maw amalgam: a waist-high heap of fused pink-grey flesh with three gaping fanged mouths and many small mismatched eyes, dragging itself forward on four stubby limbs."
+  },
+  {
+   "name": "skarvyx_the_carrion_winged",
+   "rig": true,
+   "height": 1.9,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a carrion-winged demon: a gaunt vulture-headed demon with huge ragged black feathered wings for arms held half-open, a bald red neck with a ruff of dirty white feathers, a hooked beak, a necklace of small bones, taloned feet.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "vhorzul_the_usurper",
+   "rig": true,
+   "height": 2.4,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a demon usurper-king: a massive horned demon with charcoal skin cracked with glowing fire, a stolen golden crown too small for its head, a torn royal-purple mantle on its shoulders, a huge fanged maw, heavy clawed hands, broken chains at the wrists.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  }
+ ]
+}
