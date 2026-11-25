@@ -1,0 +1,389 @@
+{
+ "style": "Render it in the EXACT art style of the first reference image (the courtyard scene and its soldiers): a 3D game miniature with chunky stylised low-poly shapes, clean bevelled edges and soft hand-painted textures. Plain flat light-grey background, the whole subject fully in view and centred, nothing else in the picture, no cast shadow, no text.",
+ "assets": [
+  {
+   "name": "the_beastmaster",
+   "rig": true,
+   "height": 2.0,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: an arena beast-master: a tall wiry showman in a studded dark-red leather jerkin that leaves one scarred arm bare, a bandolier of throwing knives across the chest, a coiled bullwhip hanging at the hip, a necklace of animal teeth, a shaved head, a waxed black moustache and a leather half-mask over one eye, heavy bracers and tall boots.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "throw",
+      "slash",
+      "whip"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "pen_wolf",
+   "rig": "quadruped",
+   "height": 1.05,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a lean grey timber wolf standing side-on in profile, facing right, all four legs visible and apart, in a neutral standing pose, head forward, mouth closed: hackles raised along the spine, ribs showing, a scarred muzzle, yellow eyes, a spiked iron collar with a short broken length of chain. No rider, no saddle.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 1251
+    },
+    {
+     "as": "walk",
+     "id": 1257
+    },
+    {
+     "as": "attack",
+     "id": 1256
+    },
+    {
+     "as": "death",
+     "id": 1250
+    }
+   ]
+  },
+  {
+   "name": "boar",
+   "rig": "quadruped",
+   "height": 0.95,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a bristling wild boar standing side-on in profile, facing right, all four legs visible and apart, in a neutral standing pose, head forward, mouth closed: massive shoulders, a ridge of stiff dark bristles along the spine, long curved yellow tusks, small angry eyes, an iron ring through one ear, mud-caked legs. No rider, no saddle.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 1251
+    },
+    {
+     "as": "walk",
+     "id": 1257
+    },
+    {
+     "as": "attack",
+     "id": 1256
+    },
+    {
+     "as": "death",
+     "id": 1250
+    }
+   ]
+  },
+  {
+   "name": "hound",
+   "rig": "quadruped",
+   "height": 0.85,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a rangy kennel hound standing side-on in profile, facing right, all four legs visible and apart, in a neutral standing pose, head forward, mouth closed: a short-haired tan-and-black hunting dog with cropped ears, a deep chest and narrow waist, a studded leather collar, a whip-thin tail. No rider, no saddle.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 1251
+    },
+    {
+     "as": "walk",
+     "id": 1257
+    },
+    {
+     "as": "attack",
+     "id": 1256
+    },
+    {
+     "as": "death",
+     "id": 1250
+    }
+   ]
+  },
+  {
+   "name": "ox_behemoth",
+   "rig": "quadruped",
+   "height": 2.1,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a monstrous war ox standing side-on in profile, facing right, all four legs visible and apart, in a neutral standing pose, head forward, mouth closed: an enormous shaggy black aurochs with a humped back, huge forward-curving horns capped in iron, a heavy iron nose ring, a broken wooden yoke-collar trailing chains, a scarred hide. No rider, no saddle.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 1251
+    },
+    {
+     "as": "walk",
+     "id": 1257
+    },
+    {
+     "as": "attack",
+     "id": 1256
+    },
+    {
+     "as": "death",
+     "id": 1250
+    }
+   ]
+  },
+  {
+   "name": "raptor",
+   "rig": "quadruped",
+   "height": 1.0,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a pack-hunting raptor lizard that runs on all four legs standing side-on in profile, facing right, all four legs visible and apart, in a neutral standing pose, head forward, mouth closed: a lean striped green-and-ochre body, a long stiff tail held level, a crest of red quills on the neck, a narrow muzzle of needle teeth, one enlarged sickle claw on each foot, a leather pen-collar. No rider, no saddle.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 1251
+    },
+    {
+     "as": "walk",
+     "id": 1257
+    },
+    {
+     "as": "attack",
+     "id": 1256
+    },
+    {
+     "as": "death",
+     "id": 1250
+    }
+   ]
+  },
+  {
+   "name": "snake",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a giant pit viper reared up to strike: a thick body coiled in three loops on the ground with the neck and head raised high above them, mottled dark-green and black scales with a pale belly, jaws open, long fangs bared."
+  },
+  {
+   "name": "eagle",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a great golden eagle in a hunting glide: wings spread wide and level, talons forward and open, head lowered, dark-brown plumage with a golden nape, a short leather jess trailing from one leg. Nothing under it, no perch."
+  },
+  {
+   "name": "spiderling",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a hound-sized young spider crouched low: a glossy black abdomen with amber stripes, eight thin jointed legs spread wide, a cluster of small red eyes, wet curved fangs."
+  },
+  {
+   "name": "hunter_spider",
+   "polycount": 7000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a man-sized hunting spider: a hairy dark-brown wolf-spider body built long and low, the two thick front legs raised to pounce, two large forward eyes above a row of small ones, heavy curved fangs."
+  },
+  {
+   "name": "weaver",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a pale orb-weaver spider as tall as a man's waist: a bulbous bone-white abdomen marked with a violet hourglass, long slender legs, spinnerets at the rear trailing strands of silk, the two front legs holding a stretched net of web."
+  },
+  {
+   "name": "the_spinneret",
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a spider queen the size of a cart: a huge swollen jet-black abdomen veined with glowing violet, a crown-like ridge of spines above eight red eyes, massive serrated mandibles, eight armoured legs planted wide, sheets of egg-silk draped over her back."
+  },
+  {
+   "name": "cocoon",
+   "polycount": 4000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a man-sized silk cocoon standing upright, wrapped tight in grey-white webbing with the shape of a bound figure inside, held up by thick web strands anchored to the ground around it."
+  },
+  {
+   "name": "egg_cluster",
+   "polycount": 4000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a knee-high heap of translucent pale-green spider eggs on a bed of webbing, a small dark shape curled inside each egg, sticky strands anchoring the heap to the floor."
+  },
+  {
+   "name": "ember_circle",
+   "polycount": 3000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a flat round summoning circle carved into a slab of scorched black stone, as wide as a cart wheel and only a hand high: rings of runes glowing ORANGE-YELLOW, a large FLAME sigil in the centre, small heaps of glowing coals round the rim."
+  },
+  {
+   "name": "imp_circle",
+   "polycount": 3000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a flat round summoning circle carved into a slab of scorched black stone, as wide as a cart wheel and only a hand high: rings of runes glowing BLOOD RED, a large HORNED SKULL sigil in the centre, small black candle stubs round the rim."
+  },
+  {
+   "name": "wing_circle",
+   "polycount": 3000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a flat round summoning circle carved into a slab of scorched black stone, as wide as a cart wheel and only a hand high: rings of runes glowing VIOLET, a large pair of BAT WINGS as the sigil in the centre, small black feathers scattered round the rim."
+  },
+  {
+   "name": "rictus_the_unburied",
+   "rig": true,
+   "height": 2.3,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a risen dead emperor: a tall gaunt corpse-king in corroded gilded plate armour, a tattered imperial-purple cloak, a cracked golden laurel crown fused to a bare skull whose jaw hangs open in a wide grin, grave soil and pale roots clinging to the armour, hollow eye sockets lit cold blue.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "great sword",
+      "heavy",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_pale_centurion",
+   "rig": true,
+   "height": 2.1,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a spectral legion commander: a broad officer in bone-white segmented plate armour, a helmet with a transverse horsehair crest bleached white, an ashen face with a strip of white cloth bound over the eyes, a long white cloak pinned with a silver eagle, greaves and hobnailed sandals.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "thrust",
+      "stab",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "warden_of_the_silent_gate",
+   "rig": true,
+   "height": 2.2,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a silent gate-warden: a towering figure in heavy slate-grey plate with no face showing, a closed helm with one narrow vertical slit, a gorget engraved with a keyhole, a great iron ring of keys at the belt, a hooded grey mantle over the shoulders.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "shoot",
+      "crossbow",
+      "aim",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "high_confessor_vael",
+   "rig": true,
+   "height": 2.0,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a fanatical high priest of a fire cult: a gaunt man in layered blood-red and black vestments, a tall split mitre, an ash-smeared face with old burn scars, a heavy iron chain of office hung with a flame sigil, strips of written prayer pinned to the robes, forearms wrapped in singed bandages.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "bombardier_krast",
+   "rig": true,
+   "height": 1.9,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a stout siege captain: a barrel-chested man in a soot-blackened leather apron over a brigandine, a dented kettle helmet with brass goggles pushed up on the brim, a singed forked grey beard, a bandolier of fuses and powder flasks, thick leather gauntlets.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "shoot",
+      "throw",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "hand_bombard",
+   "polycount": 2000,
+   "concept": true,
+   "isolate": "A single weapon on its own, lying diagonally across the picture, the whole object in view, no hand, no character: a short heavy hand cannon: a flared iron barrel bound with brass hoops on a plain wooden stock, a slow-match cord wrapped round it."
+  }
+ ]
+}
