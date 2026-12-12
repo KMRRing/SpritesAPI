@@ -1,0 +1,367 @@
+{
+ "style": "Render it in the EXACT art style of the first reference image (the courtyard scene and its soldiers): a 3D game miniature with chunky stylised low-poly shapes, clean bevelled edges and soft hand-painted textures. Plain flat light-grey background, the whole subject fully in view and centred, nothing else in the picture, no cast shadow, no text.",
+ "assets": [
+  {
+   "name": "arbalester",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a mercenary crossbowman of a hired company: a lean weathered man in a wide-brimmed kettle helm and a padded jack quartered in faded yellow and black, a quiver of short bolts at the hip, an iron spanning hook hanging from his belt, leather gauntlets, tall boots.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "archery",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "pavisier",
+   "rig": true,
+   "height": 1.95,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a pavise-bearer of a mercenary company: a stocky broad man in a rounded barbute helm and a mail shirt under a yellow-and-black quartered tabard, thick padded sleeves, iron greaves, a coil of rope and a wooden mallet at his belt.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "punch",
+      "shield",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_condottiere",
+   "rig": true,
+   "height": 2.0,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a mercenary captain: a scarred grey-bearded veteran in blackened half-plate with gilt edges, a broad hat with one long red feather, a yellow-and-black sash across the chest, a short fur-trimmed cloak, a heavy coin purse at the belt.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "thrust",
+      "stab",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "homunculus",
+   "rig": true,
+   "height": 1.6,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a vat-grown homunculus: a hunched hairless humanoid of glistening pale-green flesh, limbs swollen and uneven with one arm far larger than the other, brass rivets and stubs of glass tube set into its shoulders, a blank half-formed face with small dark eyes and no nose.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "acid_sprayer",
+   "rig": true,
+   "height": 1.75,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: an alchemist's labourer: a figure in a long waxed leather apron and elbow-length gloves, a beaked leather mask with round glass lenses, a riveted brass tank strapped to the back with a coiled hose over one shoulder, acid burns on the apron.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_chymist",
+   "rig": true,
+   "height": 1.75,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a master alchemist: a thin stooped old man in a stained dark-green robe with brass clasps, a tall leather cap, spectacles of smoked glass, a long grey beard singed at the tip, a bandolier of corked glass flasks filled with green and orange liquid across the chest.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "pilgrim",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a pilgrim of a holy procession: a barefoot penitent in an undyed white hooded robe with a sun embroidered in gold thread on the chest, a rope belt with wooden prayer beads, a shaven head, a calm rapt face.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "slash",
+      "attack"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "templar",
+   "rig": true,
+   "height": 2.05,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a templar knight of a holy procession: a tall knight in polished steel plate under a white surcoat bearing a gold sun, a great helm with a gilded sunburst crest, a long white cloak, gilt spurs.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "thrust",
+      "stab",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_hierophant",
+   "rig": true,
+   "height": 2.0,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a hierophant: an old high priest in layered white and gold vestments reaching the floor, a tall golden crown shaped like a rising sun, a long white beard, a wide gold stole embroidered with eyes, a gold chain of office.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "aeon_warden",
+   "rig": true,
+   "height": 1.9,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: an aeon warden: a man-sized sentinel statue of pale weathered stone that has come alive, cracked with thin veins of gold light, a smooth helm-like head with a single glowing slit, bands of tarnished bronze on the forearms and shins, moss and a little grass on the shoulders.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "punch",
+      "slash",
+      "attack"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_sleeping_titan",
+   "rig": true,
+   "height": 3.4,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a titan of the old aeons: a towering broad giant of weathered pale stone and tarnished bronze, built as wide as a gate tower, grass and ivy growing over its shoulders, a cracked stone face with closed eyes under a bronze circlet, a great bronze sundial disc set into its chest, forearms and shins banded in bronze, fists like boulders.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "punch",
+      "slam",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "gryphon",
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a gryphon in a hunting glide: wings spread wide and level, a white eagle head with a hooked beak lowered, feathered foreclaws forward and open, tawny lion hindquarters and tufted tail trailing behind, brown-gold plumage. Nothing under it, no perch, no rider."
+  },
+  {
+   "name": "wyvern",
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a young wyvern in flight: leathery wings spread wide and level, two clawed hind legs reaching forward, a long neck and a barbed tail streaming behind, dark red scales with a pale belly, small swept-back horns, jaws open. Nothing under it, no rider."
+  },
+  {
+   "name": "ashmaw_the_pact_bound",
+   "polycount": 9000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a great brood-mother dragon crouched on all fours, wings half-folded on her back, long neck raised and head turned toward the viewer with jaws glowing orange, charred black-and-red scales, a crown of horns, a heavy iron collar with a length of broken chain, scars along her flank."
+  },
+  {
+   "name": "wyvern_egg",
+   "polycount": 4000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a waist-high leathery wyvern egg, dark red mottled with black, split by one thin glowing orange crack, sitting upright in a nest of charred branches and old bones."
+  },
+  {
+   "name": "the_great_vat",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a great alchemical vat: a man-high riveted copper cauldron on squat iron legs over a firebox, filled to the brim with bubbling luminous green liquid, brass pipes and pressure gauges on its sides, a glass retort feeding in at the top, green drips running down its flanks."
+  }
+ ]
+}
