@@ -1,0 +1,85 @@
+{
+ "style": "Isolate it on a plain flat light-grey background, the whole object fully in view and centred, three-quarter view from slightly above, nothing else in the picture, no cast shadow, no ground. Keep the EXACT art style of the reference: chunky stylised low-poly shapes with clean bevelled edges and soft hand-painted textures, cool grey mountain rock, alpine green and old-snow white palette.",
+ "assets": [
+  {
+   "name": "hex_tile_a",
+   "polycount": 1500,
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick hexagonal prism of grey mountain rock about one third as tall as it is wide, its flat top covered in short alpine grass and moss, rough bevelled rock sides, exactly like the mossy stone tiles of the reference. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else."
+  },
+  {
+   "name": "hex_tile_b",
+   "polycount": 1500,
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick hexagonal prism of grey mountain rock about one third as tall as it is wide, its flat top short alpine grass with one small patch of old white snow at one edge, rough bevelled rock sides, like the tiles of the reference. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else."
+  },
+  {
+   "name": "hex_tile_c",
+   "polycount": 1500,
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick hexagonal prism of grey mountain rock about one third as tall as it is wide, its flat top mostly bare weathered flat stone with moss in the cracks and a little grass, rough bevelled rock sides, like the tiles of the reference. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else."
+  },
+  {
+   "name": "hex_tile_d",
+   "polycount": 1500,
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick hexagonal prism of slightly darker grey rock about one third as tall as it is wide, its flat top grass and moss with two tiny blue gentian flowers near one corner, rough bevelled rock sides, like the tiles of the reference. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else."
+  },
+  {
+   "name": "boulder",
+   "polycount": 3000,
+   "isolate": "From the reference image, show ONLY one large rounded grey mountain boulder with a cap of old snow and moss on its shaded side, as a single standalone rock."
+  },
+  {
+   "name": "menhir",
+   "polycount": 4000,
+   "isolate": "From the reference image, show ONLY one tall slender standing stone (a menhir) of weathered grey rock, about three times as tall as it is wide, carved with a single spiral whose groove is inlaid with dull gold, a little snow on its top, standing upright on a few small rocks."
+  },
+  {
+   "name": "rock_wall",
+   "polycount": 8000,
+   "isolate": "In the style of the reference image, show ONLY one straight section of a low natural rock ledge: a row of stacked mossy grey boulders and flat slabs, about four boulders long and two high, old snow lying along its top, a few blue gentians and grass at its foot. A straight standalone wall piece seen from the front."
+  },
+  {
+   "name": "spiral_stone",
+   "polycount": 6000,
+   "isolate": "From the reference image, show ONLY one massive rounded standing stone carved with a large spiral inlaid with gold, like the carved stones at the edge of the reference, standing upright on a base of smaller mossy rocks with a little snow."
+  },
+  {
+   "name": "dolmen",
+   "polycount": 8000,
+   "isolate": "From the reference image, show ONLY the stone trilithon from the stone circle on the ridge: two tall upright standing stones carrying one heavy lintel stone across their tops, weathered grey rock with moss, faint gold-inlaid spirals on the uprights, snow on the lintel, standing on a small base of rocks. One standalone gateway piece seen from the front."
+  },
+  {
+   "name": "stone_steps",
+   "polycount": 6000,
+   "isolate": "In the style of the reference image, show ONLY a short broad flight of six rough-hewn grey stone steps climbing a slope, with a low mossy boulder cheek on each side and a little snow in the corners, as one standalone piece seen from the front."
+  },
+  {
+   "name": "scree",
+   "polycount": 2500,
+   "isolate": "In the style of the reference image, show ONLY a small heap of five or six broken grey rocks with old snow in the cracks, as one standalone pile."
+  },
+  {
+   "name": "gentian_tuft",
+   "polycount": 1500,
+   "isolate": "From the reference image, show ONLY one small tuft of alpine grass with three bright blue gentian flowers, as a single tiny standalone plant."
+  },
+  {
+   "name": "larch",
+   "polycount": 6000,
+   "isolate": "From the reference image, show ONLY one of the golden autumn larch trees: a tall slender conifer with a straight trunk and sparse golden-orange needles, as a single standalone tree."
+  },
+  {
+   "name": "spruce",
+   "polycount": 6000,
+   "isolate": "From the reference image, show ONLY one of the dark green spruce trees with a little snow on its boughs, a compact pointed conifer, as a single standalone tree."
+  },
+  {
+   "name": "snow_drift",
+   "polycount": 2500,
+   "isolate": "In the style of the reference image, show ONLY one low rounded drift of old white snow lying on a few grey rocks with a little grass showing at its edge, as a single standalone mound."
+  },
+  {
+   "name": "dwarf_pine",
+   "polycount": 4000,
+   "isolate": "In the style of the reference image, show ONLY one low spreading dwarf mountain pine shrub, dark green, growing between two small rocks, as a single standalone bush."
+  }
+ ]
+}

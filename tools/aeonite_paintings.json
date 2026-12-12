@@ -1,0 +1,28 @@
+[
+ {
+  "name": "backdrop_alpine",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "reference": "studio/inspire/5/aeonites_1_alpine.png",
+  "prompt": "Paint ONLY the distant background of the reference as a wide seamless panorama: a glacier tongue coming down between snow peaks, a high ridge with a small stone circle on it, dark spruce and golden larch on the lower slopes, a thin bright morning sky, hard blue shadows on the snow. No hexagonal tiles, no characters, no creatures, nothing in the foreground; the bottom fifth fades into pale blue-white mountain haze. Same soft hand-painted art style and palette as the reference."
+ },
+ {
+  "name": "backdrop_mage_tower",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "reference": "studio/inspire/5/aeonites_3_mage_tower.png",
+  "prompt": "Paint ONLY the distant background of the reference as a wide seamless panorama seen from a mountain summit above the weather: a sea of white cloud to the horizon, a few jagged snow peaks and one far observatory spire rising out of it like islands, a violet storm cell with lightning at eye level on one side, full clear daylight and a pale blue sky above. No terrace, no walls, no tiles, no characters, nothing in the foreground; the bottom fifth fades into soft white cloud. Same soft hand-painted art style and palette as the reference."
+ },
+ {
+  "name": "road_alpine",
+  "model": "gpt-image-2",
+  "aspect": "9:16",
+  "prompt": "A dark gothic atlas plate: fine brass-gold and bone-white ink line work on blue-black vellum, art-deco meets gothic: a tall vertical fantasy campaign map of a high alpine country at the snowline: meadows and larch woods, streams and small tarns, standing stones and stone circles, scree slopes, snowfields and crevassed glaciers between sharp peaks. Gentle meadows at the bottom edge, rising to one great glacier pass beneath a ring of standing stones at the very top centre. NO roads or route lines, NO lettering or labels of any kind, NO characters. The centre band of the map is kept calmer and less busy than the sides. Mountains as elegant gold hachures, glaciers as fine bone-white contour lines, standing stones as small gilt pictograms, thin gilt rhumb lines and a gilt compass rose, a slim ornamental metal border. Dark overall, low contrast in the centre."
+ },
+ {
+  "name": "road_mage_tower",
+  "model": "gpt-image-2",
+  "aspect": "9:16",
+  "prompt": "A dark gothic atlas plate: fine brass-gold and bone-white ink line work on blue-black vellum, art-deco meets gothic: a tall vertical fantasy campaign map of a mountain of observatories rising above a sea of cloud: terraces and stairways cut into the rock, slender towers and domes, bridges between pinnacles, armillary spheres and lightning rods, banks of cloud drawn as fine bone-white swirls filling the valleys. Cloud and lower terraces at the bottom edge, rising to one great observatory tower crowned with an armillary sphere at the very top centre. NO roads or route lines, NO lettering or labels of any kind, NO characters. The centre band of the map is kept calmer and less busy than the sides. Rock as elegant gold hachures, towers as small gilt pictograms, constellations as thin gilt lines in the upper corners, a gilt compass rose, a slim ornamental metal border. Dark overall, low contrast in the centre."
+ }
+]

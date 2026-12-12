@@ -1,0 +1,85 @@
+{
+ "style": "Isolate it on a plain flat light-grey background, the whole object fully in view and centred, three-quarter view from slightly above, nothing else in the picture, no cast shadow, no ground. Keep the EXACT art style of the reference: chunky stylised low-poly shapes with clean bevelled edges and soft hand-painted textures, pale polished marble, brass-gold and deep navy palette.",
+ "assets": [
+  {
+   "name": "hex_tile_a",
+   "polycount": 1500,
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick hexagonal slab of pale grey-white polished marble about one third as tall as it is wide, smooth top with faint veining, crisp bevelled edges with a thin line of inlaid gold round the rim of the top, exactly like the floor tiles of the reference. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else."
+  },
+  {
+   "name": "hex_tile_b",
+   "polycount": 1500,
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick hexagonal slab of pale polished marble about one third as tall as it is wide, its smooth top inlaid with a small gold eight-pointed star, crisp bevelled edges, like the floor tiles of the reference. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else."
+  },
+  {
+   "name": "hex_tile_c",
+   "polycount": 1500,
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick hexagonal slab of slightly cooler grey marble about one third as tall as it is wide, smooth top with one fine crack and a dusting of frost in one corner, crisp bevelled edges, like the floor tiles of the reference. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else."
+  },
+  {
+   "name": "hex_tile_d",
+   "polycount": 1500,
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick hexagonal slab of warm ivory marble about one third as tall as it is wide, its smooth top inlaid with two thin gold lines crossing like a star chart, crisp bevelled edges, like the floor tiles of the reference. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else."
+  },
+  {
+   "name": "rock_chunk",
+   "polycount": 3000,
+   "isolate": "From the reference image, show ONLY one of the rough chunks of grey rock dusted with snow that block some of the floor tiles: a single jagged faceted boulder, standalone."
+  },
+  {
+   "name": "armillary",
+   "polycount": 8000,
+   "isolate": "From the reference image, show ONLY one brass armillary sphere: nested golden rings round a small globe on a brass stem, standing on a short square pale-marble pedestal with gold trim. One standalone piece, about three times as tall as it is wide."
+  },
+  {
+   "name": "balustrade",
+   "polycount": 8000,
+   "isolate": "From the reference image, show ONLY one straight section of the low pale-marble parapet wall that rings the terrace: a solid marble wall about three blocks long with a moulded gold-trimmed coping, and a deep navy banner with a gold eight-pointed star hanging on its face. A straight standalone wall piece seen from the front."
+  },
+  {
+   "name": "spire_pier",
+   "polycount": 6000,
+   "isolate": "From the reference image, show ONLY one of the square pale-marble piers of the parapet topped by a tall slender golden spire (a lightning rod) with a small ball at its base, gold trim on the pier. One standalone piece."
+  },
+  {
+   "name": "great_lens",
+   "polycount": 8000,
+   "isolate": "From the reference image, show ONLY the great lens: a huge round faceted crystal lens held in a thick circular brass frame on a brass yoke, standing on a pale-marble base with gold trim. One standalone piece seen from the front."
+  },
+  {
+   "name": "marble_steps",
+   "polycount": 6000,
+   "isolate": "In the style of the reference image, show ONLY a short broad flight of six pale-marble steps with a low solid marble side wall on each side and thin gold trim, as one standalone piece seen from the front."
+  },
+  {
+   "name": "marble_rubble",
+   "polycount": 2500,
+   "isolate": "In the style of the reference image, show ONLY a small heap of five or six broken pale-marble blocks and chips with a little snow, as one standalone pile."
+  },
+  {
+   "name": "telescope",
+   "polycount": 6000,
+   "isolate": "In the style of the reference image, show ONLY one large brass telescope on a brass tripod stand, pointing up at an angle, on a small round marble base. One standalone piece."
+  },
+  {
+   "name": "lightning_rod",
+   "polycount": 4000,
+   "isolate": "From the reference image, show ONLY one tall slender golden spire like the lightning rods of the reference, with two small rings near its tip, rising from a small stepped marble base. One standalone piece, very tall and thin."
+  },
+  {
+   "name": "orrery",
+   "polycount": 8000,
+   "isolate": "In the style of the reference image, show ONLY one brass orrery: a clockwork model of small planets on thin brass arms round a golden sun, on a round marble pedestal with gold trim. One standalone piece."
+  },
+  {
+   "name": "instrument_crates",
+   "polycount": 5000,
+   "isolate": "From the reference image, show ONLY the small stack of wooden chests and crates with brass corners that stands by the wall, with two rolled star charts and a few books on top. One standalone pile."
+  },
+  {
+   "name": "pinnacle",
+   "polycount": 5000,
+   "isolate": "From the reference image, show ONLY one of the distant jagged rock pinnacles that rise out of the clouds: a tall sharp spire of pale grey rock with snow on its ledges, its foot wrapped in a ring of white cloud. One standalone piece."
+  }
+ ]
+}
