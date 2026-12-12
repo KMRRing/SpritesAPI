@@ -1,0 +1,41 @@
+# The Meshy account's balance and finished tasks, read-only (tools/meshy_ledger.py). With
+# fetch=yes the models and pictures made in Meshy's own apps (the Agent, the web app) are
+# kept on the studio branch under agent/<run>/. Spends no credits.
+name: ledger
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        default: "2"
+      sources:
+        default: "agent,web"
+      fetch:
+        default: "no"
+
+permissions:
+  contents: write
+
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: The studio branch
+        run: |
+          git config --global user.name "studio-bot"
+          git config --global user.email "studio-bot@users.noreply.github.com"
+          git fetch -q origin studio && git worktree add -B studio studio origin/studio
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read the account
+        env:
+          MESHY_KEY: ${{ secrets.MESHY_KEY }}
+        run: |
+          if [ "${{ inputs.fetch }}" = "yes" ]; then FETCH="--fetch studio/agent/${{ github.run_number }}"; fi
+          python tools/meshy_ledger.py --days "${{ inputs.days }}" --sources "${{ inputs.sources }}" $FETCH 2>&1 | tee "studio/ledger-${{ github.run_number }}.log"
+      - name: Keep
+        run: |
+          cd studio && git add -A && (git commit -q -m "ledger ${{ github.run_number }}" || true) && (git pull -q --rebase origin studio || true) && git push -q origin studio
