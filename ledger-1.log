@@ -1,0 +1,8 @@
+balance v2: HTTP 200 {'balance': 2, 'monthly_credits': 2, 'permanent_credits': 0, 'monthly_resets_at': 1798116381000}
+balance v1: HTTP 200 {'balance': 2, 'monthly_credits': 2, 'permanent_credits': 0, 'monthly_resets_at': 1798116381000}
+usage list (sources=api): HTTP 403 {'error': '{"message":"This endpoint is available on Studio and Enterprise plans"}'}
+SOURCE api: 0 finished tasks in 30.0 days, 0 credits, by kind {}
+usage list (sources=agent): HTTP 403 {'error': '{"message":"This endpoint is available on Studio and Enterprise plans"}'}
+SOURCE agent: 0 finished tasks in 30.0 days, 0 credits, by kind {}
+usage list (sources=web): HTTP 403 {'error': '{"message":"This endpoint is available on Studio and Enterprise plans"}'}
+SOURCE web: 0 finished tasks in 30.0 days, 0 credits, by kind {}
