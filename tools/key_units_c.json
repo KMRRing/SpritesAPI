@@ -1,0 +1,17 @@
+{
+ "style": "Render it in the EXACT art style of the first reference image (the courtyard scene and its soldiers): a 3D game miniature with chunky stylised low-poly shapes, clean bevelled edges and soft hand-painted textures. Plain flat light-grey background, the whole subject fully in view and centred, nothing else in the picture, no cast shadow, no text.",
+ "assets": [
+  {
+   "name": "the_hydra",
+   "polycount": 10000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: the body of a hydra seen from the front in a three-quarter view: a huge squat swamp reptile standing on four thick splayed clawed legs with a heavy tail curled behind, one thick neck raised from its shoulders ending in a horned serpent head with open jaws, and beside that neck two severed neck stumps, scarred over; mottled dark-green and black scales with a pale belly, patches of moss on its back. Nothing under it."
+  },
+  {
+   "name": "hydra_head",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: one neck of a hydra rising straight up out of the ground: a thick scaled serpent neck in a tall S-curve ending in a horned serpent head with open jaws and long fangs, mottled dark-green and black scales with a pale throat, small fins down the back of the neck. The neck simply ends flat at the bottom. Nothing under it: no body, no coils, no ground."
+  }
+ ]
+}
