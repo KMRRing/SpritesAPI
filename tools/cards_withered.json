@@ -1,0 +1,913 @@
+{
+ "style": "Render it in the EXACT art style of the first reference image (the courtyard scene and its soldiers): a 3D game miniature with chunky stylised low-poly shapes, clean bevelled edges and soft hand-painted textures. Plain flat light-grey background, the whole subject fully in view and centred, nothing else in the picture, no cast shadow, no text.",
+ "assets": [
+  {
+   "name": "giant_skeleton",
+   "rig": true,
+   "height": 2.4,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a giant skeleton twice the size of a man: massive thick yellow-grey bones, a huge skull with a cracked brow and a faint green light in the eye sockets, enormous fists of fused bone like mauls, a ribcage bound with tarnished iron bands and scraps of grey shroud, moss on the shoulders.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "punch",
+      "slam",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "grave_titan",
+   "rig": true,
+   "height": 2.6,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a titan raised from many graves: a towering hunched giant built of packed grave earth, broken headstones and coffin boards held together by roots and thick bones, a huge stone face like a weathered tomb effigy with hollow eyes lit faint green, a headstone set in each shoulder, arms ending in fists of piled bone, thick legs like tree boles.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "punch",
+      "slam",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "reaper",
+   "rig": true,
+   "height": 1.9,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a reaper: a tall thin figure in a long ragged hooded robe of grey-black, the hood deep with only a pale jawless skull visible inside, long skeletal hands, a rope belt hung with a small hourglass and bone charms, the tattered hem ending at the ankles so both bony feet show.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "great sword",
+      "heavy",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "mourncaller",
+   "rig": true,
+   "height": 1.75,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a mourncaller, a hired mourner of the dead: a gaunt woman in heavy layered grey and violet mourning veils that cover the face completely except a pale chin and an open wailing mouth, long sleeves, thin pale hands, a necklace of small tarnished silver bells, the skirts ending at the ankles so both feet show.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "wraith_knight",
+   "rig": true,
+   "height": 1.9,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a wraith knight: an empty suit of tarnished silver plate armour worn by a ghost, pale green mist showing through the visor slit and the gaps at the joints, a torn violet surcoat with a faded crest, a tattered grey cloak, no flesh anywhere.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "right-hand sword",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "skull_mage",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a skull mage: a thin robed sorcerer whose head is a bare human skull under a tall pointed hood pushed back, violet robes with bone toggles ending at the ankles, three small skulls hung on a cord across the chest, each with a faint green light in its eyes, bony hands wrapped in linen.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "tomb_guard",
+   "rig": true,
+   "height": 1.85,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a tomb guard: a mummified sentinel in corroded grey-green scale armour and a tall crested helmet with a full face mask shaped like a calm dead face, grey linen wrappings on the arms and legs, a wide collar of tarnished silver plates, heavy sandals.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "thrust",
+      "stab",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "barrow_ox",
+   "rig": "quadruped",
+   "height": 1.5,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: an undead ox raised to haul the dead, standing side-on in profile, facing right, all four legs visible and apart, in a neutral standing pose, head forward, mouth closed: a huge gaunt ox, its hide grey and sunken over the ribs with patches of bare bone at the shoulder and bare skull on one side of the face, long curved horns hung with small bells and grey rags, a heavy wooden yoke on its neck, a pale green light in the eye. No rider, no saddle. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 1251
+    },
+    {
+     "as": "walk",
+     "id": 1257
+    },
+    {
+     "as": "attack",
+     "id": 1256
+    },
+    {
+     "as": "death",
+     "id": 1250
+    }
+   ]
+  },
+  {
+   "name": "necrophage",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a necrophage, a bloated eater of corpses: a hunched heavy ghoul with a hugely distended pale grey-green belly, a wide jaw full of blunt teeth that reaches from ear to ear, small sunken eyes, long arms with thick clawed hands, scraps of burial shroud at the hips, bare feet.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "necromancer",
+   "rig": true,
+   "height": 1.8,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a necromancer: a lean hollow-cheeked man in a long high-collared coat of black and deep violet with tarnished silver clasps shaped like finger bones, a skullcap, a short grey pointed beard, one arm withered to bare bone to the elbow, a belt of small corked jars with a green glow inside, a grimoire chained at the hip.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "cadaverist",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a cadaverist, an anatomist of the dead: a stooped surgeon in a long stained grey leather apron over violet robes, a beaked mask of white bone covering the whole face with round dark lenses, a bandolier of bone saws and hooks strapped across the chest, sleeves rolled to bony grey forearms.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "gravemender",
+   "rig": true,
+   "height": 1.65,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a gravemender: a gentle stooped old woman of the burial guild in a grey hooded habit with a violet stole, a calm lined corpse-pale face, a satchel of linen bandage rolls and a jar of grave moss at her hip, a big bone needle threaded with silver wire pinned to her chest, hands wrapped in clean linen.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "gravedigger",
+   "rig": true,
+   "height": 1.75,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a gravedigger: a broad stooped man with grey dead skin and a jaw bound shut with a strip of linen, a battered wide-brimmed hat, a long muddy grey coat with patched elbows, heavy boots caked in grave earth, a coil of rope and an unlit tarnished lantern with green glass hung at his belt.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "hammer",
+      "heavy",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "gravewatcher",
+   "rig": true,
+   "height": 1.8,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a gravewatcher, a night watchman of the cemetery: a lean hooded figure in a long grey cloak with a short shoulder cape, a pale gaunt face with green-lit eyes under the hood, a quilted violet jerkin, a tarnished silver whistle and a ring of iron keys at the belt, tall boots.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "thrust",
+      "stab",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "tombshade_acolyte",
+   "rig": true,
+   "height": 1.65,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a tombshade acolyte: a slight young novice in a plain grey-violet robe with a deep cowl, the face in shadow with two faint green eyes, a rope belt with a small bone-handled trowel and a pouch, thin hands stained with grave earth, bare grey feet showing below the robe.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "marrow_knight",
+   "rig": true,
+   "height": 1.9,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a marrow knight: a gaunt knight in armour made of fitted bone plates over black mail - a breastplate of ribs, pauldrons of thigh bones, a helm made from a horned beast skull - with tarnished silver rivets and a ragged violet half-cape.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "right-hand sword",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "fogbound_horror",
+   "rig": true,
+   "height": 2.4,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a horror that lives in the fog: a hulking giant of wet grey-green flesh with too-long arms ending in great hooked claws, no neck, a wide head that is mostly a vertical mouth, four small pale eyes, ragged curtains of grey moss and fog-coloured rags hanging from its shoulders and arms, two thick short legs.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "punch",
+      "slam",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "withered_sovereign",
+   "rig": true,
+   "height": 1.85,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a withered sovereign, a dead king who still rules: a tall mummified monarch with dry grey skin tight on the skull, a tall tarnished silver crown set with dull green stones, a long heavy robe of faded violet with a stiff standing collar and a mantle of grey fur, a broad collar of silver plates, long nails, pointed slippers showing below the robe.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "poltergeist",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a poltergeist: a thin screaming spirit of pale grey-green, hollow eyes and a wide open mouth, long wild hair floating upward, a long tattered grey nightshirt to the ankles, thin bare feet, heavy broken chains hanging from both wrists.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "punch",
+      "slam",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "void_lord",
+   "rig": true,
+   "height": 2.0,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a void lord: a tall armoured shadow in black fluted plate armour with tarnished silver edges, a horned closed helm with nothing inside the visor but dim violet light, a long cloak that looks cut from the night sky, dark violet with faint pale specks, torn at the hem.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "great sword",
+      "heavy",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_undying",
+   "rig": true,
+   "height": 1.8,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: one who will not stay dead: a lean hard corpse of a warrior stitched back together many times, thick dark stitches across the chest, neck and one arm, grey skin, a jaw set in a grin, wrapped in the remains of several burial shrouds of different greys and violets layered like a toga, a broken silver chain round one ankle.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "mist_weaver",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a mist weaver: a slender figure in long pale grey-green robes that fray into wisps at the sleeves and at the ankle-length hem, a smooth blank mask of tarnished silver with no mouth, long white hair, a wide collar from which three small censers hang on short chains at the chest.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "grave_robber",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a grave robber: a wiry sneak with a scarf over the lower face, grey skin, a patched dark violet hooded jacket, fingerless gloves, a bulging sack of loot strapped to the back, a coil of rope and a small crowbar at the belt, several stolen silver rings on a cord round the neck.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "thrust",
+      "stab",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "skinwalker",
+   "rig": true,
+   "height": 1.8,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a skinwalker: a gaunt grey-skinned hunter wearing the whole hide of a great stag over head and shoulders like a cloak, the antlered skull worn as a mask with pale green eyes behind it, long clawed hands, sinewy bare arms painted with violet spirals, hide wrappings on the legs.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "bonesetter",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a bonesetter of the dead: a stocky figure in a grey quilted coat with rolled sleeves and a violet sash, the face a clean polished skull with a strip of linen tied round the jaw, a harness of splints and long bones strapped to the back, spools of silver wire at the belt, big careful hands in linen wraps.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "grave_cantor",
+   "rig": true,
+   "height": 1.75,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a grave cantor: a tall thin singer of funeral hymns in a long grey cassock with a violet stole embroidered in tarnished silver, a pale dead face with closed eyes and the mouth open in song, a tall narrow hat, a small hymn book chained to the belt, shoes showing below the cassock.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "bone_carter",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a bone carter: a bent old collector of corpses in a hooded grey smock and a leather apron, grey skin, a wicker pannier full of long bones and skulls strapped to the back, a string of knucklebones round the neck, wrapped feet, one eye lit green.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "scythe",
+   "polycount": 3000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a reaper's scythe lying alone, seen from the side: a long straight dark wooden shaft, a broad curved blade of pitted tarnished grey steel at one end, a bone ferrule at the other, nobody holding it. Nothing under it. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere."
+  },
+  {
+   "name": "embalming",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: an embalmer's table: a stone slab on carved legs with a body lying on it wrapped head to foot in grey linen, four jars with skull-shaped lids standing at its corners, a rack of tarnished silver hooks and knives at one end. Nothing under it. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere."
+  },
+  {
+   "name": "phylactery",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a phylactery: a tall reliquary of tarnished silver and dark glass on a stepped stone plinth, a pale green soul-light burning inside the glass, bone finials at its corners, small chains hanging from it. Nothing under it. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere."
+  },
+  {
+   "name": "umbral_echo",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a tall standing mirror of black glass in a frame of carved bone and tarnished silver, on clawed feet, a faint violet shadow of a figure visible in the glass. Nothing under it. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere."
+  },
+  {
+   "name": "last_rites",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a funeral bier: a low stone platform draped with a grey and violet pall, a body-shaped hollow in the cloth, four tall candles burning with pale green flames at its corners, a small bell on a stand beside it. Nothing under it. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere."
+  },
+  {
+   "name": "grand_requiem",
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a small funeral organ: a cluster of tall tarnished silver pipes shaped like long bones rising from a carved dark wooden console with a row of small skulls for stops and a violet cloth runner. Nothing under it. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere."
+  },
+  {
+   "name": "crypt",
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: the entrance of a small crypt: a squat stone vault with a peaked roof, half sunk in the earth, its heavy stone door ajar on darkness with a pale green glow inside, two steps down to it, a skull carved over the lintel, moss on the roof. Nothing under it. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere."
+  },
+  {
+   "name": "bone_altar",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: an altar built of bones: a waist-high table of stacked long bones and skulls bound with tarnished silver wire, a slab of grey stone on top carrying a shallow bowl with a pale green flame, candle stubs round it. Nothing under it. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere."
+  },
+  {
+   "name": "amalgam",
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: an amalgam of bones, a shambling creature fused from many skeletons: a mound of ribcages, spines and skulls with six mismatched bony arms reaching out and three skulls at the top, pale green light in the gaps between the bones. Nothing under it. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere."
+  },
+  {
+   "name": "dread_monolith",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a dread monolith: a tall narrow slab of black stone carved with one screaming face and rows of small skulls, leaning slightly, cracked, a pale violet glow in the carved eyes and mouth, set in a ring of broken paving. Nothing under it. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere."
+  },
+  {
+   "name": "gloom_shroud",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a frame of tall bone poles lashed together and hung with long ragged curtains of grey-violet shroud cloth like a tent with no roof, the cloth thick and heavy, pale mist curling at its foot. Nothing under it. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere."
+  },
+  {
+   "name": "oracle_spire",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: an oracle spire: a slender twisted spire of pale bone and tarnished silver rising from a stone base, holding at its top a large cloudy crystal ball clasped by skeletal fingers with a faint green light inside. Nothing under it. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere."
+  },
+  {
+   "name": "carrion_field",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a patch of grave earth: a low round mound of dark turned soil with half-buried skulls, ribcages and a broken headstone, three black crows perched on it, a few pale weeds. Nothing under it. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere."
+  },
+  {
+   "name": "nightfall",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a sundial of the dead: a round stone dial on a short thick pillar, its face of black glass inlaid with a tarnished silver crescent moon and stars, the pointer a curved blade of bone, a faint violet glow under the rim of the dial. Nothing under it. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere."
+  },
+  {
+   "name": "miasma_wisp",
+   "polycount": 4000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a miasma wisp: a floating ball of thick pale green fog as big as a man's chest with a small grinning skull half-visible inside it and two long thick trailing tails of mist hanging below it. Nothing under it. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere."
+  }
+ ]
+}

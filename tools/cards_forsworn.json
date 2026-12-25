@@ -1,0 +1,633 @@
+{
+ "style": "Render it in the EXACT art style of the first reference image (the courtyard scene and its soldiers): a 3D game miniature with chunky stylised low-poly shapes, clean bevelled edges and soft hand-painted textures. Plain flat light-grey background, the whole subject fully in view and centred, nothing else in the picture, no cast shadow, no text.",
+ "assets": [
+  {
+   "name": "pit_cleaver",
+   "rig": true,
+   "height": 2.0,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold. The character: a pit cleaver: a heavy-set red-black demon butcher with a bull neck, a broad head with short thick forward-curving horns and an underbite of tusks, a scorched leather butcher's apron with iron studs, thick forearms wrapped in chains, cloven hooves.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "hammer",
+      "heavy",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "bound_martyr",
+   "rig": true,
+   "height": 1.75,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold. The character: a bound martyr: an emaciated ash-grey penitent with small horn stubs, wrapped from chest to knees in tight black iron chains with a heavy padlock at the chest, arms free, rows of thin scars on the arms, a crimson blindfold, bare feet.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "punch",
+      "slam",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "kindling_wretch",
+   "rig": true,
+   "height": 1.4,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold. The character: a kindling wretch: a small hunched wretched demon that looks made of bundled dry sticks and charred skin, thin limbs, ember-orange light glowing in the cracks of its chest, a head like a burnt knot of wood with two bright eyes, no smoke.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "sin_eater",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold. The character: a sin-eater: a pot-bellied grey demon with a huge wide toothless mouth and a long black tongue, small blind eyes, skin covered in dark brand-like sigils, short horns, long arms, a crimson rope belt hung with small bowls and spoons.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "pit_priest",
+   "rig": true,
+   "height": 1.8,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold. The character: a pit priest: a tall thin horned demon cleric in black and crimson vestments with a tall split mitre made of two horns bound in iron, a long face with a pointed chin, a heavy iron chain of office with a brazier-shaped pendant glowing dull orange, long claws, hooves showing below the vestments.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "pactweaver",
+   "rig": true,
+   "height": 1.75,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold. The character: a pactweaver: an elegant thin demon notary with ash-pale skin, swept-back horns like a crown, a long crimson coat with black buttons, strips of contract parchment sewn to the coat and trailing from the sleeves, each with a black wax seal, a quill behind one pointed ear.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_tallyman",
+   "rig": true,
+   "height": 1.85,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold. The character: the tallyman: a heavy patient demon bookkeeper with a broad grey horned head and small round spectacles of black iron, a long leather coat hung with hundreds of notched tally sticks on cords, a big abacus of bone beads strapped across the chest, ink-black hands.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "punch",
+      "slam",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "flagellant",
+   "rig": true,
+   "height": 1.75,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold. The character: a flagellant: a lean bare-backed penitent demon with ash-grey skin, a spiked iron band round the brow, small horns, arms and shoulders cut with rows of red welts, a short crimson kilt on an iron belt, coils of knotted scourge cords hanging from the belt.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "magma_rager",
+   "rig": true,
+   "height": 1.5,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold. The character: a magma rager: a squat furious demon whose body is black cracked rock with bright orange magma glowing in every crack, huge fists, a small head sunk between big shoulders with burning eyes and an open roaring mouth, no clothes, short thick legs.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "punch",
+      "slam",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "grave_scrivener",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold. The character: a demon scrivener who records the dead: a hunched thin red-black demon in a hooded black robe to the ankles, a long hooked nose, tiny horns, a long scroll wound round and round his body like a sash, an inkwell and quills at the belt, long ink-stained fingers.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "gormauth",
+   "rig": true,
+   "height": 2.3,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold. The character: Gormauth, lord of the toll: a massive fat demon lord with a wide horned head and tusks, heavy jowls, a crown of black iron coins, a great belly bound by a belt hung with coin purses and small skulls, a crimson fur-trimmed mantle, thick arms with black iron bracers, cloven hooves.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "hammer",
+      "heavy",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "fettered_giant",
+   "rig": true,
+   "height": 2.5,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold. The character: a fettered giant: a huge hunched grey demon giant with a heavy brow and broken horns, weighed down by massive black iron shackles on wrists, ankles and neck with short lengths of thick broken chain hanging from them, an iron plate bolted over the mouth, scarred shoulders.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "punch",
+      "slam",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "cinderfiend",
+   "rig": true,
+   "height": 1.6,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold. The character: a cinderfiend: a wiry demon of black ash-crusted skin with orange embers glowing at the joints and along the spine, a mane of stiff black spines, long claws that glow at the tips, a barbed tail, a snarling face with ember eyes.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "agony_colossus",
+   "rig": true,
+   "height": 2.6,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold. The character: an agony-bound colossus: a towering muscular demon of dark crimson, bound in black iron bands studded with spikes, great iron nails driven through its shoulders and forearms, a cage of black iron locked over its horned head, glowing orange brands across the chest.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "hammer",
+      "heavy",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "moloch",
+   "rig": true,
+   "height": 2.4,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold. The character: Moloch: a towering bull-headed furnace demon with a huge horned bull's head of black hide, a furnace grate set in the open chest with fire glowing inside, massive arms, a kilt of scorched chain, hooves, black iron rings on the horns.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "hammer",
+      "heavy",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "gholgoth",
+   "rig": true,
+   "height": 2.3,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold. The character: Gholgoth the insatiable: a gaunt towering demon that is mostly mouth: a long emaciated body with the ribs showing and a huge vertical maw that opens from chin to belly, lined with rows of teeth, a small horned head above it with starved eyes, long arms with grasping claws, crimson rags at the hips.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "drake",
+   "rig": "quadruped",
+   "height": 1.0,
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a small fire drake, standing side-on in profile, facing right, all four legs visible and apart, in a neutral standing pose, head forward, mouth closed: a wingless dragon the size of a large dog, stocky, with basalt-black scales, a dull ember-orange belly and throat, a row of short spines down the back, small horns and a thick tail. No rider, no saddle. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 1251
+    },
+    {
+     "as": "walk",
+     "id": 1257
+    },
+    {
+     "as": "attack",
+     "id": 1256
+    },
+    {
+     "as": "death",
+     "id": 1250
+    }
+   ]
+  },
+  {
+   "name": "master_of_archers",
+   "rig": true,
+   "height": 1.85,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: the legion's steel, red cloth and a little gold laurel. The character: the master of archers of the legion: a tall weathered veteran with a short grey beard and an eye-patch, a red hooded cloak thrown back, a steel cuirass over a quilted red gambeson, a gold laurel badge on the chest, a leather bracer on the left forearm, a big quiver of arrows strapped to the back, tall boots.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "shoot",
+      "throw",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "dragon_broodmother",
+   "polycount": 10000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a dragon broodmother on her nest: a large wingless she-dragon lying curled round a clutch of five dark eggs veined with ember orange, her long neck raised and her head turned forward with the jaws open, basalt-black scales with an ember-orange belly, a crest of horns. Nothing under it. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold."
+  },
+  {
+   "name": "fire_dragon",
+   "polycount": 10000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a fire dragon in flight: leathery wings spread wide and level, four clawed legs tucked under the body, a long neck stretched forward and a long tail streaming behind, deep crimson scales with a bright ember-orange belly and wing membranes, two long horns, jaws open with a fire glow in the throat. No rider. Nothing under it. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold."
+  },
+  {
+   "name": "veskarn",
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: Veskarn the manifold, a demon made of many: a squat mass of dark crimson flesh from which four grinning horned heads and many small arms grow in different directions, with seams of orange light where it is about to split apart. Nothing under it. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold."
+  },
+  {
+   "name": "broodfiend",
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a broodfiend: a bloated squatting demon with a huge crimson belly on which the shapes of three small imps press out from inside, thin arms, a small horned head, two little imp hands pushing through the belly skin. Nothing under it. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold."
+  },
+  {
+   "name": "agony_engine",
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: an agony engine: an upright rack machine of black iron and scorched wood, a tall frame with a spiked wheel, chains and manacles, gears, a brazier glowing orange under it and a glass vessel at the top half full of glowing crimson. Nothing under it. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold."
+  },
+  {
+   "name": "armageddon",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a doomsday orb: a great black iron sphere like a dark sun held in a claw-shaped stand of black iron, cracked all over with seams of blinding orange-white light, a ring of crimson runes round its middle. Nothing under it. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold."
+  },
+  {
+   "name": "the_last_oath",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: an oath stone: a rough black standing stone with a great notched iron sword driven point-down into its top, a crimson cloth knotted round the hilt, the stone cut with one line of glowing ember-orange runes. Nothing under it. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold."
+  },
+  {
+   "name": "imp_womb",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: an imp womb: a fleshy crimson pod as tall as a man, rooted to the ground by thick vein-like roots, split open at the front like a wet flower with the small horned head and one clawed hand of an imp pushing out of it. Nothing under it. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold."
+  },
+  {
+   "name": "imp_forge",
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: an imp forge: a squat black iron furnace shaped like a grinning demon's head, its open mouth full of orange fire, an anvil in front of it bearing manacles and tongs, chains, and a small cage on its top. Nothing under it. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold."
+  },
+  {
+   "name": "voodoo_doll",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a voodoo doll on a stake: a crude human-shaped doll of stitched crimson cloth and straw as tall as a child, two burnt holes for eyes and a tuft of black hair, stuck through with long iron nails, tied upright to a wooden stake with a ring of small candles at its foot. Nothing under it. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold."
+  },
+  {
+   "name": "demonic_rift",
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a demonic rift: a tall jagged upright arch of twisted black rock like a wound standing open, filled with a glowing crimson and orange membrane, three clawed hands gripping its edges from inside, rising from a cracked ring of scorched stone. Nothing under it. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold."
+  },
+  {
+   "name": "litany_of_scars",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a scourging post: a thick scorched wooden post with iron rings and hanging manacles, wound with a long parchment scroll of crimson writing, three knotted scourges hanging from a hook, a small brazier glowing at its foot. Nothing under it. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold."
+  },
+  {
+   "name": "wracking_communion",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a chalice of pain: a black iron chalice as tall as a child standing on a tripod of barbed spikes, brimming with glowing crimson liquid that spills over the rim, a crown of iron thorns round its stem. Nothing under it. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold."
+  },
+  {
+   "name": "pact_of_shared_ruin",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a pact idol: a waist-high two-faced idol of black stone, its two horned faces looking opposite ways, bound round by a heavy iron chain with a sealed parchment contract nailed to its chest, crimson candles burning on its shoulders. Nothing under it. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold."
+  }
+ ]
+}
