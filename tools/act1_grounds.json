@@ -1,0 +1,23 @@
+[
+ {
+  "name": "ground_borderlands",
+  "model": "gpt-image-2",
+  "aspect": "1:1",
+  "reference": "studio/inspire/6/rictus_1_borderlands_v2.png",
+  "prompt": "Paint a flat texture of the ground of the reference seen exactly from straight above, with no perspective, no horizon and no cast shadows: wind-flattened pale straw moor grass with patches of low purple heather, a little bare chalky earth and a few small grey pebbles, covering the whole square picture evenly from edge to edge. No stone tiles, no objects, no characters. Same soft hand-painted art style and palette as the reference."
+ },
+ {
+  "name": "ground_swamp",
+  "model": "gpt-image-2",
+  "aspect": "1:1",
+  "reference": "studio/inspire/5/withered_1_swamp.png",
+  "prompt": "Paint a flat texture of the ground of the reference seen exactly from straight above, with no perspective, no horizon and no cast shadows: black still swamp water with faint soft ripples, drifting patches of a thin film of dull green duckweed and a few tiny floating leaves, covering the whole square picture evenly from edge to edge. No stone tiles, no objects, no characters. Same soft hand-painted art style and palette as the reference."
+ },
+ {
+  "name": "ground_autumn_forest",
+  "model": "gpt-image-2",
+  "aspect": "1:1",
+  "reference": "studio/inspire/5/forsworn_1_autumn_forest.png",
+  "prompt": "Paint a flat texture of the ground of the reference seen exactly from straight above, with no perspective, no horizon and no cast shadows: a forest floor thick with small fallen maple leaves in deep red, orange and gold over dark earth, with a little moss and a few twigs, covering the whole square picture evenly from edge to edge. No stone tiles, no objects, no characters. Same soft hand-painted art style and palette as the reference."
+ }
+]
