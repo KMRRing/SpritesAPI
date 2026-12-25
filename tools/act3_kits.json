@@ -1,0 +1,437 @@
+{
+ "style": "Isolate it on a plain flat light-grey background, the whole object fully in view and centred, three-quarter view from slightly above, nothing else in the picture, no cast shadow, no ground. Keep the EXACT art style of the reference: chunky stylised low-poly shapes with clean bevelled edges and soft hand-painted textures. Every thin part (ropes, twigs, chains, bars, cloth, twine) is made thick and chunky, never thinner than a thumb.",
+ "assets": [
+  {
+   "name": "ic_hex_tile_a",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_3_iron_citadel.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of dark wet blue-grey cobblestone about one third as tall as it is wide, its flat top wet dark blue-grey cobbles, close set and worn smooth, sides of dark mortared stone blocks bound with one band of riveted black iron. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: black riveted iron, wet blue-grey cobblestone, dull steel, furnace orange only as a small glow, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "ic_hex_tile_b",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_3_iron_citadel.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of dark wet blue-grey cobblestone about one third as tall as it is wide, its flat top one heavy riveted black iron plate with a worn raised tread pattern, sides of dark mortared stone blocks bound with one band of riveted black iron. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: black riveted iron, wet blue-grey cobblestone, dull steel, furnace orange only as a small glow, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "ic_hex_tile_c",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_3_iron_citadel.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of dark wet blue-grey cobblestone about one third as tall as it is wide, its flat top cobbles crossed by two parallel iron ore-cart rails, sides of dark mortared stone blocks bound with one band of riveted black iron. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: black riveted iron, wet blue-grey cobblestone, dull steel, furnace orange only as a small glow, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "ic_hex_tile_d",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_3_iron_citadel.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of dark wet blue-grey cobblestone about one third as tall as it is wide, its flat top cobbles with a square iron drain grate set in the middle, sides of dark mortared stone blocks bound with one band of riveted black iron. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: black riveted iron, wet blue-grey cobblestone, dull steel, furnace orange only as a small glow, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "ic_ingots",
+   "polycount": 3000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_3_iron_citadel.png"
+   ],
+   "isolate": "From the reference image, show ONLY one neat stack of dull steel ingots piled on a low wooden pallet, as a single standalone piece. Palette: black riveted iron, wet blue-grey cobblestone, dull steel, furnace orange only as a small glow, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "ic_ore_cart",
+   "polycount": 4000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_3_iron_citadel.png"
+   ],
+   "isolate": "From the reference image, show ONLY the small iron ore cart: a riveted iron tub on four small wheels standing on a short piece of rail, heaped with dark ore, as a single standalone piece. Palette: black riveted iron, wet blue-grey cobblestone, dull steel, furnace orange only as a small glow, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "ic_chimney",
+   "polycount": 5000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_3_iron_citadel.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one tall narrow riveted black iron furnace chimney on a square stone base, a small barred furnace door glowing orange at its foot, no smoke. One standalone piece, about four times as tall as it is wide. Palette: black riveted iron, wet blue-grey cobblestone, dull steel, furnace orange only as a small glow, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "ic_barrier",
+   "polycount": 8000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_3_iron_citadel.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one straight section of a waist-high barrier of heavy riveted black iron plates with a row of short blunt spikes along its top, between two thick iron bollards. A straight standalone piece seen from the front, the same at both ends so that copies join in a row. Palette: black riveted iron, wet blue-grey cobblestone, dull steel, furnace orange only as a small glow, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "ic_portcullis",
+   "polycount": 8000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_3_iron_citadel.png"
+   ],
+   "isolate": "From the reference image, show ONLY the black iron gatehouse: two square riveted iron towers with battlements joined by a heavy arch, a lowered portcullis of thick iron bars in the opening, one long red banner with a plain gold laurel wreath on it and no other emblem hanging on each tower. One standalone building. Palette: black riveted iron, wet blue-grey cobblestone, dull steel, furnace orange only as a small glow, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "ic_standard",
+   "polycount": 4000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_3_iron_citadel.png"
+   ],
+   "isolate": "From the reference image, show ONLY one tall black iron pole on a riveted iron foot, carrying a long red imperial banner with a plain gold laurel wreath on it and no other emblem, the cloth thick and stiff. One standalone piece, very tall and narrow. Palette: black riveted iron, wet blue-grey cobblestone, dull steel, furnace orange only as a small glow, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "ic_winch",
+   "polycount": 5000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_3_iron_citadel.png"
+   ],
+   "isolate": "From the reference image, show ONLY the portcullis winch: a great iron drum wound with heavy chain on a riveted iron frame, with a spoked crank wheel at one side, as a single standalone machine. Palette: black riveted iron, wet blue-grey cobblestone, dull steel, furnace orange only as a small glow, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "ic_crane",
+   "polycount": 8000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_3_iron_citadel.png"
+   ],
+   "isolate": "From the reference image, show ONLY the iron gantry crane: a riveted lattice tower with a slanting jib arm, a thick chain and hook holding a bundle of steel ingots. One standalone piece, about twice as tall as it is wide. Palette: black riveted iron, wet blue-grey cobblestone, dull steel, furnace orange only as a small glow, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "ic_slag",
+   "polycount": 2500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_3_iron_citadel.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY a small heap of dark slag lumps and coal with a discarded smith's hammer lying on it, as one standalone pile. Palette: black riveted iron, wet blue-grey cobblestone, dull steel, furnace orange only as a small glow, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "ic_chain_coil",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_3_iron_citadel.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY a small coil of heavy black iron chain lying on the ground, as a single tiny standalone piece. Palette: black riveted iron, wet blue-grey cobblestone, dull steel, furnace orange only as a small glow, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "ic_brazier",
+   "polycount": 3000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_3_iron_citadel.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one black iron fire basket on three legs, full of coals glowing orange, as a single standalone piece with no smoke. Palette: black riveted iron, wet blue-grey cobblestone, dull steel, furnace orange only as a small glow, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "ic_barrels",
+   "polycount": 4000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_3_iron_citadel.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY a stack of three iron-banded wooden barrels and one iron-bound crate, half covered by a dark tarpaulin, as one standalone pile. Palette: black riveted iron, wet blue-grey cobblestone, dull steel, furnace orange only as a small glow, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "cr_hex_tile_a",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_3_crypt.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of worn ochre-grey crypt flagstone about one third as tall as it is wide, its flat top one flagstone worn smooth and slightly hollow by centuries of feet, sides of old mortared stone blocks, stained green near the bottom. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: worn ochre-grey flagstone, yellowed old bone, tarnished green bronze, warm candle amber, and pale green witchlight as the only cold bright colour."
+  },
+  {
+   "name": "cr_hex_tile_b",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_3_crypt.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of worn ochre-grey crypt flagstone about one third as tall as it is wide, its flat top a flagstone with a worn carved inscription band and one fine crack, sides of old mortared stone blocks, stained green near the bottom. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: worn ochre-grey flagstone, yellowed old bone, tarnished green bronze, warm candle amber, and pale green witchlight as the only cold bright colour."
+  },
+  {
+   "name": "cr_hex_tile_c",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_3_crypt.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of worn ochre-grey crypt flagstone about one third as tall as it is wide, its flat top a flagstone with a patch of green-stained stone and a little pale moss in its joints, sides of old mortared stone blocks, stained green near the bottom. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: worn ochre-grey flagstone, yellowed old bone, tarnished green bronze, warm candle amber, and pale green witchlight as the only cold bright colour."
+  },
+  {
+   "name": "cr_hex_tile_d",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_3_crypt.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of worn ochre-grey crypt flagstone about one third as tall as it is wide, its flat top a slab with a tarnished green bronze ring plaque inlaid flat in its middle, sides of old mortared stone blocks, stained green near the bottom. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: worn ochre-grey flagstone, yellowed old bone, tarnished green bronze, warm candle amber, and pale green witchlight as the only cold bright colour."
+  },
+  {
+   "name": "cr_sarcophagus",
+   "polycount": 4000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_3_crypt.png"
+   ],
+   "isolate": "From the reference image, show ONLY one stone sarcophagus with a carved skull on its side panel and a heavy stone lid pushed slightly ajar, a tatter of old cloth hanging from it, as a single standalone piece. Palette: worn ochre-grey flagstone, yellowed old bone, tarnished green bronze, warm candle amber, and pale green witchlight as the only cold bright colour."
+  },
+  {
+   "name": "cr_bone_heap",
+   "polycount": 3000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_3_crypt.png"
+   ],
+   "isolate": "From the reference image, show ONLY one heap of yellowed skulls and long bones piled together, as a single standalone pile. Palette: worn ochre-grey flagstone, yellowed old bone, tarnished green bronze, warm candle amber, and pale green witchlight as the only cold bright colour."
+  },
+  {
+   "name": "cr_pillar",
+   "polycount": 5000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_3_crypt.png"
+   ],
+   "isolate": "From the reference image, show ONLY one thick round stone crypt pillar with a carved capital and a ring of small niches holding skulls round its middle, broken off flat at the top. One standalone piece, about three times as tall as it is wide. Palette: worn ochre-grey flagstone, yellowed old bone, tarnished green bronze, warm candle amber, and pale green witchlight as the only cold bright colour."
+  },
+  {
+   "name": "cr_ossuary_wall",
+   "polycount": 8000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_3_crypt.png"
+   ],
+   "isolate": "From the reference image, show ONLY one straight section of ossuary wall: a heavy stone wall with three round-arched niches packed with stacked skulls, and a stone ledge along its foot with four thick lit candles. A straight standalone wall piece seen from the front, the same at both ends so that copies join in a row. Palette: worn ochre-grey flagstone, yellowed old bone, tarnished green bronze, warm candle amber, and pale green witchlight as the only cold bright colour."
+  },
+  {
+   "name": "cr_bronze_door",
+   "polycount": 8000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_3_crypt.png"
+   ],
+   "isolate": "From the reference image, show ONLY the great sealed bronze door: a round-arched double door of tarnished green-brown bronze with a sunburst boss in the middle, set in a heavy carved stone frame with a skull on the keystone. One standalone piece, a little taller than it is wide. Palette: worn ochre-grey flagstone, yellowed old bone, tarnished green bronze, warm candle amber, and pale green witchlight as the only cold bright colour."
+  },
+  {
+   "name": "cr_candelabrum",
+   "polycount": 4000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_3_crypt.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one tall wrought bronze candelabrum on a three-footed base carrying seven thick lit candles with dripping wax. One standalone piece, about four times as tall as it is wide. Palette: worn ochre-grey flagstone, yellowed old bone, tarnished green bronze, warm candle amber, and pale green witchlight as the only cold bright colour."
+  },
+  {
+   "name": "cr_mourner",
+   "polycount": 6000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_3_crypt.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one stone statue of a hooded mourner in a long robe, head bowed, holding a shallow bowl with a small pale green flame in it, on a square plinth. One standalone statue. Palette: worn ochre-grey flagstone, yellowed old bone, tarnished green bronze, warm candle amber, and pale green witchlight as the only cold bright colour."
+  },
+  {
+   "name": "cr_censer",
+   "polycount": 3000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_3_crypt.png"
+   ],
+   "isolate": "From the reference image, show ONLY the fallen bronze censer: a round pierced incense burner lying on its side with its thick chain coiled beside it, as a single standalone piece. Palette: worn ochre-grey flagstone, yellowed old bone, tarnished green bronze, warm candle amber, and pale green witchlight as the only cold bright colour."
+  },
+  {
+   "name": "cr_broken_urns",
+   "polycount": 2500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_3_crypt.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY a small heap of broken stone and two cracked funerary urns, dust and a few small bones, as one standalone pile. Palette: worn ochre-grey flagstone, yellowed old bone, tarnished green bronze, warm candle amber, and pale green witchlight as the only cold bright colour."
+  },
+  {
+   "name": "cr_candles",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_3_crypt.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY a tiny cluster of three half-burnt thick candles standing in a puddle of wax, lit, as a single tiny standalone piece. Palette: worn ochre-grey flagstone, yellowed old bone, tarnished green bronze, warm candle amber, and pale green witchlight as the only cold bright colour."
+  },
+  {
+   "name": "cr_coffins",
+   "polycount": 5000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_3_crypt.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY a stack of three rotting wooden coffins with iron handles, the top one open and empty with its lid leaning against it, as one standalone pile. Palette: worn ochre-grey flagstone, yellowed old bone, tarnished green bronze, warm candle amber, and pale green witchlight as the only cold bright colour."
+  },
+  {
+   "name": "cr_witch_brazier",
+   "polycount": 3000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_3_crypt.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one low bronze brazier bowl on a tripod burning with a pale green flame, tarnished green, as a single standalone piece with no smoke. Palette: worn ochre-grey flagstone, yellowed old bone, tarnished green bronze, warm candle amber, and pale green witchlight as the only cold bright colour."
+  },
+  {
+   "name": "ab_hex_tile_a",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/forsworn_4_hell_b_chained_abyss.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of dark grey stone about one third as tall as it is wide, its flat top one cracked dark grey flagstone, sides of dark stone blocks with a band of riveted rusty iron. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: dark grey iron-bound stone, rusted brown iron chain, old bone, warm lantern amber, and a deep crimson glow as the only strong colour."
+  },
+  {
+   "name": "ab_hex_tile_b",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/forsworn_4_hell_b_chained_abyss.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of dark grey stone about one third as tall as it is wide, its flat top a flagstone with a round rusted iron floor grate set in it, a faint red glow under the bars, sides of dark stone blocks with a band of riveted rusty iron. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: dark grey iron-bound stone, rusted brown iron chain, old bone, warm lantern amber, and a deep crimson glow as the only strong colour."
+  },
+  {
+   "name": "ab_hex_tile_c",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/forsworn_4_hell_b_chained_abyss.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of dark grey stone about one third as tall as it is wide, its flat top a dark flagstone with a worn pale eight-pointed sun painted on it, sides of dark stone blocks with a band of riveted rusty iron. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: dark grey iron-bound stone, rusted brown iron chain, old bone, warm lantern amber, and a deep crimson glow as the only strong colour."
+  },
+  {
+   "name": "ab_hex_tile_d",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/forsworn_4_hell_b_chained_abyss.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of dark grey stone about one third as tall as it is wide, its flat top cracked dark stone with scorch marks and a few splinters of bone, sides of dark stone blocks with a band of riveted rusty iron. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: dark grey iron-bound stone, rusted brown iron chain, old bone, warm lantern amber, and a deep crimson glow as the only strong colour."
+  },
+  {
+   "name": "ab_chain_heap",
+   "polycount": 3000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/forsworn_4_hell_b_chained_abyss.png"
+   ],
+   "isolate": "From the reference image, show ONLY one big coil of huge rusted iron chain heaped on the floor, its links as thick as an arm, as a single standalone pile. Palette: dark grey iron-bound stone, rusted brown iron chain, old bone, warm lantern amber, and a deep crimson glow as the only strong colour."
+  },
+  {
+   "name": "ab_bones",
+   "polycount": 3000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/forsworn_4_hell_b_chained_abyss.png"
+   ],
+   "isolate": "From the reference image, show ONLY one heap of old bones with a ribcage and two horned skulls, as a single standalone pile. Palette: dark grey iron-bound stone, rusted brown iron chain, old bone, warm lantern amber, and a deep crimson glow as the only strong colour."
+  },
+  {
+   "name": "ab_cage_lantern",
+   "polycount": 5000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/forsworn_4_hell_b_chained_abyss.png"
+   ],
+   "isolate": "From the reference image, show ONLY one tall crooked iron post like a shepherd's crook, with a big iron lantern cage hanging from it and a thick lit candle burning amber inside. One standalone piece, about four times as tall as it is wide. Palette: dark grey iron-bound stone, rusted brown iron chain, old bone, warm lantern amber, and a deep crimson glow as the only strong colour."
+  },
+  {
+   "name": "ab_chain_rail",
+   "polycount": 8000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/forsworn_4_hell_b_chained_abyss.png"
+   ],
+   "isolate": "From the reference image, show ONLY one straight section of heavy railing: four thick square rusted iron posts joined by two sagging rows of heavy chain, a small lit lantern on one post. A straight standalone piece seen from the front, the same at both ends so that copies join in a row. Palette: dark grey iron-bound stone, rusted brown iron chain, old bone, warm lantern amber, and a deep crimson glow as the only strong colour."
+  },
+  {
+   "name": "ab_giant_face",
+   "polycount": 8000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/forsworn_4_hell_b_chained_abyss.png"
+   ],
+   "isolate": "From the reference image, show ONLY one of the giant carved stone faces: a huge stern face cut in a block of dark masonry, with hollow eye sockets and an open mouth glowing dull red inside, two thick chains hanging from rings beside it. One standalone piece, a little taller than it is wide. Palette: dark grey iron-bound stone, rusted brown iron chain, old bone, warm lantern amber, and a deep crimson glow as the only strong colour."
+  },
+  {
+   "name": "ab_anchor_chain",
+   "polycount": 4000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/forsworn_4_hell_b_chained_abyss.png"
+   ],
+   "isolate": "From the reference image, show ONLY one huge rusted iron chain rising straight up from a great iron ring bolted to a square stone block, the links as thick as a man's arm, taut and vertical. One standalone piece, about six times as tall as it is wide. Palette: dark grey iron-bound stone, rusted brown iron chain, old bone, warm lantern amber, and a deep crimson glow as the only strong colour."
+  },
+  {
+   "name": "ab_banner_frame",
+   "polycount": 4000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/forsworn_4_hell_b_chained_abyss.png"
+   ],
+   "isolate": "From the reference image, show ONLY one tall rusted iron frame like a gallows, hung with a long tattered dark-red banner with a pale eight-pointed sun emblem on it and no other emblem. One standalone piece, very tall and narrow. Palette: dark grey iron-bound stone, rusted brown iron chain, old bone, warm lantern amber, and a deep crimson glow as the only strong colour."
+  },
+  {
+   "name": "ab_windlass",
+   "polycount": 5000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/forsworn_4_hell_b_chained_abyss.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one great rusted iron windlass: a thick drum wound with heavy chain on a riveted frame with a big spoked wheel, as a single standalone machine. Palette: dark grey iron-bound stone, rusted brown iron chain, old bone, warm lantern amber, and a deep crimson glow as the only strong colour."
+  },
+  {
+   "name": "ab_broken_stone",
+   "polycount": 2500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/forsworn_4_hell_b_chained_abyss.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY a small heap of broken dark masonry with a bent iron bar and two big chain links lying in it, as one standalone pile. Palette: dark grey iron-bound stone, rusted brown iron chain, old bone, warm lantern amber, and a deep crimson glow as the only strong colour."
+  },
+  {
+   "name": "ab_shackles",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/forsworn_4_hell_b_chained_abyss.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY a tiny pair of rusted iron shackles with three thick chain links, lying on the ground, as a single tiny standalone piece. Palette: dark grey iron-bound stone, rusted brown iron chain, old bone, warm lantern amber, and a deep crimson glow as the only strong colour."
+  },
+  {
+   "name": "ab_gibbet_cage",
+   "polycount": 5000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/forsworn_4_hell_b_chained_abyss.png"
+   ],
+   "isolate": "From the reference image, show ONLY one tall narrow iron gibbet cage standing upright on the ground, its door hanging open, empty, rusted. One standalone piece, about three times as tall as it is wide. Palette: dark grey iron-bound stone, rusted brown iron chain, old bone, warm lantern amber, and a deep crimson glow as the only strong colour."
+  },
+  {
+   "name": "ab_coal_brazier",
+   "polycount": 3000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/forsworn_4_hell_b_chained_abyss.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one squat rusted iron brazier on three legs heaped with coals glowing deep red, as a single standalone piece with no smoke. Palette: dark grey iron-bound stone, rusted brown iron chain, old bone, warm lantern amber, and a deep crimson glow as the only strong colour."
+  }
+ ]
+}

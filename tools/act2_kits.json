@@ -1,0 +1,437 @@
+{
+ "style": "Isolate it on a plain flat light-grey background, the whole object fully in view and centred, three-quarter view from slightly above, nothing else in the picture, no cast shadow, no ground. Keep the EXACT art style of the reference: chunky stylised low-poly shapes with clean bevelled edges and soft hand-painted textures. Every thin part (ropes, twigs, chains, bars, cloth, twine) is made thick and chunky, never thinner than a thumb.",
+ "assets": [
+  {
+   "name": "tr_hex_tile_a",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_2_trenchworks.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of packed wet brown earth and mud about one third as tall as it is wide, its flat top trampled wet brown mud with boot prints and a few small stones, rough earth sides shored with short weathered planks. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: churned wet brown mud, rain-dark grey-brown timber, wicker, dull rusted iron, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "tr_hex_tile_b",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_2_trenchworks.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of packed wet brown earth and mud about one third as tall as it is wide, its flat top a duckboard of thick wooden slats laid side by side over the mud, wet and worn, rough earth sides shored with short weathered planks. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: churned wet brown mud, rain-dark grey-brown timber, wicker, dull rusted iron, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "tr_hex_tile_c",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_2_trenchworks.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of packed wet brown earth and mud about one third as tall as it is wide, its flat top mud with one shallow round puddle of grey rainwater in it, rough earth sides shored with short weathered planks. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: churned wet brown mud, rain-dark grey-brown timber, wicker, dull rusted iron, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "tr_hex_tile_d",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_2_trenchworks.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of packed wet brown earth and mud about one third as tall as it is wide, its flat top churned mud with a half-buried plank and a little straw trodden into it, rough earth sides shored with short weathered planks. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: churned wet brown mud, rain-dark grey-brown timber, wicker, dull rusted iron, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "tr_mud_heap",
+   "polycount": 3000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_2_trenchworks.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one low heap of thrown-up wet mud with two broken planks sticking out of it and a spade stuck upright in it, as a single standalone heap. Palette: churned wet brown mud, rain-dark grey-brown timber, wicker, dull rusted iron, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "tr_gabion",
+   "polycount": 3000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_2_trenchworks.png"
+   ],
+   "isolate": "From the reference image, show ONLY one of the gabions: a stout round wicker basket as tall as a man's chest, woven of thick withies and filled to the brim with earth and stones, muddy, as a single standalone piece. Palette: churned wet brown mud, rain-dark grey-brown timber, wicker, dull rusted iron, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "tr_lookout",
+   "polycount": 5000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_2_trenchworks.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one tall narrow timber lookout post: three thick lashed poles carrying a small railed crow's-nest platform with a ladder up one side and a short red pennant on top. One standalone piece, about three times as tall as it is wide. Palette: churned wet brown mud, rain-dark grey-brown timber, wicker, dull rusted iron, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "tr_revetment",
+   "polycount": 8000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_2_trenchworks.png"
+   ],
+   "isolate": "From the reference image, show ONLY one straight section of the trench wall: a revetment of thick horizontal planks held by five upright posts, a row of muddy sandbags along its top and wet earth at its foot. A straight standalone wall piece seen from the front, the same at both ends so that copies join in a row. Palette: churned wet brown mud, rain-dark grey-brown timber, wicker, dull rusted iron, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "tr_siege_tower",
+   "polycount": 8000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_2_trenchworks.png"
+   ],
+   "isolate": "From the reference image, show ONLY the broken timber siege tower: a tall square tower of heavy beams and plank walls on four big wooden wheels, its top storey smashed open, two tattered red banners hanging from it. One standalone tower, about three times as tall as it is wide. Palette: churned wet brown mud, rain-dark grey-brown timber, wicker, dull rusted iron, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "tr_banner_pole",
+   "polycount": 4000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_2_trenchworks.png"
+   ],
+   "isolate": "From the reference image, show ONLY one tall wooden pole set in a small heap of sandbags, flying a long rain-soaked tattered red swallow-tailed imperial banner with a plain gold laurel wreath on it and no other emblem, the cloth thick and stiff. One standalone piece, very tall and narrow. Palette: churned wet brown mud, rain-dark grey-brown timber, wicker, dull rusted iron, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "tr_dugout",
+   "polycount": 6000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_2_trenchworks.png"
+   ],
+   "isolate": "From the reference image, show ONLY the entrance of a dugout: a low doorway framed in heavy timber beams set in a bank of earth and sandbags, its roof beams half caved in, a barrel standing beside it. One standalone piece, wider than it is tall. Palette: churned wet brown mud, rain-dark grey-brown timber, wicker, dull rusted iron, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "tr_sandbags",
+   "polycount": 2500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_2_trenchworks.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY a small heap of six wet muddy burlap sandbags thrown together, as one standalone pile. Palette: churned wet brown mud, rain-dark grey-brown timber, wicker, dull rusted iron, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "tr_dead_grass",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_2_trenchworks.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one small tuft of dead yellow-brown grass beaten down by rain, as a single tiny standalone plant. Palette: churned wet brown mud, rain-dark grey-brown timber, wicker, dull rusted iron, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "tr_blasted_tree",
+   "polycount": 6000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_2_trenchworks.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one dead shell-blasted tree: a thick bare trunk splintered and snapped off half way up, two broken branch stubs, no leaves, as a single standalone tree. Palette: churned wet brown mud, rain-dark grey-brown timber, wicker, dull rusted iron, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "tr_shell_hole",
+   "polycount": 2500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_2_trenchworks.png"
+   ],
+   "isolate": "From the reference image, show ONLY one round crater in the mud: a shallow bowl with a raised rim of churned earth, full of brown rainwater, lying flat, as a single standalone piece. Palette: churned wet brown mud, rain-dark grey-brown timber, wicker, dull rusted iron, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "tr_cheval",
+   "polycount": 5000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/rictus_2_trenchworks.png"
+   ],
+   "isolate": "From the reference image, show ONLY one cheval de frise: a thick log lying on trestles with rows of crossed sharpened wooden stakes driven through it, muddy. One standalone piece, about three times as long as it is tall. Palette: churned wet brown mud, rain-dark grey-brown timber, wicker, dull rusted iron, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "gy_hex_tile_a",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_2_graveyard.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of cold grey weathered graveyard stone about one third as tall as it is wide, its flat top one worn grey flagstone with frost in its cracks, rough grey stone block sides with frost and a little dead grass at the foot. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: cold blue-grey weathered stone, frost-pale dead grass, black iron, dark yew green, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "gy_hex_tile_b",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_2_graveyard.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of cold grey weathered graveyard stone about one third as tall as it is wide, its flat top frost-heaved turf of pale dead grass with the corner of a sunken grave slab showing, rough grey stone block sides with frost and a little dead grass at the foot. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: cold blue-grey weathered stone, frost-pale dead grass, black iron, dark yew green, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "gy_hex_tile_c",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_2_graveyard.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of cold grey weathered graveyard stone about one third as tall as it is wide, its flat top a gravel path of small grey pebbles with a stone kerb along one edge, rough grey stone block sides with frost and a little dead grass at the foot. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: cold blue-grey weathered stone, frost-pale dead grass, black iron, dark yew green, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "gy_hex_tile_d",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_2_graveyard.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of cold grey weathered graveyard stone about one third as tall as it is wide, its flat top a cracked grey slab with moss in the crack and a cross carved in it, worn nearly flat, rough grey stone block sides with frost and a little dead grass at the foot. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: cold blue-grey weathered stone, frost-pale dead grass, black iron, dark yew green, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "gy_headstone",
+   "polycount": 3000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_2_graveyard.png"
+   ],
+   "isolate": "From the reference image, show ONLY one leaning weathered grey headstone with a rounded top and worn carving, frost and dead grass at its foot, as a single standalone piece. Palette: cold blue-grey weathered stone, frost-pale dead grass, black iron, dark yew green, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "gy_grave_cross",
+   "polycount": 3000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_2_graveyard.png"
+   ],
+   "isolate": "From the reference image, show ONLY one thick stone grave cross on a stepped stone base, leaning slightly, spotted with lichen, as a single standalone piece. Palette: cold blue-grey weathered stone, frost-pale dead grass, black iron, dark yew green, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "gy_table_tomb",
+   "polycount": 4000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_2_graveyard.png"
+   ],
+   "isolate": "From the reference image, show ONLY the table tomb: a long stone chest tomb with carved side panels and a worn stone figure lying on its lid, as a single standalone piece. Palette: cold blue-grey weathered stone, frost-pale dead grass, black iron, dark yew green, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "gy_obelisk",
+   "polycount": 4000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_2_graveyard.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one tall narrow stone grave obelisk on a square stepped plinth, a small carved urn on its tip, lichen on the stone. One standalone piece, about four times as tall as it is wide. Palette: cold blue-grey weathered stone, frost-pale dead grass, black iron, dark yew green, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "gy_railing",
+   "polycount": 8000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_2_graveyard.png"
+   ],
+   "isolate": "From the reference image, show ONLY one straight section of the graveyard railing: nine thick black iron bars with spear points and two rails, standing between two square grey stone posts with pointed caps. A straight standalone piece seen from the front, the same at both ends so that copies join in a row. Palette: cold blue-grey weathered stone, frost-pale dead grass, black iron, dark yew green, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "gy_chapel",
+   "polycount": 8000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_2_graveyard.png"
+   ],
+   "isolate": "From the reference image, show ONLY the small stone chapel: a steep dark slate roof, a pointed arched doorway with a dim amber light inside, a round rose window of dark glass above it, a stone cross on the gable, two small buttresses. One standalone building. Palette: cold blue-grey weathered stone, frost-pale dead grass, black iron, dark yew green, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "gy_lantern_post",
+   "polycount": 4000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_2_graveyard.png"
+   ],
+   "isolate": "From the reference image, show ONLY one square grey stone gatepost carrying an iron lantern with a pale green flame inside, frost on the stone. One standalone piece, about three times as tall as it is wide. Palette: cold blue-grey weathered stone, frost-pale dead grass, black iron, dark yew green, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "gy_mausoleum",
+   "polycount": 6000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_2_graveyard.png"
+   ],
+   "isolate": "From the reference image, show ONLY one small stone mausoleum: a little house-tomb with a peaked stone roof, two short columns and a closed black iron door, as a single standalone building. Palette: cold blue-grey weathered stone, frost-pale dead grass, black iron, dark yew green, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "gy_yew",
+   "polycount": 8000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_2_graveyard.png"
+   ],
+   "isolate": "From the reference image, show ONLY the great old yew tree: a massive twisted dark trunk and a crown that is one dense solid rounded mass of very dark green needles, sculpted as a few big solid chunky lumps with no separate leaves, as a single standalone tree. Palette: cold blue-grey weathered stone, frost-pale dead grass, black iron, dark yew green, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "gy_bare_tree",
+   "polycount": 6000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_2_graveyard.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one bare black winter tree with a thick crooked trunk and five thick leafless branches, frost on the bark, as a single standalone tree. Palette: cold blue-grey weathered stone, frost-pale dead grass, black iron, dark yew green, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "gy_dead_grass",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_2_graveyard.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one small tuft of frost-pale dead grass, as a single tiny standalone plant. Palette: cold blue-grey weathered stone, frost-pale dead grass, black iron, dark yew green, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "gy_broken_stones",
+   "polycount": 2500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_2_graveyard.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY a small heap of broken headstone pieces with a fallen stone urn among them, frost on the stone, as one standalone pile. Palette: cold blue-grey weathered stone, frost-pale dead grass, black iron, dark yew green, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "vo_hex_tile_a",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_2_volcano.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of black volcanic basalt about one third as tall as it is wide, its flat top flat cracked black basalt, dull and dry, sides of black basalt columns with a thin glowing orange crack low down. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: black basalt and grey cinder, dark red-brown rock, ash grey, dark rusted iron, and glowing ember orange lava as the only bright colour."
+  },
+  {
+   "name": "vo_hex_tile_b",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_2_volcano.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of black volcanic basalt about one third as tall as it is wide, its flat top black basalt with one thin crack across it glowing dull orange, sides of black basalt columns with a thin glowing orange crack low down. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: black basalt and grey cinder, dark red-brown rock, ash grey, dark rusted iron, and glowing ember orange lava as the only bright colour."
+  },
+  {
+   "name": "vo_hex_tile_c",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_2_volcano.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of black volcanic basalt about one third as tall as it is wide, its flat top a layer of grey cinder and ash lying over black basalt, sides of black basalt columns with a thin glowing orange crack low down. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: black basalt and grey cinder, dark red-brown rock, ash grey, dark rusted iron, and glowing ember orange lava as the only bright colour."
+  },
+  {
+   "name": "vo_hex_tile_d",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_2_volcano.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of black volcanic basalt about one third as tall as it is wide, its flat top ropes of cooled black lava in smooth coiled folds, sides of black basalt columns with a thin glowing orange crack low down. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: black basalt and grey cinder, dark red-brown rock, ash grey, dark rusted iron, and glowing ember orange lava as the only bright colour."
+  },
+  {
+   "name": "vo_vent",
+   "polycount": 3000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_2_volcano.png"
+   ],
+   "isolate": "From the reference image, show ONLY one small lava vent: a knee-high cone of black rock with a glowing orange mouth at its top, as a single standalone piece with no smoke. Palette: black basalt and grey cinder, dark red-brown rock, ash grey, dark rusted iron, and glowing ember orange lava as the only bright colour."
+  },
+  {
+   "name": "vo_lava_bomb",
+   "polycount": 3000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_2_volcano.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one big rounded lava bomb boulder, its black crust cracked with glowing orange seams, half sunk in grey cinders, as a single standalone rock. Palette: black basalt and grey cinder, dark red-brown rock, ash grey, dark rusted iron, and glowing ember orange lava as the only bright colour."
+  },
+  {
+   "name": "vo_spire",
+   "polycount": 5000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_2_volcano.png"
+   ],
+   "isolate": "From the reference image, show ONLY one tall jagged spire of black basalt columns of uneven height bundled together, thin glowing orange cracks near its foot. One standalone piece, about three times as tall as it is wide. Palette: black basalt and grey cinder, dark red-brown rock, ash grey, dark rusted iron, and glowing ember orange lava as the only bright colour."
+  },
+  {
+   "name": "vo_basalt_wall",
+   "polycount": 8000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_2_volcano.png"
+   ],
+   "isolate": "From the reference image, show ONLY one straight low wall of black basalt columns of uneven height standing side by side like organ pipes, dull glowing orange cracks at their feet. A straight standalone wall piece seen from the front, the same at both ends so that copies join in a row. Palette: black basalt and grey cinder, dark red-brown rock, ash grey, dark rusted iron, and glowing ember orange lava as the only bright colour."
+  },
+  {
+   "name": "vo_rock_arch",
+   "polycount": 8000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_2_volcano.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one great natural arch of black basalt, rough and heavy, hung with two thick rusted iron chains and one long tattered dark-red banner with a pale eight-pointed sun emblem on it and no other emblem, glowing orange cracks at the feet of the arch. One standalone piece, about as wide as it is tall. Palette: black basalt and grey cinder, dark red-brown rock, ash grey, dark rusted iron, and glowing ember orange lava as the only bright colour."
+  },
+  {
+   "name": "vo_chained_post",
+   "polycount": 4000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_2_volcano.png"
+   ],
+   "isolate": "From the reference image, show ONLY one tall dark wooden post with a crossbeam, hung with thick rusted iron chains and a tattered dark-red banner with a pale eight-pointed sun emblem on it and no other emblem, set in a heap of black rocks. One standalone piece, very tall and narrow. Palette: black basalt and grey cinder, dark red-brown rock, ash grey, dark rusted iron, and glowing ember orange lava as the only bright colour."
+  },
+  {
+   "name": "vo_burnt_tree",
+   "polycount": 6000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_2_volcano.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one burnt dead tree: a tall black charred trunk with three bare burnt branches and dull ember-orange cracks in the bark, as a single standalone tree. Palette: black basalt and grey cinder, dark red-brown rock, ash grey, dark rusted iron, and glowing ember orange lava as the only bright colour."
+  },
+  {
+   "name": "vo_cinders",
+   "polycount": 2500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_2_volcano.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY a small heap of black cinder rocks with glowing orange embers between them, as one standalone pile. Palette: black basalt and grey cinder, dark red-brown rock, ash grey, dark rusted iron, and glowing ember orange lava as the only bright colour."
+  },
+  {
+   "name": "vo_shards",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_2_volcano.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY a tiny cluster of three sharp black obsidian shards sticking up from grey ash, as a single tiny standalone piece. Palette: black basalt and grey cinder, dark red-brown rock, ash grey, dark rusted iron, and glowing ember orange lava as the only bright colour."
+  },
+  {
+   "name": "vo_lava_pool",
+   "polycount": 2500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_2_volcano.png"
+   ],
+   "isolate": "From the reference image, show ONLY one small round pool of bright molten orange lava with a raised rim of dark cooled crust, lying flat, as a single standalone piece. Palette: black basalt and grey cinder, dark red-brown rock, ash grey, dark rusted iron, and glowing ember orange lava as the only bright colour."
+  },
+  {
+   "name": "vo_basalt_columns",
+   "polycount": 5000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_2_volcano.png"
+   ],
+   "isolate": "From the reference image, show ONLY a stepped cluster of a dozen hexagonal black basalt columns of different heights standing together, grey ash on their flat tops, as one standalone outcrop. Palette: black basalt and grey cinder, dark red-brown rock, ash grey, dark rusted iron, and glowing ember orange lava as the only bright colour."
+  },
+  {
+   "name": "vo_bone_pile",
+   "polycount": 2500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_2_volcano.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY a small heap of charred bones and two horned animal skulls lying in grey ash, as one standalone pile. Palette: black basalt and grey cinder, dark red-brown rock, ash grey, dark rusted iron, and glowing ember orange lava as the only bright colour."
+  }
+ ]
+}
