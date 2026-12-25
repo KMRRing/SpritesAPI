@@ -1,0 +1,693 @@
+{
+ "style": "Render it in the EXACT art style of the first reference image (the courtyard scene and its soldiers): a 3D game miniature with chunky stylised low-poly shapes, clean bevelled edges and soft hand-painted textures. Plain flat light-grey background, the whole subject fully in view and centred, nothing else in the picture, no cast shadow, no text.",
+ "assets": [
+  {
+   "name": "mortifex",
+   "rig": true,
+   "height": 1.9,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: the last lord of a dying house, who commands the dead and is not yet one of them: a tall gaunt old man with grave-pale skin, sunken eyes with a faint violet light in them, long thin white hair, layered burial shrouds of grey and deep violet under a tarnished silver funerary breastplate, a tall collar of bone plates rising behind the neck, a heavy chain of small bone reliquaries across the chest, bony forearms wrapped in grey linen.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "eris",
+   "rig": true,
+   "height": 1.8,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold. The character: an oathbreaker warlord who pays for her power in her own blood: a lean hard-faced young woman with ash-pale skin and short black hair, a ring of small black horns growing through the hair like a crown, both forearms bare and marked with neat rows of thin ritual scars, fitted black leather and iron armour that covers her fully, a long torn crimson half-cloak from one shoulder, crimson cloth wraps at the waist, iron greaves and heavy boots.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "right-hand sword",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_burning_saint",
+   "rig": true,
+   "height": 2.0,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a burning saint who preaches fire: a tall emaciated preacher in scorched white and soot-black vestments whose hems still smoulder, skin cracked like cooling embers with orange light in the cracks, a blackened iron halo fixed behind the head on a neck brace, a hollow serene face with closed eyes, bare blackened feet.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "hammer",
+      "heavy",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "master_krast",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a master of siege guns: a short broad old engineer with a soot-stained grey beard, brass-rimmed goggles pushed up on a bald head, a thick scorched leather apron over a quilted coat, a bandolier of brass powder flasks and coils of fuse across the chest, heavy leather gauntlets, a brass ear-trumpet cap over one ear.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "hammer",
+      "heavy",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_one_handed_jarl",
+   "rig": true,
+   "height": 1.9,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a one-handed northern jarl: a huge grey-bearded warrior whose RIGHT arm ends at the wrist in a riveted iron cap, with no right hand at all, a wolf pelt worn as a cloak with the wolf's head on one shoulder, a ring-mail shirt under hardened leather, a plain iron helm with a nose guard, heavy silver arm rings on the left arm, an old scar down the face.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 97
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_winter_mother",
+   "rig": true,
+   "height": 2.0,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: the mother of a frost coven: a tall bent old witch with blue-white skin and long frozen white hair, a crown of icicles, layered white and pale-blue furs and frost-stiff shawls trailing to the ground, a necklace of small animal skulls rimed with ice, long thin fingers with black frostbitten tips.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_count",
+   "rig": true,
+   "height": 1.85,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a vampire count: a tall thin nobleman with a bloodless grey face, swept-back black hair with one white streak, a high stiff collar, a long black coat with a deep wine-red lining and silver buttons over a wine-red waistcoat, a silver signet chain, long pale fingers ending in claws.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_vessel",
+   "rig": true,
+   "height": 2.1,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold. The character: the sleeping host of a blood rite: a massive heavy-shouldered demon body with dull red skin covered in rows of carved script, eyes and mouth stitched shut with black cord, short broken horns, thick iron manacles with snapped chains on wrists and ankles, a ragged kilt of chain and hide, a stooped slack posture.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "heavy",
+      "punch",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_demon_lord",
+   "rig": true,
+   "height": 2.4,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: the lord of all demons: a towering horned demon with obsidian-black skin split by glowing molten cracks, a crown of six long curved horns, a heavy jaw with tusks, a mantle of charred chains and small skulls over huge shoulders, greaves of black iron, cloven hooves, a short thick tail, no wings.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "punch",
+      "slam",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_lich",
+   "rig": true,
+   "height": 2.0,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a lich: a desiccated sorcerer-king with grey-green parchment skin stretched over the skull, cold green fire in the eye sockets, a tall narrow crown of tarnished silver, long tattered robes of faded violet and grey covered in stitched funerary script, a sealed stone jar hung on a chain at the belt, thin skeletal hands.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_siegelord",
+   "rig": true,
+   "height": 2.2,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: the lord of the imperial siege train: a massive old commander in heavy steel plate, a tall helm with a transverse red crest and the visor raised over a hard clean-shaven face, a long red war cloak, a leather map case and a brass spyglass at the belt, a gorget hung with the small bronze keys of taken cities.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "great sword",
+      "heavy",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_archmage",
+   "rig": true,
+   "height": 2.0,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: an archmage of time: a tall calm figure in layered midnight-blue and sand-gold robes embroidered with constellations, a smooth silver mask with a single engraved hourglass and no features, a wide collar of thin brass rings set at angles round the shoulders like an astrolabe, long full sleeves, a belt of small hanging sand-glasses.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "deino",
+   "rig": true,
+   "height": 1.6,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: the eldest of three grey sisters of fate: a small hunched ancient crone whose skin, long thin hair and ragged hooded robe are all the same ash grey, empty sunken eye sockets, a single long tooth, thin clawed hands held out as if feeling the air, bare grey feet.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_drillmaster",
+   "rig": true,
+   "height": 1.85,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character belongs to the same imperial army as the reference soldiers (steel, mail, red cloth, brown leather). The character: the drillmaster of a war college: a lean hard old officer in polished segmented plate over a red tunic, a helmet with a tall transverse horsehair crest, a short red cape, a knotted vine-wood officer's baton tucked in the belt, a clipped grey beard, a scar across the nose, studded leather boots.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "right-hand sword",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_umbral_marshal",
+   "rig": true,
+   "height": 1.95,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a marshal of an army of shadows: a tall knight in smooth black-violet plate with no visible face, only a dim violet glow behind a slit visor, a crown of dull iron spikes on the helm, a long tattered cloak like cut shadow, the edges of the armour at shoulders and elbows fraying into dark smoke.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "great sword",
+      "heavy",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_veilkeeper",
+   "rig": true,
+   "height": 1.9,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: a keeper of the stasis veil: a tall slender guardian in pale stone-white and soft gold layered armour-robes, a smooth blank porcelain mask, a wide flat ring of thin brass fixed upright behind the head like a clock face without hands, a long sheer veil falling from the ring down the back, an hourglass of pale sand at the chest.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_line_marshal",
+   "rig": true,
+   "height": 2.0,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. The character: the marshal of a foundry gun line: a broad officer in riveted iron and brass armour with small pipes and pressure gauges set into the cuirass, a grated furnace-door helmet with an orange glow behind the grate, a heavy knee-length leather coat, thick gloves, a chain of brass signal whistles across the chest.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "hammer",
+      "heavy",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "apostate",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: an apostate of a dead god: a thin hooded undead cultist with grey-green withered skin and hollow eyes with a pale green glow, a ragged violet-grey hooded robe tied with rope, ribs showing through the torn chest of the robe, bandaged hands, a broken holy symbol hanging upside down on a cord.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "rattling_husk",
+   "rig": true,
+   "height": 1.6,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a rattling husk: a dried hollow walking corpse, brittle grey skin stretched over the bones with holes that show an empty ribcage, the jaw hanging loose, tattered grey and dull green burial wrappings, strings of small bones and dried seed pods hanging from its arms and neck.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "punch",
+      "swipe",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "skeleton",
+   "rig": true,
+   "height": 1.6,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere. The character: a plain risen skeleton soldier: a bare human skeleton with aged grey-white bones and a faint green tint, a dented rusted kettle helmet, one cracked rib, a torn scrap of grey cloth at the hips, nothing else.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "right-hand sword",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "acolyte",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold. The character: a forsworn acolyte: a young shaven-headed cultist in a rough crimson robe with a rope belt, the sleeves cut away to show forearms marked with rows of thin ritual scars, a strip of black cloth tied across the brow, a plain iron collar, bare feet, an eager fanatic's face.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "thrust",
+      "stab",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "hellbrand_fiend",
+   "rig": true,
+   "height": 1.3,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold. The character: a hellbrand fiend: a wiry red-skinned lesser demon with small swept-back horns, pointed ears, a thin barbed tail, glowing orange brand marks burned in lines along both arms, a scorched leather harness across the chest, clawed feet, a sharp-toothed grin, no wings.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "shoot",
+      "throw",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "lamb",
+   "rig": "quadruped",
+   "height": 0.6,
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a small woolly white lamb standing side-on in profile, facing right, all four legs visible and apart, in a neutral standing pose, head forward, mouth closed: thick curly white wool, a black face and black lower legs, small ears, a short tail, a frayed crimson cord tied round its neck. No rider, no saddle.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 1251
+    },
+    {
+     "as": "walk",
+     "id": 1257
+    },
+    {
+     "as": "attack",
+     "id": 1256
+    },
+    {
+     "as": "death",
+     "id": 1250
+    }
+   ]
+  }
+ ]
+}
