@@ -1,0 +1,98 @@
+[
+ {
+  "name": "backdrop_trenchworks",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "reference": "studio/inspire/5/rictus_2_trenchworks.png",
+  "prompt": "Paint ONLY the distant background of the reference as a wide seamless panorama: a shattered plain of mud under flat grey rain: zigzag trench lines and rows of sharpened stakes running to the horizon, one broken timber siege tower leaning in the middle distance, a few tattered red banners, three thin columns of black smoke, low grey cloud. No hexagonal tiles, no characters, no creatures, nothing in the foreground; the bottom fifth fades into grey-brown rain mist. Same soft hand-painted art style and palette as the reference."
+ },
+ {
+  "name": "backdrop_graveyard",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "reference": "studio/inspire/5/withered_2_graveyard.png",
+  "prompt": "Paint ONLY the distant background of the reference as a wide seamless panorama: a moonlit cemetery on a hill: rows of small mausolea, leaning headstones and stone crosses fading into ground mist, dark pointed yews and bare black trees, a line of iron railings, a full moon behind thin cloud in a deep blue-grey night sky. No hexagonal tiles, no characters, no creatures, nothing in the foreground; the bottom fifth fades into pale blue-grey ground mist. Same soft hand-painted art style and palette as the reference."
+ },
+ {
+  "name": "backdrop_volcano",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "reference": "studio/inspire/5/forsworn_2_volcano.png",
+  "prompt": "Paint ONLY the distant background of the reference as a wide seamless panorama: a volcanic waste at ash-fall twilight: a great black cone with a red plume and bright lava rivers running down its flank, a wide lava river crossing a plain of black cinder and jagged basalt spires, burnt dead trees on a far ridge, a dark orange sky full of drifting ash. No hexagonal tiles, no characters, no creatures, nothing in the foreground; the bottom fifth fades into dark red-brown smoke. Same soft hand-painted art style and palette as the reference."
+ },
+ {
+  "name": "backdrop_iron_citadel",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "reference": "studio/inspire/5/rictus_3_iron_citadel.png",
+  "prompt": "Paint ONLY the distant background of the reference as a wide seamless panorama: the inside of a vast iron fortress at steel-blue dusk: high black riveted iron walls with battlements and gantries, tall furnace chimneys with small orange glows, rows of long red banners on the walls, towers receding into blue haze, a deep blue evening sky. No hexagonal tiles, no characters, no creatures, nothing in the foreground; the bottom fifth fades into blue-grey smoke. Same soft hand-painted art style and palette as the reference."
+ },
+ {
+  "name": "backdrop_crypt",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "reference": "studio/inspire/5/withered_3_crypt.png",
+  "prompt": "Paint ONLY the distant background of the reference as a wide seamless panorama: the far wall of a great underground crypt: tall stone arches going back into darkness, walls of stacked skulls in niches, hundreds of small candle flames, a huge sealed bronze door in the middle distance, no sky anywhere, warm amber candlelight against the dark with a faint green glow low down. No hexagonal tiles, no characters, no creatures, nothing in the foreground; the bottom fifth fades into darkness. Same soft hand-painted art style and palette as the reference."
+ },
+ {
+  "name": "backdrop_chained_abyss",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "reference": "studio/inspire/6/forsworn_4_hell_b_chained_abyss.png",
+  "prompt": "Paint ONLY the distant background of the reference as a wide seamless panorama: the inside of a bottomless shaft: dark walls cut with giant stern stone faces, iron walkways and stairs clinging to the walls, hundreds of small lantern cages hanging on long chains at every height, huge chains crossing the shaft, near dark with warm lantern points and a deep crimson glow rising from far below. No hexagonal tiles, no characters, no creatures, nothing in the foreground; the bottom fifth fades into deep crimson-black. Same soft hand-painted art style and palette as the reference."
+ },
+ {
+  "name": "ground_trenchworks",
+  "model": "gpt-image-2",
+  "aspect": "1:1",
+  "reference": "studio/inspire/5/rictus_2_trenchworks.png",
+  "prompt": "Paint a flat texture of the ground of the reference seen exactly from straight above, with no perspective, no horizon and no cast shadows: churned wet brown mud with boot prints, small puddles of grey rainwater, bits of trodden straw and a few splinters of wood, covering the whole square picture evenly from edge to edge. No hexagonal tiles, no objects, no characters. Same soft hand-painted art style and palette as the reference."
+ },
+ {
+  "name": "ground_graveyard",
+  "model": "gpt-image-2",
+  "aspect": "1:1",
+  "reference": "studio/inspire/5/withered_2_graveyard.png",
+  "prompt": "Paint a flat texture of the ground of the reference seen exactly from straight above, with no perspective, no horizon and no cast shadows: frost-heaved turf of pale dead grass with patches of fine grey gravel, a little frost and a few fallen dark yew needles, covering the whole square picture evenly from edge to edge. No hexagonal tiles, no objects, no characters. Same soft hand-painted art style and palette as the reference."
+ },
+ {
+  "name": "ground_volcano",
+  "model": "gpt-image-2",
+  "aspect": "1:1",
+  "reference": "studio/inspire/5/forsworn_2_volcano.png",
+  "prompt": "Paint a flat texture of the ground of the reference seen exactly from straight above, with no perspective, no horizon and no cast shadows: black cinder and grey ash with ropes of cooled black lava and a few thin dull-orange glowing cracks, covering the whole square picture evenly from edge to edge. No hexagonal tiles, no objects, no characters. Same soft hand-painted art style and palette as the reference."
+ },
+ {
+  "name": "ground_iron_citadel",
+  "model": "gpt-image-2",
+  "aspect": "1:1",
+  "reference": "studio/inspire/5/rictus_3_iron_citadel.png",
+  "prompt": "Paint a flat texture of the ground of the reference seen exactly from straight above, with no perspective, no horizon and no cast shadows: wet dark blue-grey cobblestones, close set and worn, with small puddles and a little coal dust, covering the whole square picture evenly from edge to edge. No hexagonal tiles, no objects, no characters. Same soft hand-painted art style and palette as the reference."
+ },
+ {
+  "name": "ground_crypt",
+  "model": "gpt-image-2",
+  "aspect": "1:1",
+  "reference": "studio/inspire/5/withered_3_crypt.png",
+  "prompt": "Paint a flat texture of the ground of the reference seen exactly from straight above, with no perspective, no horizon and no cast shadows: old worn stone flags of uneven sizes in ochre-grey, dusty, with a few small bones and drips of candle wax, covering the whole square picture evenly from edge to edge. No hexagonal tiles, no objects, no characters. Same soft hand-painted art style and palette as the reference."
+ },
+ {
+  "name": "ground_chained_abyss",
+  "model": "gpt-image-2",
+  "aspect": "1:1",
+  "reference": "studio/inspire/6/forsworn_4_hell_b_chained_abyss.png",
+  "prompt": "Paint a flat texture of the ground of the reference seen exactly from straight above, with no perspective, no horizon and no cast shadows: dark grey stone slabs bound with rusted riveted iron bands, with scorch marks and a few links of chain pressed into the joints, covering the whole square picture evenly from edge to edge. No hexagonal tiles, no objects, no characters. Same soft hand-painted art style and palette as the reference."
+ },
+ {
+  "name": "road_act2",
+  "model": "gpt-image-2",
+  "aspect": "9:16",
+  "prompt": "A dark gothic atlas plate, drawn flat and straight-on like a printed page that fills the whole picture from edge to edge - no perspective, no table, no slab, no shadow round it: fine brass-gold and bone-white ink line work on blue-black vellum, art-deco meets gothic: a tall vertical fantasy campaign map of a country where four lands meet: a churned plain of trench lines, stakes and one siege tower along the bottom edge, a moonlit graveyard of crosses, mausolea and a small chapel on the left side, a volcano with lava rivers and basalt spires on the right side, and a ruined keep of broken walls and stairs on a hill beneath a mountain at the very top centre. NO roads or route lines, NO lettering or labels of any kind, NO characters. The centre band of the map is kept calmer and less busy than the sides. Hills as elegant gold hachures, water as fine bone-white contour lines, trees and buildings as small gilt pictograms, thin gilt rhumb lines and a gilt compass rose, a slim ornamental metal border. Dark overall, low contrast in the centre."
+ },
+ {
+  "name": "road_act3",
+  "model": "gpt-image-2",
+  "aspect": "9:16",
+  "prompt": "A dark gothic atlas plate, drawn flat and straight-on like a printed page that fills the whole picture from edge to edge - no perspective, no table, no slab, no shadow round it: fine brass-gold and bone-white ink line work on blue-black vellum, art-deco meets gothic: a tall vertical fantasy campaign map of a country where four lands meet: an iron fortress yard with riveted walls, furnace chimneys and banners along the bottom edge, catacombs of arches and skull-lined vaults on the left side, a great open shaft hung with chains and lantern cages on the right side, and an observatory tower with a brass dome on a peak above a sea of cloud at the very top centre. NO roads or route lines, NO lettering or labels of any kind, NO characters. The centre band of the map is kept calmer and less busy than the sides. Hills as elegant gold hachures, water as fine bone-white contour lines, trees and buildings as small gilt pictograms, thin gilt rhumb lines and a gilt compass rose, a slim ornamental metal border. Dark overall, low contrast in the centre."
+ }
+]
