@@ -1,0 +1,14 @@
+{
+ "style": "Isolate it on a plain flat light-grey background, the whole object fully in view and centred, three-quarter view from slightly above, nothing else in the picture, no cast shadow, no ground. Keep the EXACT art style of the reference: chunky stylised low-poly shapes with clean bevelled edges and soft hand-painted textures. Every thin part (ropes, twigs, reeds, cloth, twine) is made thick and chunky, never thinner than a thumb.",
+ "assets": [
+  {
+   "name": "af_great_maple",
+   "polycount": 8000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_1_autumn_forest.png"
+   ],
+   "isolate": "From the reference image, show ONLY the great red maple in full autumn leaf: a massive twisted trunk with spreading mossy roots, carrying a broad heavy crown built of a few big solid chunky clumps of deep red leaves that hide nearly all of its branches, as a single standalone tree. The leaf clumps are thick solid masses, not thin twigs. Palette: warm ochre sandstone, moss green, deep red and gold autumn leaves, dark bark, and ember orange as the only glowing colour."
+  }
+ ]
+}
