@@ -1,0 +1,37 @@
+{
+ "style": "Render it in the EXACT art style of the first reference image (the courtyard scene and its soldiers): a 3D game miniature with chunky stylised low-poly shapes, clean bevelled edges and soft hand-painted textures. Plain flat light-grey background, the whole subject fully in view and centred, nothing else in the picture, no cast shadow, no text.",
+ "assets": [
+  {
+   "name": "the_great_wyrm",
+   "polycount": 12000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: an ancient great dragon in flight: huge leathery wings spread wide and level, four clawed legs tucked under the body, a long neck stretched forward and a long spiked tail streaming behind, basalt-black scales with a dull ember-orange belly and wing membranes, a crown of long swept-back horns, a scarred snout and one torn wing edge, jaws open with a fire glow in the throat. Nothing under it, no rider."
+  },
+  {
+   "name": "fenrir",
+   "rig": "quadruped",
+   "height": 1.6,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a monstrous wolf standing side-on in profile, facing right, all four legs visible and apart, in a neutral standing pose, head forward, mouth closed: a huge deep-chested wolf with shaggy black and iron-grey fur, a scarred muzzle, pale eyes, one torn ear, a heavy riveted iron collar with a short length of broken chain hanging from it. No rider, no saddle.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 1251
+    },
+    {
+     "as": "walk",
+     "id": 1257
+    },
+    {
+     "as": "attack",
+     "id": 1256
+    },
+    {
+     "as": "death",
+     "id": 1250
+    }
+   ]
+  }
+ ]
+}
