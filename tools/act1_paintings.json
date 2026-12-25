@@ -1,0 +1,29 @@
+[
+ {
+  "name": "backdrop_borderlands",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "reference": "studio/inspire/6/rictus_1_borderlands_v2.png",
+  "prompt": "Paint ONLY the distant background of the reference as a wide seamless panorama: low rolling moorland hills of pale grass and purple heather fading into bands of white dawn mist, a far line of timber palisade with one small watchtower on a rise, a pale sun just above the horizon, a cold clear dawn sky. No hexagonal tiles, no characters, no creatures, nothing in the foreground; the bottom fifth fades into pale grey-green mist. Same soft hand-painted art style and palette as the reference."
+ },
+ {
+  "name": "backdrop_swamp",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "reference": "studio/inspire/5/withered_1_swamp.png",
+  "prompt": "Paint ONLY the distant background of the reference as a wide seamless panorama: a drowned forest in teal fog, tall dead trees hung with moss standing in black still water and fading back into the mist, a few small pale green will-o'-the-wisp lights between the trunks, no sun and no open sky. No hexagonal tiles, no characters, no creatures, nothing in the foreground; the bottom fifth fades into dark teal fog lying on black water. Same soft hand-painted art style and palette as the reference."
+ },
+ {
+  "name": "backdrop_autumn_forest",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "reference": "studio/inspire/5/forsworn_1_autumn_forest.png",
+  "prompt": "Paint ONLY the distant background of the reference as a wide seamless panorama: wooded hills in deep red and gold autumn colour with dark pines among them, a far mountain with a thin thread of smoke rising from its summit, a low amber evening sun and soft warm clouds. No hexagonal tiles, no characters, no creatures, nothing in the foreground; the bottom fifth fades into warm amber haze. Same soft hand-painted art style and palette as the reference."
+ },
+ {
+  "name": "road_act1",
+  "model": "gpt-image-2",
+  "aspect": "9:16",
+  "prompt": "A dark gothic atlas plate: fine brass-gold and bone-white ink line work on blue-black vellum, art-deco meets gothic: a tall vertical fantasy campaign map of a border country where four lands meet: open heather moor with a palisade and small watchtowers along the bottom edge, a drowned swamp of dead trees and pools on the left side, an autumn wood with standing stones on the right side, and alpine meadows rising to one great glacier pass beneath a ring of standing stones at the very top centre. NO roads or route lines, NO lettering or labels of any kind, NO characters. The centre band of the map is kept calmer and less busy than the sides. Hills as elegant gold hachures, pools as fine bone-white contour lines, trees and towers as small gilt pictograms, thin gilt rhumb lines and a gilt compass rose, a slim ornamental metal border. Dark overall, low contrast in the centre."
+ }
+]

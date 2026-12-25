@@ -1,0 +1,437 @@
+{
+ "style": "Isolate it on a plain flat light-grey background, the whole object fully in view and centred, three-quarter view from slightly above, nothing else in the picture, no cast shadow, no ground. Keep the EXACT art style of the reference: chunky stylised low-poly shapes with clean bevelled edges and soft hand-painted textures. Every thin part (ropes, twigs, reeds, cloth, twine) is made thick and chunky, never thinner than a thumb.",
+ "assets": [
+  {
+   "name": "bl_hex_tile_a",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/rictus_1_borderlands_v2.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of chalk-grey moorland flagstone about one third as tall as it is wide, its flat top one worn slab of grey-buff flagstone with pale lichen patches and one fine crack, rough chalky grey stone sides. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: chalk-grey stone, pale straw grass, dusty purple heather, weathered grey-brown timber, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "bl_hex_tile_b",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/rictus_1_borderlands_v2.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of chalk-grey moorland flagstone about one third as tall as it is wide, its flat top a grey flagstone slab with short moss and pale dry grass growing in from its edges, rough chalky grey stone sides. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: chalk-grey stone, pale straw grass, dusty purple heather, weathered grey-brown timber, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "bl_hex_tile_c",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/rictus_1_borderlands_v2.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of chalk-grey moorland flagstone about one third as tall as it is wide, its flat top mostly packed brown earth of a cart track with two shallow wheel ruts and a few pebbles, grey stone showing along one edge, rough chalky grey stone sides. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: chalk-grey stone, pale straw grass, dusty purple heather, weathered grey-brown timber, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "bl_hex_tile_d",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/rictus_1_borderlands_v2.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of chalk-grey moorland flagstone about one third as tall as it is wide, its flat top a darker grey-green slab with moss in its cracks and one small sprig of purple heather at a corner, rough chalky grey stone sides. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: chalk-grey stone, pale straw grass, dusty purple heather, weathered grey-brown timber, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "bl_cairn",
+   "polycount": 3000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/rictus_1_borderlands_v2.png"
+   ],
+   "isolate": "From the reference image, show ONLY one of the border cairns: a neat cone of stacked grey fieldstones about twice as tall as it is wide, lichen on the stones, a short stick with a red rag at its top, as a single standalone cairn. Palette: chalk-grey stone, pale straw grass, dusty purple heather, weathered grey-brown timber, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "bl_boulder",
+   "polycount": 3000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/rictus_1_borderlands_v2.png"
+   ],
+   "isolate": "From the reference image, show ONLY one large angular grey moorland boulder, lichen-spotted, with a little purple heather and pale grass at its foot, as a single standalone rock. Palette: chalk-grey stone, pale straw grass, dusty purple heather, weathered grey-brown timber, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "bl_beacon",
+   "polycount": 4000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/rictus_1_borderlands_v2.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one unlit signal beacon: a neat stack of split logs and brushwood built up in a square crib inside a low ring of grey stones, not burning, as a single standalone piece. Palette: chalk-grey stone, pale straw grass, dusty purple heather, weathered grey-brown timber, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "bl_palisade",
+   "polycount": 8000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/rictus_1_borderlands_v2.png"
+   ],
+   "isolate": "From the reference image, show ONLY one straight section of the timber palisade: nine thick sharpened logs standing side by side, lashed with two bands of heavy rope, weathered grey-brown wood, on a low bank of earth with a little heather. A straight standalone wall piece seen from the front, the same at both ends so that copies join in a row. Palette: chalk-grey stone, pale straw grass, dusty purple heather, weathered grey-brown timber, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "bl_watchtower",
+   "polycount": 8000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/rictus_1_borderlands_v2.png"
+   ],
+   "isolate": "From the reference image, show ONLY the lone timber watchtower: four tall log legs with thick cross-bracing, a railed lookout platform under a steep shingled pyramid roof, a ladder up one side, two red pennants on the roof. One standalone tower, about three times as tall as it is wide. Palette: chalk-grey stone, pale straw grass, dusty purple heather, weathered grey-brown timber, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "bl_banner_pole",
+   "polycount": 4000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/rictus_1_borderlands_v2.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one tall wooden pole set in a small pile of grey stones, flying a long red swallow-tailed imperial banner with a plain gold laurel wreath on it, the cloth thick and stiff. One standalone piece, very tall and narrow. Palette: chalk-grey stone, pale straw grass, dusty purple heather, weathered grey-brown timber, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "bl_milestone",
+   "polycount": 3000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/rictus_1_borderlands_v2.png"
+   ],
+   "isolate": "From the reference image, show ONLY the stone milestone, standing upright: a short thick round-topped pillar of pale grey stone, weathered, with a worn carved band and lichen, on a small square stone foot. One standalone piece, about three times as tall as it is wide. Palette: chalk-grey stone, pale straw grass, dusty purple heather, weathered grey-brown timber, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "bl_supply_cart",
+   "polycount": 6000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/rictus_1_borderlands_v2.png"
+   ],
+   "isolate": "From the reference image, show ONLY the two-wheeled wooden supply cart loaded with barrels, sacks and a crate under a lashed canvas, shafts resting on the ground, no horse. One standalone piece. Palette: chalk-grey stone, pale straw grass, dusty purple heather, weathered grey-brown timber, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "bl_heather",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/rictus_1_borderlands_v2.png"
+   ],
+   "isolate": "From the reference image, show ONLY one low rounded clump of purple flowering heather, as a single tiny standalone plant. Palette: chalk-grey stone, pale straw grass, dusty purple heather, weathered grey-brown timber, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "bl_tussock",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/rictus_1_borderlands_v2.png"
+   ],
+   "isolate": "From the reference image, show ONLY one tussock of pale straw-coloured moor grass, wind-flattened to one side, as a single tiny standalone plant. Palette: chalk-grey stone, pale straw grass, dusty purple heather, weathered grey-brown timber, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "bl_fieldstones",
+   "polycount": 2500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/rictus_1_borderlands_v2.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY a small heap of five or six loose grey fieldstones with lichen and a little pale grass, as one standalone pile. Palette: chalk-grey stone, pale straw grass, dusty purple heather, weathered grey-brown timber, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "bl_hawthorn",
+   "polycount": 6000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/6/rictus_1_borderlands_v2.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one small wind-bent hawthorn tree: a twisted dark trunk leaning hard to one side, a sparse flat crown of small dull-green leaves swept the same way, as a single standalone tree. Palette: chalk-grey stone, pale straw grass, dusty purple heather, weathered grey-brown timber, and imperial red cloth as the only bright colour."
+  },
+  {
+   "name": "sw_hex_tile_a",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_1_swamp.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of dark wet grey-green swamp stone about one third as tall as it is wide, its flat top dark wet stone with thick moss round its rim, wet dark stone sides with green algae and a darker waterline near the bottom. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: black-green water-stained wood and stone, dull moss green, grey hanging moss, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "sw_hex_tile_b",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_1_swamp.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of dark wet grey-green swamp stone about one third as tall as it is wide, its flat top covered in moss and a patch of small round marsh leaves like the tiles of the reference, wet dark stone sides with green algae and a darker waterline near the bottom. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: black-green water-stained wood and stone, dull moss green, grey hanging moss, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "sw_hex_tile_c",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_1_swamp.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of dark wet grey-green swamp stone about one third as tall as it is wide, its flat top cracked dark stone with black water standing in the cracks and a little moss, wet dark stone sides with green algae and a darker waterline near the bottom. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: black-green water-stained wood and stone, dull moss green, grey hanging moss, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "sw_hex_tile_d",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_1_swamp.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of dark wet grey-green swamp stone about one third as tall as it is wide, its flat top moss with a cluster of small pale toadstools at one corner, wet dark stone sides with green algae and a darker waterline near the bottom. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: black-green water-stained wood and stone, dull moss green, grey hanging moss, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "sw_stump",
+   "polycount": 3000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_1_swamp.png"
+   ],
+   "isolate": "From the reference image, show ONLY one rotten drowned tree stump with spreading roots, broken off jagged at the top, black wet wood with moss, as a single standalone stump. Palette: black-green water-stained wood and stone, dull moss green, grey hanging moss, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "sw_witchlight",
+   "polycount": 4000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_1_swamp.png"
+   ],
+   "isolate": "From the reference image, show ONLY one crooked wooden post carrying an iron cage lantern with a pale green flame inside, moss on the post, a short rope hanging. One standalone piece, tall and narrow. Palette: black-green water-stained wood and stone, dull moss green, grey hanging moss, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "sw_hummock",
+   "polycount": 3000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_1_swamp.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one swamp hummock: a low mound of black earth and moss gripped by thick knotted roots, a few reeds growing from its top, as a single standalone mound. Palette: black-green water-stained wood and stone, dull moss green, grey hanging moss, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "sw_boardwalk",
+   "polycount": 8000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_1_swamp.png"
+   ],
+   "isolate": "From the reference image, show ONLY one straight section of the rotting wooden boardwalk: thick planks laid across two beams on short posts, one plank missing, moss on the wood, a rope handrail on leaning posts along the back edge. A straight standalone piece seen from the front, the same at both ends so that copies join in a row. Palette: black-green water-stained wood and stone, dull moss green, grey hanging moss, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "sw_shrine",
+   "polycount": 8000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_1_swamp.png"
+   ],
+   "isolate": "From the reference image, show ONLY the small wooden shrine on stilts: a tiny hut with a steep mossy shingled roof and a ringed cross on its ridge, an open front with a pale green witchlight burning inside, four crooked stilt legs and a short ladder. One standalone piece. Palette: black-green water-stained wood and stone, dull moss green, grey hanging moss, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "sw_dead_tree",
+   "polycount": 6000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_1_swamp.png"
+   ],
+   "isolate": "From the reference image, show ONLY one of the dead swamp trees: a thick bare black trunk with a wide buttressed root base, a few broken branches hung with long grey-green moss, as a single standalone tree. Palette: black-green water-stained wood and stone, dull moss green, grey hanging moss, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "sw_mooring_post",
+   "polycount": 3000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_1_swamp.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one tall tarred wooden mooring pile with a heavy coil of rope round it and an iron ring, moss at its foot. One standalone piece, about four times as tall as it is wide. Palette: black-green water-stained wood and stone, dull moss green, grey hanging moss, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "sw_sunk_boat",
+   "polycount": 5000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_1_swamp.png"
+   ],
+   "isolate": "From the reference image, show ONLY the half-sunk rotting rowboat, tilted with its bow raised, mossy planks, one broken oar lying in it. One standalone piece. Palette: black-green water-stained wood and stone, dull moss green, grey hanging moss, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "sw_reeds",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_1_swamp.png"
+   ],
+   "isolate": "From the reference image, show ONLY one clump of tall reeds and two brown cattails, as a single tiny standalone plant. Palette: black-green water-stained wood and stone, dull moss green, grey hanging moss, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "sw_lily_pads",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_1_swamp.png"
+   ],
+   "isolate": "From the reference image, show ONLY a small flat cluster of five round lily pads with one pale closed flower, lying flat, as a single standalone piece. Palette: black-green water-stained wood and stone, dull moss green, grey hanging moss, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "sw_roots",
+   "polycount": 2500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_1_swamp.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY a small knot of five or six pointed mossy root stumps and knees sticking up out of black mud, as one standalone clump. Palette: black-green water-stained wood and stone, dull moss green, grey hanging moss, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "sw_moss_willow",
+   "polycount": 6000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/withered_1_swamp.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one drooping swamp willow: a short thick leaning black trunk and a heavy crown of long grey-green hanging moss curtains reaching nearly to the ground, as a single standalone tree. Palette: black-green water-stained wood and stone, dull moss green, grey hanging moss, and pale green witchlight as the only bright colour."
+  },
+  {
+   "name": "af_hex_tile_a",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_1_autumn_forest.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of warm ochre sandstone about one third as tall as it is wide, its flat top a weathered sandstone slab with moss round its rim and three red maple leaves lying on it, rough ochre sandstone sides with moss. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: warm ochre sandstone, moss green, deep red and gold autumn leaves, dark bark, and ember orange as the only glowing colour."
+  },
+  {
+   "name": "af_hex_tile_b",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_1_autumn_forest.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of warm ochre sandstone about one third as tall as it is wide, its flat top thickly strewn with red and orange fallen maple leaves, a little stone showing between them, rough ochre sandstone sides with moss. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: warm ochre sandstone, moss green, deep red and gold autumn leaves, dark bark, and ember orange as the only glowing colour."
+  },
+  {
+   "name": "af_hex_tile_c",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_1_autumn_forest.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of warm ochre sandstone about one third as tall as it is wide, its flat top bare cracked ochre sandstone with two golden leaves, rough ochre sandstone sides with moss. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: warm ochre sandstone, moss green, deep red and gold autumn leaves, dark bark, and ember orange as the only glowing colour."
+  },
+  {
+   "name": "af_hex_tile_d",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_1_autumn_forest.png"
+   ],
+   "isolate": "From the reference image, show ONLY a single flat-top hexagonal block of the board: a thick six-sided hexagonal prism of warm ochre sandstone about one third as tall as it is wide, its flat top moss, a few small brown mushrooms at one corner and a scatter of red leaves, rough ochre sandstone sides with moss. Seen from above at an angle, the whole hexagon in view, its flat top facing up, a single block and nothing else. Palette: warm ochre sandstone, moss green, deep red and gold autumn leaves, dark bark, and ember orange as the only glowing colour."
+  },
+  {
+   "name": "af_rock_pile",
+   "polycount": 3000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_1_autumn_forest.png"
+   ],
+   "isolate": "From the reference image, show ONLY one of the low piles of broken mossy sandstone blocks that stand on some tiles, with a few red leaves on it, as a single standalone pile. Palette: warm ochre sandstone, moss green, deep red and gold autumn leaves, dark bark, and ember orange as the only glowing colour."
+  },
+  {
+   "name": "af_stump",
+   "polycount": 3000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_1_autumn_forest.png"
+   ],
+   "isolate": "From the reference image, show ONLY one broad cut tree stump with spreading roots and moss, growth rings on its flat top, red leaves round it, as a single standalone stump. Palette: warm ochre sandstone, moss green, deep red and gold autumn leaves, dark bark, and ember orange as the only glowing colour."
+  },
+  {
+   "name": "af_fire_ring",
+   "polycount": 3000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_1_autumn_forest.png"
+   ],
+   "isolate": "From the reference image, show ONLY the round stone fire ring: a low circle of mossy stones round charred logs with a dull ember-orange glow between them, as a single standalone piece. Palette: warm ochre sandstone, moss green, deep red and gold autumn leaves, dark bark, and ember orange as the only glowing colour."
+  },
+  {
+   "name": "af_stake_fence",
+   "polycount": 8000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_1_autumn_forest.png"
+   ],
+   "isolate": "From the reference image, show ONLY one straight section of the fence of sharpened wooden stakes: nine thick stakes of uneven height lashed with twine, two of them topped with horned animal skulls, red leaves at the foot. A straight standalone wall piece seen from the front, the same at both ends so that copies join in a row. Palette: warm ochre sandstone, moss green, deep red and gold autumn leaves, dark bark, and ember orange as the only glowing colour."
+  },
+  {
+   "name": "af_kiln",
+   "polycount": 8000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_1_autumn_forest.png"
+   ],
+   "isolate": "From the reference image, show ONLY the charcoal burners' mound: a broad dome of stacked logs covered in dark earth and turf, a ring of stones round its foot, two small vents glowing ember orange near the bottom. One standalone piece. Palette: warm ochre sandstone, moss green, deep red and gold autumn leaves, dark bark, and ember orange as the only glowing colour."
+  },
+  {
+   "name": "af_handprint_stone",
+   "polycount": 6000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_1_autumn_forest.png"
+   ],
+   "isolate": "From the reference image, show ONLY the tall rough standing stone daubed with red ochre handprints, moss at its foot, two small charms of twine and bone hanging from it. One standalone piece, about three times as tall as it is wide. Palette: warm ochre sandstone, moss green, deep red and gold autumn leaves, dark bark, and ember orange as the only glowing colour."
+  },
+  {
+   "name": "af_effigy_pole",
+   "polycount": 4000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_1_autumn_forest.png"
+   ],
+   "isolate": "From the reference image, show ONLY one tall wooden pole with a crossbar carrying a hanging effigy made of twine and sticks with a small horned animal skull for a head. One standalone piece, tall and narrow. Palette: warm ochre sandstone, moss green, deep red and gold autumn leaves, dark bark, and ember orange as the only glowing colour."
+  },
+  {
+   "name": "af_great_maple",
+   "polycount": 8000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_1_autumn_forest.png"
+   ],
+   "isolate": "From the reference image, show ONLY the great red maple: a massive twisted trunk with spreading mossy roots and a broad heavy crown of deep red leaves, two small effigies of twine and sticks hanging from a branch, as a single standalone tree. Palette: warm ochre sandstone, moss green, deep red and gold autumn leaves, dark bark, and ember orange as the only glowing colour."
+  },
+  {
+   "name": "af_birch",
+   "polycount": 6000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_1_autumn_forest.png"
+   ],
+   "isolate": "From the reference image, show ONLY one slender tree with pale bark and a crown of golden-yellow autumn leaves, as a single standalone tree. Palette: warm ochre sandstone, moss green, deep red and gold autumn leaves, dark bark, and ember orange as the only glowing colour."
+  },
+  {
+   "name": "af_leaf_heap",
+   "polycount": 1500,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_1_autumn_forest.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one small heap of red and gold fallen maple leaves with a brown mushroom growing from it, as a single tiny standalone piece. Palette: warm ochre sandstone, moss green, deep red and gold autumn leaves, dark bark, and ember orange as the only glowing colour."
+  },
+  {
+   "name": "af_fallen_log",
+   "polycount": 5000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_1_autumn_forest.png"
+   ],
+   "isolate": "From the reference image, show ONLY one huge fallen tree trunk lying on its side, bark and thick moss, a shelf fungus, red leaves caught on it, broken off at both ends. One standalone piece, about four times as long as it is thick. Palette: warm ochre sandstone, moss green, deep red and gold autumn leaves, dark bark, and ember orange as the only glowing colour."
+  },
+  {
+   "name": "af_scorched_tree",
+   "polycount": 6000,
+   "concept": false,
+   "refs": [
+    "studio/inspire/5/forsworn_1_autumn_forest.png"
+   ],
+   "isolate": "In the style of the reference image, show ONLY one dead scorched tree: a tall blackened trunk with three bare burnt branches and dull ember-orange cracks in the charred bark, as a single standalone tree. Palette: warm ochre sandstone, moss green, deep red and gold autumn leaves, dark bark, and ember orange as the only glowing colour."
+  }
+ ]
+}
