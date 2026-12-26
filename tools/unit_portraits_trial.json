@@ -1,0 +1,65 @@
+[
+ {
+  "name": "soldier",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "reference": "art/portrait_ref/soldier.png",
+  "prompt": "Repaint the character in the reference image as a square painted illustration for the face of a dark-fantasy card game card. It must be THE SAME character, drawn from this picture and not invented: keep its exact design, proportions, face or mask, clothing, armour, colours, markings, weapon and shield, the same pose, the same camera angle and the same framing from the waist up, with the head in the same place. Add nothing to the character and take nothing away. Change only how it is rendered: in place of the flat 3D-model look, a detailed hand-painted finish in rich painterly brushwork, with believable worn materials, dramatic light, a rim light on one side in the colour of the scene's own light and soft shadow on the other, high contrast, readable at thumbnail size. Replace the plain grey background with a painted scene, kept dark and soft so the figure stands out: the wall-walk of a border fortress at dusk, grey stone battlements, red banners with gold trim stirring in the wind, torchlight, a cold evening sky. The lower third of the picture falls into deep shadow. No text, no letters, no numbers, no border, no frame, no card layout, no logo, no other characters."
+ },
+ {
+  "name": "archer",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "reference": "art/portrait_ref/archer.png",
+  "prompt": "Repaint the character in the reference image as a square painted illustration for the face of a dark-fantasy card game card. It must be THE SAME character, drawn from this picture and not invented: keep its exact design, proportions, face or mask, clothing, armour, colours, markings, weapon and shield, the same pose, the same camera angle and the same framing from the waist up, with the head in the same place. Add nothing to the character and take nothing away. Change only how it is rendered: in place of the flat 3D-model look, a detailed hand-painted finish in rich painterly brushwork, with believable worn materials, dramatic light, a rim light on one side in the colour of the scene's own light and soft shadow on the other, high contrast, readable at thumbnail size. Replace the plain grey background with a painted scene, kept dark and soft so the figure stands out: the wall-walk of a border fortress at dusk, grey stone battlements, red banners with gold trim stirring in the wind, torchlight, a cold evening sky. The lower third of the picture falls into deep shadow. No text, no letters, no numbers, no border, no frame, no card layout, no logo, no other characters."
+ },
+ {
+  "name": "apostate",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "reference": "art/portrait_ref/apostate.png",
+  "prompt": "Repaint the character in the reference image as a square painted illustration for the face of a dark-fantasy card game card. It must be THE SAME character, drawn from this picture and not invented: keep its exact design, proportions, face or mask, clothing, armour, colours, markings, weapon and shield, the same pose, the same camera angle and the same framing from the waist up, with the head in the same place. Add nothing to the character and take nothing away. Change only how it is rendered: in place of the flat 3D-model look, a detailed hand-painted finish in rich painterly brushwork, with believable worn materials, dramatic light, a rim light on one side in the colour of the scene's own light and soft shadow on the other, high contrast, readable at thumbnail size. Replace the plain grey background with a painted scene, kept dark and soft so the figure stands out: a drowned graveyard at night, leaning headstones and bare trees, drifting violet and sickly green mist, a pale moon behind cloud. The lower third of the picture falls into deep shadow. No text, no letters, no numbers, no border, no frame, no card layout, no logo, no other characters."
+ },
+ {
+  "name": "rattling_husk",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "reference": "art/portrait_ref/rattling_husk.png",
+  "prompt": "Repaint the character in the reference image as a square painted illustration for the face of a dark-fantasy card game card. It must be THE SAME character, drawn from this picture and not invented: keep its exact design, proportions, face or mask, clothing, armour, colours, markings, weapon and shield, the same pose, the same camera angle and the same framing from the waist up, with the head in the same place. Add nothing to the character and take nothing away. Change only how it is rendered: in place of the flat 3D-model look, a detailed hand-painted finish in rich painterly brushwork, with believable worn materials, dramatic light, a rim light on one side in the colour of the scene's own light and soft shadow on the other, high contrast, readable at thumbnail size. Replace the plain grey background with a painted scene, kept dark and soft so the figure stands out: a drowned graveyard at night, leaning headstones and bare trees, drifting violet and sickly green mist, a pale moon behind cloud. The lower third of the picture falls into deep shadow. No text, no letters, no numbers, no border, no frame, no card layout, no logo, no other characters."
+ },
+ {
+  "name": "hellbrand_fiend",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "reference": "art/portrait_ref/hellbrand_fiend.png",
+  "prompt": "Repaint the character in the reference image as a square painted illustration for the face of a dark-fantasy card game card. It must be THE SAME character, drawn from this picture and not invented: keep its exact design, proportions, face or mask, clothing, armour, colours, markings, weapon and shield, the same pose, the same camera angle and the same framing from the waist up, with the head in the same place. Add nothing to the character and take nothing away. Change only how it is rendered: in place of the flat 3D-model look, a detailed hand-painted finish in rich painterly brushwork, with believable worn materials, dramatic light, a rim light on one side in the colour of the scene's own light and soft shadow on the other, high contrast, readable at thumbnail size. Replace the plain grey background with a painted scene, kept dark and soft so the figure stands out: a black autumn forest at night, bare twisted trees, the ember-orange glow of a ritual fire off to one side, drifting sparks and smoke. The lower third of the picture falls into deep shadow. No text, no letters, no numbers, no border, no frame, no card layout, no logo, no other characters."
+ },
+ {
+  "name": "acolyte",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "reference": "art/portrait_ref/acolyte.png",
+  "prompt": "Repaint the character in the reference image as a square painted illustration for the face of a dark-fantasy card game card. It must be THE SAME character, drawn from this picture and not invented: keep its exact design, proportions, face or mask, clothing, armour, colours, markings, weapon and shield, the same pose, the same camera angle and the same framing from the waist up, with the head in the same place. Add nothing to the character and take nothing away. Change only how it is rendered: in place of the flat 3D-model look, a detailed hand-painted finish in rich painterly brushwork, with believable worn materials, dramatic light, a rim light on one side in the colour of the scene's own light and soft shadow on the other, high contrast, readable at thumbnail size. Replace the plain grey background with a painted scene, kept dark and soft so the figure stands out: a black autumn forest at night, bare twisted trees, the ember-orange glow of a ritual fire off to one side, drifting sparks and smoke. The lower third of the picture falls into deep shadow. No text, no letters, no numbers, no border, no frame, no card layout, no logo, no other characters."
+ },
+ {
+  "name": "sand_sworn_sentinel",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "reference": "art/portrait_ref/sand_sworn_sentinel.png",
+  "prompt": "Repaint the character in the reference image as a square painted illustration for the face of a dark-fantasy card game card. It must be THE SAME character, drawn from this picture and not invented: keep its exact design, proportions, face or mask, clothing, armour, colours, markings, weapon and shield, the same pose, the same camera angle and the same framing from the waist up, with the head in the same place. Add nothing to the character and take nothing away. Change only how it is rendered: in place of the flat 3D-model look, a detailed hand-painted finish in rich painterly brushwork, with believable worn materials, dramatic light, a rim light on one side in the colour of the scene's own light and soft shadow on the other, high contrast, readable at thumbnail size. Replace the plain grey background with a painted scene, kept dark and soft so the figure stands out: ancient sandstone ruins under a deep blue night sky full of stars, broken columns, a great bronze clockwork ring half buried in the sand, soft gold and blue light. The lower third of the picture falls into deep shadow. No text, no letters, no numbers, no border, no frame, no card layout, no logo, no other characters."
+ },
+ {
+  "name": "starbow_aeon",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "reference": "art/portrait_ref/starbow_aeon.png",
+  "prompt": "Repaint the character in the reference image as a square painted illustration for the face of a dark-fantasy card game card. It must be THE SAME character, drawn from this picture and not invented: keep its exact design, proportions, face or mask, clothing, armour, colours, markings, weapon and shield, the same pose, the same camera angle and the same framing from the waist up, with the head in the same place. Add nothing to the character and take nothing away. Change only how it is rendered: in place of the flat 3D-model look, a detailed hand-painted finish in rich painterly brushwork, with believable worn materials, dramatic light, a rim light on one side in the colour of the scene's own light and soft shadow on the other, high contrast, readable at thumbnail size. Replace the plain grey background with a painted scene, kept dark and soft so the figure stands out: ancient sandstone ruins under a deep blue night sky full of stars, broken columns, a great bronze clockwork ring half buried in the sand, soft gold and blue light. The lower third of the picture falls into deep shadow. No text, no letters, no numbers, no border, no frame, no card layout, no logo, no other characters."
+ },
+ {
+  "name": "soldier_pro",
+  "model": "nano-banana-pro",
+  "aspect": "1:1",
+  "reference": "art/portrait_ref/soldier.png",
+  "prompt": "Repaint the character in the reference image as a square painted illustration for the face of a dark-fantasy card game card. It must be THE SAME character, drawn from this picture and not invented: keep its exact design, proportions, face or mask, clothing, armour, colours, markings, weapon and shield, the same pose, the same camera angle and the same framing from the waist up, with the head in the same place. Add nothing to the character and take nothing away. Change only how it is rendered: in place of the flat 3D-model look, a detailed hand-painted finish in rich painterly brushwork, with believable worn materials, dramatic light, a rim light on one side in the colour of the scene's own light and soft shadow on the other, high contrast, readable at thumbnail size. Replace the plain grey background with a painted scene, kept dark and soft so the figure stands out: the wall-walk of a border fortress at dusk, grey stone battlements, red banners with gold trim stirring in the wind, torchlight, a cold evening sky. The lower third of the picture falls into deep shadow. No text, no letters, no numbers, no border, no frame, no card layout, no logo, no other characters."
+ }
+]
