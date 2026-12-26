@@ -2,6 +2,71 @@
  "style": "Render it in the EXACT art style of the first reference image (the courtyard scene and its soldiers): a 3D game miniature with chunky stylised low-poly shapes, clean bevelled edges and soft hand-painted textures. Plain flat light-grey background, the whole subject fully in view and centred, nothing else in the picture, no cast shadow, no text.",
  "assets": [
   {
+   "name": "eris",
+   "rig": true,
+   "height": 1.8,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: black, ash grey, dried-blood crimson and old bone, with dull orange ember light; no bright gold, nothing clean or new. The character: an evil blood-witch who rules a forsworn coven: a gaunt woman of no certain age with ash-grey skin, long wild tangled black hair matted with ash and hung with small bones, teeth and knots of red thread, hollow eyes ringed with black soot, a thin cruel mouth, a crooked crown of black thorn branches and bent iron nails, a ragged black gown in torn layers over dark crimson underskirts with frayed stained hems, a mantle of black crow feathers over the shoulders, a rope girdle hung with small pouches, dried roots, a bundle of twigs and a little stitched rag doll, both forearms bare and wrapped in stained bandages over rows of thin ritual scars, long fingers with black nails stained dark red to the knuckles, bare dirty feet.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "right-hand sword",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "acolyte",
+   "rig": true,
+   "height": 1.6,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: black, ash grey, dried-blood crimson and old bone, with dull orange ember light; no bright gold, nothing clean or new. The character: a thrall of a witches' coven: a thin hunched figure in a ragged hooded black robe far too big for it, the hood up, the face hidden behind a crude mask of pale tree bark with two rough eye-holes and no mouth, the sleeves torn away to show thin ash-grey arms wrapped in stained bandages and marked with rows of thin ritual scars, a necklace of knucklebones, black feathers and knotted red thread, a rope belt hung with a small cracked clay bowl and a bundle of dried herbs, bare dirty feet.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "thrust",
+      "stab",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "ritual_sickle",
+   "polycount": 3000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a witch's ritual sickle lying alone, seen from the side: a short crescent blade of pitted black iron on a handle of yellowed bone wound with red thread, a small bone charm hanging from the pommel, nobody holding it. Nothing under it. Colours: black, ash grey, dried-blood crimson and old bone, with dull orange ember light; no bright gold, nothing clean or new."
+  },
+  {
    "name": "gibbet",
    "polycount": 8000,
    "concept": true,
