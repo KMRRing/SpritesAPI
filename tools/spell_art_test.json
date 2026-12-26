@@ -1,0 +1,38 @@
+[
+ {
+  "name": "commune_with_the_dead__g",
+  "model": "gpt-image-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. Palette: bone grey, grave violet and sickly green with tarnished silver; no red, no gold. Two skeletal hands cupped round an old skull on a grave slab, a pale green wisp of a spirit rising from its mouth and whispering upward, grave dirt and a candle stub beside it."
+ },
+ {
+  "name": "commune_with_the_dead__n",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. Palette: bone grey, grave violet and sickly green with tarnished silver; no red, no gold. Two skeletal hands cupped round an old skull on a grave slab, a pale green wisp of a spirit rising from its mouth and whispering upward, grave dirt and a candle stub beside it."
+ },
+ {
+  "name": "fs_fireball__g",
+  "model": "gpt-image-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. Palette: ash grey, black iron and deep crimson with ember orange fire. A roaring ball of crimson and orange fire hurtling down out of black smoke with a long trail of embers, about to burst on cracked black ground."
+ },
+ {
+  "name": "fs_fireball__n",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. Palette: ash grey, black iron and deep crimson with ember orange fire. A roaring ball of crimson and orange fire hurtling down out of black smoke with a long trail of embers, about to burst on cracked black ground."
+ },
+ {
+  "name": "ae_quill_stroke__g",
+  "model": "gpt-image-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. Palette: deep midnight blue and violet, pale gold sand-light, glass white and fine brass clockwork. A white feather quill drawing one glowing stroke of pale gold ink across a floating page, fine grains of bright sand falling from the nib."
+ },
+ {
+  "name": "ae_quill_stroke__n",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. Palette: deep midnight blue and violet, pale gold sand-light, glass white and fine brass clockwork. A white feather quill drawing one glowing stroke of pale gold ink across a floating page, fine grains of bright sand falling from the nib."
+ }
+]
