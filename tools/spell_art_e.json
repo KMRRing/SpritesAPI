@@ -1,0 +1,44 @@
+[
+ {
+  "name": "curse_dust",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. Palette: bruise violet, black, dusty linen and tarnished bronze with a sickly pale glow; no gold. A small heap of grey grave dust and crumbling linen scraps trickling away between two open cupped hands."
+ },
+ {
+  "name": "curse_wither",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. Palette: bruise violet, black, dusty linen and tarnished bronze with a sickly pale glow; no gold. A soldier's sword and gauntlet rusting, flaking and crumbling to dust while a sickly violet glow eats along the blade."
+ },
+ {
+  "name": "curse_hex",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. Palette: bruise violet, black, dusty linen and tarnished bronze with a sickly pale glow; no gold. A small crude cloth doll pierced by long black pins and bound round with dark thread, a sickly violet glow around it."
+ },
+ {
+  "name": "webbed_card",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. Palette: grey spider silk, black and pale amber light. A flat rectangular parcel bound tight in thick layers of grey spider silk, hung in a web, small black spiders crawling over the cocoon."
+ },
+ {
+  "name": "break_free",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. Palette: grey spider silk, black and pale amber light. Two gauntleted hands tearing a thick curtain of grey spider silk apart, strands snapping, warm light breaking through the gap."
+ },
+ {
+  "name": "gust",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. Palette: green-grey fog, bone grey and cold pale light; no red, no gold. A sudden blast of wind punching a clean round hole through a bank of green-grey fog, streaks of cold pale air and a few dead leaves flying."
+ },
+ {
+  "name": "fs_broken_oath",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A blank parchment contract torn in two, its black wax seal cracked across and bleeding dark crimson drops, a snapped red thread lying over it."
+ }
+]
