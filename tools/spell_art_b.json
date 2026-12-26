@@ -1,0 +1,332 @@
+[
+ {
+  "name": "blood_price",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A long black thorn with a single bright crimson drop at its tip falling into a small clay bowl, knotted red thread beside it."
+ },
+ {
+  "name": "demonfire_conduit",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A horned demon's clawed hand channelling a beam of ember-orange fire through a ring of black iron."
+ },
+ {
+  "name": "devour_affliction",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A wide fanged mouth in the dark swallowing writhing black-violet smoke full of thorned sigils."
+ },
+ {
+  "name": "echo_of_the_lash",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A knotted scourge of black cords cracking in the air, each knot trailing a red after-image like an echo."
+ },
+ {
+  "name": "feed_the_pit",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A round pit in black rock glowing ember-orange from below, the small silhouette of an imp falling into it."
+ },
+ {
+  "name": "fs_agony_engine",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A grim contraption of wooden wheels, iron weights and spikes turning by itself, ember light in its heart."
+ },
+ {
+  "name": "fs_altar",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A black basalt altar with a channel cut round its top and a curved black knife lying on a crimson cloth, a brazier glowing either side."
+ },
+ {
+  "name": "fs_altar_rite",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A dark crimson stream running along a carved stone channel into an iron bowl that glows with ember light."
+ },
+ {
+  "name": "fs_anguish",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A cracked porcelain mask with a silent screaming mouth, black tears running from its eyes, crimson gloom."
+ },
+ {
+  "name": "fs_armageddon",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A huge cracked black sphere held in iron claws, ember-orange light blazing through the cracks, about to burst."
+ },
+ {
+  "name": "fs_blood_bounty",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A black iron cauldron brimming with dark crimson, glowing embers rising from its surface, a small pile of bones beside it."
+ },
+ {
+  "name": "fs_blood_rite",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A small red imp crawling out of a bubbling bowl of dark crimson, grinning, steam rising."
+ },
+ {
+  "name": "fs_circle_of_binding",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A circle of chalk and salt on black stone ringed with black candles, a length of iron chain laid inside it in a knot."
+ },
+ {
+  "name": "fs_consume",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A witch's hand with long black nails closing round a flame and drawing it in, fire streaming between the fingers."
+ },
+ {
+  "name": "fs_dark_bargain",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. Two hands clasped in a bargain, one a pale woman's with black nails, the other a red clawed demon's, a red thread wound round both wrists."
+ },
+ {
+  "name": "fs_demonic_rift",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A jagged vertical tear in the air glowing ember-orange, small horned shapes crowding behind it."
+ },
+ {
+  "name": "fs_detonate_brand",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A red-hot iron branding sigil bursting into a ring of fire and sparks."
+ },
+ {
+  "name": "fs_dying_blow",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A black dagger flying point-first trailing a comet of crimson light, a fallen horned helm on the ground behind it."
+ },
+ {
+  "name": "fs_firestorm",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A whirling column of fire raining burning cinders in every direction over black ground."
+ },
+ {
+  "name": "fs_flay_graft",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A bone needle and red thread stitching two different hides together, one pale and one red and scaled."
+ },
+ {
+  "name": "fs_forge_rite",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A small imp crouched on an anvil glowing red-hot like worked iron, hammer sparks flying around it."
+ },
+ {
+  "name": "fs_hellgate",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. An arch of black stone filled with swirling ember-orange fire, a small white lamb stepping out of it."
+ },
+ {
+  "name": "fs_immolate",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A straw and wicker effigy wrapped in flames from foot to head, burning fiercely against black smoke."
+ },
+ {
+  "name": "fs_imp_forge",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A squat black iron furnace shaped like a horned head, its open mouth full of fire, tongs and small moulds around it."
+ },
+ {
+  "name": "fs_imp_womb",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A pulsing red leathery egg-sac hung in an iron frame, a small horned shape curled inside it, lit from within."
+ },
+ {
+  "name": "fs_kindle",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A ring of black candles whose flames lean inward to feed one tall twisting flame at the centre."
+ },
+ {
+  "name": "fs_last_oath",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A black sword driven point-down into cracked stone, a torn crimson ribbon tied to its hilt, embers drifting."
+ },
+ {
+  "name": "fs_leader_growth",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A clay offering bowl holding a glowing red ember shaped like a heart, held up in two black-nailed hands."
+ },
+ {
+  "name": "fs_magic_circle",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A circle of violet glowing sigils chalked on black stone, the air inside it clear and still while smoke swirls outside."
+ },
+ {
+  "name": "fs_nova",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A kneeling hooded figure in silhouette at the centre of an expanding ring of crimson-white fire."
+ },
+ {
+  "name": "fs_pact_weave",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. Black-nailed fingers weaving a cat's cradle of glowing red thread."
+ },
+ {
+  "name": "fs_rite_of_binding",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A horned demon's wrist locked in an iron manacle etched with glowing red sigils, its chain pulled taut."
+ },
+ {
+  "name": "fs_spark",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A single crimson drop striking black stone and bursting into a crackling red spark."
+ },
+ {
+  "name": "fs_summoning_circle",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A summoning circle of ember-glowing sigils on black rock, a clawed red hand reaching up out of its centre."
+ },
+ {
+  "name": "fs_torment",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A crown of black thorns tightening round a cracked stone head, red light in the cracks."
+ },
+ {
+  "name": "fs_transfusion",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. Two glass vials joined by a coiling tube, dark crimson flowing from the dim one into the glowing one."
+ },
+ {
+  "name": "fs_unbroken_pact",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A parchment contract with no readable writing, sealed with crimson wax pressed with a clawed thumb print and tied with red thread, lying unburnt amid flames."
+ },
+ {
+  "name": "fs_voodoo_doll",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A crude stitched rag doll with burnt holes for eyes, stuck with long iron nails, sitting among black candle stubs."
+ },
+ {
+  "name": "pain_bloodletting",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A shallow iron bowl catching a thin crimson stream from above, three blank bone tiles fanned beside it."
+ },
+ {
+  "name": "pain_echo_all",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A circle of hooded figures in silhouette with hands linked, a ring of crimson light pulsing outward from them."
+ },
+ {
+  "name": "pain_mirror",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A cracked hand mirror reflecting a horned skull where a face should be, crimson light leaking from the cracks."
+ },
+ {
+  "name": "pain_scar_litany",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A long parchment scroll wound round a scorched post, covered in rows of crimson tally marks, knotted scourges hanging beside it."
+ },
+ {
+  "name": "pain_turn_echo",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. Concentric rings of crimson light rippling outward from a clenched bandaged fist."
+ },
+ {
+  "name": "sac_cull",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A black iron sickle resting on a small heap of tarnished coins, one crimson drop on the blade."
+ },
+ {
+  "name": "sac_final_fury",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A horned warrior in silhouette wreathed in fire, roaring, burning like a torch with embers streaming upward."
+ },
+ {
+  "name": "sac_offering",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. Many small flames rising from a wide black altar and streaming together into one great pillar of fire."
+ },
+ {
+  "name": "sac_rite_maw",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A vast round maw ringed with rows of teeth opening in the ground, ember glow deep in its throat."
+ },
+ {
+  "name": "tm_copy_strongest",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A red clay figure on a stone table reshaping itself into a muscular horned demon, half formed, its seams glowing."
+ },
+ {
+  "name": "tm_diminish",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A tiny bewildered imp sitting inside a huge empty suit of armour that has collapsed around it."
+ },
+ {
+  "name": "tm_dragon_form",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A woman's silhouette bursting into the shape of a dragon, great wings of fire unfolding from her back."
+ },
+ {
+  "name": "tm_fusion",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A pale hand and a red clawed hand pressed palm to palm, melting together along a seam of ember light."
+ },
+ {
+  "name": "tm_mass_demons",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. Small rag dolls and straw poppets on the ground swelling and splitting as red horned shapes burst out of them."
+ },
+ {
+  "name": "unique_inversion",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A black candle burning upside down, its flame pointing downward and its wax dripping upward."
+ },
+ {
+  "name": "vhorzul_maw",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A crowned demon's fanged jaws opening wide, a tongue of ember fire curling out, the edge of a purple cloak below."
+ },
+ {
+  "name": "fs_rite_of_blame",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A gaunt black goat with curling horns wound with red cord, tethered to a scorched stone inside a ring of small crimson candles."
+ }
+]

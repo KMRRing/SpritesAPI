@@ -49,6 +49,8 @@ def main() -> int:
             print(f"{job['name']}: ok ({spent} spent)")
         except meshy.Refused as e:
             print(f"{job['name']}: refused {e.message}"); failed += 1
+        except Exception as e:                                        # one bad picture must not end the batch
+            print(f"{job['name']}: error {type(e).__name__} {e}"); failed += 1
     print(f"spent {spent}")
     return 1 if failed == len(jobs) else 0
 

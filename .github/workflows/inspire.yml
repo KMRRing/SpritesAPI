@@ -17,7 +17,7 @@ concurrency: studio
 jobs:
   inspire:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - name: The studio branch
@@ -34,5 +34,6 @@ jobs:
           MESHY_KEY: ${{ secrets.MESHY_KEY }}
         run: python tools/inspire.py "${{ inputs.prompts }}" "studio/inspire/${{ github.run_number }}" --cap "${{ inputs.cap }}" 2>&1 | tee "studio/inspire-${{ github.run_number }}.log"
       - name: Keep
+        if: always()   # a run that dies half-way still keeps the pictures it paid for
         run: |
           cd studio && git add -A && (git commit -q -m "inspire ${{ github.run_number }}" || true) && git push -q origin studio
