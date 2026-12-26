@@ -1,0 +1,85 @@
+{
+ "style": "Render it in the EXACT art style of the first reference image (the courtyard scene and its soldiers): a 3D game miniature with chunky stylised low-poly shapes, clean bevelled edges and soft hand-painted textures. Plain flat light-grey background, the whole subject fully in view and centred, nothing else in the picture, no cast shadow, no text.",
+ "assets": [
+  {
+   "name": "gibbet",
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a gibbet: a tall crooked post of weathered grey timber set in a cairn of rough stones, one arm at the top braced with an iron strap, an iron cage of riveted hoops hanging from the arm on a short chain with a skeleton slumped inside it, a pale green glow inside the cage. Nothing under it. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere."
+  },
+  {
+   "name": "ossuary_bell",
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a bell-frame standing on a mound of skulls: two thick weathered grey posts and a cross-beam, a great tarnished silver bell hanging from the beam, its clapper a long thigh bone, a frayed grey bell-rope hanging down, the mound of skulls and long bones heaped round the feet of the posts. Nothing under it. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere."
+  },
+  {
+   "name": "reliquary",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a reliquary shrine: a small house-shaped casket of tarnished silver with glass sides, standing on a carved grey stone plinth, a skull resting inside behind the glass in a pale green glow, small bone finials along the roof ridge, a candle stub at each corner of the plinth. Nothing under it. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere."
+  },
+  {
+   "name": "psalter",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a psalter on a lectern: a tall lectern of carved grey stone, a huge open book of grey vellum lying on it with a violet ribbon marker and faint green glowing lines of script on the pages, a tarnished chain from the book to the lectern, a candle stub on each side of the book. Nothing under it. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere."
+  },
+  {
+   "name": "inheritance",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a tomb chest with grave goods: a grey stone sarcophagus with its heavy lid slid half aside, a pitted sword, a dented helm and a round shield laid on the lid, a tarnished silver urn at its foot, pale green light leaking from inside the chest. Nothing under it. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere."
+  },
+  {
+   "name": "contagion",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a plague pit: a low ring of rough grey stones round a shallow pit heaped with bones and grey shrouded bundles, fat pale puffball fungi and grey-green mould growing all over them, a rag-wrapped wooden warning post with a small tarnished bell standing at its edge, no smoke. Nothing under it. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere."
+  },
+  {
+   "name": "harvest_of_ages",
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a harvest of the dead: a great round crib woven of pale withies and long bones, heaped to the brim with skulls like gathered grain, a rusted sickle hooked over its rim, three sheaves of dead grey wheat bound with violet cord leaning against it. Nothing under it. Colours: bone grey, grave violet and sickly green only, with tarnished silver; no red and no gold anywhere."
+  },
+  {
+   "name": "altar_of_the_forsworn",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a sacrificial altar: a waist-high block of black basalt with a channel cut round its top draining into an iron bowl at one end, iron shackle rings at its four corners, a deep crimson cloth draped over one side, a curved black iron knife lying on top, a squat iron brazier glowing dull orange at each end. Nothing under it. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold."
+  },
+  {
+   "name": "rite_of_blame",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a tethering stone for a sacrifice: a scorched square stone block with a heavy iron ring-bolt in its top, a rope halter and an open leather collar lying beside it, strips of written parchment nailed to the block, a shallow black iron bowl, a ring of short crimson candles standing round it on a circle of grey ash. Nothing under it. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold."
+  },
+  {
+   "name": "scapegoat",
+   "rig": "quadruped",
+   "height": 0.9,
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a scapegoat, standing side-on in profile, facing right, all four legs visible and apart, in a neutral standing pose, head forward, mouth closed: a gaunt goat with a long shaggy black coat, pale horns curling back and wound with crimson cords, a frayed rope halter with a short broken tether hanging from it, small strips of written parchment and black iron nails tied into its coat, dull ember-orange eyes. No rider, no saddle. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 1251
+    },
+    {
+     "as": "walk",
+     "id": 1257
+    },
+    {
+     "as": "attack",
+     "id": 1256
+    },
+    {
+     "as": "death",
+     "id": 1250
+    }
+   ]
+  }
+ ]
+}
