@@ -1,0 +1,35 @@
+{
+ "style": "Render it in the EXACT art style of the first reference image (the courtyard scene and its soldiers): a 3D game miniature with chunky stylised low-poly shapes, clean bevelled edges and soft hand-painted textures. Plain flat light-grey background, the whole subject fully in view and centred, nothing else in the picture, no cast shadow, no text.",
+ "assets": [
+  {
+   "name": "ember_witch",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold. The character: the ember witch: a bent, sinewy old hedge-witch, sly and dangerous: a long hooked nose and a sharp chin, a wide thin grin, one eye milky and the other glowing ember orange, wild ash-grey hair standing up like smoke with sparks caught in it, both arms burnt black to the elbow and cracked with ember light, a ragged layered black robe with a dried-blood crimson shawl knotted at the breast, its torn hem smouldering orange, a cord of small bones round the neck, a little iron cage lantern with a live coal in it hanging from the belt, bare clawed feet.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "cast",
+      "spell",
+      "magic"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  }
+ ]
+}

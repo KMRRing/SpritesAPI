@@ -1,0 +1,14 @@
+[
+ {
+  "name": "fs_flicker",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A witch's burnt black hand snapping its fingers toward the viewer: two small darting tongues of orange fire leap off the fingertips one behind the other, the first already bursting into sparks."
+ },
+ {
+  "name": "fs_wildfire",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A long curling tongue of orange fire jumping sideways off the crumbling ash figure of a fallen spear-bearing soldier and catching on the shoulder of the next soldier behind him, who throws up an arm."
+ }
+]
