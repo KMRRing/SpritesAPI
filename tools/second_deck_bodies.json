@@ -1,0 +1,98 @@
+{
+ "style": "Render it in the EXACT art style of the first reference image (the courtyard scene and its soldiers): a 3D game miniature with chunky stylised low-poly shapes, clean bevelled edges and soft hand-painted textures. Plain flat light-grey background, the whole subject fully in view and centred, nothing else in the picture, no cast shadow, no text.",
+ "assets": [
+  {
+   "name": "the_creditor",
+   "rig": true,
+   "height": 2.2,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold. The character: the creditor: a huge broad-shouldered demon moneylender with a bull neck, a heavy jaw and two thick horns curling down beside the cheeks like a ram's, a long black fur-collared coat worn open over a wide belly, a broad iron-buckled belt hung with fat sealed purses and a ring of big iron keys, thick clawed fingers with iron rings, hooves.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "punch",
+      "slam",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_confessor",
+   "rig": true,
+   "height": 1.75,
+   "polycount": 8000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no shield, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold. The character: the confessor: a gaunt demon who hears confessions: a narrow grey face with closed eyes and a mouth stitched shut with crimson thread, two very large bat-like ears spread wide, short horns, a floor-length black robe with a high stiff collar, a lattice grille of black iron worn on the chest like the window of a confession box with dull orange light glowing behind it, long thin grey hands.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "match": [
+      "claw",
+      "cast",
+      "spell",
+      "slash"
+     ]
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_familiar",
+   "rig": "quadruped",
+   "height": 0.8,
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a witch's familiar, standing side-on in profile, facing right, all four legs visible and apart, in a neutral standing pose, head forward, mouth closed: a lean black cat-like demon with very long pointed ears, two short horns, a long tail forked at the tip held up behind it, ember-orange eyes, thin cracks of ember light along its ribs under short black fur, a collar of knotted crimson cord with a small bone charm. No rider, no saddle. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 1251
+    },
+    {
+     "as": "walk",
+     "id": 1257
+    },
+    {
+     "as": "attack",
+     "id": 1256
+    },
+    {
+     "as": "death",
+     "id": 1250
+    }
+   ]
+  },
+  {
+   "name": "the_cauldron",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a witch's cauldron: a squat round black iron cauldron on three short clawed feet, full to the brim with thick bubbling crimson brew that glows, a few drips running down its side, a cord round its rim hung with four small corked glass vials, a ring of glowing embers and ash on the ground under it. Nothing else. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold."
+  }
+ ]
+}
