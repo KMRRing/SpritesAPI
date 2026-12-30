@@ -1,0 +1,31 @@
+{
+ "style": "Render it in the EXACT art style of the first reference image (the courtyard scene and its soldiers): a 3D game miniature with chunky stylised low-poly shapes, clean bevelled edges and soft hand-painted textures. Plain flat light-grey background, the whole subject fully in view and centred, nothing else in the picture, no cast shadow, no text.",
+ "assets": [
+  {
+   "name": "the_devil",
+   "rig": true,
+   "height": 2.0,
+   "polycount": 9000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no cane, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold. The character: the Devil himself, a sly and patient gentleman: very tall and gaunt, a long narrow ash-grey face with a pointed black chin beard, ember-orange eyes and a thin knowing smile, two long black ram horns swept back over the head, a long ragged black frock coat with a high stiff collar and torn tails, a dried-blood crimson waistcoat under it with a row of small scorched iron coins for buttons, long black-nailed grey hands, thick black-furred goat legs with heavy cloven hooves, a thin forked tail.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 97
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  }
+ ]
+}
