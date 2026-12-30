@@ -1,0 +1,32 @@
+[
+ {
+  "name": "fs_hellwalk",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A huge horned demon rising to the waist out of a round burning crack in black stone, both clawed hands braced on its edge, molten light pouring up around it, chunks of rock lifting."
+ },
+ {
+  "name": "fs_crossroads",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A crooked wooden signpost with three bare blank arms standing at a crossroads at night, a red lantern hanging from it, and behind it three pairs of ember eyes waiting in three black horned silhouettes."
+ },
+ {
+  "name": "shadow_play",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. Palette: bone grey, grave violet and sickly green with tarnished silver; no red, no gold. Three flat black shadow puppets on thin sticks held up behind a tattered grey sheet lit from behind by sickly green light: a helmeted soldier, a wolf and a horned knight, bony fingers holding the sticks from below."
+ },
+ {
+  "name": "ae_open_library",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. Palette: deep midnight blue and violet, pale gold sand-light, glass white and fine brass clockwork. A great old book lying open on a brass lectern in the dark, three loose pages lifting off it and turning in the air, each glowing with one simple shape of light: a star, a wave, an open eye."
+ },
+ {
+  "name": "press_gang",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. Palette: crimson cloth, steel and brass, parchment and warm torchlight. Any banner is plain crimson with a simple gold laurel wreath: no eagles, no crosses, no animals, no writing. A steel gauntlet gripping a startled young farmhand by the collar of his rough shirt and hauling him forward, a crimson sleeve above the gauntlet, a row of spear shafts behind in torchlight."
+ }
+]
