@@ -1,0 +1,26 @@
+[
+ {
+  "name": "fs_devils_coin",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A scorched iron coin spinning on its edge high above an open black clawed palm, one face a horned skull, the other a hooded woman's face, orange sparks thrown off its rim."
+ },
+ {
+  "name": "fs_open_the_gate",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A tall arched double gate of black iron standing ajar at night, blinding ember light pouring through the crack, one enormous clawed demon hand curled round the edge of the door from within."
+ },
+ {
+  "name": "fs_wild_pact",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. Three burning parchment contracts whirling in a ring around a single black candle, their red ink running and lifting off the pages as three different sparks: a flame, a claw and an eye."
+ },
+ {
+  "name": "fs_chaos_ritual",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. A wheel of bleached bone lying flat and spinning inside a ring of five black candles, five painted signs on it blurring into one circle of ember light, black smoke curling up from its hub."
+ }
+]

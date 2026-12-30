@@ -1,0 +1,17 @@
+{
+ "style": "Render it in the EXACT art style of the first reference image (the courtyard scene and its soldiers): a 3D game miniature with chunky stylised low-poly shapes, clean bevelled edges and soft hand-painted textures. Plain flat light-grey background, the whole subject fully in view and centred, nothing else in the picture, no cast shadow, no text.",
+ "assets": [
+  {
+   "name": "loose_cannon",
+   "polycount": 7000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own, turned three quarters to the viewer, its muzzle pointing to the front and a little to the right: a loose cannon: a short fat black iron mortar cannon on a crooked wooden carriage with two big mismatched spiked wheels, its muzzle cast as the roaring open mouth of a horned demon with teeth, ember light glowing deep in its throat and through cracks in the barrel, snapped crimson-rusted chains trailing from the carriage, and one small wild-eyed grinning imp with little horns and tiny wings straddling the barrel, holding on to its horns with both hands. Nothing else. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold."
+  },
+  {
+   "name": "chaos_ritual",
+   "polycount": 6000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a ritual of chance: a low round black stone dais with ember light in its cracks, on it a big wheel of bleached bone lying almost flat like a fortune wheel, divided into five wedges each with one simple carved sign, a curved iron claw set at its edge as the pointer, and five short thick black candles with small orange flames standing round the rim of the dais, wax run down its side. Nothing else. Colours: ash grey, black iron and deep crimson, with dull orange ember light; no bright gold."
+  }
+ ]
+}
