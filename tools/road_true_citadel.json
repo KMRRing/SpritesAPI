@@ -1,0 +1,9 @@
+[
+ {
+  "name": "iron_citadel_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/46/iron_citadel_day.png",
+  "prompt": "Redraw this page of a dark gothic atlas: the same view from a very great height, the same scale, exactly the same drawing style and few colours, and the same immense city on both sides, thousands of roofs, house for house as small as it is now. ONE THING CHANGES, the avenue in the middle. The paved road, the two long straight walls beside it with their towers, and the bridge-like gate at the top edge are GONE. In their place lies open natural country, from the very bottom edge to the very top edge and about two fifths of the picture's width: a dark trampled heath, drawn with the finest grass hatching and nearly as empty as plain vellum, a few low bushes, puddles and stones like dust. NO paving, NO cobbles, NO street, NO wall, NO building on it. And it has NO straight border anywhere: on both sides the city thins out towards it raggedly, in irregular tongues and bays: the last crooked alleys, then single cottages, tiny kitchen gardens, hedges and sheds, then only heath. The city still comes close to the heath along the whole height of the page: no woods, no hills and no mountains between them. Near the top edge a ring wall with small towers comes in from the left and from the right and ends in one small tower on either side of the heath. ONLY these colours: blue-black vellum, dull brass gold, bone white; no other colour anywhere: no green, no red, no blue water; what a thing is must be told by the drawing alone. The drawing runs on beyond all four edges. NO border, NO frame, NO lettering, NO characters, NO creatures, NO horizon, NO sky."
+ }
+]
