@@ -1,0 +1,123 @@
+[
+ {
+  "name": "chained_abyss_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/35/chained_abyss_day.png",
+  "prompt": "Redraw this plate of a dark gothic atlas with the same view from high above, the same scale and the same things in it. The one thing to change is the ground in the middle, because travellers are to stand on it: instead of the rock island with its cliffs there is a mighty causeway of dark rock, its top flat and cracked. It is one unbroken, level surface from the very bottom edge of the picture to the very top edge, and at every height it covers everything between one fifth and four fifths of the picture's width: nothing cuts across it, no gap, no cliff, no step, no wall. It stays calm: mostly empty vellum with a little fine hatching. The abyss is seen only in the outer fifth on the left and in the outer fifth on the right: there the causeway breaks off in ragged cliffs, and the great chains, the hanging cage lanterns, the rope bridges, the horned skull carved in the rock on the left and the altar with its horned wheel on the right all stay, moved outward beside it. Keep exactly the drawing style and exactly the few colours of the picture: fine brass-gold and bone-white ink line work on blue-black vellum, hachures and fine hatching, art-deco meets gothic. ONLY these colours: blue-black vellum, dull brass gold, bone white. NO other colour anywhere. The drawing runs on beyond all four edges: NO border, NO frame, NO roads, NO route lines, NO lettering, NO characters, NO horizon, NO sky."
+ },
+ {
+  "name": "chained_abyss_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": [
+   "@chained_abyss_day"
+  ],
+  "prompt": "The same atlas plate by night. Keep every line exactly where it is, same view, same framing, same drawing. The vellum is darker, almost black, and the ink is dim, except round the lights: the hanging cage lanterns, the altar with its horned wheel, the eyes of the carved skull, and a deep dull-gold glow rising out of the chasms on both sides. Each light is a small warm point of golden fire that throws a soft pool of warm golden light on the vellum, and inside that pool the gold ink shines bright. ONLY blue-black, brass gold, bone white and the warm gold of the lights: no other colour. NO characters, NO lettering, NO border, NO sky, NO moon."
+ },
+ {
+  "name": "chained_abyss_height",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": [
+   "@chained_abyss_day"
+  ],
+  "prompt": "Turn this engraved plate into its HEIGHT MAP, for raising it into a real 3D relief. A smooth greyscale picture with exactly the same framing and every thing exactly in the same place and with the same outline. The tone of each spot says only how high above the ground it stands: water, clouds and chasms are black; the flat top of the causeway is an even dark grey (about 20 percent), from the bottom edge to the top edge, with no change in it at all; banks, low mounds and small boulders are a little lighter; everything that stands up - trees, rocks, cliffs, walls, towers, roofs, posts, balustrades, statues - goes smoothly from the ground's dark grey at its foot to light grey at its top, and the tallest tops are white. NO texture, NO hatching, NO light, NO cast shadows, NO outlines, NO noise, NO colour: only soft clean gradients of height."
+ },
+ {
+  "name": "mage_tower_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/35/mage_tower_day.png",
+  "prompt": "Redraw this plate of a dark gothic atlas with the same view from high above, the same scale and the same things in it. The one thing to change is the ground in the middle, because travellers are to stand on it: instead of the sea of clouds there is a broad terrace of pale marble paving, laid in large plain slabs with here and there a small inlaid star. It is one unbroken, level surface from the very bottom edge of the picture to the very top edge, and at every height it covers everything between one fifth and four fifths of the picture's width: nothing cuts across it, no gap, no cliff, no step, no wall. It stays calm: mostly empty vellum with a little fine hatching. Along its left and its right edge runs a low marble balustrade with small lamps on it. The clouds, with rock needles rising out of them, are seen only beyond the balustrades, in the outer fifth on the left and on the right, together with the palace: the marble stairs, slim spires, gardens with cypresses, the great armillary sphere on the left and the great round mirror on the right, moved outward beside the terrace. Keep exactly the drawing style and exactly the few colours of the picture: fine brass-gold and bone-white ink line work on blue-black vellum, hachures and fine hatching, art-deco meets gothic. ONLY these colours: blue-black vellum, dull brass gold, bone white. NO other colour anywhere. The drawing runs on beyond all four edges: NO border, NO frame, NO roads, NO route lines, NO lettering, NO characters, NO horizon, NO sky."
+ },
+ {
+  "name": "mage_tower_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": [
+   "@mage_tower_day"
+  ],
+  "prompt": "The same atlas plate by night. Keep every line exactly where it is, same view, same framing, same drawing. The vellum is darker, almost black, and the ink is dim, except round the lights: the palace windows, the armillary sphere, the great round mirror, and small lamps along the terraces; the clouds stay dark with thin bone-white edges. Each light is a small warm point of golden fire that throws a soft pool of warm golden light on the vellum, and inside that pool the gold ink shines bright. ONLY blue-black, brass gold, bone white and the warm gold of the lights: no other colour. NO characters, NO lettering, NO border, NO sky, NO moon."
+ },
+ {
+  "name": "mage_tower_height",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": [
+   "@mage_tower_day"
+  ],
+  "prompt": "Turn this engraved plate into its HEIGHT MAP, for raising it into a real 3D relief. A smooth greyscale picture with exactly the same framing and every thing exactly in the same place and with the same outline. The tone of each spot says only how high above the ground it stands: water, clouds and chasms are black; the flat marble terrace is an even dark grey (about 20 percent), from the bottom edge to the top edge, with no change in it at all; banks, low mounds and small boulders are a little lighter; everything that stands up - trees, rocks, cliffs, walls, towers, roofs, posts, balustrades, statues - goes smoothly from the ground's dark grey at its foot to light grey at its top, and the tallest tops are white. NO texture, NO hatching, NO light, NO cast shadows, NO outlines, NO noise, NO colour: only soft clean gradients of height."
+ },
+ {
+  "name": "crypt_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/35/crypt_day.png",
+  "prompt": "Redraw this plate of a dark gothic atlas with the same view from high above, the same scale and the same things in it. The one thing to change is the ground in the middle, because travellers are to stand on it: the chasm on the left is filled: the floor of the crypt is a wide level hall of old worn grave slabs and beaten earth. It is one unbroken, level surface from the very bottom edge of the picture to the very top edge, and at every height it covers everything between one fifth and four fifths of the picture's width: nothing cuts across it, no gap, no cliff, no step, no wall. It stays calm: mostly empty vellum with a little fine hatching. The tombs, the stairs, the statues, the dead trees and the little chapels on the left and the great round bronze door on the right all stay, moved outward beside it, in the outer fifth on the left and on the right. Keep exactly the drawing style and exactly the few colours of the picture: fine brass-gold and bone-white ink line work on blue-black vellum, hachures and fine hatching, art-deco meets gothic. ONLY these colours: blue-black vellum, dull brass gold, bone white. NO other colour anywhere. The drawing runs on beyond all four edges: NO border, NO frame, NO roads, NO route lines, NO lettering, NO characters, NO horizon, NO sky."
+ },
+ {
+  "name": "crypt_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": [
+   "@crypt_day"
+  ],
+  "prompt": "The same atlas plate by night. Keep every line exactly where it is, same view, same framing, same drawing. The vellum is darker, almost black, and the ink is dim, except round the lights: candles and lamps in the tomb doors and at the great bronze door, braziers on the stairs, and a pale bone-white glow rising out of the chasm on the left. Each light is a small warm point of golden fire that throws a soft pool of warm golden light on the vellum, and inside that pool the gold ink shines bright. ONLY blue-black, brass gold, bone white and the warm gold of the lights: no other colour. NO characters, NO lettering, NO border, NO sky, NO moon."
+ },
+ {
+  "name": "crypt_height",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": [
+   "@crypt_day"
+  ],
+  "prompt": "Turn this engraved plate into its HEIGHT MAP, for raising it into a real 3D relief. A smooth greyscale picture with exactly the same framing and every thing exactly in the same place and with the same outline. The tone of each spot says only how high above the ground it stands: water, clouds and chasms are black; the flat floor of the hall is an even dark grey (about 20 percent), from the bottom edge to the top edge, with no change in it at all; banks, low mounds and small boulders are a little lighter; everything that stands up - trees, rocks, cliffs, walls, towers, roofs, posts, balustrades, statues - goes smoothly from the ground's dark grey at its foot to light grey at its top, and the tallest tops are white. NO texture, NO hatching, NO light, NO cast shadows, NO outlines, NO noise, NO colour: only soft clean gradients of height."
+ },
+ {
+  "name": "iron_citadel_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/31/iron_citadel_day.png",
+  "prompt": "Redraw this plate of a dark gothic atlas with the same view from high above, the same scale and the same things in it. The one thing to change is the ground in the middle, because travellers are to stand on it: the courtyard between the walls is much wider: a great level parade ground of plain square setts. It is one unbroken, level surface from the very bottom edge of the picture to the very top edge, and at every height it covers everything between one fifth and four fifths of the picture's width: nothing cuts across it, no gap, no cliff, no step, no wall. It stays calm: mostly empty vellum with a little fine hatching. The walls, towers, gatehouses, forges, siege yards and moats all stay, moved outward beside it, in the outer fifth on the left and on the right; there is no gate and no wall across the top or the bottom of the picture. Keep exactly the drawing style and exactly the few colours of the picture: fine brass-gold and bone-white ink line work on blue-black vellum, hachures and fine hatching, art-deco meets gothic. ONLY these colours: blue-black vellum, dull brass gold, bone white. NO other colour anywhere. The drawing runs on beyond all four edges: NO border, NO frame, NO roads, NO route lines, NO lettering, NO characters, NO horizon, NO sky."
+ },
+ {
+  "name": "iron_citadel_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": [
+   "@iron_citadel_day"
+  ],
+  "prompt": "The same atlas plate by night. Keep every line exactly where it is, same view, same framing, same drawing. The vellum is darker, almost black, and the ink is dim, except round the lights: many tiny lit windows, fires on the towers, glowing foundry doors on the left. Each light is a small warm point of golden fire that throws a soft pool of warm golden light on the vellum, and inside that pool the gold ink shines bright. ONLY blue-black, brass gold, bone white and the warm gold of the lights: no other colour. NO characters, NO lettering, NO border, NO sky, NO moon."
+ },
+ {
+  "name": "iron_citadel_height",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": [
+   "@iron_citadel_day"
+  ],
+  "prompt": "Turn this engraved plate into its HEIGHT MAP, for raising it into a real 3D relief. A smooth greyscale picture with exactly the same framing and every thing exactly in the same place and with the same outline. The tone of each spot says only how high above the ground it stands: water, clouds and chasms are black; the flat parade ground is an even dark grey (about 20 percent), from the bottom edge to the top edge, with no change in it at all; banks, low mounds and small boulders are a little lighter; everything that stands up - trees, rocks, cliffs, walls, towers, roofs, posts, balustrades, statues - goes smoothly from the ground's dark grey at its foot to light grey at its top, and the tallest tops are white. NO texture, NO hatching, NO light, NO cast shadows, NO outlines, NO noise, NO colour: only soft clean gradients of height."
+ },
+ {
+  "name": "ways_1",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/33/alpine_day.png",
+  "prompt": "In exactly the drawing style and exactly the few colours of this atlas plate (fine brass-gold and bone-white ink line work and hatching on blue-black), draw a sheet of FOUR pieces of road, for laying them into such plates. Each piece is seen from STRAIGHT ABOVE, flat, with no perspective at all: a long straight vertical strip that runs without end, cut off only by the top and the bottom edge of the picture. The four strips stand side by side with equal gaps between them, each centred in its own quarter of the picture's width, each about seven tenths of that quarter wide, all the same width from top to bottom. From left to right: (1) a mule track over a mountain pass: trodden gravel and flat stones with thin snow between them, small stones along both edges; (2) a cart track through an autumn wood: two worn ruts in dark earth, strewn with fallen maple leaves, a root lying across it here and there, tufts of grass along the middle and both edges; (3) a drove road over open moor: beaten earth with cart ruts and hoof prints, dry grass and small stones along both ragged edges; (4) a boardwalk through a swamp: old planks laid crosswise side by side, uneven, some split, one missing here and there, moss on their ends, a dark beam showing under both edges. They are drawn dark and quiet, darker than the plate's trees and rocks, with fine lines, so that bright marks can be laid over them; every strip is evenly drawn from top to bottom with nothing special anywhere on it. Their left and right edges are a little ragged. Everything between and beside the four strips is ONE flat uniform pure magenta colour (#FF00FF), with no shadow and no gradient on it. NO lettering, NO numbers, NO border, NO characters."
+ },
+ {
+  "name": "ways_2",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/34/ruins_day.png",
+  "prompt": "In exactly the drawing style and exactly the few colours of this atlas plate (fine brass-gold and bone-white ink line work and hatching on blue-black), draw a sheet of FOUR pieces of road, for laying them into such plates. Each piece is seen from STRAIGHT ABOVE, flat, with no perspective at all: a long straight vertical strip that runs without end, cut off only by the top and the bottom edge of the picture. The four strips stand side by side with equal gaps between them, each centred in its own quarter of the picture's width, each about seven tenths of that quarter wide, all the same width from top to bottom. From left to right: (1) an ancient paved road: large worn many-sided slabs fitted together, some cracked or missing, grass in the joints, low kerb stones along both edges; (2) the path of an old graveyard: small round cobbles with fallen leaves on them, a row of low upright stones along both edges; (3) duckboards laid through the mud of a trench: narrow wooden ladders of slats end to end, nailed and patched, splashed with mud, sandbags pressed in along the edges here and there; (4) a road over a lava field: dark six-sided basalt slabs fitted together, thin glowing cracks of gold between some of them, broken edges. They are drawn dark and quiet, darker than the plate's trees and rocks, with fine lines, so that bright marks can be laid over them; every strip is evenly drawn from top to bottom with nothing special anywhere on it. Their left and right edges are a little ragged. Everything between and beside the four strips is ONE flat uniform pure magenta colour (#FF00FF), with no shadow and no gradient on it. NO lettering, NO numbers, NO border, NO characters."
+ },
+ {
+  "name": "ways_3",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/35/crypt_day.png",
+  "prompt": "In exactly the drawing style and exactly the few colours of this atlas plate (fine brass-gold and bone-white ink line work and hatching on blue-black), draw a sheet of FOUR pieces of road, for laying them into such plates. Each piece is seen from STRAIGHT ABOVE, flat, with no perspective at all: a long straight vertical strip that runs without end, cut off only by the top and the bottom edge of the picture. The four strips stand side by side with equal gaps between them, each centred in its own quarter of the picture's width, each about seven tenths of that quarter wide, all the same width from top to bottom. From left to right: (1) a parade road in an iron citadel: square dressed stones in even rows, bound along both edges with a band of riveted iron; (2) a processional way in a palace of astronomers: pale marble slabs with inlaid gold stars, moons and thin arcs, a narrow gold border along both edges; (3) a way hung over an abyss: heavy iron plates and thick planks by turns, laid crosswise, held along both edges by one great unbroken chain; (4) a processional way in a crypt: worn grave slabs with faint reliefs laid end to end, small bones and skulls set in rows along both edges. They are drawn dark and quiet, darker than the plate's trees and rocks, with fine lines, so that bright marks can be laid over them; every strip is evenly drawn from top to bottom with nothing special anywhere on it. Their left and right edges are a little ragged. Everything between and beside the four strips is ONE flat uniform pure magenta colour (#FF00FF), with no shadow and no gradient on it. NO lettering, NO numbers, NO border, NO characters."
+ }
+]
