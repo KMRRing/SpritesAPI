@@ -24,7 +24,10 @@ jobs:
         run: |
           git config --global user.name "studio-bot"
           git config --global user.email "studio-bot@users.noreply.github.com"
-          git fetch -q origin studio && git worktree add -B studio studio origin/studio
+          # its last state, and of that only the pictures: the whole branch took seven minutes a run
+          git fetch -q --depth 1 --filter=blob:none origin studio
+          git worktree add -q --no-checkout -B studio studio FETCH_HEAD
+          cd studio && git sparse-checkout set --no-cone '/inspire/' && git checkout -q studio
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -36,4 +39,4 @@ jobs:
       - name: Keep
         if: always()   # a run that dies half-way still keeps the pictures it paid for
         run: |
-          cd studio && git add -A && (git commit -q -m "inspire ${{ github.run_number }}" || true) && git push -q origin studio
+          cd studio && git add -A --sparse && (git commit -q -m "inspire ${{ github.run_number }}" || true) && git push -q origin studio
