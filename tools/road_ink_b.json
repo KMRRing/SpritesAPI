@@ -1,0 +1,114 @@
+[
+ {
+  "name": "trenchworks_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": [
+   "studio/inspire/29/trenchworks_day.png",
+   "studio/inspire/9/road_act1.png"
+  ],
+  "prompt": "Redraw the FIRST picture as a plate of a dark gothic atlas, in exactly the drawing style and exactly the few colours of the SECOND picture: fine brass-gold and bone-white ink line work on blue-black vellum, hachures, fine hatching and small gilt pictograms, art-deco meets gothic. Keep the first picture's composition: its view from high above, and every important thing where it is: an old battlefield: trenches walled with planks and gabions left and right, a wooden siege tower with a torn banner on the left, a gun battery and a dug-out on the right, sharpened stakes, water-filled craters, trampled mud up the middle. ONLY these colours: blue-black vellum, dull brass gold, bone white. NO other colour anywhere: no green, no red, no orange, no blue water; what a thing is must be told by the drawing alone. The middle third from top to bottom stays calm: mostly empty vellum with only a little fine hatching. The drawing runs on beyond all four edges: NO border, NO frame, NO compass rose, NO roads, NO route lines, NO lettering, NO characters, NO horizon, NO sky."
+ },
+ {
+  "name": "trenchworks_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": [
+   "@trenchworks_day"
+  ],
+  "prompt": "The same atlas plate by night. Keep every line exactly where it is, same view, same framing, same drawing. The vellum is darker, almost black, and the ink is dim, except round the lights: glowing fire-baskets in the trenches, a lamp in the dug-out on the right, embers at the foot of the siege tower, two campfires, and the moon's pale shine in the water of the craters. Each light is a small warm point of golden fire that throws a soft pool of warm golden light on the vellum, and inside that pool the gold ink shines bright. ONLY blue-black, brass gold, bone white and the warm gold of the lights: no other colour. NO characters, NO lettering, NO border, NO sky, NO moon."
+ },
+ {
+  "name": "trenchworks_height",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": [
+   "@trenchworks_day"
+  ],
+  "prompt": "Turn this engraved plate into its HEIGHT MAP, for raising it into a real 3D relief. A smooth greyscale picture with exactly the same framing and every thing exactly in the same place and with the same outline. The tone of each spot says only how high above the ground it stands: water, lava and chasms are black; the open flat mud is an even dark grey (about 20 percent); banks, low mounds and small boulders are a little lighter; everything that stands up - trees, rocks, cliffs, walls, towers, roofs, posts, statues - goes smoothly from the ground's dark grey at its foot to light grey at its top, and the tallest tops are white. NO texture, NO hatching, NO light, NO cast shadows, NO outlines, NO noise, NO colour: only soft clean gradients of height."
+ },
+ {
+  "name": "graveyard_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": [
+   "studio/inspire/29/graveyard_day.png",
+   "studio/inspire/9/road_act1.png"
+  ],
+  "prompt": "Redraw the FIRST picture as a plate of a dark gothic atlas, in exactly the drawing style and exactly the few colours of the SECOND picture: fine brass-gold and bone-white ink line work on blue-black vellum, hachures, fine hatching and small gilt pictograms, art-deco meets gothic. Keep the first picture's composition: its view from high above, and every important thing where it is: an old graveyard: a small gothic chapel with a rose window among cypresses on the left, tombs, crosses and crooked headstones, iron fences, a weeping stone angel, open graves and a mausoleum on the right, thin grass up the middle. ONLY these colours: blue-black vellum, dull brass gold, bone white. NO other colour anywhere: no green, no red, no orange, no blue water; what a thing is must be told by the drawing alone. The middle third from top to bottom stays calm: mostly empty vellum with only a little fine hatching. The drawing runs on beyond all four edges: NO border, NO frame, NO compass rose, NO roads, NO route lines, NO lettering, NO characters, NO horizon, NO sky."
+ },
+ {
+  "name": "graveyard_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": [
+   "@graveyard_day"
+  ],
+  "prompt": "The same atlas plate by night. Keep every line exactly where it is, same view, same framing, same drawing. The vellum is darker, almost black, and the ink is dim, except round the lights: the chapel's rose window and door, candles on the tombs, small lanterns on the fences, and a few pale wisps over the open graves. Each light is a small warm point of golden fire that throws a soft pool of warm golden light on the vellum, and inside that pool the gold ink shines bright. ONLY blue-black, brass gold, bone white and the warm gold of the lights: no other colour. NO characters, NO lettering, NO border, NO sky, NO moon."
+ },
+ {
+  "name": "graveyard_height",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": [
+   "@graveyard_day"
+  ],
+  "prompt": "Turn this engraved plate into its HEIGHT MAP, for raising it into a real 3D relief. A smooth greyscale picture with exactly the same framing and every thing exactly in the same place and with the same outline. The tone of each spot says only how high above the ground it stands: water, lava and chasms are black; the open flat grass is an even dark grey (about 20 percent); banks, low mounds and small boulders are a little lighter; everything that stands up - trees, rocks, cliffs, walls, towers, roofs, posts, statues - goes smoothly from the ground's dark grey at its foot to light grey at its top, and the tallest tops are white. NO texture, NO hatching, NO light, NO cast shadows, NO outlines, NO noise, NO colour: only soft clean gradients of height."
+ },
+ {
+  "name": "volcano_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": [
+   "studio/inspire/29/volcano_day.png",
+   "studio/inspire/9/road_act1.png"
+  ],
+  "prompt": "Redraw the FIRST picture as a plate of a dark gothic atlas, in exactly the drawing style and exactly the few colours of the SECOND picture: fine brass-gold and bone-white ink line work on blue-black vellum, hachures, fine hatching and small gilt pictograms, art-deco meets gothic. Keep the first picture's composition: its view from high above, and every important thing where it is: a burnt land: a small volcano at the top left, streams of lava down the left and the right side drawn as bright molten gold ribbons with fine flow lines, clusters of basalt columns, smoking vents, dead thorn trees, tattered war banners on the right, cracked ash plain up the middle. ONLY these colours: blue-black vellum, dull brass gold, bone white. NO other colour anywhere: no green, no red, no orange, no blue water; what a thing is must be told by the drawing alone. The middle third from top to bottom stays calm: mostly empty vellum with only a little fine hatching. The drawing runs on beyond all four edges: NO border, NO frame, NO compass rose, NO roads, NO route lines, NO lettering, NO characters, NO horizon, NO sky."
+ },
+ {
+  "name": "volcano_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": [
+   "@volcano_day"
+  ],
+  "prompt": "The same atlas plate by night. Keep every line exactly where it is, same view, same framing, same drawing. The vellum is darker, almost black, and the ink is dim, except round the lights: the streams of lava themselves, molten and glowing bright gold, lighting the rocks beside them, the glowing crater, and a few glowing vents. Each light is a small warm point of golden fire that throws a soft pool of warm golden light on the vellum, and inside that pool the gold ink shines bright. ONLY blue-black, brass gold, bone white and the warm gold of the lights: no other colour. NO characters, NO lettering, NO border, NO sky, NO moon."
+ },
+ {
+  "name": "volcano_height",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": [
+   "@volcano_day"
+  ],
+  "prompt": "Turn this engraved plate into its HEIGHT MAP, for raising it into a real 3D relief. A smooth greyscale picture with exactly the same framing and every thing exactly in the same place and with the same outline. The tone of each spot says only how high above the ground it stands: water, lava and chasms are black; the open flat ash plain is an even dark grey (about 20 percent); banks, low mounds and small boulders are a little lighter; everything that stands up - trees, rocks, cliffs, walls, towers, roofs, posts, statues - goes smoothly from the ground's dark grey at its foot to light grey at its top, and the tallest tops are white. NO texture, NO hatching, NO light, NO cast shadows, NO outlines, NO noise, NO colour: only soft clean gradients of height."
+ },
+ {
+  "name": "ruins_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": [
+   "studio/inspire/29/ruins_day.png",
+   "studio/inspire/9/road_act1.png"
+  ],
+  "prompt": "Redraw the FIRST picture as a plate of a dark gothic atlas, in exactly the drawing style and exactly the few colours of the SECOND picture: fine brass-gold and bone-white ink line work on blue-black vellum, hachures, fine hatching and small gilt pictograms, art-deco meets gothic. Keep the first picture's composition: its view from high above, and every important thing where it is: mountain ruins: a broken aqueduct and a stair on the left, a ruined gate with banners and a great bronze sundial on a round terrace on the right, fallen columns, firs, cliffs capped with bone-white snow, a meadow up the middle. ONLY these colours: blue-black vellum, dull brass gold, bone white. NO other colour anywhere: no green, no red, no orange, no blue water; what a thing is must be told by the drawing alone. The middle third from top to bottom stays calm: mostly empty vellum with only a little fine hatching. The drawing runs on beyond all four edges: NO border, NO frame, NO compass rose, NO roads, NO route lines, NO lettering, NO characters, NO horizon, NO sky."
+ },
+ {
+  "name": "ruins_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": [
+   "@ruins_day"
+  ],
+  "prompt": "The same atlas plate by night. Keep every line exactly where it is, same view, same framing, same drawing. The vellum is darker, almost black, and the ink is dim, except round the lights: braziers on the stair and round the great sundial, lamps under the aqueduct's arches, and two campfires. Each light is a small warm point of golden fire that throws a soft pool of warm golden light on the vellum, and inside that pool the gold ink shines bright. ONLY blue-black, brass gold, bone white and the warm gold of the lights: no other colour. NO characters, NO lettering, NO border, NO sky, NO moon."
+ },
+ {
+  "name": "ruins_height",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": [
+   "@ruins_day"
+  ],
+  "prompt": "Turn this engraved plate into its HEIGHT MAP, for raising it into a real 3D relief. A smooth greyscale picture with exactly the same framing and every thing exactly in the same place and with the same outline. The tone of each spot says only how high above the ground it stands: water, lava and chasms are black; the open flat meadow is an even dark grey (about 20 percent); banks, low mounds and small boulders are a little lighter; everything that stands up - trees, rocks, cliffs, walls, towers, roofs, posts, statues - goes smoothly from the ground's dark grey at its foot to light grey at its top, and the tallest tops are white. NO texture, NO hatching, NO light, NO cast shadows, NO outlines, NO noise, NO colour: only soft clean gradients of height."
+ }
+]
