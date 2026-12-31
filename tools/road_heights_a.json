@@ -1,0 +1,37 @@
+[
+ {
+  "name": "borderlands_height",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/27/moor_day_g.png",
+  "prompt": "Turn this picture into its HEIGHT MAP, for raising it into a real 3D relief. A smooth greyscale picture with exactly the same framing and every thing exactly in the same place and with the same outline. The tone of each spot says only how high above the ground it stands: water and chasms are black; the open flat ground is an even dark grey (about 20 percent); banks, low mounds and small boulders are a little lighter; everything that stands up - trees, rocks, cliffs, walls, towers, roofs, posts, statues - goes smoothly from the ground's dark grey at its foot to light grey at its top, and the tallest tops are white. NO texture, NO light, NO cast shadows, NO outlines, NO noise, NO colour: only soft clean gradients of height."
+ },
+ {
+  "name": "swamp_height",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/29/swamp_day.png",
+  "prompt": "Turn this picture into its HEIGHT MAP, for raising it into a real 3D relief. A smooth greyscale picture with exactly the same framing and every thing exactly in the same place and with the same outline. The tone of each spot says only how high above the ground it stands: water and chasms are black; the open flat ground is an even dark grey (about 20 percent); banks, low mounds and small boulders are a little lighter; everything that stands up - trees, rocks, cliffs, walls, towers, roofs, posts, statues - goes smoothly from the ground's dark grey at its foot to light grey at its top, and the tallest tops are white. NO texture, NO light, NO cast shadows, NO outlines, NO noise, NO colour: only soft clean gradients of height."
+ },
+ {
+  "name": "autumn_forest_height",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/29/autumn_forest_day.png",
+  "prompt": "Turn this picture into its HEIGHT MAP, for raising it into a real 3D relief. A smooth greyscale picture with exactly the same framing and every thing exactly in the same place and with the same outline. The tone of each spot says only how high above the ground it stands: water and chasms are black; the open flat ground is an even dark grey (about 20 percent); banks, low mounds and small boulders are a little lighter; everything that stands up - trees, rocks, cliffs, walls, towers, roofs, posts, statues - goes smoothly from the ground's dark grey at its foot to light grey at its top, and the tallest tops are white. NO texture, NO light, NO cast shadows, NO outlines, NO noise, NO colour: only soft clean gradients of height."
+ },
+ {
+  "name": "alpine_height",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/29/alpine_day.png",
+  "prompt": "Turn this picture into its HEIGHT MAP, for raising it into a real 3D relief. A smooth greyscale picture with exactly the same framing and every thing exactly in the same place and with the same outline. The tone of each spot says only how high above the ground it stands: water and chasms are black; the open flat ground is an even dark grey (about 20 percent); banks, low mounds and small boulders are a little lighter; everything that stands up - trees, rocks, cliffs, walls, towers, roofs, posts, statues - goes smoothly from the ground's dark grey at its foot to light grey at its top, and the tallest tops are white. NO texture, NO light, NO cast shadows, NO outlines, NO noise, NO colour: only soft clean gradients of height."
+ },
+ {
+  "name": "iron_citadel_height",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/29/iron_citadel_day.png",
+  "prompt": "Turn this picture into its HEIGHT MAP, for raising it into a real 3D relief. A smooth greyscale picture with exactly the same framing and every thing exactly in the same place and with the same outline. The tone of each spot says only how high above the ground it stands: water and chasms are black; the open flat ground is an even dark grey (about 20 percent); banks, low mounds and small boulders are a little lighter; everything that stands up - trees, rocks, cliffs, walls, towers, roofs, posts, statues - goes smoothly from the ground's dark grey at its foot to light grey at its top, and the tallest tops are white. NO texture, NO light, NO cast shadows, NO outlines, NO noise, NO colour: only soft clean gradients of height."
+ }
+]
