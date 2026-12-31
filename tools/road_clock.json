@@ -1,0 +1,14 @@
+[
+ {
+  "name": "sky_disc",
+  "model": "gpt-image-2",
+  "aspect": "1:1",
+  "prompt": "The turning sky disc of a luxury mechanical watch's day and night indicator, seen exactly from the front. One perfectly circular disc fills the square picture: its centre is exactly the centre of the picture and its edge touches all four sides; plain black outside the circle. Haute horlogerie craft: translucent grand feu enamel over fine engraved guilloche rays that run from the centre outward, razor-sharp macro photograph. The colours go round the disc like one whole day: the TOP is noon, luminous pale sky-blue enamel with a few fine white enamel clouds; the BOTTOM is midnight, deep midnight-blue enamel strewn with many tiny gold and silver stars and a faint milky way; the LEFT side is dawn, going from violet through rose and peach to pale gold; the RIGHT side is twilight, going from gold through amber and coral to deep violet. All changes are smooth and gradual. NO sun, NO moon, NO numerals, NO letters, NO hands, NO tick marks, NO bezel, NO frame, NO hole or pin in the middle."
+ },
+ {
+  "name": "sun_moon",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "prompt": "Two small applied ornaments of a luxury mechanical watch's day and night indicator, side by side on a plain pure black background, seen exactly from the front, razor-sharp macro photograph. LEFT half of the picture, centred in that half: a round golden sun in polished yellow gold relief, a smooth domed disc surrounded by a ring of fine straight engraved rays of two lengths, warm glow of the metal. RIGHT half of the picture, centred in that half: a round full moon in textured white gold and silver, its surface finely engraved with realistic seas and craters, softly domed, cold sheen. Both ornaments have the same diameter, about two thirds of the picture's height, with empty black all round them. No faces, no numerals, no letters, no other objects."
+ }
+]
