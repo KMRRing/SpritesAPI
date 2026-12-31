@@ -1,0 +1,30 @@
+[
+ {
+  "name": "moor_day_g",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/6/rictus_1_borderlands_v2.png",
+  "prompt": "One land of a fantasy world map, painted for the campaign screen of a premium game. Seen from very high above in a steep three-quarter bird's-eye view, like a beautiful miniature landscape: everything is small and far away, a tree is no taller than a fortieth of the picture's height. NO horizon and NO sky: the land fills the picture to all four edges and runs on beyond them. Same land, same soft hand-painted art style, materials and palette as the reference, but WITHOUT hexagon tiles, without any board, without soldiers, knights, creatures or characters. An open upland frontier: rolling heather moor in purple and pale grass over chalk, low hills, cairns and grey boulders, a timber palisade with small watchtowers and faded red banners along the left, an abandoned supply wagon camp and a fieldstone fort in ruins on the right, a thin stream, a few wind-bent hawthorns. The middle third of the picture, from top to bottom, is open and calmer ground with only low detail, so that a route with markers can be laid over it later; the landmarks stand to the left and the right. Clear bright daylight in the late morning, clean fresh colours, soft shadows falling to the lower right. NO roads, NO paths, NO lettering, NO labels, NO icons, NO border, NO frame."
+ },
+ {
+  "name": "moor_night_g",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "@moor_day_g",
+  "prompt": "The same picture in the middle of the night. Keep the composition exactly: every hill, tree, building, stone and stretch of water stays precisely where it is, same view, same framing. Now it is deep night under a cold moon: the land lies in dark blue and blue-black, silver moonlight on the upper edges of things, long soft moon shadows, thin mist in the hollows. Five or six small campfires burn at the wagon camp, by the palisade and in the ruined fort, and lanterns hang on the watchtowers. Each light throws a pool of warm orange light on the ground and the things around it, with sharp fall-off into the dark. Strong beautiful contrast between cold moonlit blue and warm firelight, magical and a little dangerous. The ground between the lights is dark but can still be read. NO characters, NO creatures, NO sky, NO horizon, NO lettering, NO border."
+ },
+ {
+  "name": "moor_day_b",
+  "model": "nano-banana-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/6/rictus_1_borderlands_v2.png",
+  "prompt": "One land of a fantasy world map, painted for the campaign screen of a premium game. Seen from very high above in a steep three-quarter bird's-eye view, like a beautiful miniature landscape: everything is small and far away, a tree is no taller than a fortieth of the picture's height. NO horizon and NO sky: the land fills the picture to all four edges and runs on beyond them. Same land, same soft hand-painted art style, materials and palette as the reference, but WITHOUT hexagon tiles, without any board, without soldiers, knights, creatures or characters. An open upland frontier: rolling heather moor in purple and pale grass over chalk, low hills, cairns and grey boulders, a timber palisade with small watchtowers and faded red banners along the left, an abandoned supply wagon camp and a fieldstone fort in ruins on the right, a thin stream, a few wind-bent hawthorns. The middle third of the picture, from top to bottom, is open and calmer ground with only low detail, so that a route with markers can be laid over it later; the landmarks stand to the left and the right. Clear bright daylight in the late morning, clean fresh colours, soft shadows falling to the lower right. NO roads, NO paths, NO lettering, NO labels, NO icons, NO border, NO frame."
+ },
+ {
+  "name": "moor_night_b",
+  "model": "nano-banana-2",
+  "aspect": "4:3",
+  "reference": "@moor_day_b",
+  "prompt": "The same picture in the middle of the night. Keep the composition exactly: every hill, tree, building, stone and stretch of water stays precisely where it is, same view, same framing. Now it is deep night under a cold moon: the land lies in dark blue and blue-black, silver moonlight on the upper edges of things, long soft moon shadows, thin mist in the hollows. Five or six small campfires burn at the wagon camp, by the palisade and in the ruined fort, and lanterns hang on the watchtowers. Each light throws a pool of warm orange light on the ground and the things around it, with sharp fall-off into the dark. Strong beautiful contrast between cold moonlit blue and warm firelight, magical and a little dangerous. The ground between the lights is dark but can still be read. NO characters, NO creatures, NO sky, NO horizon, NO lettering, NO border."
+ }
+]

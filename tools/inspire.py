@@ -31,7 +31,10 @@ def main() -> int:
         kind = "text-to-image"
         if job.get("reference"):                                      # image-to-image against a repo image
             import base64
-            body["reference_image_urls"] = ["data:image/png;base64," + base64.b64encode(open(job["reference"], "rb").read()).decode()]
+            of = job["reference"]
+            if of.startswith("@"):                                      # a picture this run has just made
+                of = os.path.join(out, of[1:] + ".png")
+            body["reference_image_urls"] = ["data:image/png;base64," + base64.b64encode(open(of, "rb").read()).decode()]
             kind = "image-to-image"
         try:
             task_id = meshy.call(f"/{kind}", body)["result"]
