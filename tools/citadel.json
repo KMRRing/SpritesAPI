@@ -1,0 +1,23 @@
+[
+ {
+  "name": "citadel_tiles",
+  "model": "gpt-image-2",
+  "aspect": "1:1",
+  "reference": "studio/inspire/29/iron_citadel_day.png",
+  "prompt": "Four floor tiles for the parade ground of the fortress in the reference, for a premium fantasy board game: laid out two by two on a plain pure black background, with black space between them, all exactly the same size, seen exactly from straight above (orthographic, no perspective, no shadows cast on the background). Each tile is one regular hexagon with a flat edge at the top and a flat edge at the bottom and its two corners pointing left and right. Each is made of pale warm-grey dressed limestone with fine tool marks and slightly worn edges, bright and calm, framed all round by a narrow band of dark blue-black iron with small rivets. TOP LEFT: three large plain slabs. TOP RIGHT: slabs in a neat square bond. BOTTOM LEFT: a laurel wreath inlaid in dark iron in the middle of one smooth round slab. BOTTOM RIGHT: large plain slabs with a thin drift of clean white snow lying along the lower left edge. Soft hand-painted game art style, crisp, low contrast inside the stone, no lettering, no numbers, no other objects."
+ },
+ {
+  "name": "citadel_setts",
+  "model": "gpt-image-2",
+  "aspect": "1:1",
+  "reference": "studio/inspire/29/iron_citadel_day.png",
+  "prompt": "A flat texture of the courtyard floor of the fortress in the reference, seen exactly from straight above, filling the whole square picture edge to edge evenly: small dark slate cobbles, blue-black and slightly wet, laid in neat curved rows, with a little clean snow lying in some of the joints and in a few thin patches. Even soft light, no shadows of objects, no objects, no pattern in the middle, no border, no lettering. Soft hand-painted game art style, calm and low in contrast."
+ },
+ {
+  "name": "citadel_plate",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "reference": "studio/inspire/5/rictus_3_iron_citadel.png",
+  "prompt": "Paint ONLY the distant background of the reference as a wide seamless panorama: the great walls and square towers of an iron fortress city in winter at blue dusk, dark slate and riveted black iron, steep snow-covered roofs, hundreds of small warm lit windows, foundry chimneys with glowing mouths and slow smoke, long red banners on the towers, a clear cold sky from deep blue to pale rose at the horizon, a few snowflakes. No hexagonal tiles, no characters, no creatures, nothing in the foreground; the bottom fifth fades into cold blue-grey mist. Same soft hand-painted art style as the reference, noble and beautiful."
+ }
+]
