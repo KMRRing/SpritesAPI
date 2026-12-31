@@ -27,11 +27,12 @@ def paint(job: dict, out: str) -> int:
     body = {"ai_model": model, "prompt": job["prompt"], "aspect_ratio": job.get("aspect", "9:16")}
     kind = "text-to-image"
     if job.get("reference"):                                      # image-to-image against a repo image
-        of = job["reference"]
-        if of.startswith("@"):                                    # or one this run has just made
-            of = os.path.join(out, of[1:] + ".png")
-        with open(of, "rb") as f:
-            body["reference_image_urls"] = ["data:image/png;base64," + base64.b64encode(f.read()).decode()]
+        body["reference_image_urls"] = []                         # (or several, in the order the prompt names them)
+        for of in [job["reference"]] if isinstance(job["reference"], str) else job["reference"]:
+            if of.startswith("@"):                                # or one this run has just made
+                of = os.path.join(out, of[1:] + ".png")
+            with open(of, "rb") as f:
+                body["reference_image_urls"].append("data:image/png;base64," + base64.b64encode(f.read()).decode())
         kind = "image-to-image"
     task_id = meshy.call(f"/{kind}", body)["result"]
     while True:
@@ -51,8 +52,9 @@ def chains(jobs: list) -> list:
     """The jobs in rows: a picture made from another of this run ("@name") stands behind it."""
     rows, row_of = [], {}
     for job in jobs:
-        after = str(job.get("reference") or "")
-        row = row_of.get(after[1:]) if after.startswith("@") else None
+        of = job.get("reference") or []
+        made = [r[1:] for r in ([of] if isinstance(of, str) else of) if r.startswith("@")]
+        row = row_of.get(made[0]) if made else None
         if row is None:
             row = []
             rows.append(row)

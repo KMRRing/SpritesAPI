@@ -1,0 +1,40 @@
+[
+ {
+  "name": "swamp_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": [
+   "studio/inspire/29/swamp_day.png",
+   "studio/inspire/9/road_act1.png"
+  ],
+  "prompt": "Redraw the FIRST picture as a plate of a dark gothic atlas, in exactly the drawing style and exactly the few colours of the SECOND picture: fine brass-gold and bone-white ink line work on blue-black vellum, hachures, fine hatching and small gilt pictograms, art-deco meets gothic. Keep the first picture's composition: its view from high above, and every important thing where it is: a drowned forest: still water drawn with fine contour lines and small lily pads, dead trees hung with moss, a crooked chapel on stilts and board-walks on the left, a half-sunk boat and grave lanterns on the right. ONLY these colours: blue-black vellum, dull brass gold, bone white. NO other colour anywhere: no green, no red, no orange, no blue water; what a thing is must be told by the drawing alone. The middle third from top to bottom stays calm: mostly empty vellum with only a little fine hatching. The drawing runs on beyond all four edges: NO border, NO frame, NO compass rose, NO roads, NO route lines, NO lettering, NO characters, NO horizon, NO sky."
+ },
+ {
+  "name": "swamp_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": [
+   "@swamp_day"
+  ],
+  "prompt": "The same atlas plate by night. Keep every line exactly where it is, same view, same framing, same drawing. The vellum is darker, almost black, and the ink is dim, except round the lights: small lamps at the chapel and on the posts, two campfires left and right, a few tiny will-o'-the-wisps over the water. Each light is a small warm point of golden fire that throws a soft pool of warm golden light on the vellum, and inside that pool the gold ink shines bright. ONLY blue-black, brass gold, bone white and the warm gold of the lights: no other colour. NO characters, NO lettering, NO border, NO sky, NO moon."
+ },
+ {
+  "name": "iron_citadel_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": [
+   "studio/inspire/29/iron_citadel_day.png",
+   "studio/inspire/9/road_act1.png"
+  ],
+  "prompt": "Redraw the FIRST picture as a plate of a dark gothic atlas, in exactly the drawing style and exactly the few colours of the SECOND picture: fine brass-gold and bone-white ink line work on blue-black vellum, hachures, fine hatching and small gilt pictograms, art-deco meets gothic. Keep the first picture's composition: its view from high above, and every important thing where it is: the inside of a fortress city: curtain walls, square towers with steep roofs and long banners, foundry halls with chimneys on the left, cranes, wagons and an arsenal yard on the right, canals and bridges, a broad empty parade ground up the middle. ONLY these colours: blue-black vellum, dull brass gold, bone white. NO other colour anywhere: no green, no red, no orange, no blue water; what a thing is must be told by the drawing alone. The middle third from top to bottom stays calm: mostly empty vellum with only a little fine hatching. The drawing runs on beyond all four edges: NO border, NO frame, NO compass rose, NO roads, NO route lines, NO lettering, NO characters, NO horizon, NO sky."
+ },
+ {
+  "name": "iron_citadel_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": [
+   "@iron_citadel_day"
+  ],
+  "prompt": "The same atlas plate by night. Keep every line exactly where it is, same view, same framing, same drawing. The vellum is darker, almost black, and the ink is dim, except round the lights: many tiny lit windows, fires on the towers, glowing foundry doors on the left. Each light is a small warm point of golden fire that throws a soft pool of warm golden light on the vellum, and inside that pool the gold ink shines bright. ONLY blue-black, brass gold, bone white and the warm gold of the lights: no other colour. NO characters, NO lettering, NO border, NO sky, NO moon."
+ }
+]
