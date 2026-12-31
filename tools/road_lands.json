@@ -1,0 +1,156 @@
+[
+ {
+  "name": "alpine_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/5/aeonites_1_alpine.png",
+  "prompt": "One land of a fantasy world map, painted for the campaign screen of a premium game. Seen from very high above in a steep three-quarter bird's-eye view, like a beautiful miniature landscape: everything is small and far away, a tree is no taller than a fortieth of the picture's height. NO horizon and NO sky: the land fills the picture to all four edges and runs on beyond them. Same land, same soft hand-painted art style and materials as the reference, but as it looks by day and out in the open, and WITHOUT hexagon tiles, without any board, without soldiers, knights, creatures or characters. High alpine meadows under a glacier: green turf with blue gentians and patches of old snow, grey boulders, groups of dark spruce and golden larch on both sides, a ring of tall standing stones with carved runes on a knoll to the right, a cold blue stream with small falls on the left, the end of a blue glacier tongue pushing in at the upper left. The middle third of the picture, from top to bottom, is open and calmer ground with only low detail, so that a route with markers can be laid over it later; the landmarks stand to the left and the right. Clear bright daylight in the late morning, clean fresh colours, soft shadows falling to the lower right. NO roads, NO paths, NO lettering, NO labels, NO icons, NO border, NO frame."
+ },
+ {
+  "name": "alpine_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "@alpine_day",
+  "prompt": "The same picture in the middle of the night. Keep the composition exactly: every hill, tree, building, stone and stretch of water stays precisely where it is, same view, same framing. Now it is deep night under a cold moon: the land lies in dark blue and blue-black, silver moonlight on the upper edges of things, long soft moon shadows, thin mist in the hollows. The carved runes of the standing stones glow soft blue, two small campfires burn under the spruces on the left and one beside the stream, snow and ice shine pale blue in the moonlight. Each fire and lamp throws a pool of its own light on the ground and the things around it, with sharp fall-off into the dark. Strong beautiful contrast between cold moonlit blue and warm firelight, magical and a little dangerous. The ground between the lights is dark but can still be read. NO characters, NO creatures, NO sky, NO horizon, NO lettering, NO border."
+ },
+ {
+  "name": "swamp_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/5/withered_1_swamp.png",
+  "prompt": "One land of a fantasy world map, painted for the campaign screen of a premium game. Seen from very high above in a steep three-quarter bird's-eye view, like a beautiful miniature landscape: everything is small and far away, a tree is no taller than a fortieth of the picture's height. NO horizon and NO sky: the land fills the picture to all four edges and runs on beyond them. Same land, same soft hand-painted art style and materials as the reference, but as it looks by day and out in the open, and WITHOUT hexagon tiles, without any board, without soldiers, knights, creatures or characters. A drowned forest: still dark-green water with lily pads and duckweed, islands of bright moss, dead trees hung with moss, rotten board-walks and a small crooked chapel on stilts on the left, a half-sunk boat and iron grave lanterns on posts on the right, pale green daylight through thin haze. The middle third of the picture, from top to bottom, is open and calmer ground with only low detail, so that a route with markers can be laid over it later; the landmarks stand to the left and the right. Clear bright daylight in the late morning, clean fresh colours, soft shadows falling to the lower right. NO roads, NO paths, NO lettering, NO labels, NO icons, NO border, NO frame."
+ },
+ {
+  "name": "swamp_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "@swamp_day",
+  "prompt": "The same picture in the middle of the night. Keep the composition exactly: every hill, tree, building, stone and stretch of water stays precisely where it is, same view, same framing. Now it is deep night under a cold moon: the land lies in dark blue and blue-black, silver moonlight on the upper edges of things, long soft moon shadows, thin mist in the hollows. Many small pale-green ghost flames hover over the water and are mirrored in it, green lanterns burn at the chapel and on the posts, and two or three orange campfires burn on the driest islands left and right. Each fire and lamp throws a pool of its own light on the ground and the things around it, with sharp fall-off into the dark. Strong beautiful contrast between cold moonlit blue and warm firelight, magical and a little dangerous. The ground between the lights is dark but can still be read. NO characters, NO creatures, NO sky, NO horizon, NO lettering, NO border."
+ },
+ {
+  "name": "autumn_forest_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/5/forsworn_1_autumn_forest.png",
+  "prompt": "One land of a fantasy world map, painted for the campaign screen of a premium game. Seen from very high above in a steep three-quarter bird's-eye view, like a beautiful miniature landscape: everything is small and far away, a tree is no taller than a fortieth of the picture's height. NO horizon and NO sky: the land fills the picture to all four edges and runs on beyond them. Same land, same soft hand-painted art style and materials as the reference, but as it looks by day and out in the open, and WITHOUT hexagon tiles, without any board, without soldiers, knights, creatures or characters. An old forest of maple and birch in full autumn: crowns in deep red, orange and gold seen from above, clearings covered with fallen red leaves, a charcoal burner's smoking mound and stacked logs on the left, tall standing stones painted with red signs and a stake fence with skulls on the right, mossy roots, some dark pines. The middle third of the picture, from top to bottom, is open and calmer ground with only low detail, so that a route with markers can be laid over it later; the landmarks stand to the left and the right. Clear bright daylight in the late morning, clean fresh colours, soft shadows falling to the lower right. NO roads, NO paths, NO lettering, NO labels, NO icons, NO border, NO frame."
+ },
+ {
+  "name": "autumn_forest_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "@autumn_forest_day",
+  "prompt": "The same picture in the middle of the night. Keep the composition exactly: every hill, tree, building, stone and stretch of water stays precisely where it is, same view, same framing. Now it is deep night under a cold moon: the land lies in dark blue and blue-black, silver moonlight on the upper edges of things, long soft moon shadows, thin mist in the hollows. Campfires burn in the clearings on the left and on the right, the charcoal mound glows from within, torches stand round the painted stones and light the red leaves above them. Each fire and lamp throws a pool of its own light on the ground and the things around it, with sharp fall-off into the dark. Strong beautiful contrast between cold moonlit blue and warm firelight, magical and a little dangerous. The ground between the lights is dark but can still be read. NO characters, NO creatures, NO sky, NO horizon, NO lettering, NO border."
+ },
+ {
+  "name": "trenchworks_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/5/rictus_2_trenchworks.png",
+  "prompt": "One land of a fantasy world map, painted for the campaign screen of a premium game. Seen from very high above in a steep three-quarter bird's-eye view, like a beautiful miniature landscape: everything is small and far away, a tree is no taller than a fortieth of the picture's height. NO horizon and NO sky: the land fills the picture to all four edges and runs on beyond them. Same land, same soft hand-painted art style and materials as the reference, but as it looks by day and out in the open, and WITHOUT hexagon tiles, without any board, without soldiers, knights, creatures or characters. A plain torn by war: brown mud and dead yellow grass, zigzag trenches shored up with timber, rows of sharpened stakes, gabions and sandbags, shell craters full of rainwater that mirror the light, a broken wooden siege tower with torn red banners on the left, a field battery of old bronze cannon and dugouts on the right. The middle third of the picture, from top to bottom, is open and calmer ground with only low detail, so that a route with markers can be laid over it later; the landmarks stand to the left and the right. Clear bright daylight in the late morning, clean fresh colours, soft shadows falling to the lower right. NO roads, NO paths, NO lettering, NO labels, NO icons, NO border, NO frame."
+ },
+ {
+  "name": "trenchworks_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "@trenchworks_day",
+  "prompt": "The same picture in the middle of the night. Keep the composition exactly: every hill, tree, building, stone and stretch of water stays precisely where it is, same view, same framing. Now it is deep night under a cold moon: the land lies in dark blue and blue-black, silver moonlight on the upper edges of things, long soft moon shadows, thin mist in the hollows. Iron braziers burn in the trenches, lanterns hang in the dugouts, a wrecked wagon smoulders red on the left, the craters mirror the moonlight. Each fire and lamp throws a pool of its own light on the ground and the things around it, with sharp fall-off into the dark. Strong beautiful contrast between cold moonlit blue and warm firelight, magical and a little dangerous. The ground between the lights is dark but can still be read. NO characters, NO creatures, NO sky, NO horizon, NO lettering, NO border."
+ },
+ {
+  "name": "graveyard_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/5/withered_2_graveyard.png",
+  "prompt": "One land of a fantasy world map, painted for the campaign screen of a premium game. Seen from very high above in a steep three-quarter bird's-eye view, like a beautiful miniature landscape: everything is small and far away, a tree is no taller than a fortieth of the picture's height. NO horizon and NO sky: the land fills the picture to all four edges and runs on beyond them. Same land, same soft hand-painted art style and materials as the reference, but as it looks by day and out in the open, and WITHOUT hexagon tiles, without any board, without soldiers, knights, creatures or characters. An old hillside cemetery: rows of leaning gravestones and crosses, stone mausoleums, wrought-iron fences, dark yews and cypresses, a small gothic chapel on the left, a stone angel and freshly opened graves on the right, grey-green grass, gravel, ivy and fallen leaves, pale clear autumn daylight. The middle third of the picture, from top to bottom, is open and calmer ground with only low detail, so that a route with markers can be laid over it later; the landmarks stand to the left and the right. Clear bright daylight in the late morning, clean fresh colours, soft shadows falling to the lower right. NO roads, NO paths, NO lettering, NO labels, NO icons, NO border, NO frame."
+ },
+ {
+  "name": "graveyard_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "@graveyard_day",
+  "prompt": "The same picture in the middle of the night. Keep the composition exactly: every hill, tree, building, stone and stretch of water stays precisely where it is, same view, same framing. Now it is deep night under a cold moon: the land lies in dark blue and blue-black, silver moonlight on the upper edges of things, long soft moon shadows, thin mist in the hollows. The chapel's windows are lit warm from within, candle lanterns burn on many of the graves, blue-green ghost lights drift between the mausoleums on the right, low mist lies between the stones. Each fire and lamp throws a pool of its own light on the ground and the things around it, with sharp fall-off into the dark. Strong beautiful contrast between cold moonlit blue and warm firelight, magical and a little dangerous. The ground between the lights is dark but can still be read. NO characters, NO creatures, NO sky, NO horizon, NO lettering, NO border."
+ },
+ {
+  "name": "volcano_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/5/forsworn_2_volcano.png",
+  "prompt": "One land of a fantasy world map, painted for the campaign screen of a premium game. Seen from very high above in a steep three-quarter bird's-eye view, like a beautiful miniature landscape: everything is small and far away, a tree is no taller than a fortieth of the picture's height. NO horizon and NO sky: the land fills the picture to all four edges and runs on beyond them. Same land, same soft hand-painted art style and materials as the reference, but as it looks by day and out in the open, and WITHOUT hexagon tiles, without any board, without soldiers, knights, creatures or characters. A volcanic waste: columns of black basalt, dunes of grey ash, cracked crust, streams of orange lava running down the left and the right side, burnt dead trees, obsidian spikes, small smoking vents, wooden demon totems with ragged red banners on the right, the rock warm brown and grey in the daylight. The middle third of the picture, from top to bottom, is open and calmer ground with only low detail, so that a route with markers can be laid over it later; the landmarks stand to the left and the right. Clear bright daylight in the late morning, clean fresh colours, soft shadows falling to the lower right. NO roads, NO paths, NO lettering, NO labels, NO icons, NO border, NO frame."
+ },
+ {
+  "name": "volcano_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "@volcano_day",
+  "prompt": "The same picture in the middle of the night. Keep the composition exactly: every hill, tree, building, stone and stretch of water stays precisely where it is, same view, same framing. Now it is deep night under a cold moon: the land lies in dark blue and blue-black, silver moonlight on the upper edges of things, long soft moon shadows, thin mist in the hollows. The streams of lava blaze and light the rock from below in red and orange, sparks rise from the vents, ritual fires burn in front of the totems. Each fire and lamp throws a pool of its own light on the ground and the things around it, with sharp fall-off into the dark. Strong beautiful contrast between cold moonlit blue and warm firelight, magical and a little dangerous. The ground between the lights is dark but can still be read. NO characters, NO creatures, NO sky, NO horizon, NO lettering, NO border."
+ },
+ {
+  "name": "ruins_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/5/aeonites_2_ruins.png",
+  "prompt": "One land of a fantasy world map, painted for the campaign screen of a premium game. Seen from very high above in a steep three-quarter bird's-eye view, like a beautiful miniature landscape: everything is small and far away, a tree is no taller than a fortieth of the picture's height. NO horizon and NO sky: the land fills the picture to all four edges and runs on beyond them. Same land, same soft hand-painted art style and materials as the reference, but as it looks by day and out in the open, and WITHOUT hexagon tiles, without any board, without soldiers, knights, creatures or characters. The ruins of a great mountain observatory: broken walls, arches and stairs of pale marble overgrown with moss and ivy, fallen columns, a huge tilted bronze sundial on the right, pieces of an aqueduct on the left, fresh green grass with patches of snow, small dark firs, a few blue banners with a golden star. The middle third of the picture, from top to bottom, is open and calmer ground with only low detail, so that a route with markers can be laid over it later; the landmarks stand to the left and the right. Clear bright daylight in the late morning, clean fresh colours, soft shadows falling to the lower right. NO roads, NO paths, NO lettering, NO labels, NO icons, NO border, NO frame."
+ },
+ {
+  "name": "ruins_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "@ruins_day",
+  "prompt": "The same picture in the middle of the night. Keep the composition exactly: every hill, tree, building, stone and stretch of water stays precisely where it is, same view, same framing. Now it is deep night under a cold moon: the land lies in dark blue and blue-black, silver moonlight on the upper edges of things, long soft moon shadows, thin mist in the hollows. Old runes in the marble glow blue-white, golden lamps burn along the stairs and round the sundial, two campfires burn among the columns on the left. Each fire and lamp throws a pool of its own light on the ground and the things around it, with sharp fall-off into the dark. Strong beautiful contrast between cold moonlit blue and warm firelight, magical and a little dangerous. The ground between the lights is dark but can still be read. NO characters, NO creatures, NO sky, NO horizon, NO lettering, NO border."
+ },
+ {
+  "name": "iron_citadel_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/5/rictus_3_iron_citadel.png",
+  "prompt": "One land of a fantasy world map, painted for the campaign screen of a premium game. Seen from very high above in a steep three-quarter bird's-eye view, like a beautiful miniature landscape: everything is small and far away, a tree is no taller than a fortieth of the picture's height. NO horizon and NO sky: the land fills the picture to all four edges and runs on beyond them. Same land, same soft hand-painted art style and materials as the reference, but as it looks by day and out in the open, and WITHOUT hexagon tiles, without any board, without soldiers, knights, creatures or characters. The inside of a vast fortress city of the Iron Legion, noble and forbidding: curtain walls and square bastions of dark slate and riveted black iron along both sides, with steep blue-grey slate roofs, tall red banners, foundry halls with chimneys and thin white smoke on the left, timber cranes, rails with ingot wagons and an arsenal yard on the right, narrow canals of clear dark water, a little snow on the roofs; a broad paved parade ground of pale worn stone runs up the middle. The middle third of the picture, from top to bottom, is open and calmer ground with only low detail, so that a route with markers can be laid over it later; the landmarks stand to the left and the right. Clear bright daylight in the late morning, clean fresh colours, soft shadows falling to the lower right. NO roads, NO paths, NO lettering, NO labels, NO icons, NO border, NO frame."
+ },
+ {
+  "name": "iron_citadel_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "@iron_citadel_day",
+  "prompt": "The same picture in the middle of the night. Keep the composition exactly: every hill, tree, building, stone and stretch of water stays precisely where it is, same view, same framing. Now it is deep night under a cold moon: the land lies in dark blue and blue-black, silver moonlight on the upper edges of things, long soft moon shadows, thin mist in the hollows. The foundry halls glow orange from within, braziers burn on the bastions, hundreds of small windows are lit, sparks fly from the chimneys, the canals mirror the lights. Each fire and lamp throws a pool of its own light on the ground and the things around it, with sharp fall-off into the dark. Strong beautiful contrast between cold moonlit blue and warm firelight, magical and a little dangerous. The ground between the lights is dark but can still be read. NO characters, NO creatures, NO sky, NO horizon, NO lettering, NO border."
+ },
+ {
+  "name": "crypt_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/5/withered_3_crypt.png",
+  "prompt": "One land of a fantasy world map, painted for the campaign screen of a premium game. Seen from very high above in a steep three-quarter bird's-eye view, like a beautiful miniature landscape: everything is small and far away, a tree is no taller than a fortieth of the picture's height. NO horizon and NO sky: the land fills the picture to all four edges and runs on beyond them. Same land, same soft hand-painted art style and materials as the reference, but as it looks by day and out in the open, and WITHOUT hexagon tiles, without any board, without soldiers, knights, creatures or characters. A city of the dead, open to the sky: a sunken valley of ochre and grey stone with rows of mausoleums, sarcophagi, bone-filled wall niches, broad worn stairs leading down into dark doorways, tall statues of hooded kings, dry thorn trees, bronze urns and censers; a deep fissure with faint green mist on the left, a great round bronze gate with a skull on the right, dusty golden daylight. The middle third of the picture, from top to bottom, is open and calmer ground with only low detail, so that a route with markers can be laid over it later; the landmarks stand to the left and the right. Clear bright daylight in the late morning, clean fresh colours, soft shadows falling to the lower right. NO roads, NO paths, NO lettering, NO labels, NO icons, NO border, NO frame."
+ },
+ {
+  "name": "crypt_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "@crypt_day",
+  "prompt": "The same picture in the middle of the night. Keep the composition exactly: every hill, tree, building, stone and stretch of water stays precisely where it is, same view, same framing. Now it is deep night under a cold moon: the land lies in dark blue and blue-black, silver moonlight on the upper edges of things, long soft moon shadows, thin mist in the hollows. Thousands of candles burn in the niches and on the stairs, bronze censers smoulder, poisonous green light rises from the fissure on the left and creeps over the stones round it. Each fire and lamp throws a pool of its own light on the ground and the things around it, with sharp fall-off into the dark. Strong beautiful contrast between cold moonlit blue and warm firelight, magical and a little dangerous. The ground between the lights is dark but can still be read. NO characters, NO creatures, NO sky, NO horizon, NO lettering, NO border."
+ },
+ {
+  "name": "chained_abyss_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/6/forsworn_4_hell_b_chained_abyss.png",
+  "prompt": "One land of a fantasy world map, painted for the campaign screen of a premium game. Seen from very high above in a steep three-quarter bird's-eye view, like a beautiful miniature landscape: everything is small and far away, a tree is no taller than a fortieth of the picture's height. NO horizon and NO sky: the land fills the picture to all four edges and runs on beyond them. Same land, same soft hand-painted art style and materials as the reference, but as it looks by day and out in the open, and WITHOUT hexagon tiles, without any board, without soldiers, knights, creatures or characters. A shattered land over a bottomless chasm: broad islands of dark red-brown rock held together by gigantic iron chains, plank bridges between them, black iron cages and lantern posts, jagged spikes, torn red banners with a star, a horned black iron altar on the right, the depth between the islands filled with dusty red haze; harsh rusty daylight. The middle third of the picture, from top to bottom, is open and calmer ground with only low detail, so that a route with markers can be laid over it later; the landmarks stand to the left and the right. Clear bright daylight in the late morning, clean fresh colours, soft shadows falling to the lower right. NO roads, NO paths, NO lettering, NO labels, NO icons, NO border, NO frame."
+ },
+ {
+  "name": "chained_abyss_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "@chained_abyss_day",
+  "prompt": "The same picture in the middle of the night. Keep the composition exactly: every hill, tree, building, stone and stretch of water stays precisely where it is, same view, same framing. Now it is deep night under a cold moon: the land lies in dark blue and blue-black, silver moonlight on the upper edges of things, long soft moon shadows, thin mist in the hollows. A furnace-red glow rises from the depth between the islands and lights the chains and the edges of the rock from below, warm lanterns burn on the posts and in the cages, a blood-red fire burns on the altar. Each fire and lamp throws a pool of its own light on the ground and the things around it, with sharp fall-off into the dark. Strong beautiful contrast between cold moonlit blue and warm firelight, magical and a little dangerous. The ground between the lights is dark but can still be read. NO characters, NO creatures, NO sky, NO horizon, NO lettering, NO border."
+ },
+ {
+  "name": "mage_tower_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/5/aeonites_3_mage_tower.png",
+  "prompt": "One land of a fantasy world map, painted for the campaign screen of a premium game. Seen from very high above in a steep three-quarter bird's-eye view, like a beautiful miniature landscape: everything is small and far away, a tree is no taller than a fortieth of the picture's height. NO horizon and NO sky: the land fills the picture to all four edges and runs on beyond them. Same land, same soft hand-painted art style and materials as the reference, but as it looks by day and out in the open, and WITHOUT hexagon tiles, without any board, without soldiers, knights, creatures or characters. The high terraces of a mage city above the clouds: broad platforms, stairs and balustrades of white and cream marble inlaid with golden stars, brass armillary spheres, a great crystal lens in a brass ring on the right, slender golden spires, blue banners, small gardens with cypresses and pools on the left, and between the terraces gaps where bright white clouds are seen far below. The middle third of the picture, from top to bottom, is open and calmer ground with only low detail, so that a route with markers can be laid over it later; the landmarks stand to the left and the right. Clear bright daylight in the late morning, clean fresh colours, soft shadows falling to the lower right. NO roads, NO paths, NO lettering, NO labels, NO icons, NO border, NO frame."
+ },
+ {
+  "name": "mage_tower_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "@mage_tower_day",
+  "prompt": "The same picture in the middle of the night. Keep the composition exactly: every hill, tree, building, stone and stretch of water stays precisely where it is, same view, same framing. Now it is deep night under a cold moon: the land lies in dark blue and blue-black, silver moonlight on the upper edges of things, long soft moon shadows, thin mist in the hollows. The golden inlays and stars glow softly, blue-white magical lamps burn on the balustrades, the crystal lens shines, warm windows are lit in the spires, the clouds below lie dark blue with silver edges and tiny stars are mirrored in the pools. Each fire and lamp throws a pool of its own light on the ground and the things around it, with sharp fall-off into the dark. Strong beautiful contrast between cold moonlit blue and warm firelight, magical and a little dangerous. The ground between the lights is dark but can still be read. NO characters, NO creatures, NO sky, NO horizon, NO lettering, NO border."
+ }
+]
