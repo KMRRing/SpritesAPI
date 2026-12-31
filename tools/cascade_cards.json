@@ -1,0 +1,50 @@
+[
+ {
+  "name": "chain_of_command",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. Palette: crimson cloth, steel and brass, parchment and warm torchlight. A row of armoured hands in the dark, one behind the other, passing a small sealed brass dispatch tube from gauntlet to gauntlet; the nearest steel hand, huge and close, closes on it, its crimson wax seal glowing in the torchlight."
+ },
+ {
+  "name": "chain_of_command__b",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. Palette: crimson cloth, steel and brass, parchment and warm torchlight. A row of armoured hands in the dark, one behind the other, passing a small sealed brass dispatch tube from gauntlet to gauntlet; the nearest steel hand, huge and close, closes on it, its crimson wax seal glowing in the torchlight."
+ },
+ {
+  "name": "ground_gives_way",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. Palette: bone grey, grave violet and sickly green with tarnished silver; no red, no gold. A graveyard hillside giving way at night: the wet earth slides down toward us like a wave, headstones tipping over in it, and pale shrouded bodies and broken coffin boards tumble out of the torn ground, a faint green glow deep in the split."
+ },
+ {
+  "name": "ground_gives_way__b",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. Palette: bone grey, grave violet and sickly green with tarnished silver; no red, no gold. A graveyard hillside giving way at night: the wet earth slides down toward us like a wave, headstones tipping over in it, and pale shrouded bodies and broken coffin boards tumble out of the torn ground, a faint green glow deep in the split."
+ },
+ {
+  "name": "fs_runaway_flame",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. Fire leaping along a row of straw-and-bone effigies on stakes in the dark, from one to the next: the nearest, close to us, just bursting into ember-orange flame, the ones behind it already blazing, a thick arc of sparks jumping between them."
+ },
+ {
+  "name": "fs_runaway_flame__b",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. A witches' coven and its demons. Palette: black, ash grey, dried-blood crimson and old bone with ember orange fire. Fire leaping along a row of straw-and-bone effigies on stakes in the dark, from one to the next: the nearest, close to us, just bursting into ember-orange flame, the ones behind it already blazing, a thick arc of sparks jumping between them."
+ },
+ {
+  "name": "ae_overflow",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. Palette: deep midnight blue and violet, pale gold sand-light, glass white and fine brass clockwork. A water clock of glass and brass brimming over: glowing pale-gold water spills from its great upper bowl down a stair of smaller and smaller brass bowls, each one filling and running over into the next, bright drops hanging in the air."
+ },
+ {
+  "name": "ae_overflow__b",
+  "model": "nano-banana-2",
+  "aspect": "1:1",
+  "prompt": "A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly brushwork, high contrast, readable at thumbnail size. No text, no letters, no numbers, no border, no frame, no card layout, no logo. Palette: deep midnight blue and violet, pale gold sand-light, glass white and fine brass clockwork. A water clock of glass and brass brimming over: glowing pale-gold water spills from its great upper bowl down a stair of smaller and smaller brass bowls, each one filling and running over into the next, bright drops hanging in the air."
+ }
+]
