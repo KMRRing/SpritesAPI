@@ -1,0 +1,63 @@
+[
+ {
+  "name": "place_1_village",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "prompt": "A wide painted view for a dark-fantasy card game, rich oil brushwork by a master, moody and beautiful: a small village: a dozen thatched houses round a green, an old church with a pointed steeple, hedges and little fields, smoke from the chimneys. Dusk: the sky still glows amber and violet low behind it, the first stars are out, its windows and lanterns are lit and warm. A road leads to it from the foot of the picture. The place itself is large and stands in the middle third; dark country and trees at both sides frame it. Muted colours: blue-black, slate, umber, amber light. NO people near, NO text, NO letters, NO frame, NO border."
+ },
+ {
+  "name": "place_1_town",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "prompt": "A wide painted view for a dark-fantasy card game, rich oil brushwork by a master, moody and beautiful: a little walled town: a gate between two stout towers, torches beside it, crowded steep roofs behind the wall and a tall belfry over them. Dusk: the sky still glows amber and violet low behind it, the first stars are out, its windows and lanterns are lit and warm. A road leads to it from the foot of the picture. The place itself is large and stands in the middle third; dark country and trees at both sides frame it. Muted colours: blue-black, slate, umber, amber light. NO people near, NO text, NO letters, NO frame, NO border."
+ },
+ {
+  "name": "place_1_city",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "prompt": "A wide painted view for a dark-fantasy card game, rich oil brushwork by a master, moody and beautiful: a great castle high on a rock, its keep and round towers full of lit windows, and a large town of hundreds of roofs climbing the slope below it, long banners. Dusk: the sky still glows amber and violet low behind it, the first stars are out, its windows and lanterns are lit and warm. A road leads to it from the foot of the picture. The place itself is large and stands in the middle third; dark country and trees at both sides frame it. Muted colours: blue-black, slate, umber, amber light. NO people near, NO text, NO letters, NO frame, NO border."
+ },
+ {
+  "name": "place_2_village",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "prompt": "A wide painted view for a dark-fantasy card game, rich oil brushwork by a master, moody and beautiful: a lonely monastery on a rock: a bell tower, a church with tall lit windows, a cloister, terraced gardens, a lamp at its gate, a long stair up to it. Dusk: the sky still glows amber and violet low behind it, the first stars are out, its windows and lanterns are lit and warm. A road leads to it from the foot of the picture. The place itself is large and stands in the middle third; dark country and trees at both sides frame it. Muted colours: blue-black, slate, umber, amber light. NO people near, NO text, NO letters, NO frame, NO border."
+ },
+ {
+  "name": "place_2_town",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "prompt": "A wide painted view for a dark-fantasy card game, rich oil brushwork by a master, moody and beautiful: a town built on a bridge: a mighty stone bridge of four arches over a deep misty gorge, a row of tall narrow houses all along it, a gate tower at each end. Dusk: the sky still glows amber and violet low behind it, the first stars are out, its windows and lanterns are lit and warm. A road leads to it from the foot of the picture. The place itself is large and stands in the middle third; dark country and trees at both sides frame it. Muted colours: blue-black, slate, umber, amber light. NO people near, NO text, NO letters, NO frame, NO border."
+ },
+ {
+  "name": "place_2_city",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "prompt": "A wide painted view for a dark-fantasy card game, rich oil brushwork by a master, moody and beautiful: a great half-ruined city: broken walls and towers, roofless halls, and inside them a night market of hundreds of patched tents, awnings and lanterns. Dusk: the sky still glows amber and violet low behind it, the first stars are out, its windows and lanterns are lit and warm. A road leads to it from the foot of the picture. The place itself is large and stands in the middle third; dark country and trees at both sides frame it. Muted colours: blue-black, slate, umber, amber light. NO people near, NO text, NO letters, NO frame, NO border."
+ },
+ {
+  "name": "place_3_village",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "prompt": "A wide painted view for a dark-fantasy card game, rich oil brushwork by a master, moody and beautiful: a harbour in the sky: a floating crag above a sea of clouds, crowded with small houses, wooden jetties and a lighthouse, a few small airships moored to it. Dusk: the sky still glows amber and violet low behind it, the first stars are out, its windows and lanterns are lit and warm. A road leads to it from the foot of the picture. The place itself is large and stands in the middle third; dark country and trees at both sides frame it. Muted colours: blue-black, slate, umber, amber light. NO people near, NO text, NO letters, NO frame, NO border."
+ },
+ {
+  "name": "place_3_town",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "prompt": "A wide painted view for a dark-fantasy card game, rich oil brushwork by a master, moody and beautiful: a fortress town stacked on a steep black rock: terrace over terrace of small houses, stairs and slender towers, a thousand lit windows. Dusk: the sky still glows amber and violet low behind it, the first stars are out, its windows and lanterns are lit and warm. A road leads to it from the foot of the picture. The place itself is large and stands in the middle third; dark country and trees at both sides frame it. Muted colours: blue-black, slate, umber, amber light. NO people near, NO text, NO letters, NO frame, NO border."
+ },
+ {
+  "name": "place_3_city",
+  "model": "gpt-image-2",
+  "aspect": "16:9",
+  "prompt": "A wide painted view for a dark-fantasy card game, rich oil brushwork by a master, moody and beautiful: a rich old capital: an enormous dome amid hundreds of roofs and slender spires, a high round wall with gates, light in all its streets. Dusk: the sky still glows amber and violet low behind it, the first stars are out, its windows and lanterns are lit and warm. A road leads to it from the foot of the picture. The place itself is large and stands in the middle third; dark country and trees at both sides frame it. Muted colours: blue-black, slate, umber, amber light. NO people near, NO text, NO letters, NO frame, NO border."
+ },
+ {
+  "name": "coins_places",
+  "model": "gpt-image-2",
+  "aspect": "1:1",
+  "reference": "art/road_scale/coins.png",
+  "prompt": "Four round brass medals in two columns and two rows, exactly the size, place, rim, gothic side pillars, fleur-de-lis, dark background, engraved relief style and few colours of the medals in the reference picture. Only what each shows in its middle is new. First medal: one thatched cottage with a smoking chimney and a round stone well before it. Second medal: a small town: three tall gabled houses side by side and a belfry rising behind them. Third medal: a village church with a pointed steeple between two thatched cottages. Fourth medal: a low town gate with two gabled houses looking over the wall. Bold, large, simple relief, readable at the size of a thumbnail. NO text, NO letters, NO other colours, nothing outside the four medals but the plain dark ground."
+ }
+]
