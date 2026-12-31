@@ -1,0 +1,156 @@
+[
+ {
+  "name": "volcano_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "art/road_scale/volcano.png",
+  "prompt": "One whole page of a dark gothic atlas: a wide land seen from a VERY GREAT HEIGHT at 45 degrees, like a relief model of a whole country, in exactly the drawing style and exactly the few colours of the reference picture: fine brass-gold and bone-white ink line work on blue-black vellum, hachures, fine hatching. The reference is that page with nothing on it yet but two little towns, and THEY SET THE SCALE: they stay exactly where they are and exactly as small as they are, and everything else on the page is drawn at their scale. A house is only one sixtieth as wide as the picture. A grown tree is no higher than a house, so that a wood is a carpet of hundreds and hundreds of tiny trees. The tallest tower anywhere is four houses high, and nothing made by man is larger than those two towns. A stone block, a plank, a leaf, a flower, a grave, a lantern, a chain link, a weapon cannot be made out one by one from this height: they are specks and textures. ONLY the land itself is large: mountains, ridges, cliffs, gorges, lakes, rivers, great woods. Fill the page with it to the left and to the right, all the way to its edges: a burning country, volcanic from edge to edge: at the upper left a great volcano with a glowing crater, at the lower right a second, smaller one; lava rivers wind down through black lava fields on BOTH sides, left and right alike, like golden threads and ribbons; lava lakes, cliffs of basalt columns, two dozen small smoking cones, burnt woods like needles; no living woods, no rivers and no lakes of water anywhere. THE MIDDLE of the page, from its very bottom edge to its very top edge and two fifths of its width, stays open, level, calm and DARK, nearly as empty as the reference's vellum: a broad plain of old black lava with fine cracks, nearly empty; no mountain, no building, no wood and no gorge there. ONLY these colours: blue-black vellum, dull brass gold, bone white; no other colour anywhere: no green, no red, no blue water; what a thing is must be told by the drawing alone. The drawing runs on beyond all four edges. NO border, NO frame, NO compass rose, NO roads, NO route lines, NO lettering, NO characters, NO creatures, NO horizon, NO sky."
+ },
+ {
+  "name": "crypt_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "art/road_scale/crypt.png",
+  "prompt": "One whole page of a dark gothic atlas: a wide land seen from a VERY GREAT HEIGHT at 45 degrees, like a relief model of a whole country, in exactly the drawing style and exactly the few colours of the reference picture: fine brass-gold and bone-white ink line work on blue-black vellum, hachures, fine hatching. The reference is that page with nothing on it yet but two little towns, and THEY SET THE SCALE: they stay exactly where they are and exactly as small as they are, and everything else on the page is drawn at their scale. A house is only one sixtieth as wide as the picture. A grown tree is no higher than a house, so that a wood is a carpet of hundreds and hundreds of tiny trees. The tallest tower anywhere is four houses high, and nothing made by man is larger than those two towns. A stone block, a plank, a leaf, a flower, a grave, a lantern, a chain link, a weapon cannot be made out one by one from this height: they are specks and textures. ONLY the land itself is large: mountains, ridges, cliffs, gorges, lakes, rivers, great woods. Fill the page with it to the left and to the right, all the way to its edges: a valley of tombs: to the left a deep narrow gorge, and cliffs whose walls are cut full of hundreds of small tomb fronts, galleries and stairs; to the right a mountain slope with streets of little domed tombs in terraces, obelisks like needles and one carved front with a round door that is no higher than the town's dome, a small stair before it; crooked dead trees like specks, bones like chalk dust. THE MIDDLE of the page, from its very bottom edge to its very top edge and two fifths of its width, stays open, level, calm and DARK, nearly as empty as the reference's vellum: a broad dark valley floor of cracked earth with fine hatching; no mountain, no building, no wood and no gorge there. ONLY these colours: blue-black vellum, dull brass gold, bone white; no other colour anywhere: no green, no red, no blue water; what a thing is must be told by the drawing alone. The drawing runs on beyond all four edges. NO border, NO frame, NO compass rose, NO roads, NO route lines, NO lettering, NO characters, NO creatures, NO horizon, NO sky."
+ },
+ {
+  "name": "iron_citadel_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "art/road_scale/iron_citadel.png",
+  "prompt": "One whole page of a dark gothic atlas: a wide land seen from a VERY GREAT HEIGHT at 45 degrees, like a relief model of a whole country, in exactly the drawing style and exactly the few colours of the reference picture: fine brass-gold and bone-white ink line work on blue-black vellum, hachures, fine hatching. The reference is that page with nothing on it yet but two little towns, and THEY SET THE SCALE: they stay exactly where they are and exactly as small as they are, and everything else on the page is drawn at their scale. A house is only one sixtieth as wide as the picture. A grown tree is no higher than a house, so that a wood is a carpet of hundreds and hundreds of tiny trees. The tallest tower anywhere is four houses high, and nothing made by man is larger than those two towns. A stone block, a plank, a leaf, a flower, a grave, a lantern, a chain link, a weapon cannot be made out one by one from this height: they are specks and textures. ONLY the land itself is large: mountains, ridges, cliffs, gorges, lakes, rivers, great woods. Fill the page with it to the left and to the right, all the way to its edges: one immense fortress city that covers the whole land on both sides, seen from straight above at 45 degrees like a plan, without any vanishing point: street after street, thousands of tiny steep roofs packed closely, from the open middle out to the very edges; to the left the foundry quarter with forges, cranes and dozens of chimneys with thin threads of smoke; to the right barracks round small square drill yards, arsenals and a cathedral no larger than the town; ring walls with many small towers and banners, narrow canals and sluices with black water between the quarters; at the top edge, in its middle, the inner gate between two small towers; no woods, no mountains, no open country. THE MIDDLE of the page, from its very bottom edge to its very top edge and two fifths of its width, stays open, level, calm and DARK, nearly as empty as the reference's vellum: a broad empty parade road, exactly as wide at the top of the page as at its bottom, paved with the finest cobbles; no mountain, no building, no wood and no gorge there. ONLY these colours: blue-black vellum, dull brass gold, bone white; no other colour anywhere: no green, no red, no blue water; what a thing is must be told by the drawing alone. The drawing runs on beyond all four edges. NO border, NO frame, NO compass rose, NO roads, NO route lines, NO lettering, NO characters, NO creatures, NO horizon, NO sky."
+ },
+ {
+  "name": "sites_3_day",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/42/sites_3_day.png",
+  "prompt": "A sheet of TWELVE separate little places from a dark gothic atlas. Keep the reference picture's plan (four columns and three rows of equal squares, evenly spaced, each place alone in the middle of its own square) and exactly its drawing style and its few colours: fine brass-gold and bone-white ink line work on blue-black vellum, hachures, fine hatching. Draw every place NEW, because the scale of the reference is wrong. ONE SCALE FOR ALL TWELVE, and this matters more than anything else: all of them are seen from the same very great height, at the scale of a small town that fills its square. In every square a house is only one ninth as wide as the square; a grown tree is no higher than a house; a church tower or a castle's keep is at the most four houses high. A man, a door, a wagon wheel, a candle, a sword, a gravestone, a cannon are mere specks at this height, and NOTHING small is ever shown large: where there is a camp, it is a camp of thirty tiny tents; where there are graves, it is a hundred tiny stones in rows; candles are a swarm of sparks. So every square holds a whole little place with many small parts on its own patch of country. First row, left to right: an old battlefield: a hill that bristles with hundreds of thin swords and lances like needles, torn banners, burial cairns; a wide hollow between dark hills, brimming with thick pale mist, out of which only the tips of small rock spires and dead trees stand, and here and there the tiny spark of a light; a catacomb: a hill honeycombed with small tomb doors, terraces of tiny graves, one larger open mouth with a stair in its middle; a bare rocky hill with fifty small gallows posts all over it, none higher than a house, from each of which hangs an empty iron cage as small as a dot. Second row: a black wood: a hundred small bare black trees hung with pale charms like dots, a clearing with a cairn; a halted caravan: twenty small covered wagons drawn up in two rings, some overturned, the fires gone out; a ruined observatory: a cracked dome on a round tower, fallen halls, two smaller domes, a toppled ring-globe no larger than a house; a shattered hilltop: rocks the size of houses float in the air over a broken round court of signs with small fallen columns. Third row: a gaunt manor with two wings and outbuildings in a walled park of dead hedges, a few lit windows; a gate in a mountain's foot: a carved front with a half-open door three houses high, two guard towers, a yard with small huts and carts; a burning quarter of a town: two rows of small houses, some in flames, the street between them closed by a barricade; a stretch of city wall with a vaulted outfall that spills black slime into a wide pool, small sheds and broken boats at its edge. Each place fills about two thirds of its square, its patch of ground frays out into the plain empty vellum, and there is a wide empty margin all round it; even the tallest top stays well inside its own square, nothing touches or crosses into a neighbour's square. All are seen from high above at 45 degrees, all from the same side. ONLY these colours: blue-black vellum, dull brass gold, bone white; no other colour anywhere: no green, no red, no blue water; what a thing is must be told by the drawing alone. NO grid lines, NO frames, NO borders, NO plinths, NO lettering, NO numbers, NO characters, NO animals, NO roads, NO sky."
+ },
+ {
+  "name": "alpine_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/44/alpine_day.png",
+  "prompt": "The same atlas page by night. Keep every line exactly where it is: same view, same framing, same drawing, nothing added but light. The vellum is darker, almost black, and the ink is dim, except round the lights: the many lit windows of the two towns, herdsmen's fires on the pastures, a faint glow at the ring of stones, and the moon's pale shine on glacier, snow and river. The scale stays that of a whole country seen from a very great height: each lamp or fire is a mere spark of warm golden light, no larger than a house, with a small soft glow round it in which the gold ink shines bright. The open middle of the page stays dark and empty. ONLY blue-black, brass gold, bone white and the warm gold of the lights: no other colour. NO characters, NO lettering, NO border, NO sky, NO moon."
+ },
+ {
+  "name": "alpine_height",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/44/alpine_day.png",
+  "prompt": "Turn this picture of a wide land into its HEIGHT MAP, for raising it into a real 3D relief. A smooth greyscale picture with exactly the same framing and every thing exactly in the same place and with the same outline. The tone of each spot says only how high above the open ground in the middle it stands. The open, level ground of the middle is one even dark grey (about 20 percent) from the bottom edge to the top edge, and so is all level ground beside it; water, gorges and chasms are black. Hills are smooth rounded masses, mountains and cliffs rise smoothly from the ground's dark grey at their foot to light grey at their top, and only the highest peaks of all are white. A wood lies like a soft thin fleece on its slope, only a touch lighter than the slope itself: no single trees. Houses, walls and towers are small and a little lighter than what they stand on. NO texture, NO hatching, NO light, NO cast shadows, NO outlines, NO noise, NO colour, NO fog: only soft clean gradients of height."
+ },
+ {
+  "name": "borderlands_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/44/borderlands_day.png",
+  "prompt": "The same atlas page by night. Keep every line exactly where it is: same view, same framing, same drawing, nothing added but light. The vellum is darker, almost black, and the ink is dim, except round the lights: the many lit windows of the towns, beacons on the watch-towers of the frontier wall, shepherds' fires on the hills, and the moon's pale shine on the river. The scale stays that of a whole country seen from a very great height: each lamp or fire is a mere spark of warm golden light, no larger than a house, with a small soft glow round it in which the gold ink shines bright. The open middle of the page stays dark and empty. ONLY blue-black, brass gold, bone white and the warm gold of the lights: no other colour. NO characters, NO lettering, NO border, NO sky, NO moon."
+ },
+ {
+  "name": "borderlands_height",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/44/borderlands_day.png",
+  "prompt": "Turn this picture of a wide land into its HEIGHT MAP, for raising it into a real 3D relief. A smooth greyscale picture with exactly the same framing and every thing exactly in the same place and with the same outline. The tone of each spot says only how high above the open ground in the middle it stands. The open, level ground of the middle is one even dark grey (about 20 percent) from the bottom edge to the top edge, and so is all level ground beside it; water, gorges and chasms are black. Hills are smooth rounded masses, mountains and cliffs rise smoothly from the ground's dark grey at their foot to light grey at their top, and only the highest peaks of all are white. A wood lies like a soft thin fleece on its slope, only a touch lighter than the slope itself: no single trees. Houses, walls and towers are small and a little lighter than what they stand on. NO texture, NO hatching, NO light, NO cast shadows, NO outlines, NO noise, NO colour, NO fog: only soft clean gradients of height."
+ },
+ {
+  "name": "swamp_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/44/swamp_day.png",
+  "prompt": "The same atlas page by night. Keep every line exactly where it is: same view, same framing, same drawing, nothing added but light. The vellum is darker, almost black, and the ink is dim, except round the lights: the lanterns and windows of the village on stilts, will-o'-the-wisps over the channels, a few fires on the islands, and the moon's pale shine on the black water. The scale stays that of a whole country seen from a very great height: each lamp or fire is a mere spark of warm golden light, no larger than a house, with a small soft glow round it in which the gold ink shines bright. The open middle of the page stays dark and empty. ONLY blue-black, brass gold, bone white and the warm gold of the lights: no other colour. NO characters, NO lettering, NO border, NO sky, NO moon."
+ },
+ {
+  "name": "swamp_height",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/44/swamp_day.png",
+  "prompt": "Turn this picture of a wide land into its HEIGHT MAP, for raising it into a real 3D relief. A smooth greyscale picture with exactly the same framing and every thing exactly in the same place and with the same outline. The tone of each spot says only how high above the open ground in the middle it stands. The open, level ground of the middle is one even dark grey (about 20 percent) from the bottom edge to the top edge, and so is all level ground beside it; the open black water of the middle counts as that level ground too, and all water at its level has the same even dark grey; water, gorges and chasms are black. Hills are smooth rounded masses, mountains and cliffs rise smoothly from the ground's dark grey at their foot to light grey at their top, and only the highest peaks of all are white. A wood lies like a soft thin fleece on its slope, only a touch lighter than the slope itself: no single trees. Houses, walls and towers are small and a little lighter than what they stand on. NO texture, NO hatching, NO light, NO cast shadows, NO outlines, NO noise, NO colour, NO fog: only soft clean gradients of height."
+ },
+ {
+  "name": "trenchworks_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/44/trenchworks_day.png",
+  "prompt": "The same atlas page by night. Keep every line exactly where it is: same view, same framing, same drawing, nothing added but light. The vellum is darker, almost black, and the ink is dim, except round the lights: long strings of small watch-fires in the trenches, burning houses in the villages, the lit windows of the towns, embers in the woods, and the moon's pale shine in the craters full of water. The scale stays that of a whole country seen from a very great height: each lamp or fire is a mere spark of warm golden light, no larger than a house, with a small soft glow round it in which the gold ink shines bright. The open middle of the page stays dark and empty. ONLY blue-black, brass gold, bone white and the warm gold of the lights: no other colour. NO characters, NO lettering, NO border, NO sky, NO moon."
+ },
+ {
+  "name": "trenchworks_height",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/44/trenchworks_day.png",
+  "prompt": "Turn this picture of a wide land into its HEIGHT MAP, for raising it into a real 3D relief. A smooth greyscale picture with exactly the same framing and every thing exactly in the same place and with the same outline. The tone of each spot says only how high above the open ground in the middle it stands. The open, level ground of the middle is one even dark grey (about 20 percent) from the bottom edge to the top edge, and so is all level ground beside it; water, gorges and chasms are black. Hills are smooth rounded masses, mountains and cliffs rise smoothly from the ground's dark grey at their foot to light grey at their top, and only the highest peaks of all are white. A wood lies like a soft thin fleece on its slope, only a touch lighter than the slope itself: no single trees. Houses, walls and towers are small and a little lighter than what they stand on. NO texture, NO hatching, NO light, NO cast shadows, NO outlines, NO noise, NO colour, NO fog: only soft clean gradients of height."
+ },
+ {
+  "name": "ruins_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/44/ruins_day.png",
+  "prompt": "The same atlas page by night. Keep every line exactly where it is: same view, same framing, same drawing, nothing added but light. The vellum is darker, almost black, and the ink is dim, except round the lights: the lit windows of the town and the monastery, camp fires among the ruins and under the aqueduct, and the moon's pale shine on the snow. The scale stays that of a whole country seen from a very great height: each lamp or fire is a mere spark of warm golden light, no larger than a house, with a small soft glow round it in which the gold ink shines bright. The open middle of the page stays dark and empty. ONLY blue-black, brass gold, bone white and the warm gold of the lights: no other colour. NO characters, NO lettering, NO border, NO sky, NO moon."
+ },
+ {
+  "name": "ruins_height",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/44/ruins_day.png",
+  "prompt": "Turn this picture of a wide land into its HEIGHT MAP, for raising it into a real 3D relief. A smooth greyscale picture with exactly the same framing and every thing exactly in the same place and with the same outline. The tone of each spot says only how high above the open ground in the middle it stands. The open, level ground of the middle is one even dark grey (about 20 percent) from the bottom edge to the top edge, and so is all level ground beside it; water, gorges and chasms are black. Hills are smooth rounded masses, mountains and cliffs rise smoothly from the ground's dark grey at their foot to light grey at their top, and only the highest peaks of all are white. A wood lies like a soft thin fleece on its slope, only a touch lighter than the slope itself: no single trees. Houses, walls and towers are small and a little lighter than what they stand on. NO texture, NO hatching, NO light, NO cast shadows, NO outlines, NO noise, NO colour, NO fog: only soft clean gradients of height."
+ },
+ {
+  "name": "chained_abyss_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/44/chained_abyss_day.png",
+  "prompt": "The same atlas page by night. Keep every line exactly where it is: same view, same framing, same drawing, nothing added but light. The vellum is darker, almost black, and the ink is dim, except round the lights: braziers along the rims of the cliffs, the lit windows of the fortresses, lamps on the hanging bridges, a deep dull glow far down in the abyss. The scale stays that of a whole country seen from a very great height: each lamp or fire is a mere spark of warm golden light, no larger than a house, with a small soft glow round it in which the gold ink shines bright. The open middle of the page stays dark and empty. ONLY blue-black, brass gold, bone white and the warm gold of the lights: no other colour. NO characters, NO lettering, NO border, NO sky, NO moon."
+ },
+ {
+  "name": "chained_abyss_height",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/44/chained_abyss_day.png",
+  "prompt": "Turn this picture of a wide land into its HEIGHT MAP, for raising it into a real 3D relief. A smooth greyscale picture with exactly the same framing and every thing exactly in the same place and with the same outline. The tone of each spot says only how high above the open ground in the middle it stands. The open, level ground of the middle is one even dark grey (about 20 percent) from the bottom edge to the top edge, and so is all level ground beside it; water, gorges and chasms are black. Hills are smooth rounded masses, mountains and cliffs rise smoothly from the ground's dark grey at their foot to light grey at their top, and only the highest peaks of all are white. A wood lies like a soft thin fleece on its slope, only a touch lighter than the slope itself: no single trees. Houses, walls and towers are small and a little lighter than what they stand on. NO texture, NO hatching, NO light, NO cast shadows, NO outlines, NO noise, NO colour, NO fog: only soft clean gradients of height."
+ },
+ {
+  "name": "places_2_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/44/places_2_day.png",
+  "prompt": "The same sheet of twelve little places by night. Keep every line exactly where it is, same grid, same framing, same drawing. The vellum is darker, almost black, and the ink is dim, except round the lights: the small windows of the houses glow, lanterns, candles and campfires burn, and strange places shine faintly from within. All is seen from a great height, so each light is a mere spark of warm golden fire, no larger than a window or a tent, with a small soft pool of warm golden light on what stands round it. ONLY blue-black, brass gold, bone white and the warm gold of the lights. NO characters, NO lettering, NO grid lines, NO borders, NO sky."
+ },
+ {
+  "name": "places_2_height",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/44/places_2_day.png",
+  "prompt": "Turn this engraved sheet into its HEIGHT MAP, for raising it into a real 3D relief. A smooth greyscale picture with exactly the same framing and every thing exactly in the same place and with the same outline. The tone of each spot says only how high above the ground it stands: water is black; the empty vellum and all open flat ground are one even dark grey (about 20 percent); low mounds are a little lighter; everything that stands up - houses, towers, roofs, walls, trees, rocks, tents, posts, stones - goes smoothly from the ground's dark grey at its foot to light grey at its top, and the tallest tops are white. Fog, mist, smoke and flames do NOT exist here: where they are, draw the even dark grey of the ground, as if they were not there. NO texture, NO hatching, NO light, NO cast shadows, NO outlines, NO noise, NO colour: only soft clean gradients of height."
+ },
+ {
+  "name": "sites_2_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/44/sites_2_day.png",
+  "prompt": "The same sheet of twelve little places by night. Keep every line exactly where it is, same grid, same framing, same drawing. The vellum is darker, almost black, and the ink is dim, except round the lights: the small windows of the houses glow, lanterns, candles and campfires burn, and strange places shine faintly from within. All is seen from a great height, so each light is a mere spark of warm golden fire, no larger than a window or a tent, with a small soft pool of warm golden light on what stands round it. ONLY blue-black, brass gold, bone white and the warm gold of the lights. NO characters, NO lettering, NO grid lines, NO borders, NO sky."
+ },
+ {
+  "name": "sites_2_height",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/44/sites_2_day.png",
+  "prompt": "Turn this engraved sheet into its HEIGHT MAP, for raising it into a real 3D relief. A smooth greyscale picture with exactly the same framing and every thing exactly in the same place and with the same outline. The tone of each spot says only how high above the ground it stands: water is black; the empty vellum and all open flat ground are one even dark grey (about 20 percent); low mounds are a little lighter; everything that stands up - houses, towers, roofs, walls, trees, rocks, tents, posts, stones - goes smoothly from the ground's dark grey at its foot to light grey at its top, and the tallest tops are white. Fog, mist, smoke and flames do NOT exist here: where they are, draw the even dark grey of the ground, as if they were not there. NO texture, NO hatching, NO light, NO cast shadows, NO outlines, NO noise, NO colour: only soft clean gradients of height."
+ },
+ {
+  "name": "places_3_night",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/44/places_3_day.png",
+  "prompt": "The same sheet of twelve little places by night. Keep every line exactly where it is, same grid, same framing, same drawing. The vellum is darker, almost black, and the ink is dim, except round the lights: the small windows of the houses glow, lanterns, candles and campfires burn, and strange places shine faintly from within. All is seen from a great height, so each light is a mere spark of warm golden fire, no larger than a window or a tent, with a small soft pool of warm golden light on what stands round it. ONLY blue-black, brass gold, bone white and the warm gold of the lights. NO characters, NO lettering, NO grid lines, NO borders, NO sky."
+ },
+ {
+  "name": "places_3_height",
+  "model": "gpt-image-2",
+  "aspect": "4:3",
+  "reference": "studio/inspire/44/places_3_day.png",
+  "prompt": "Turn this engraved sheet into its HEIGHT MAP, for raising it into a real 3D relief. A smooth greyscale picture with exactly the same framing and every thing exactly in the same place and with the same outline. The tone of each spot says only how high above the ground it stands: water is black; the empty vellum and all open flat ground are one even dark grey (about 20 percent); low mounds are a little lighter; everything that stands up - houses, towers, roofs, walls, trees, rocks, tents, posts, stones - goes smoothly from the ground's dark grey at its foot to light grey at its top, and the tallest tops are white. Fog, mist, smoke and flames do NOT exist here: where they are, draw the even dark grey of the ground, as if they were not there. NO texture, NO hatching, NO light, NO cast shadows, NO outlines, NO noise, NO colour: only soft clean gradients of height."
+ }
+]
