@@ -107,22 +107,27 @@ def images():
 
 def fetch(folder="paintings"):
     """Brings home every picture on the list that the account now holds. jobs.json says what to look
-    for: {"<file name>": "<words its prompt has and no other's>"}. The newest match is the one."""
+    for: {"<file name>": "<words its prompt has and no other's>"}. The newest match is the one: painted
+    again after it came home, it is fetched again (inbox/index.json keeps which one lies there)."""
     jobs = json.load(open(os.path.join(folder, "jobs.json")))
     inbox = os.path.join(folder, "inbox")
-    open_jobs = {n: words for n, words in jobs.items() if not os.path.exists(os.path.join(inbox, n + ".png"))}
-    say(len(jobs), "on the list,", len(open_jobs), "not here yet")
-    lies = pictures(5, 100) if open_jobs else []
-    for name, words in open_jobs.items():
-        found = next((t for t in lies if words in t.get("prompt", "") and t.get("image_urls")), None)
-        if not found:
+    kept = os.path.join(inbox, "index.json")
+    here = json.load(open(kept)) if os.path.exists(kept) else {}
+    lies = pictures(5, 100)
+    for name, words in jobs.items():
+        found = next((t for t in lies if words in t.get("prompt", "") and t.get("image_urls")
+                      and t.get("status") == "SUCCEEDED"), None)
+        if not found or here.get(name, {}).get("task") == found["task_id"]:
             continue
         with urllib.request.urlopen(urllib.request.Request(found["image_urls"][0], headers={
                 "User-Agent": "Mozilla/5.0"}), timeout=180) as r:
             data = r.read()
         with open(os.path.join(inbox, name + ".png"), "wb") as f:
             f.write(data)
-        say("home:", name, len(data), "bytes", data[:4], found["task_id"])
+        here[name] = {"task": found["task_id"], "painted": found["created_at"]}
+        say("home:", name, len(data), "bytes", data[:4])
+    json.dump(here, open(kept, "w"), indent=1)
+    say(len(jobs), "on the list,", len(here), "here")
 
 
 def carry(files):
