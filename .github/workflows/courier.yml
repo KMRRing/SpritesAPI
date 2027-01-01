@@ -1,0 +1,39 @@
+# Pictures in and out of the Meshy account through Meshy's own MCP server (tools/meshy_courier.py),
+# with no browser. Spends no credits. What it says is kept on the paintings branch under log/.
+name: courier
+
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        default: "look"
+
+permissions:
+  contents: write
+
+concurrency: courier
+
+jobs:
+  courier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: The paintings branch
+        run: |
+          git config --global user.name "studio-bot"
+          git config --global user.email "studio-bot@users.noreply.github.com"
+          git fetch -q origin paintings && git worktree add -B paintings paintings origin/paintings
+          mkdir -p paintings/log
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Go
+        env:
+          MESHY_KEY: ${{ secrets.MESHY_KEY }}
+          WHAT: ${{ inputs.what }}
+        run: python tools/meshy_courier.py $WHAT 2>&1 | tee "paintings/log/courier-${{ github.run_number }}.txt"
+      - name: Keep
+        if: always()
+        run: |
+          cd paintings && git add -A && (git commit -q -m "courier ${{ github.run_number }}" || true) && (git pull -q --rebase origin paintings || true) && git push -q origin paintings
