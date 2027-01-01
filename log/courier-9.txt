@@ -1,0 +1,5 @@
+door: {"name": "meshy", "title": "Meshy 3D", "version": "v2027.01.01.post7", "icons": [{"src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgdmlld0JveD0iMCAwIDEyOCAxMjgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMjguNTkzNCA0NC44NTA0QzI5Ljg1ODYgNDEuODgxNyAzMS40MzggMzguOTU4OSAzMy4zMTI0IDM2LjE2MDJM
+home: event_eight_graves 2331793 bytes b'\x89PNG'
+home: event_the_young_khan 2218449 bytes b'\x89PNG'
+home: event_the_story_owed 2050269 bytes b'\x89PNG'
+105 on the list, 33 here

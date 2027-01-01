@@ -112,8 +112,8 @@
   "painted": 1798846871407
  },
  "event_eight_graves": {
-  "task": "40302149-110a-4c94-b3ff-5209dfa331c5",
-  "painted": 1798846952349
+  "task": "8a536584-10c4-472f-88ec-86a6642e60ca",
+  "painted": 1798847402838
  },
  "event_with_interest": {
   "task": "0722b02b-babf-4d5d-bfdc-6d3b4b893abb",
@@ -122,5 +122,13 @@
  "event_nine_wagons": {
   "task": "a18e6abd-0204-415a-baf4-a3067cd0cfef",
   "painted": 1798847129453
+ },
+ "event_the_young_khan": {
+  "task": "bd9b828e-aff8-4b2c-a6de-390adf322bc2",
+  "painted": 1798847208619
+ },
+ "event_the_story_owed": {
+  "task": "c19dda6d-3d2e-416e-9432-286b6ee5ae2d",
+  "painted": 1798847288749
  }
 }
