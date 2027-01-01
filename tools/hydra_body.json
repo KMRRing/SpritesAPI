@@ -1,0 +1,12 @@
+{
+ "style": "Render it in the EXACT art style of the first reference image (the courtyard scene and its soldiers): a 3D game miniature with chunky stylised low-poly shapes, clean bevelled edges and soft hand-painted textures. Plain flat light-grey background, the whole subject fully in view and centred, nothing else in the picture, no cast shadow, no text.",
+ "assets": [
+  {
+   "name": "hydra_body",
+   "polycount": 10000,
+   "concept": true,
+   "refs": ["art/units_ref/hydra_head.png"],
+   "isolate": "A single game miniature, the whole object in view on its own: the HEADLESS body of a hydra, made to carry the serpent head in the second reference image and wearing exactly the same skin as that head's neck: big overlapping bevelled scales, near-black in the middle and moss green at their edges, some of them wholly green, cream segmented belly plates, yellow-green webbed fins. Seen from the front in a three-quarter view from a little above: a massive broad squat swamp reptile crouching low on four thick splayed clawed legs, a heavy tail curled round behind it, a row of small webbed fins down its spine. From its broad shoulders and the front of its back rise exactly FOUR short thick neck stumps in a fan, two in front and two a little behind them, well apart from one another, each as thick as its front leg and only about as long as it is wide, leaning up and outwards, every one of them cut off flat and clean so that its end is a round disc of dark red flesh with a small ring of pale bone in the middle. There is NO head, no long neck, no eyes and no mouth anywhere on it. Nothing under it."
+  }
+ ]
+}
