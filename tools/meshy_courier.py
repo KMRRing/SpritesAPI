@@ -4,7 +4,10 @@ API key and no browser. Nothing here spends credits: it lists, reads, uploads an
 
     MESHY_KEY=... python tools/meshy_courier.py look               what the door offers, and what lies there
     MESHY_KEY=... python tools/meshy_courier.py images             the account's pictures
-    MESHY_KEY=... python tools/meshy_courier.py carry FILE [...]   our reference pictures in
+    MESHY_KEY=... python tools/meshy_courier.py fetch              what is finished, into inbox/
+    MESHY_KEY=... python tools/meshy_courier.py carry FILE [...]   a file into the account's store
+                                                                   (for a generation to use; it
+                                                                   shows nowhere in the web app)
 """
 import json, os, re, sys, urllib.error, urllib.parse, urllib.request
 
@@ -102,6 +105,26 @@ def images():
         say("\nthe newest, opened:", json.dumps(tool("get_task", task_id=first[0]["task_id"]))[:1500])
 
 
+def fetch(folder="paintings"):
+    """Brings home every picture on the list that the account now holds. jobs.json says what to look
+    for: {"<file name>": "<words its prompt has and no other's>"}. The newest match is the one."""
+    jobs = json.load(open(os.path.join(folder, "jobs.json")))
+    inbox = os.path.join(folder, "inbox")
+    open_jobs = {n: words for n, words in jobs.items() if not os.path.exists(os.path.join(inbox, n + ".png"))}
+    say(len(jobs), "on the list,", len(open_jobs), "not here yet")
+    lies = pictures(5, 100) if open_jobs else []
+    for name, words in open_jobs.items():
+        found = next((t for t in lies if words in t.get("prompt", "") and t.get("image_urls")), None)
+        if not found:
+            continue
+        with urllib.request.urlopen(urllib.request.Request(found["image_urls"][0], headers={
+                "User-Agent": "Mozilla/5.0"}), timeout=180) as r:
+            data = r.read()
+        with open(os.path.join(inbox, name + ".png"), "wb") as f:
+            f.write(data)
+        say("home:", name, len(data), "bytes", data[:4], found["task_id"])
+
+
 def carry(files):
     """Each file is sent into the account's own store (nothing is made of it, nothing is spent)."""
     for path in files:
@@ -123,4 +146,4 @@ if __name__ == "__main__":
         sys.exit("MESHY_KEY is not set")
     enter()
     what = sys.argv[1] if len(sys.argv) > 1 else "look"
-    {"look": look, "images": images, "carry": lambda: carry(sys.argv[2:])}[what]()
+    {"look": look, "images": images, "fetch": fetch, "carry": lambda: carry(sys.argv[2:])}[what]()
