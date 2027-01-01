@@ -6,5 +6,81 @@
  "fs_searing_wind": {
   "task": "d08c8ee0-2eb4-4cbc-baaf-09f3539597d5",
   "painted": 1798837661100
+ },
+ "event_the_pit": {
+  "task": "c97cf1be-5bac-4932-888d-62139d881e4f",
+  "painted": 1798844732645
+ },
+ "event_gilded_company": {
+  "task": "bf78dd03-0ceb-43f7-9547-1d063dad1003",
+  "painted": 1798844829879
+ },
+ "event_sphinx_bridge": {
+  "task": "2816c736-93bb-4237-b3b4-ae5d99cbb8d1",
+  "painted": 1798844908695
+ },
+ "event_slumber_rite": {
+  "task": "bc304d49-8f7e-48b2-962d-adfbea823da7",
+  "painted": 1798845004256
+ },
+ "event_the_assay": {
+  "task": "16d86dd8-5ea3-4dae-b1bf-67ff065b5e9f",
+  "painted": 1798845084273
+ },
+ "event_silent_gate": {
+  "task": "11ae1e28-9bd3-4966-a4ab-911bbcb2679c",
+  "painted": 1798845164236
+ },
+ "event_the_salvage": {
+  "task": "ab432188-0f34-4dbd-bcce-d4f48d85c8f4",
+  "painted": 1798845261977
+ },
+ "event_burning_caravan": {
+  "task": "ab8ab028-72d7-4233-b1f4-91d01676fbf1",
+  "painted": 1798845341719
+ },
+ "event_white_hart": {
+  "task": "51a89ca9-0e54-4cc6-8bdc-931d242d0d65",
+  "painted": 1798845421906
+ },
+ "event_sealed_tomb": {
+  "task": "0bab7fa0-4b84-4a80-a8e3-12befef0f528",
+  "painted": 1798845504313
+ },
+ "event_hanging_grove": {
+  "task": "f25b88e6-4c9f-4e9a-97fc-226a48c9b781",
+  "painted": 1798845609770
+ },
+ "event_khans_youngest": {
+  "task": "bdafa0e2-c349-4125-acee-28571c6c49eb",
+  "painted": 1798845689236
+ },
+ "event_bell_tower": {
+  "task": "6d419874-5394-4243-b2e7-b141b62d4ed0",
+  "painted": 1798845769901
+ },
+ "event_wheel_of_omens": {
+  "task": "e73fff60-5070-45d0-bff1-780daea3c145",
+  "painted": 1798845849475
+ },
+ "event_laughing_idol": {
+  "task": "96234983-9c36-4bb0-9e63-182510a86bce",
+  "painted": 1798845948856
+ },
+ "event_the_weighing": {
+  "task": "23491e1c-fdd2-4084-b0dd-102340941c74",
+  "painted": 1798846028951
+ },
+ "event_ghost_smith": {
+  "task": "f384a1cb-db4b-4c06-992d-080a199344f0",
+  "painted": 1798846108560
+ },
+ "event_deserters_fire": {
+  "task": "e1458a37-b8e3-47ab-9afb-fd403c15f5d2",
+  "painted": 1798846189387
+ },
+ "event_collector_of_names": {
+  "task": "2896cc59-c9cf-4f5e-90e4-73d0745cdcba",
+  "painted": 1798846290886
  }
 }
