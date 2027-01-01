@@ -3,9 +3,10 @@
 API key and no browser. Nothing here spends credits: it lists, reads, uploads and downloads.
 
     MESHY_KEY=... python tools/meshy_courier.py look               what the door offers, and what lies there
+    MESHY_KEY=... python tools/meshy_courier.py images             the account's pictures
     MESHY_KEY=... python tools/meshy_courier.py carry FILE [...]   our reference pictures in
 """
-import json, mimetypes, os, re, sys, urllib.error, urllib.parse, urllib.request
+import json, os, re, sys, urllib.error, urllib.parse, urllib.request
 
 DOOR = "https://mcp.meshy.ai/mcp"
 KEY = os.environ.get("MESHY_KEY", "")
@@ -80,11 +81,41 @@ def look():
     say("\ntasks:", json.dumps(tool("list_tasks"))[:3500])
 
 
+def pictures(pages=1, size=20):
+    """The account's pictures, newest first: made in the API, the web app or the Agent, or uploaded."""
+    out = []
+    for page in range(1, pages + 1):
+        got = tool("list_tasks", kind="images", page=page, page_size=size)
+        out += got.get("tasks", [])
+        if "tasks" not in got:
+            say("no list:", json.dumps(got)[:600])
+        if len(got.get("tasks", [])) < size:
+            break
+    return out
+
+
+def images():
+    for t in pictures():
+        say(json.dumps({k: (v if not isinstance(v, str) else v[:150]) for k, v in t.items()})[:900])
+    first = pictures(1, 1)
+    if first:
+        say("\nthe newest, opened:", json.dumps(tool("get_task", task_id=first[0]["task_id"]))[:1500])
+
+
 def carry(files):
+    """Each file is sent into the account's own store (nothing is made of it, nothing is spent)."""
     for path in files:
-        name, kind = os.path.basename(path), mimetypes.guess_type(path)[0]
-        say("upload", name, json.dumps(tool("create_upload", file_name=name, content_type=kind,
-                                            size_bytes=os.path.getsize(path)))[:900])
+        name, kind = os.path.basename(path), os.path.splitext(path)[1][1:].lower()
+        slot = tool("create_upload", purpose="image", format=kind, size_bytes=os.path.getsize(path))
+        if "upload_url" not in slot:
+            say("no upload for", name, json.dumps(slot)[:500])
+            continue
+        head = slot.get("upload_headers") or {}
+        with open(path, "rb") as f:
+            req = urllib.request.Request(slot["upload_url"], f.read(), head, method="PUT")
+        with urllib.request.urlopen(req, timeout=120) as r:
+            say("carried", name, "HTTP", r.status, json.dumps({k: v for k, v in slot.items() if k not in (
+                "upload_url", "upload_headers")})[:500])
 
 
 if __name__ == "__main__":
@@ -92,4 +123,4 @@ if __name__ == "__main__":
         sys.exit("MESHY_KEY is not set")
     enter()
     what = sys.argv[1] if len(sys.argv) > 1 else "look"
-    {"look": look, "carry": lambda: carry(sys.argv[2:])}[what]()
+    {"look": look, "images": images, "carry": lambda: carry(sys.argv[2:])}[what]()
