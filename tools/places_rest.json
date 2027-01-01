@@ -1,0 +1,8 @@
+[
+ {
+  "name": "places_rest",
+  "model": "gpt-image-2",
+  "aspect": "1:1",
+  "prompt": "A square sheet of FOUR separate painted icons for a dark-fantasy game: exactly two columns and two rows of equal squares, evenly spaced, each object alone in the exact middle of its own square, in the painterly manner of a dark-fantasy card game: rich oil brushwork, worn and heavy materials, one strong warm key light from the upper left, a thin cold rim light, deep shadow, high contrast. The ground is the SAME plain, nearly black blue-black in the whole sheet, with only a faint warm glow right behind each object: no scenery, no table, no floor. EVERY OBJECT IS LARGE: it fills about four fifths of the height or the width of its square, and still nothing touches or crosses into a neighbour's square. Each has ONE bold, simple silhouette that can be told at the size of a thumbnail. First row, left to right: (1) a large playing card with a crimson back and gilt edges standing upright on a black iron anvil, a heavy hammer striking its rim, its edges glowing gold and golden sparks flying; (2) a small worn canvas tent beside a bright campfire ringed with stones, a lantern hanging at its door. Second row, left to right: (1) a monk's narrow wooden bed seen from its foot at a slight angle, a rough grey blanket and a white pillow, and beside it a low stool with one tall burning candle; (2) a broad old inn bed with four carved posts, a dark red curtain drawn back, a thick fur blanket, and a lit brass lantern hanging from one post. NO text, NO letters, NO numbers, NO grid lines, NO frames, NO borders, NO hands, NO people."
+ }
+]
