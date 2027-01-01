@@ -1,0 +1,121 @@
+{
+ "style": "Render it in the EXACT art style of the first reference image (the courtyard scene and its soldiers): a 3D game miniature with chunky stylised low-poly shapes, clean bevelled edges and soft hand-painted textures. Plain flat light-grey background, the whole subject fully in view and centred, nothing else in the picture, no cast shadow, no text.",
+ "assets": [
+  {
+   "name": "the_grandmaster",
+   "rig": true,
+   "height": 2.1,
+   "polycount": 9000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no staff, no tool, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: ivory white and black with dull old gold; no red. The character: a grandmaster who plays his wars on a board: a tall, very thin old nobleman in a long fitted coat with a high stiff collar and wide skirts, the left half of the coat ivory white and the right half black, the seam running exactly down the middle and edged with gold thread; a smooth gold half-mask covering the left side of a cold narrow face, white hair combed flat back, a heavy gold chain with a few small carved chess pieces across the chest, white gloves with long thin fingers, black shoes with gold buckles.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 97
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_ferryman",
+   "rig": true,
+   "height": 2.2,
+   "polycount": 9000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no staff, no tool, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: wet slate grey, drowned violet and pale green light; no red and no gold. The character: the ferryman of the dead: a very tall, stooped, gaunt figure in a long ragged hooded coat of waxed grey cloth, dark with water up to the knees and hung with river weed; a deep hood from whose shadow come only two small pale green lights and a long thin white beard; long bony blue-grey hands, a rope belt strung with many old silver coins, a small iron lantern with a pale green flame hanging at the hip, feet bound in wet cloth.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 97
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_notary",
+   "rig": true,
+   "height": 1.7,
+   "polycount": 9000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no staff, no tool, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: oxblood red skin, soot black and parchment; no bright gold. The character: a devil who is a notary: a stout, short-legged, self-satisfied devil with dark oxblood-red skin and two short curled black horns, a curled grey barrister's wig between the horns, small round spectacles low on a broad nose, a thin smile with two small tusks, a black lawyer's gown with two white linen bands at the throat over a buttoned black waistcoat, a big round seal of dark red wax hanging on a ribbon round the neck, rolled parchments stuck in the belt, ink-stained claws, cloven hooves.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 97
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "the_astronomer",
+   "rig": true,
+   "height": 2.1,
+   "polycount": 9000,
+   "concept": true,
+   "isolate": "A single full-body game miniature of ONE character, standing upright in a relaxed A-pose facing the viewer, arms held slightly away from the body, legs slightly apart, EMPTY OPEN HANDS: no weapon, no staff, no tool, nothing held. Slightly oversized head, hands and feet like the soldiers in the reference. Colours: midnight blue, pale silver and aged brass. The character: an astronomer who has counted the sky for too long: a slender, tall, ageless woman with very dark blue skin scattered with tiny pale points like stars, a smooth bald head with one thin brass ring of degrees fixed around it, closed calm eyes, a long layered robe of midnight blue with pale silver hems, a wide stiff collar cut like a crescent moon rising behind the shoulders, several small brass measuring instruments hanging from the belt on chains, long narrow sleeves, bare feet.",
+   "anims": [
+    {
+     "as": "idle",
+     "id": 0
+    },
+    {
+     "as": "walk",
+     "id": 30
+    },
+    {
+     "as": "attack",
+     "id": 97
+    },
+    {
+     "as": "death",
+     "id": 189
+    }
+   ]
+  },
+  {
+   "name": "chess_pieces",
+   "polycount": 14000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a set of exactly FOUR large chess pieces standing upright side by side in one straight row, well apart from one another with clear empty space between every two of them, none touching another: from left to right a pawn with a round head, a knight that is a proud horse's head on an arched neck with a cropped mane, a rook that is a round tower with battlements, and a queen with a slender waist and a pointed crown, the queen the tallest. All four carved in the same hand from dark polished steel with inlaid lines of old gold, each on its own round stepped pedestal. Nothing under them: no board, no plate."
+  },
+  {
+   "name": "ferry_boat",
+   "polycount": 7000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a long, narrow, flat-bottomed ferry boat of black tarred planks with pale iron nails, its high curled prow carved into a plain blunt hook from which a small iron lantern with a pale green flame hangs, two worn benches across it, a coil of wet rope in the stern. The boat is empty: no people, no oars, no cargo. Nothing under it: no water, no stand."
+  }
+ ]
+}
