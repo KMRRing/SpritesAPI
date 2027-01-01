@@ -82,5 +82,45 @@
  "event_collector_of_names": {
   "task": "2896cc59-c9cf-4f5e-90e4-73d0745cdcba",
   "painted": 1798846290886
+ },
+ "event_the_sibyl": {
+  "task": "11721fcb-baa8-4a0f-8c0a-c97b414973dc",
+  "painted": 1798846369961
+ },
+ "event_knucklebones": {
+  "task": "7eae7858-ba10-47d8-ac43-a99ae91b605e",
+  "painted": 1798846450752
+ },
+ "event_mirror_tarn": {
+  "task": "2cace163-2031-4255-82fd-b2b59546f449",
+  "painted": 1798846527290
+ },
+ "event_quartermasters_ghost": {
+  "task": "cd45178a-8cb2-4aef-aedc-d858d95be01e",
+  "painted": 1798846626948
+ },
+ "event_eagle_in_the_ditch": {
+  "task": "ab369c55-0b61-4772-9248-2e3683836f1d",
+  "painted": 1798846708504
+ },
+ "event_the_last_inn": {
+  "task": "544e7b7e-e0b5-4579-8812-de11cae28797",
+  "painted": 1798846787611
+ },
+ "event_nine_men": {
+  "task": "94b975a0-a6d8-4358-93f3-fa1769c414c5",
+  "painted": 1798846871407
+ },
+ "event_eight_graves": {
+  "task": "40302149-110a-4c94-b3ff-5209dfa331c5",
+  "painted": 1798846952349
+ },
+ "event_with_interest": {
+  "task": "0722b02b-babf-4d5d-bfdc-6d3b4b893abb",
+  "painted": 1798847032307
+ },
+ "event_nine_wagons": {
+  "task": "a18e6abd-0204-415a-baf4-a3067cd0cfef",
+  "painted": 1798847129453
  }
 }
