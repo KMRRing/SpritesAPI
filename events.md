@@ -1,12 +1,14 @@
 # Event scenes for Last Omen
 
-31 pictures, 9 Agent credits each. For every one: type the text of its box into the Meshy Agent, word for word, after the line
+32 pictures, 9 Agent credits each. For every one: type the text of its box into the Meshy Agent, word for word, after the line
 
 > Generate exactly ONE image, no 3D model, with GPT Image, landscape 16:9 (3:2 if it has no 16:9), the largest size. Use this prompt word for word:
 
 Then go on to the next. Nothing has to be downloaded or saved: finished pictures are collected from the Meshy account by themselves.
 
 If a picture has letters, a frame or the wrong subject, run that one once more; the newest one counts.
+
+When you reach the end, load this page once more: pictures marked PAINT AGAIN and new ones at the end are still to be done.
 
 ## 1. the_pit
 
@@ -92,10 +94,10 @@ A wide painted view for a dark-fantasy card game, rich oil brushwork by a master
 A wide painted view for a dark-fantasy card game, rich oil brushwork by a master, moody and beautiful: a huge dead oak at a lonely crossroads under a low stormy sky, its broad bare trunk in the middle of the picture, old nails and faded ribbons in the bark, candles burning among its roots, crows in the branches. Muted colours: blue-black, slate, umber, candle amber. The thing itself is large and stands in the middle third; darkness frames it at both sides. NO text, NO letters, NO frame, NO border.
 ```
 
-## 15. laughing_idol
+## 15. laughing_idol (PAINT AGAIN: the first came out as a Buddha, and this idol belongs to no real religion)
 
 ```
-A wide painted view for a dark-fantasy card game, rich oil brushwork by a master, moody and beautiful: a roofless ruined shrine overgrown with vines, a fat laughing golden idol seated on a stone plinth in the middle, a ring of cracked darker floor tiles round the plinth, slanting evening light through the broken walls. Muted colours: blue-black, moss green, umber, gleaming gold. The thing itself is large and stands in the middle third; darkness frames it at both sides. NO text, NO letters, NO frame, NO border.
+A wide painted view for a dark-fantasy card game, rich oil brushwork by a master, moody and beautiful: a roofless ruined shrine overgrown with vines, on a stone plinth in the middle a big squat golden idol of a horned toad-demon with four short arms holding its own round belly, its huge mouth thrown open in laughter, square golden teeth, tiny eyes squeezed shut, a ring of cracked darker floor tiles round the plinth, slanting evening light through the broken walls. Muted colours: blue-black, moss green, umber, gleaming gold. The thing itself is large and stands in the middle third; darkness frames it at both sides. NO text, NO letters, NO frame, NO border.
 ```
 
 ## 16. the_weighing
@@ -192,4 +194,10 @@ A wide painted view for a dark-fantasy card game, rich oil brushwork by a master
 
 ```
 A wide painted view for a dark-fantasy card game, rich oil brushwork by a master, moody and beautiful: a proud young steppe lord in a fur hat too large for him on a rearing dark horse, barring the road with a drawn sabre, hundreds of riders in a dark line along the horizon behind him, dust and a blood-red sunset. Muted colours: blue-black, umber, dust, blood-red sunset. The thing itself is large and stands in the middle third; darkness frames it at both sides. NO text, NO letters, NO frame, NO border.
+```
+
+## 32. wheel_face (new; this one SQUARE 1:1)
+
+```
+A painted game prop for a dark-fantasy card game, rich oil brushwork, on a plain pure black background, seen exactly from the front like a target, perfectly round, perfectly centred and filling the picture to its edges: an old wooden cart-wheel taller than a man, a broad iron rim with rivets, an iron hub in the exact middle, exactly six straight spokes at equal angles, and between the spokes six equal wedges boarded over with dark weathered planks, every wedge EMPTY with no sign on it. Worn oak, black iron, a little old brass, warm key light from the upper left, deep shadow. NO text, NO letters, NO symbols, NO frame, NO border.
 ```
