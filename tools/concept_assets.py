@@ -137,6 +137,44 @@ def fetch_clips(job: dict, here: str, rig_type: str, rig_task: str) -> bool:
     return True
 
 
+def recover(hours: float, out: str) -> int:
+    """Every finished picture, model, rig and clip of the last `hours`, by its task's id, beside an
+    index of what was made from what. Nothing is spent."""
+    since = (time.time() - hours * 3600) * 1000
+    index = []
+    for kind in ("image-to-image", "image-to-3d", "rigging", "animations"):
+        try:
+            rows = meshy.call(f"/{kind}?page_size=50&sort_by=-created_at", method="GET")
+        except meshy.Refused as e:
+            print(f"{kind}: {e.message}", flush=True)
+            continue
+        rows = rows if isinstance(rows, list) else (rows.get("result") or rows.get("data") or [])
+        for row in rows:
+            if float(row.get("created_at") or 0) < since:
+                continue
+            task = meshy.call(f"/{kind}/{row['id']}", method="GET")
+            res = task.get("result") if isinstance(task.get("result"), dict) else {}
+            urls = {"png": (task.get("image_urls") or [None])[0], "glb": (task.get("model_urls") or {}).get("glb")
+                    or res.get("rigged_character_glb_url") or res.get("animation_glb_url")
+                    or task.get("animation_glb_url")}
+            told = {k: task.get(k) for k in ("id", "status", "created_at", "consumed_credits", "input_task_id",
+                                             "rig_task_id", "action_id", "prompt", "task_error")}
+            told["kind"] = kind
+            told["prompt"] = str(told.get("prompt") or "")[:160]
+            for ending, url in urls.items():
+                if url:
+                    name = f"{kind}_{row['id']}.{ending}"
+                    try:
+                        save(url, os.path.join(out, name))
+                        told["file"] = name
+                    except Exception as e:  # a link that has run out is told, and the rest goes on
+                        told["lost"] = str(e)[:120]
+            index.append(told)
+            print(json.dumps(told)[:400], flush=True)
+    json.dump(index, open(os.path.join(out, "index.json"), "w"), indent=1)
+    return 0
+
+
 def main() -> int:
     jobs_file, concept_path, out = sys.argv[1], sys.argv[2], sys.argv[3]
     cap = int(sys.argv[sys.argv.index("--cap") + 1]) if "--cap" in sys.argv else 260
@@ -157,6 +195,8 @@ def main() -> int:
                 json.dump(rows, open(os.path.join(out, f"tasks_{kind.replace('/', '_')}.json"), "w"), indent=1)
                 break
         return 0
+    if jobs.get("recover"):                     # free: fetch again what a run made and could not keep
+        return recover(float(jobs["recover"]["hours"]), out)
     json.dump(library(), open(os.path.join(out, "library.json"), "w", encoding="utf-8"), indent=1)
     planned, todo = 0, []
     for job in jobs.get("assets", []):       # the cap is checked on the plan, before anything is spent

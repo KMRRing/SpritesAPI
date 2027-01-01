@@ -41,4 +41,4 @@ jobs:
       - name: Keep
         if: always()
         run: |
-          cd studio && git add -A && (git commit -q -m "assets ${{ github.run_number }}" || true) && git push -q origin studio
+          cd studio && git add -A && (git commit -q -m "assets ${{ github.run_number }}" || true) && (git push -q origin studio || (git pull -q --rebase origin studio && git push -q origin studio))

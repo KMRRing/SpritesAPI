@@ -39,4 +39,4 @@ jobs:
       - name: Keep
         if: always()   # a run that dies half-way still keeps the pictures it paid for
         run: |
-          cd studio && git add -A --sparse && (git commit -q -m "inspire ${{ github.run_number }}" || true) && git push -q origin studio
+          cd studio && git add -A --sparse && (git commit -q -m "inspire ${{ github.run_number }}" || true) && (git push -q origin studio || (git pull -q --rebase origin studio && git push -q origin studio))

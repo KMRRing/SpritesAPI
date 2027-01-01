@@ -1,0 +1,17 @@
+{
+ "style": "Render it in the EXACT art style of the first reference image (the courtyard scene and its soldiers): a 3D game miniature with chunky stylised low-poly shapes, clean bevelled edges and soft hand-painted textures. Plain flat light-grey background, the whole subject fully in view and centred, nothing else in the picture, no cast shadow, no text.",
+ "assets": [
+  {
+   "name": "chess_pieces",
+   "polycount": 14000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a set of exactly FOUR large chess pieces standing upright side by side in one straight row, well apart from one another with clear empty space between every two of them, none touching another: from left to right a pawn with a round head, a knight that is a proud horse's head on an arched neck with a cropped mane, a rook that is a round tower with battlements, and a queen with a slender waist and a pointed crown, the queen the tallest. All four carved in the same hand from dark polished steel with inlaid lines of old gold, each on its own round stepped pedestal. Nothing under them: no board, no plate."
+  },
+  {
+   "name": "ferry_boat",
+   "polycount": 7000,
+   "concept": true,
+   "isolate": "A single game miniature, the whole object in view on its own: a long, narrow, flat-bottomed ferry boat of black tarred planks with pale iron nails, its high curled prow carved into a plain blunt hook from which a small iron lantern with a pale green flame hangs, two worn benches across it, a coil of wet rope in the stern. The boat is empty: no people, no oars, no cargo. Nothing under it: no water, no stand."
+  }
+ ]
+}
