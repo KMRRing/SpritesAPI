@@ -64,8 +64,8 @@
   "painted": 1798845849475
  },
  "event_laughing_idol": {
-  "task": "96234983-9c36-4bb0-9e63-182510a86bce",
-  "painted": 1798845948856
+  "task": "9c3c713f-5b1c-40fe-91cc-28c48731f702",
+  "painted": 1798851002771
  },
  "event_the_weighing": {
   "task": "23491e1c-fdd2-4084-b0dd-102340941c74",
@@ -130,5 +130,117 @@
  "event_the_story_owed": {
   "task": "c19dda6d-3d2e-416e-9432-286b6ee5ae2d",
   "painted": 1798847288749
+ },
+ "wheel_face": {
+  "task": "5ee846f2-9d17-4afe-807a-572dc91c0e53",
+  "painted": 1798851089429
+ },
+ "leaders": {
+  "task": "b1dbfd7c-c12c-426a-a5bb-520edf579294",
+  "painted": 1798851156140
+ },
+ "imperium_01": {
+  "task": "84551982-8f4f-4986-830e-450208f3ab79",
+  "painted": 1798851236699
+ },
+ "imperium_02": {
+  "task": "7118c643-81d1-4075-951d-dd12c1bdfcc9",
+  "painted": 1798851324400
+ },
+ "imperium_03": {
+  "task": "20ea5804-2aca-42cf-8947-dae9bbe6c7de",
+  "painted": 1798851396548
+ },
+ "imperium_04": {
+  "task": "90ad01d4-f42d-44ad-8e1b-2aca3f88aadd",
+  "painted": 1798851485013
+ },
+ "imperium_05": {
+  "task": "c6da756c-45ff-4cc5-9ff8-5b5e3614b92c",
+  "painted": 1798851600271
+ },
+ "imperium_06": {
+  "task": "5d572923-5e3f-430d-94be-226225bb4e27",
+  "painted": 1798851672533
+ },
+ "imperium_07": {
+  "task": "e48e69aa-102d-4aee-a57d-514c11a8dffb",
+  "painted": 1798851745893
+ },
+ "imperium_08": {
+  "task": "fbbf48f3-9530-4c13-9177-f01db6714236",
+  "painted": 1798851837778
+ },
+ "imperium_09": {
+  "task": "d44d9e81-9e28-45af-981c-4e177b3f98cf",
+  "painted": 1798851906912
+ },
+ "imperium_10": {
+  "task": "a86b2790-c5fc-4d3b-b01b-19738132bb2a",
+  "painted": 1798851977528
+ },
+ "imperium_11": {
+  "task": "676d3504-fa6c-4e0b-a59f-fd7e1e168e67",
+  "painted": 1798852078871
+ },
+ "imperium_12": {
+  "task": "1bf34742-d4da-4374-8e28-2c0991ff6c11",
+  "painted": 1798852150282
+ },
+ "imperium_13": {
+  "task": "71867fe9-aba4-4a29-8828-0841eee500b8",
+  "painted": 1798852394994
+ },
+ "imperium_14": {
+  "task": "1cc041d9-29ea-4192-902f-eb5fabebe2e2",
+  "painted": 1798852293309
+ },
+ "withered_01": {
+  "task": "88e437da-37a0-4b02-883a-4fd768c99d72",
+  "painted": 1798852469736
+ },
+ "withered_02": {
+  "task": "5017a381-194a-4209-9df0-2a86ae81ad6a",
+  "painted": 1798852536320
+ },
+ "withered_03": {
+  "task": "1ac66702-9945-4882-92bc-9dfc4e01c383",
+  "painted": 1798852607712
+ },
+ "withered_04": {
+  "task": "d5d4a211-b199-4175-932b-7803226bb424",
+  "painted": 1798852712315
+ },
+ "withered_05": {
+  "task": "9a5603c8-039f-4fd7-b248-c909399eae8c",
+  "painted": 1798852786215
+ },
+ "withered_06": {
+  "task": "2c080b6c-d9c3-4046-9b1d-ef0fdde0a97a",
+  "painted": 1798852853970
+ },
+ "withered_07": {
+  "task": "cd336909-054d-49f8-83e7-265fc743d6ac",
+  "painted": 1798852925271
+ },
+ "withered_08": {
+  "task": "cea3f1cb-2cc0-4539-83ac-92fec9dce71d",
+  "painted": 1798853028619
+ },
+ "withered_09": {
+  "task": "1484e2ed-c53f-43cc-b5c4-ea7f83ca34fa",
+  "painted": 1798853099820
+ },
+ "withered_10": {
+  "task": "5d6e5c27-056b-4e2e-864e-162a212ccc73",
+  "painted": 1798853170630
+ },
+ "withered_11": {
+  "task": "54f69d74-36b5-46a6-9ee3-bfae2152bc3f",
+  "painted": 1798853244736
+ },
+ "withered_12": {
+  "task": "a25e315a-44f7-484b-9065-914a4c81b901",
+  "painted": 1798853353425
  }
 }
