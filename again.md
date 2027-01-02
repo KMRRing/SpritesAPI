@@ -1,25 +1,19 @@
 # Pictures to paint again, and new ones
 
-3 pictures, about 9 Agent credits each. For each, type the line of its format into the Meshy Agent and then the text of its box, word for word:
+2 pictures, about 9 Agent credits each. For each, type the line of its format into the Meshy Agent and then the text of its box, word for word:
 
-- square: Generate exactly ONE image, no 3D model, with GPT Image, square 1:1, the largest size. Use this prompt word for word:
+- portrait: Generate exactly ONE image, no 3D model, with GPT Image, portrait 9:16 (2:3 if it has no 9:16), the largest size. Use this prompt word for word:
 
 Nothing has to be downloaded or saved: finished pictures are collected from the Meshy account by themselves.
 
-## 1. ruthless_imperialist (square)
+## 1. boss_the_burn_sermon (portrait)
 
 ```
-A square painting for a card of a dark-fantasy card game: rich oil brushwork by a master, believable worn materials, one strong light and a thin rim light against deep soft shadow, high contrast, moody and beautiful, readable at the size of a thumbnail. He is seen close, from the waist up, large, the head in the upper third of the square and never cut off. Behind him, dark and soft so that he stands out: the wall-walk of a border fortress at dusk, grey stone battlements, red banners with gold trim, torchlight, a cold evening sky. Colours: steel grey, crimson, worn leather, a little gold. The subject: a cruel human conqueror, a thin pale man of fifty with sunken cheeks, a hooked nose, a grey-streaked black beard cut short and cold grey eyes, a spiked iron crown on his head, black lacquered plate armour edged in red under a white fur mantle and a crimson cloak, a flanged mace in his gauntlet. He is a man with a human face, no animal. NO text, NO letters, NO numbers, NO frame, NO card layout, NO signature.
+A tall full-screen painting for a dark-fantasy card game, rich oil brushwork by a master, dramatic light, deep shadow, moody and beautiful: A hulking fire-priest with a bald scorched skull leans out over a pulpit of black rock in the middle of a shout, fire in his open mouth and in the cracks of his charred skin. He wears a heavy white monk's robe with a thick hood lying on his shoulders, its sleeves on fire, a black stole with a gold flame sewn on it, and behind his head a spiked wheel of black iron. With both hands he swings a great iron censer on a long shaft like a war mace, trailing smoke and sparks in a wide arc; a river of fire behind him, and below the pulpit a dark crowd of hooded followers shrinking back from the heat with their candles. The subject stands in the middle; the left and right edges are dark and hold nothing important; the lowest quarter falls into deep shadow. NO text, NO letters, NO frame, NO border, NO signature.
 ```
 
-## 2. works_haul (square)
+## 2. lost_mortifex (portrait)
 
 ```
-A square painted illustration for the face of a dark-fantasy card game card: ONE clear subject filling the frame, seen close, against a dark smoky background, dramatic glowing light, rich painterly oil brushwork, high contrast, readable at thumbnail size. Palette: crimson cloth, steel and brass, parchment and warm torchlight. The subject: two strong gloved hands in leather and crimson sleeves pulling a thick rope over a shoulder, and behind them on the rope a heavy iron bear trap lashed to a rough wooden sledge, its jaws shut, dragged through dark mud that leaves two deep furrows, a lantern swinging from the sledge. NO text, NO letters, NO numbers, NO border, NO frame, NO card layout, NO signature.
-```
-
-## 3. clockwind_adept (square)
-
-```
-A square painting for a card of a dark-fantasy card game: rich oil brushwork by a master, believable worn materials, one strong light and a thin rim light against deep soft shadow, high contrast, moody and beautiful, readable at the size of a thumbnail. He is seen close, from the waist up, large, the head in the upper third of the square and never cut off. Behind him, dark and soft so that he stands out: ancient sandstone ruins under a deep blue night sky full of stars, broken columns, a great bronze clockwork ring half buried in the sand. Colours: sand gold, deep blue, bronze, pale light. The subject: a temple adept in a tall black jackal mask edged with gold, a spotted sash and a broad golden collar, leaning with both hands on an old clock key as long as his arm: one straight square iron shaft standing upright, and at its top a flat handle of two round loops side by side like a butterfly. NO text, NO letters, NO numbers, NO frame, NO card layout, NO signature.
+A tall full-screen painting for a dark-fantasy card game, rich oil brushwork by a master, dramatic light, deep shadow, moody and beautiful: An empty violet robe lies flat on the black earth of an old graveyard, nobody in it and nobody near it, its collar of pale bone spikes still standing upright; a broken chain of small bone reliquaries scattered before it, and a long staff of violet bone lying across it whose last light is going out. Leaning gravestones on both sides, grey dust blowing away over the ground, one pale moth, a cold small moon behind torn clouds. There is no person and no figure anywhere in the picture. The subject stands in the middle; the left and right edges are dark and hold nothing important; the lowest quarter falls into deep shadow. NO text, NO letters, NO frame, NO border, NO signature.
 ```
