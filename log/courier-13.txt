@@ -1,0 +1,13 @@
+door: {"name": "meshy", "title": "Meshy 3D", "version": "v2027.01.02", "icons": [{"src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgdmlld0JveD0iMCAwIDEyOCAxMjgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMjguNTkzNCA0NC44NTA0QzI5Ljg1ODYgNDEuODgxNyAzMS40MzggMzguOTU4OSAzMy4zMTI0IDM2LjE2MDJMMzMuMz
+home: forsworn_05 1918995 bytes b'\x89PNG'
+home: forsworn_06 1891270 bytes b'\x89PNG'
+home: forsworn_07 1918932 bytes b'\x89PNG'
+home: forsworn_08 1792699 bytes b'\x89PNG'
+home: aeonites_01 2073120 bytes b'\x89PNG'
+home: aeonites_02 2072969 bytes b'\x89PNG'
+home: aeonites_03 2110559 bytes b'\x89PNG'
+home: aeonites_04 2029387 bytes b'\x89PNG'
+home: aeonites_05 2033114 bytes b'\x89PNG'
+home: aeonites_06 2064120 bytes b'\x89PNG'
+home: aeonites_07 1977854 bytes b'\x89PNG'
+147 on the list, 77 here

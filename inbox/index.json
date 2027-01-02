@@ -262,5 +262,49 @@
  "forsworn_04": {
   "task": "9bd375cb-a65a-4dbc-a226-20fdac542400",
   "painted": 1798853735077
+ },
+ "forsworn_05": {
+  "task": "a01f1dc5-230f-44ee-ba42-f55a31fc3497",
+  "painted": 1798853807004
+ },
+ "forsworn_06": {
+  "task": "08b1f496-48dc-469c-adbc-ff3157de82fd",
+  "painted": 1798853904293
+ },
+ "forsworn_07": {
+  "task": "58f7159a-923c-40b9-9d60-c35f7cdfef31",
+  "painted": 1798853974496
+ },
+ "forsworn_08": {
+  "task": "d059e97a-00ba-418c-a97f-d897078555ea",
+  "painted": 1798854047928
+ },
+ "aeonites_01": {
+  "task": "6fa63dac-eb30-4b6c-bc8f-dabbb73770a6",
+  "painted": 1798854151341
+ },
+ "aeonites_02": {
+  "task": "20883c8f-8411-4987-80ba-78f06c4f16f4",
+  "painted": 1798854225250
+ },
+ "aeonites_03": {
+  "task": "451dc1ef-1b1a-4e1d-bc2f-f97ff3718f42",
+  "painted": 1798854295211
+ },
+ "aeonites_04": {
+  "task": "1c688ecc-d5ae-4a87-925c-22630dc402c5",
+  "painted": 1798854367803
+ },
+ "aeonites_05": {
+  "task": "ebc643fd-a07c-426b-b54f-19864047fabb",
+  "painted": 1798854471595
+ },
+ "aeonites_06": {
+  "task": "daac0ba0-2424-465c-a190-7198dd89ea4d",
+  "painted": 1798854542041
+ },
+ "aeonites_07": {
+  "task": "dd7f6db6-4262-4de8-a41e-86d8e9c6ad29",
+  "painted": 1798854614123
  }
 }
