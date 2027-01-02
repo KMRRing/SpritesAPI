@@ -322,5 +322,201 @@
  "recruits_01": {
   "task": "0c3b299a-9cf8-4c4f-8d6a-929c4dd765d5",
   "painted": 1798854951414
+ },
+ "recruits_02": {
+  "task": "c72fa0d1-6ea2-4bcc-b6cb-20c96e4d2837",
+  "painted": 1798855232955
+ },
+ "recruits_03": {
+  "task": "9799988f-8fe5-42aa-bbb6-95a24d640890",
+  "painted": 1798855131447
+ },
+ "recruits_04": {
+  "task": "eb43ada2-eec5-4e40-b21a-757ca1479997",
+  "painted": 1798855310378
+ },
+ "recruits_05": {
+  "task": "da7b6f69-1ee1-45b3-a1b8-614557848e8b",
+  "painted": 1798855511479
+ },
+ "recruits_06": {
+  "task": "94b75afd-52a7-4d71-8b2f-9ba299689899",
+  "painted": 1798855605453
+ },
+ "recruits_07": {
+  "task": "900cbb9b-6317-4757-9a81-4014a1623d3e",
+  "painted": 1798855685344
+ },
+ "boss_the_sleeping_titan": {
+  "task": "b0c0ef9c-3f45-4a16-b8d9-8a87dfee7cf3",
+  "painted": 1798855798410
+ },
+ "boss_rictus_the_unburied": {
+  "task": "1125af57-8768-42c8-8069-623e0f75e0d7",
+  "painted": 1798855893881
+ },
+ "boss_the_pale_centurion": {
+  "task": "ea61b953-6df7-499b-a40d-90ce541e11f2",
+  "painted": 1798855972788
+ },
+ "boss_the_broodmother": {
+  "task": "19c3e39a-5a8c-4dbd-910f-7f3123af4faa",
+  "painted": 1798856042633
+ },
+ "boss_the_burn_sermon": {
+  "task": "344d30af-0d19-4a4f-b63f-2f29e32507ae",
+  "painted": 1798856120558
+ },
+ "boss_bombardier_krast": {
+  "task": "54920cd4-25f8-4c18-8ee0-693352823778",
+  "painted": 1798856226211
+ },
+ "boss_the_great_wyrm": {
+  "task": "9b696655-7410-433b-9ab4-506f82007c9a",
+  "painted": 1798856303622
+ },
+ "boss_fenrir": {
+  "task": "ce3e5c46-c6d7-40e2-87ed-14efefa5ba69",
+  "painted": 1798856379603
+ },
+ "boss_the_demon_lord": {
+  "task": "a9a402af-d664-4692-92e5-fb0613283cc1",
+  "painted": 1798856456718
+ },
+ "boss_the_lich": {
+  "task": "248ab201-2f55-4c81-8cf4-7c418bc70205",
+  "painted": 1798856555676
+ },
+ "boss_the_siegelord": {
+  "task": "bc3f0278-d4bf-44e2-b245-9945c590132a",
+  "painted": 1798856635059
+ },
+ "boss_the_archmage": {
+  "task": "0c88d1c3-4c1b-4bef-be32-b5f19b1354dc",
+  "painted": 1798856709190
+ },
+ "boss_krieg_enthroned": {
+  "task": "68fc4bba-5ba8-4e1a-9c58-45297e76c19b",
+  "painted": 1798856787584
+ },
+ "boss_mortifex_undying": {
+  "task": "ea9edc47-755d-4455-beba-e53fddad8e40",
+  "painted": 1798856881497
+ },
+ "boss_eris_unbound": {
+  "task": "1d8c21a5-7b56-4111-a9f7-0350b4c22884",
+  "painted": 1798856957029
+ },
+ "boss_sereth_outside_time": {
+  "task": "3beb9ba9-074f-4c09-a55e-eed0999d0aee",
+  "painted": 1798857037562
+ },
+ "land_alpine": {
+  "task": "e6577d28-0d89-4446-b8d9-c1dcda7efbde",
+  "painted": 1798857110601
+ },
+ "land_swamp": {
+  "task": "4e8651b9-ff54-4e4b-b42a-0ac314c638b5",
+  "painted": 1798857217816
+ },
+ "land_borderlands": {
+  "task": "63bd91a4-1143-4046-b471-1455c4b35889",
+  "painted": 1798857298860
+ },
+ "land_autumn_forest": {
+  "task": "8cf82ce2-1f48-4817-9395-887b493b346e",
+  "painted": 1798857388026
+ },
+ "land_ruins": {
+  "task": "2737991f-b2a0-4494-bd5d-246f5b922845",
+  "painted": 1798857451060
+ },
+ "land_trenchworks": {
+  "task": "5f285db0-235b-456c-8758-19f4ab701001",
+  "painted": 1798857553318
+ },
+ "land_graveyard": {
+  "task": "c6aec30d-bf3b-43bf-a3e5-b385abbf0daf",
+  "painted": 1798857628124
+ },
+ "land_volcano": {
+  "task": "1d9eb408-02e0-4888-9482-30ca02ef3461",
+  "painted": 1798857705547
+ },
+ "land_mage_tower": {
+  "task": "c424ce8f-27bd-427e-bf38-59f6020fa0da",
+  "painted": 1798857787558
+ },
+ "land_iron_citadel": {
+  "task": "186406a3-4d48-430b-aca4-7869132b3fc6",
+  "painted": 1798857886816
+ },
+ "land_crypt": {
+  "task": "ff15dbef-5b76-4d06-a9aa-79dd5d69375a",
+  "painted": 1798857959603
+ },
+ "land_chained_abyss": {
+  "task": "8b1db408-958c-497b-932d-694c4f929e76",
+  "painted": 1798858037088
+ },
+ "land_last_redoubt": {
+  "task": "4cb0edac-61c1-445d-a6d1-2ba8c3ffe00b",
+  "painted": 1798858114139
+ },
+ "land_underworld": {
+  "task": "956943d7-990e-4b11-b21d-9e0d2c627094",
+  "painted": 1798858215316
+ },
+ "land_hell": {
+  "task": "ae07294a-5d9e-4663-869c-13fffb101698",
+  "painted": 1798858290317
+ },
+ "land_astral_plane": {
+  "task": "9850529a-b7b9-40ed-8708-c8869635cdc0",
+  "painted": 1798858367275
+ },
+ "won_krieg": {
+  "task": "00cf2315-b72b-4702-bf54-7a28fc3550da",
+  "painted": 1798858445566
+ },
+ "lost_krieg": {
+  "task": "b3a6c16c-b379-4ddf-add2-7155287f0ed9",
+  "painted": 1798858542296
+ },
+ "won_mortifex": {
+  "task": "834b6889-c34e-45dc-add0-e072d34a0c53",
+  "painted": 1798858620164
+ },
+ "lost_mortifex": {
+  "task": "48bf65f3-4f75-48cc-ac17-2d04a4b62431",
+  "painted": 1798858734378
+ },
+ "won_eris": {
+  "task": "a7af2fb0-93ad-4af5-babf-7eae6ef73443",
+  "painted": 1798858786458
+ },
+ "lost_eris": {
+  "task": "81fd93da-a37a-4e0d-8ae7-592295f78444",
+  "painted": 1798858886936
+ },
+ "won_sereth": {
+  "task": "429154f1-e525-45dc-b195-35916b473ef5",
+  "painted": 1798858966028
+ },
+ "lost_sereth": {
+  "task": "c6674076-43d1-48f0-b4b2-9cffc5fb0999",
+  "painted": 1798859046547
+ },
+ "ruthless_imperialist": {
+  "task": "2ad4e6ce-e44e-4b4e-80d5-d56b6d4aef22",
+  "painted": 1798859355639
+ },
+ "works_haul": {
+  "task": "ae4ad1b7-7b8d-4b20-9a90-07c369e80c48",
+  "painted": 1798859182664
+ },
+ "clockwind_adept": {
+  "task": "06a04087-a961-4dac-a269-742a4adc7d07",
+  "painted": 1798859262513
  }
 }
