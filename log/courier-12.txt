@@ -1,0 +1,7 @@
+door: {"name": "meshy", "title": "Meshy 3D", "version": "v2027.01.01.post7", "icons": [{"src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgdmlld0JveD0iMCAwIDEyOCAxMjgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMjguNTkzNCA0NC44NTA0QzI5Ljg1ODYgNDEuODgxNyAzMS40MzggMzguOTU4OSAzMy4zMTI0IDM2LjE2MDJM
+home: withered_13 1363682 bytes b'\x89PNG'
+home: forsworn_01 1849422 bytes b'\x89PNG'
+home: forsworn_02 1888248 bytes b'\x89PNG'
+home: forsworn_03 1862325 bytes b'\x89PNG'
+home: forsworn_04 1792387 bytes b'\x89PNG'
+145 on the list, 66 here

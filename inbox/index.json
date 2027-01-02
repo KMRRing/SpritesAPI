@@ -242,5 +242,25 @@
  "withered_12": {
   "task": "a25e315a-44f7-484b-9065-914a4c81b901",
   "painted": 1798853353425
+ },
+ "withered_13": {
+  "task": "9d4d4dcd-225b-4ec5-8843-2f63b0bb0125",
+  "painted": 1798853425840
+ },
+ "forsworn_01": {
+  "task": "c32c29b2-203b-4efb-abbe-d10cd7e39edf",
+  "painted": 1798853494825
+ },
+ "forsworn_02": {
+  "task": "28458a09-c0c6-4237-80b0-100029f5a8a0",
+  "painted": 1798853565703
+ },
+ "forsworn_03": {
+  "task": "c326550e-8022-4bc5-a126-daba2a99b6f6",
+  "painted": 1798853662352
+ },
+ "forsworn_04": {
+  "task": "9bd375cb-a65a-4dbc-a226-20fdac542400",
+  "painted": 1798853735077
  }
 }
