@@ -1,5 +1,7 @@
 # Pictures for Last Omen
 
-`refs/` holds the figures to be painted, four to a picture. `inbox/` is where finished paintings go, each under the name of its reference (`imperium_01.png`).
+What is still to be painted stands in `next-1.md` to `next-4.md`; what is to be painted again, or is new, in `again.md`. `events.md` holds the event scenes, all painted.
 
-The list with the prompts is in Korbi's document "Last Omen: pictures for Jeeves".
+Finished pictures are collected from the Meshy account by the `courier` workflow on `main`: `jobs.json` gives each file name the words by which its prompt is known, and the newest match goes into `inbox/`.
+
+`refs/` holds the figures themselves, four to a picture, for a painter who can be shown them.
